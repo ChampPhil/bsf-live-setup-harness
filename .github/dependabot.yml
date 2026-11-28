@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Added by the factory: opens a pull request when a new runner release is
+  # published. Only the runner; your other dependencies are not touched.
+  - package-ecosystem: github-actions
+    directory: /
+    allow:
+      - dependency-name: "ChampPhil/build-software-factory*"
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 3
+    labels:
+      - factory-runner-upgrade
+    commit-message:
+      prefix: "Upgrade the factory runner"
