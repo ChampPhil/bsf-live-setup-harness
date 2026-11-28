@@ -1,0 +1,13 @@
+{
+  "schema": "journeys/1",
+  "journeys": [
+    {
+      "name": "View the status board",
+      "how_a_person_gets_there": "Open the app's root page at http://127.0.0.1:3000/ in a browser.",
+      "what_proves_it": "The page shows the heading \"Status\" and, below it, the value of NEXT_PUBLIC_SOME_KEY (not \"missing\").",
+      "signed_in": false,
+      "how_the_sandbox_tests_it": "Build, start the server on 127.0.0.1:3000, load / and check the Status heading and the NEXT_PUBLIC_SOME_KEY value.",
+      "check": "Status page build"
+    }
+  ]
+}
