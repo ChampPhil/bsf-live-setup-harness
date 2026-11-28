@@ -1,0 +1,61 @@
+{
+  "schema": "journeys/1",
+  "journeys": [
+    {
+      "name": "Sign in with email and password",
+      "how_a_person_gets_there": "Open /login, enter alice@acme.test and the demo password, submit; a wrong password shows an error instead.",
+      "what_proves_it": "The browser lands on /dashboard showing 'Welcome back' with the user's name.",
+      "signed_in": false,
+      "how_the_sandbox_tests_it": "Open /login, submit alice@acme.test with the demo password, expect /dashboard.",
+      "check": "Sign-in"
+    },
+    {
+      "name": "See what is outstanding on the dashboard",
+      "how_a_person_gets_there": "Signed in, open /dashboard.",
+      "what_proves_it": "The Outstanding amount and Overdue invoices count are shown and match the seeded invoices.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Minted session opens /dashboard; amounts derive from seeded invoices.",
+      "check": "Sign-in"
+    },
+    {
+      "name": "Browse invoices and export them as CSV",
+      "how_a_person_gets_there": "Signed in, open /invoices and click 'Export N invoices as CSV'.",
+      "what_proves_it": "The table lists the org's invoices and the download contains only sent and paid invoices.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Signed in, load /invoices and check seeded INV-1001 is listed; export route reads the same rows.",
+      "check": "Postgres"
+    },
+    {
+      "name": "Send a draft invoice to the customer",
+      "how_a_person_gets_there": "Signed in, open a draft invoice from /invoices and press the send button.",
+      "what_proves_it": "The invoice status becomes sent and the email appears in the server log.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open a seeded draft invoice, press send, read the [email] line in the server log.",
+      "check": "Postgres"
+    },
+    {
+      "name": "Pay a sent invoice by card",
+      "how_a_person_gets_there": "Signed in, open a sent invoice at /invoices/<id> and press the pay button, which redirects to Stripe Checkout; Stripe then calls the webhook.",
+      "what_proves_it": "The invoice becomes paid after the Stripe webhook is received.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open a seeded sent invoice and press pay; Checkout session creation uses the Stripe test key. Webhook completion is not exercised.",
+      "check": "Stripe"
+    },
+    {
+      "name": "Check Stripe connection in billing settings",
+      "how_a_person_gets_there": "Signed in, open /settings/billing.",
+      "what_proves_it": "The page shows whether Stripe is connected, based on the publishable key in the browser bundle.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Signed in, load /settings/billing and expect 'connected in test mode'.",
+      "check": "Stripe"
+    },
+    {
+      "name": "Sign out",
+      "how_a_person_gets_there": "Signed in on /dashboard, click the sign out button.",
+      "what_proves_it": "The session ends and protected pages redirect to /login.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Signed in on /dashboard, click sign out, then /dashboard redirects to /login.",
+      "check": "Sign-in"
+    }
+  ]
+}

@@ -1,75 +1,70 @@
-<!--
-  How to build, run, test and verify this app. Written by setup's phase 2,
-  with every command tested rather than copied from a README.
-
-  This is the most load-bearing context file: a verifier agent that cannot
-  start the app cannot verify anything, and then the factory produces
-  confident unverified PRs.
--->
-
-# Runbook — {{REPO_NAME}}
+# Runbook — ledgerly
 
 ## Build
 
 ```bash
-{{BUILD_COMMAND}}
+npm ci
+npm run db:migrate && npm run db:seed && npm run build
 ```
 
-{{BUILD_NOTES}}
+Migration and seed run first because the repository tests and sign-in need tables and the demo user. Both are idempotent.
 
 ## Run
 
 ```bash
-{{RUN_COMMAND}}
+npx next start -H 127.0.0.1 -p 3000
 ```
 
-The app is then at {{APP_URL}}.
+The app is then at http://127.0.0.1:3000/.
 
 ## Test
 
 ```bash
-{{TEST_COMMAND}}
+npm test
 ```
 
-{{TEST_NOTES}}
+Vitest. `lib/invoice-repo.int.test.ts` runs only when `DATABASE_URL` is set and needs migrated, seeded data. It marks INV-1006 as sent, so re-seed before running it again.
 
 ## Verify
 
-How to see for yourself that the app works, as a developer would:
-
-{{VERIFY_STEPS}}
+- `GET /api/health` returns 200 when Postgres is reachable.
+- Sign in at `/login` as alice@acme.test with the demo password from the README, land on `/dashboard`.
+- `/invoices` lists INV-1001; `/settings/billing` says "connected in test mode" with a test publishable key.
 
 ## Seed data
 
 ```bash
-{{SEED_COMMAND}}
+npm run db:migrate && npm run db:seed
 ```
 
-{{SEED_NOTES}}
+Writes Acme Studio, 3 customers, 6 invoices and the demo user. It deletes and recreates that org.
 
 ## Commands that change persistent state
 
-These are kept out of the build path on purpose. Each one writes to something
-that outlives the process, so running it against the wrong target is the kind
-of mistake that cannot be undone by reverting a commit.
-
 | Command | Writes to | Only when |
 | --- | --- | --- |
-{{STATEFUL_COMMAND_ROWS}}
+| `npm run db:reset` | drops the whole public schema in `DATABASE_URL` | local or throwaway databases only |
+| `npm run db:seed` | replaces the Acme Studio org | demo/throwaway data |
+| `npm run db:migrate` | applies `db/migrations` | any target you mean to migrate |
 
 ## Services this app needs
 
 | Service | How it starts | Reached at |
 | --- | --- | --- |
-{{SERVICE_ROWS}}
+| Postgres 16 | sandbox service `postgres:16-alpine` | 127.0.0.1:5432 |
 
 ## The sandbox's environment
 
-Built from this list, and from nothing else. It does not inherit a
-developer's environment and it does not read any `.env` file, because a
-documented build command that runs a migration would otherwise migrate
-whatever a developer's credentials happen to point at.
-
 | Variable | Value in the sandbox |
 | --- | --- |
-{{SANDBOX_ENV_ROWS}}
+| DATABASE_URL | throwaway Postgres at 127.0.0.1:5432 |
+| NEXTAUTH_URL | http://127.0.0.1:3000 |
+| NEXTAUTH_SECRET | sandbox-only value |
+| NEXT_PUBLIC_APP_NAME | Ledgerly |
+| NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY | test-mode secret by name (build-time) |
+| STRIPE_SECRET_KEY | test-mode secret by name |
+| STRIPE_WEBHOOK_SECRET | inert placeholder |
+| EMAIL_TRANSPORT | log |
+| RESEND_API_KEY | inert placeholder |
+| EMAIL_FROM | billing@ledgerly.test |
+| SENTRY_DSN | empty |

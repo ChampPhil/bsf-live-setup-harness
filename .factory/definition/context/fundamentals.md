@@ -1,42 +1,24 @@
-<!--
-  The conventions no check enforces. Everything here is something a script
-  could not decide, which is why it is prose.
-
-  The bar for a line in this file: it has to be a judgement. If a static rule
-  could catch it, it belongs in .factory/guardrails/ instead, because a rule
-  is reproducible and prose is something agents argue with.
-
-  Each line carries where it came from, so a line nobody can justify can be
-  removed later.
--->
-
-# Fundamentals — {{REPO_NAME}}
+# Fundamentals — ledgerly
 
 ## Dominant patterns
 
-For each recurring concern, the pattern most of this codebase already uses.
-Follow it rather than introducing a second way of doing the same thing.
-
 | Concern | The pattern here | Source |
 | --- | --- | --- |
-{{DOMINANT_PATTERN_ROWS}}
+| Sessions | next-auth JWT strategy; `userId` and `orgId` ride in the token and `requireUser()` redirects to `/login` | `lib/auth.ts` |
+| Clients for vendors | created lazily on first use so builds and unrelated pages need no key | `lib/db.ts`, `lib/stripe.ts` |
+| Passwords | scrypt hashes stored as `scrypt$salt$hash` | `scripts/seed.mjs`, `lib/password.ts` |
+| Tests | unit tests next to the module; DB tests are `*.int.test.ts` and skip without `DATABASE_URL` | `lib/` |
 
 ## Product intent
 
-What this product is trying to be, where that would change a decision an
-agent has to make.
-
-{{PRODUCT_INTENT}}
+Small studios send invoices and get paid by card; the dashboard answers "what is outstanding".
 
 ## Taste
 
-Things a reviewer would ask for that no rule states.
-
-{{TASTE_LINES}}
+Not found in the code beyond the above.
 
 ## Deliberate exceptions
 
-Places that look like they break a rule and should stay as they are, with the
-reason. Without this section, cleanup keeps rediscovering them.
-
-{{EXCEPTION_ROWS}}
+| Place | Why it stays |
+| --- | --- |
+| `lib/invoice-repo.int.test.ts` skipping without a DB | lets `npm test` work with no database |
