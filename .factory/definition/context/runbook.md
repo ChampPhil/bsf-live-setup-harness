@@ -1,75 +1,48 @@
-<!--
-  How to build, run, test and verify this app. Written by setup's phase 2,
-  with every command tested rather than copied from a README.
-
-  This is the most load-bearing context file: a verifier agent that cannot
-  start the app cannot verify anything, and then the factory produces
-  confident unverified PRs.
--->
-
-# Runbook — {{REPO_NAME}}
+# Runbook — bsf-live-setup-harness
 
 ## Build
 
 ```bash
-{{BUILD_COMMAND}}
+npm run build
 ```
 
-{{BUILD_NOTES}}
+`build.mjs` copies `src/server.mjs` to `dist/server.mjs` (gitignored). Start fails without it.
 
 ## Run
 
 ```bash
-{{RUN_COMMAND}}
+PORT=3000 npm start
 ```
 
-The app is then at {{APP_URL}}.
+Listens on 127.0.0.1:3000 and serves `<h1>Status</h1><p>$NEXT_PUBLIC_SOME_KEY</p>`.
 
 ## Test
 
 ```bash
-{{TEST_COMMAND}}
+npm test
 ```
 
-{{TEST_NOTES}}
-
-## Verify
-
-How to see for yourself that the app works, as a developer would:
-
-{{VERIFY_STEPS}}
-
-## Seed data
+Coverage (lcov at `coverage/lcov.info`):
 
 ```bash
-{{SEED_COMMAND}}
+mkdir -p coverage && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/home.test.mjs
 ```
 
-{{SEED_NOTES}}
+## Seed
+
+None; the app stores no data.
 
 ## Commands that change persistent state
 
-These are kept out of the build path on purpose. Each one writes to something
-that outlives the process, so running it against the wrong target is the kind
-of mistake that cannot be undone by reverting a commit.
-
-| Command | Writes to | Only when |
-| --- | --- | --- |
-{{STATEFUL_COMMAND_ROWS}}
+None.
 
 ## Services this app needs
 
-| Service | How it starts | Reached at |
-| --- | --- | --- |
-{{SERVICE_ROWS}}
+None.
 
 ## The sandbox's environment
 
-Built from this list, and from nothing else. It does not inherit a
-developer's environment and it does not read any `.env` file, because a
-documented build command that runs a migration would otherwise migrate
-whatever a developer's credentials happen to point at.
-
 | Variable | Value in the sandbox |
 | --- | --- |
-{{SANDBOX_ENV_ROWS}}
+| `NEXT_PUBLIC_SOME_KEY` | `dev-placeholder-not-production` |
+| `PORT` | `3000` |
