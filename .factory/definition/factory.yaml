@@ -85,7 +85,7 @@ data:
 
 enforcement:
   merge_queue: auto
-  branch_protection: on
+  branch_protection: auto
   audit_revert_pr: false
 
 # Set at setup. docker-sudo-iptables only where the app needs an Actions
