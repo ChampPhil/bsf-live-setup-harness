@@ -1,4 +1,4 @@
-node_modules/
-dist/
-artifacts/
-*.png
+/node_modules/
+/dist/
+/artifacts/
+/*.png
