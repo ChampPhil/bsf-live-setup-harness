@@ -1,42 +1,27 @@
-<!--
-  The conventions no check enforces. Everything here is something a script
-  could not decide, which is why it is prose.
-
-  The bar for a line in this file: it has to be a judgement. If a static rule
-  could catch it, it belongs in .factory/guardrails/ instead, because a rule
-  is reproducible and prose is something agents argue with.
-
-  Each line carries where it came from, so a line nobody can justify can be
-  removed later.
--->
-
-# Fundamentals — {{REPO_NAME}}
+# Fundamentals — ledgerly
 
 ## Dominant patterns
 
-For each recurring concern, the pattern most of this codebase already uses.
-Follow it rather than introducing a second way of doing the same thing.
-
 | Concern | The pattern here | Source |
 | --- | --- | --- |
-{{DOMINANT_PATTERN_ROWS}}
+| Pages | Server components with `export const dynamic = "force-dynamic"`, calling `requireUser()` first | app/dashboard/page.tsx |
+| Mutations | `"use server"` actions that redirect afterwards (`?sent=1`) | app/invoices/actions.ts |
+| External clients | Created lazily on first use so builds and unrelated pages need no key | lib/db.ts, lib/stripe.ts |
+| Testability | Network dependencies injected as a parameter (`fetcher`) | lib/email.ts |
+| Tests | Colocated `*.test.ts`; DB tests are `*.int.test.ts` gated on `DATABASE_URL` | lib/ |
+| Sessions | next-auth JWT strategy carrying `userId` and `orgId` | lib/auth.ts |
 
 ## Product intent
 
-What this product is trying to be, where that would change a decision an
-agent has to make.
-
-{{PRODUCT_INTENT}}
+Small studios send invoices and get paid by card. Statuses are draft, sent, paid, void; only sent and paid invoices are exported.
 
 ## Taste
 
-Things a reviewer would ask for that no rule states.
-
-{{TASTE_LINES}}
+Plain inline-styled markup; no UI library. Functions carry a short doc comment listing parameters.
 
 ## Deliberate exceptions
 
-Places that look like they break a rule and should stay as they are, with the
-reason. Without this section, cleanup keeps rediscovering them.
-
-{{EXCEPTION_ROWS}}
+| Place | Why it stays |
+| --- | --- |
+| `EMAIL_TRANSPORT` defaults to `resend` in code but `.env.example` sets `log` | local dev prints rather than sends |
+| `next-auth` pinned to v4 | the code uses `getServerSession` and `next-auth/jwt` APIs of v4 |

@@ -1,75 +1,72 @@
-<!--
-  How to build, run, test and verify this app. Written by setup's phase 2,
-  with every command tested rather than copied from a README.
-
-  This is the most load-bearing context file: a verifier agent that cannot
-  start the app cannot verify anything, and then the factory produces
-  confident unverified PRs.
--->
-
-# Runbook — {{REPO_NAME}}
+# Runbook — ledgerly
 
 ## Build
 
 ```bash
-{{BUILD_COMMAND}}
+npm ci && npm run build
 ```
 
-{{BUILD_NOTES}}
+`NEXT_PUBLIC_*` values are baked in at build, so the build env must carry them. The build does not need a database. A full `next build` did not finish inside the setup agent's time limit; the trial measures it.
 
 ## Run
 
 ```bash
-{{RUN_COMMAND}}
+npx next start -H 127.0.0.1 -p 3000
 ```
 
-The app is then at {{APP_URL}}.
+The app is then at http://127.0.0.1:3000/.
 
 ## Test
 
 ```bash
-{{TEST_COMMAND}}
+npm test
 ```
 
-{{TEST_NOTES}}
+Vitest runs `**/*.test.ts`. `lib/invoice-repo.int.test.ts` runs only when `DATABASE_URL` is set and needs the db seeded (`npm run db:reset`) first. Coverage: `npx vitest run --coverage` writes `coverage/lcov.info`. Also declared: `npm run typecheck`, `npm run lint`.
 
 ## Verify
 
-How to see for yourself that the app works, as a developer would:
-
-{{VERIFY_STEPS}}
+1. Start Postgres, run the seed, start the app.
+2. Open /login, sign in as alice@acme.test / ledgerly-demo-pass; /dashboard greets Alice Moreno.
+3. /invoices lists INV-1001..INV-1006; open one; export CSV at /invoices/export.
+4. GET /api/health returns `{"ok":true,"db":"up"}`.
 
 ## Seed data
 
 ```bash
-{{SEED_COMMAND}}
+npm run db:reset
 ```
 
-{{SEED_NOTES}}
+Drops and recreates the public schema, applies migrations, then inserts the Acme Studio org, three customers and six invoices. Marker: invoice INV-1001.
 
 ## Commands that change persistent state
 
-These are kept out of the build path on purpose. Each one writes to something
-that outlives the process, so running it against the wrong target is the kind
-of mistake that cannot be undone by reverting a commit.
-
 | Command | Writes to | Only when |
 | --- | --- | --- |
-{{STATEFUL_COMMAND_ROWS}}
+| npm run db:migrate | DATABASE_URL database | pointed at a local/throwaway db |
+| npm run db:seed | DATABASE_URL database | same |
+| npm run db:reset | DATABASE_URL database (drops everything) | local or CI only |
 
 ## Services this app needs
 
 | Service | How it starts | Reached at |
 | --- | --- | --- |
-{{SERVICE_ROWS}}
+| Postgres 16 | `docker compose up -d db` locally; sandbox service | 127.0.0.1:5432 |
 
 ## The sandbox's environment
 
-Built from this list, and from nothing else. It does not inherit a
-developer's environment and it does not read any `.env` file, because a
-documented build command that runs a migration would otherwise migrate
-whatever a developer's credentials happen to point at.
-
 | Variable | Value in the sandbox |
 | --- | --- |
-{{SANDBOX_ENV_ROWS}}
+| DATABASE_URL | local throwaway Postgres on 127.0.0.1:5432 |
+| NEXTAUTH_URL | http://127.0.0.1:3000 |
+| NEXTAUTH_SECRET | sandbox-only plain word |
+| NEXT_PUBLIC_APP_NAME | Ledgerly |
+| NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY | repository secret of the same name (Stripe test key) |
+| STRIPE_SECRET_KEY | repository secret of the same name (Stripe test key) |
+| STRIPE_WEBHOOK_SECRET | inert |
+| EMAIL_TRANSPORT | log |
+| RESEND_API_KEY | inert |
+| EMAIL_FROM | billing@ledgerly.test |
+| SENTRY_DSN | empty |
+
+Sign-in: `node .factory/sandbox/stubs/sign-in/mint.mjs` prints a next-auth JWT cookie (`next-auth.session-token`) for the seeded demo user.
