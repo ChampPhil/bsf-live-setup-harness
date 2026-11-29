@@ -1,39 +1,75 @@
-# Runbook — ledgerly
+<!--
+  How to build, run, test and verify this app. Written by setup's phase 2,
+  with every command tested rather than copied from a README.
+
+  This is the most load-bearing context file: a verifier agent that cannot
+  start the app cannot verify anything, and then the factory produces
+  confident unverified PRs.
+-->
+
+# Runbook — {{REPO_NAME}}
 
 ## Build
 
 ```bash
-npm ci
-npm run build   # needs NEXT_PUBLIC_* set at build time
+{{BUILD_COMMAND}}
 ```
 
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY is inlined into the bundle, so it must be set for the build, not only the server.
-
-## Services and seed
-
-Postgres 16 (compose.yaml: user/password/db all `ledgerly`, port 5432). `npm run db:reset` migrates from scratch and seeds Acme Studio (demo login alice@acme.test / ledgerly-demo-pass, invoices INV-1001..1006).
+{{BUILD_NOTES}}
 
 ## Run
 
 ```bash
-npx next start -H 127.0.0.1 -p 3000   # app at http://127.0.0.1:3000/
+{{RUN_COMMAND}}
 ```
 
-Health: `/api/health`. NEXTAUTH_URL must be `http://127.0.0.1:3000`.
+The app is then at {{APP_URL}}.
 
 ## Test
 
 ```bash
-npm test                      # vitest run; the Postgres integration test runs when DATABASE_URL is set
-npx vitest run --coverage     # writes coverage/lcov.info
+{{TEST_COMMAND}}
 ```
 
-CI also runs `npm run typecheck` and `npm run lint`.
+{{TEST_NOTES}}
 
-## Sign-in
+## Verify
 
-next-auth JWT sessions. `.factory/sandbox/stubs/sign-in/mint.mjs` signs a `next-auth.session-token` cookie for the seeded user with NEXTAUTH_SECRET.
+How to see for yourself that the app works, as a developer would:
 
-## Not exercised
+{{VERIFY_STEPS}}
 
-Stripe webhook delivery and real Resend email (faked/log transport). STRIPE_SECRET_KEY and NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY must be supplied as test-mode secrets; this setup did not see their values and did not boot the app.
+## Seed data
+
+```bash
+{{SEED_COMMAND}}
+```
+
+{{SEED_NOTES}}
+
+## Commands that change persistent state
+
+These are kept out of the build path on purpose. Each one writes to something
+that outlives the process, so running it against the wrong target is the kind
+of mistake that cannot be undone by reverting a commit.
+
+| Command | Writes to | Only when |
+| --- | --- | --- |
+{{STATEFUL_COMMAND_ROWS}}
+
+## Services this app needs
+
+| Service | How it starts | Reached at |
+| --- | --- | --- |
+{{SERVICE_ROWS}}
+
+## The sandbox's environment
+
+Built from this list, and from nothing else. It does not inherit a
+developer's environment and it does not read any `.env` file, because a
+documented build command that runs a migration would otherwise migrate
+whatever a developer's credentials happen to point at.
+
+| Variable | Value in the sandbox |
+| --- | --- |
+{{SANDBOX_ENV_ROWS}}
