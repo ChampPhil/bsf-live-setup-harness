@@ -1,75 +1,65 @@
-<!--
-  How to build, run, test and verify this app. Written by setup's phase 2,
-  with every command tested rather than copied from a README.
-
-  This is the most load-bearing context file: a verifier agent that cannot
-  start the app cannot verify anything, and then the factory produces
-  confident unverified PRs.
--->
-
-# Runbook — {{REPO_NAME}}
+# Runbook — Ledgerly
 
 ## Build
 
 ```bash
-{{BUILD_COMMAND}}
+npm ci && npm run build
 ```
 
-{{BUILD_NOTES}}
+Build needs no database (the pool is lazy). `NEXT_PUBLIC_*` values are baked in at build, so set them before building.
 
 ## Run
 
 ```bash
-{{RUN_COMMAND}}
+npx next start -H 127.0.0.1 -p 3000
 ```
 
-The app is then at {{APP_URL}}.
+The app is then at http://127.0.0.1:3000/.
 
 ## Test
 
 ```bash
-{{TEST_COMMAND}}
+npm test
 ```
 
-{{TEST_NOTES}}
+Repository tests (`lib/invoice-repo.int.test.ts`) run only when `DATABASE_URL` is set and the database has been migrated and seeded. Coverage: `npx vitest run --coverage` (lcov at coverage/lcov.info).
 
 ## Verify
 
-How to see for yourself that the app works, as a developer would:
-
-{{VERIFY_STEPS}}
+- `/api/health` answers 200 when Postgres is reachable.
+- Signed in as alice@acme.test, `/dashboard` greets "Welcome back", `/invoices` lists INV-1001, `/settings/billing` shows "Stripe is connected in test mode".
 
 ## Seed data
 
 ```bash
-{{SEED_COMMAND}}
+npm run db:reset
 ```
 
-{{SEED_NOTES}}
+Drops the public schema, migrates, and seeds Acme Studio with the demo user and six invoices (INV-1001 is the marker).
 
 ## Commands that change persistent state
 
-These are kept out of the build path on purpose. Each one writes to something
-that outlives the process, so running it against the wrong target is the kind
-of mistake that cannot be undone by reverting a commit.
-
 | Command | Writes to | Only when |
 | --- | --- | --- |
-{{STATEFUL_COMMAND_ROWS}}
+| npm run db:reset | the database in DATABASE_URL (drops everything) | the target is a throwaway database |
+| npm run db:migrate | the database in DATABASE_URL | migrating |
 
 ## Services this app needs
 
 | Service | How it starts | Reached at |
 | --- | --- | --- |
-{{SERVICE_ROWS}}
+| Postgres 16 | sandbox service (compose.yaml `db` locally) | 127.0.0.1:5432 |
 
 ## The sandbox's environment
 
-Built from this list, and from nothing else. It does not inherit a
-developer's environment and it does not read any `.env` file, because a
-documented build command that runs a migration would otherwise migrate
-whatever a developer's credentials happen to point at.
-
 | Variable | Value in the sandbox |
 | --- | --- |
-{{SANDBOX_ENV_ROWS}}
+| DATABASE_URL | postgres://ledgerly:ledgerly@127.0.0.1:5432/ledgerly |
+| NEXTAUTH_URL | http://127.0.0.1:3000 |
+| NEXTAUTH_SECRET | sandbox-only value |
+| NEXT_PUBLIC_APP_NAME | Ledgerly |
+| NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY, STRIPE_SECRET_KEY | Stripe test-mode secrets |
+| STRIPE_WEBHOOK_SECRET, RESEND_API_KEY | inert placeholders |
+| EMAIL_TRANSPORT | log |
+| EMAIL_FROM | billing@ledgerly.test |
+| SENTRY_DSN | empty |
