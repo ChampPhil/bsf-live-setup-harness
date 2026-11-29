@@ -1,42 +1,25 @@
-<!--
-  The conventions no check enforces. Everything here is something a script
-  could not decide, which is why it is prose.
-
-  The bar for a line in this file: it has to be a judgement. If a static rule
-  could catch it, it belongs in .factory/guardrails/ instead, because a rule
-  is reproducible and prose is something agents argue with.
-
-  Each line carries where it came from, so a line nobody can justify can be
-  removed later.
--->
-
-# Fundamentals — {{REPO_NAME}}
+# Fundamentals — ledgerly
 
 ## Dominant patterns
 
-For each recurring concern, the pattern most of this codebase already uses.
-Follow it rather than introducing a second way of doing the same thing.
-
 | Concern | The pattern here | Source |
 | --- | --- | --- |
-{{DOMINANT_PATTERN_ROWS}}
+| Lazy clients | `db()` and `stripe()` build their client on first call and throw if the env var is missing, so builds need no database or key | `lib/db.ts`, `lib/stripe.ts` |
+| Auth | next-auth Credentials with a JWT session carrying `userId` and `orgId`; pages call `requireUser()` | `lib/auth.ts` |
+| Optional integrations | feature switched by an env var (`EMAIL_TRANSPORT=log`, `SENTRY_DSN` empty) rather than code branches per environment | `lib/email.ts`, `lib/telemetry.ts` |
+| Test injection | network calls take an injectable `fetcher` parameter | `lib/email.ts` |
+| DB tests | `*.int.test.ts` use `describe.skipIf(!DATABASE_URL)` and expect a seeded DB | `lib/invoice-repo.int.test.ts` |
 
 ## Product intent
 
-What this product is trying to be, where that would change a decision an
-agent has to make.
-
-{{PRODUCT_INTENT}}
+Small invoicing tool; the demo flows in the README are the product surface.
 
 ## Taste
 
-Things a reviewer would ask for that no rule states.
-
-{{TASTE_LINES}}
+Nothing found written down beyond AGENTS.md.
 
 ## Deliberate exceptions
 
-Places that look like they break a rule and should stay as they are, with the
-reason. Without this section, cleanup keeps rediscovering them.
-
-{{EXCEPTION_ROWS}}
+| Place | Why it stays |
+| --- | --- |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` read in a client component | baked at build time on purpose; changing it needs a rebuild |

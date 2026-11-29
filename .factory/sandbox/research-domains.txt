@@ -1,0 +1,10 @@
+nextjs.org
+reactjs.org
+react.dev
+next-auth.js.org
+node-postgres.com
+docs.stripe.com
+resend.com
+vitest.dev
+eslint.org
+typescript-eslint.io

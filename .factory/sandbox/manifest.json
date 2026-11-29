@@ -1,0 +1,195 @@
+{
+  "schema": "sandbox/1",
+  "tier": "renders",
+  "tier_reason": null,
+  "commands": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "run": "npx next start -H 127.0.0.1 -p 3000",
+    "test": "npm test",
+    "seed": "npm run db:reset",
+    "coverage": "npx vitest run --coverage"
+  },
+  "app_url": "http://127.0.0.1:3000/login",
+  "env": [
+    {
+      "name": "DATABASE_URL",
+      "kind": "service",
+      "value": "postgres://ledgerly:ledgerly@127.0.0.1:5432/ledgerly",
+      "why": "throwaway Postgres started by the sandbox"
+    },
+    {
+      "name": "NEXTAUTH_URL",
+      "kind": "self",
+      "value": "http://127.0.0.1:3000",
+      "why": "the app's own origin"
+    },
+    {
+      "name": "NEXTAUTH_SECRET",
+      "kind": "self",
+      "value": "sandbox-nextauth-secret",
+      "why": "signs the sandbox's own session JWTs"
+    },
+    {
+      "name": "NEXT_PUBLIC_APP_NAME",
+      "kind": "self",
+      "value": "Ledgerly",
+      "why": "brand shown in header; read by the browser bundle, so set at build"
+    },
+    {
+      "name": "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY",
+      "kind": "test_mode",
+      "secret": "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY",
+      "why": "Stripe test-mode publishable key baked into the bundle at build"
+    },
+    {
+      "name": "STRIPE_SECRET_KEY",
+      "kind": "test_mode",
+      "secret": "STRIPE_SECRET_KEY",
+      "why": "Stripe test-mode key for Checkout session creation"
+    },
+    {
+      "name": "STRIPE_WEBHOOK_SECRET",
+      "kind": "inert",
+      "value": "sandbox",
+      "why": "marked to fake; webhook signatures cannot be produced by real Stripe here"
+    },
+    {
+      "name": "EMAIL_TRANSPORT",
+      "kind": "self",
+      "value": "log",
+      "why": "print invoice emails to the server log instead of sending"
+    },
+    {
+      "name": "RESEND_API_KEY",
+      "kind": "inert",
+      "value": "sandbox",
+      "why": "marked to fake; unused while EMAIL_TRANSPORT=log"
+    },
+    {
+      "name": "EMAIL_FROM",
+      "kind": "self",
+      "value": "billing@ledgerly.test",
+      "why": "sender address"
+    },
+    {
+      "name": "SENTRY_DSN",
+      "kind": "self",
+      "value": "",
+      "why": "error reporting off"
+    }
+  ],
+  "services": [
+    {
+      "name": "postgres",
+      "image": "postgres:16-alpine",
+      "port": 5432,
+      "why": "app database, same image as compose.yaml",
+      "env": {
+        "POSTGRES_USER": "ledgerly",
+        "POSTGRES_PASSWORD": "ledgerly",
+        "POSTGRES_DB": "ledgerly"
+      }
+    }
+  ],
+  "egress": [],
+  "stubs": [],
+  "dropped": [
+    {
+      "from": "compose.yaml",
+      "what": "host port publishing and healthcheck",
+      "why": "the sandbox starts the same postgres image as its own service"
+    },
+    {
+      "from": ".env.example",
+      "what": "localhost values for DATABASE_URL and NEXTAUTH_URL",
+      "why": "replaced with 127.0.0.1 addresses of what this boot starts"
+    }
+  ],
+  "capabilities": {
+    "exercised": [
+      "sign-in via minted JWT session",
+      "dashboard, invoices list, CSV export",
+      "send draft invoice (email logged)",
+      "billing settings page",
+      "database reads and migrations"
+    ],
+    "not_exercised": [
+      {
+        "what": "Stripe webhook completion",
+        "paths": [
+          "app/api/webhooks/stripe/route.ts"
+        ],
+        "why": "webhook secret is a fake and real Stripe cannot call the sandbox"
+      },
+      {
+        "what": "Resend email delivery",
+        "paths": [
+          "lib/email.ts"
+        ],
+        "why": "EMAIL_TRANSPORT=log; Resend key is faked"
+      }
+    ]
+  },
+  "episode": [
+    {
+      "attempt": 1,
+      "tried": "Read package.json, compose.yaml, scripts, auth and lib code; ran npm ci and npm test locally.",
+      "observed": "Services and sandbox boot cannot be run in the authoring sandbox; the trial will verify.",
+      "changed": null
+    }
+  ],
+  "frozen_at": "2026-11-29T00:00:00Z",
+  "coverage_report": {
+    "path": "coverage/lcov.info",
+    "format": "lcov"
+  },
+  "dependencies": [
+    {
+      "name": "Postgres",
+      "kind": "database",
+      "stand_in": "service",
+      "probe": {
+        "path": "/invoices",
+        "signed_in": true,
+        "expect_text": "INV-1001"
+      },
+      "why": "invoice list reads seeded rows from the database"
+    },
+    {
+      "name": "Sign-in",
+      "kind": "sign_in",
+      "stand_in": "session",
+      "probe": {
+        "path": "/dashboard",
+        "signed_in": true
+      },
+      "why": "pages redirect to /login without a session"
+    },
+    {
+      "name": "Stripe test mode",
+      "kind": "payments",
+      "stand_in": "test_mode",
+      "probe": {
+        "path": "/settings/billing",
+        "signed_in": true,
+        "expect_text": "Billing"
+      },
+      "why": "billing page reads the publishable key baked at build; Checkout needs the test secret key"
+    },
+    {
+      "name": "Email (log transport)",
+      "kind": "email",
+      "stand_in": "inert",
+      "probe": null,
+      "why": "emails are only printed on send-invoice action, a POST server action with no stable probe"
+    }
+  ],
+  "sign_in": {
+    "command": "node .factory/sandbox/stubs/sign-in/mint.mjs",
+    "why": "mints a next-auth JWT cookie for the seeded alice@acme.test using the sandbox NEXTAUTH_SECRET"
+  },
+  "ui_paths": [
+    "**"
+  ]
+}
