@@ -36,14 +36,14 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    jwt({ token, user }) {
+    async jwt({ token, user }) {
       if (user) {
         token.userId = Number(user.id);
         token.orgId = (user as unknown as { orgId: number }).orgId;
       }
       return token;
     },
-    session({ session, token }) {
+    async session({ session, token }) {
       session.user = {
         id: token.userId ?? 0,
         orgId: token.orgId ?? 0,
