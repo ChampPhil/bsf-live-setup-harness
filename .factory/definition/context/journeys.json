@@ -1,0 +1,61 @@
+{
+  "schema": "journeys/1",
+  "journeys": [
+    {
+      "name": "Sign in with email and password",
+      "how_a_person_gets_there": "Open /login, enter the seeded demo email and password, submit; a wrong password shows an error instead.",
+      "what_proves_it": "After submitting valid credentials the person lands on a signed-in page (/dashboard) and a sign-out button is visible; a wrong password stays on /login with an error message.",
+      "signed_in": false,
+      "how_the_sandbox_tests_it": "Seed creates alice@acme.test; the browser submits /login with the demo password and lands on /dashboard.",
+      "check": "Sign-in"
+    },
+    {
+      "name": "Check the dashboard",
+      "how_a_person_gets_there": "Signed in, open /dashboard.",
+      "what_proves_it": "The page shows the outstanding amount and the count of overdue invoices.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open /dashboard with the minted session and read the welcome and totals.",
+      "check": "Sign-in"
+    },
+    {
+      "name": "Browse invoices",
+      "how_a_person_gets_there": "Signed in, open /invoices.",
+      "what_proves_it": "The list shows the organisation's invoices, including seeded ones, with their status.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open /invoices with the session; seeded INV-1001 must be listed.",
+      "check": "Postgres"
+    },
+    {
+      "name": "Export invoices as CSV",
+      "how_a_person_gets_there": "On /invoices, click the Export N invoices as CSV link.",
+      "what_proves_it": "A CSV downloads containing only sent and paid invoices, matching the N in the link.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Click the export link on /invoices; the CSV holds sent and paid seeded invoices.",
+      "check": "Postgres"
+    },
+    {
+      "name": "Send a draft invoice",
+      "how_a_person_gets_there": "Open a draft invoice at /invoices/<id> and click send.",
+      "what_proves_it": "The invoice status changes to sent and the customer email appears in the server log (EMAIL_TRANSPORT=log).",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open seeded draft INV-1004, click send; status becomes sent and the email is logged.",
+      "check": "Postgres"
+    },
+    {
+      "name": "Pay an invoice by card",
+      "how_a_person_gets_there": "Open a sent invoice at /invoices/<id> and click pay with card.",
+      "what_proves_it": "The person is redirected to Stripe Checkout; after the Stripe webhook arrives at /api/webhooks/stripe the invoice shows as paid.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open a sent invoice and click pay; the redirect to Stripe Checkout uses the test secret key. The webhook is not sent.",
+      "check": "Stripe"
+    },
+    {
+      "name": "See billing connection status",
+      "how_a_person_gets_there": "Signed in, open /settings/billing.",
+      "what_proves_it": "The page states whether Stripe is connected, based on the publishable key built into the browser bundle.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open /settings/billing; it must say Stripe is connected in test mode.",
+      "check": "Stripe"
+    }
+  ]
+}
