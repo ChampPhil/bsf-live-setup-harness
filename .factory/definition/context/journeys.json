@@ -1,0 +1,69 @@
+{
+  "schema": "journeys/1",
+  "journeys": [
+    {
+      "name": "Sign in with email and password",
+      "how_a_person_gets_there": "Open /login, enter email and password, submit; the app redirects to /dashboard.",
+      "what_proves_it": "The dashboard page renders for the signed-in user; a wrong password shows the 'do not match an account' error.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open /login, submit alice@acme.test / ledgerly-demo-pass, expect /dashboard; wrong password shows the error",
+      "check": "Sign-in session"
+    },
+    {
+      "name": "Browse invoices and open one",
+      "how_a_person_gets_there": "While signed in, open /invoices from the dashboard and click an invoice to reach /invoices/<id>.",
+      "what_proves_it": "The list shows the organization's invoices and the detail page shows the invoice number, customer and amount in dollars formatted from cents.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Signed in, open /invoices and click INV-1001 to reach its detail page",
+      "check": "Postgres"
+    },
+    {
+      "name": "Send a draft invoice to a customer",
+      "how_a_person_gets_there": "On a draft invoice's page, press the send button.",
+      "what_proves_it": "The page reloads at /invoices/<id>?sent=1 with the invoice marked sent, and an email record is logged.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open draft INV-1004, press send, expect ?sent=1 and a log email line",
+      "check": "Postgres"
+    },
+    {
+      "name": "Pay an invoice through Stripe Checkout",
+      "how_a_person_gets_there": "On an invoice page, press the pay button, which redirects to a Stripe Checkout session.",
+      "what_proves_it": "The redirect goes to a Stripe checkout URL for that invoice.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open sent INV-1001, press pay, expect redirect to checkout.stripe.com",
+      "check": "Stripe"
+    },
+    {
+      "name": "Export invoices",
+      "how_a_person_gets_there": "While signed in, request /invoices/export from the invoices page.",
+      "what_proves_it": "A downloadable file with the org's invoices is returned.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Request /invoices/export signed in and read the CSV",
+      "check": "Postgres"
+    },
+    {
+      "name": "View billing settings",
+      "how_a_person_gets_there": "While signed in, open /settings/billing.",
+      "what_proves_it": "The Billing heading shows the signed-in email and the Stripe publishable key component.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open /settings/billing signed in and read the Billing heading",
+      "check": "Stripe"
+    },
+    {
+      "name": "Sign out",
+      "how_a_person_gets_there": "Press the sign-out button while signed in.",
+      "what_proves_it": "The session ends and protected pages send the person back to /login.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Press sign out, then open /dashboard and expect /login",
+      "check": "Sign-in session"
+    },
+    {
+      "name": "See the public landing page",
+      "how_a_person_gets_there": "Open the site root / without signing in.",
+      "what_proves_it": "The landing page renders with a way to reach sign-in.",
+      "signed_in": false,
+      "how_the_sandbox_tests_it": "Open / without a session and see the sign-in link",
+      "check": "App server"
+    }
+  ]
+}
