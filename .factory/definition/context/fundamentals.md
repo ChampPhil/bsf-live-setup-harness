@@ -1,24 +1,42 @@
-# Fundamentals — ledgerly
+<!--
+  The conventions no check enforces. Everything here is something a script
+  could not decide, which is why it is prose.
+
+  The bar for a line in this file: it has to be a judgement. If a static rule
+  could catch it, it belongs in .factory/guardrails/ instead, because a rule
+  is reproducible and prose is something agents argue with.
+
+  Each line carries where it came from, so a line nobody can justify can be
+  removed later.
+-->
+
+# Fundamentals — {{REPO_NAME}}
 
 ## Dominant patterns
 
+For each recurring concern, the pattern most of this codebase already uses.
+Follow it rather than introducing a second way of doing the same thing.
+
 | Concern | The pattern here | Source |
 | --- | --- | --- |
-| DB and Stripe clients | created lazily on first use so builds need no env | lib/db.ts, lib/stripe.ts |
-| Session | next-auth JWT; `requireUser()` redirects to /login and yields orgId | lib/auth.ts |
-| Testability | external calls take an injectable `fetcher` | lib/email.ts |
-| Integration tests | `*.int.test.ts` run only with DATABASE_URL | lib/invoice-repo.int.test.ts |
+{{DOMINANT_PATTERN_ROWS}}
 
 ## Product intent
 
-Small-studio invoicing: send invoices, get paid by card, export for bookkeeping.
+What this product is trying to be, where that would change a decision an
+agent has to make.
+
+{{PRODUCT_INTENT}}
 
 ## Taste
 
-None found beyond what AGENTS.md states.
+Things a reviewer would ask for that no rule states.
+
+{{TASTE_LINES}}
 
 ## Deliberate exceptions
 
-| Place | Why |
-| --- | --- |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` read in a client component | baked at build time on purpose; billing page reports the mode |
+Places that look like they break a rule and should stay as they are, with the
+reason. Without this section, cleanup keeps rediscovering them.
+
+{{EXCEPTION_ROWS}}

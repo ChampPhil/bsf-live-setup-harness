@@ -1,63 +1,75 @@
-# Runbook — ledgerly
+<!--
+  How to build, run, test and verify this app. Written by setup's phase 2,
+  with every command tested rather than copied from a README.
+
+  This is the most load-bearing context file: a verifier agent that cannot
+  start the app cannot verify anything, and then the factory produces
+  confident unverified PRs.
+-->
+
+# Runbook — {{REPO_NAME}}
 
 ## Build
 
 ```bash
-npm ci && npm run build
+{{BUILD_COMMAND}}
 ```
 
-NEXT_PUBLIC_* variables are read at build time.
+{{BUILD_NOTES}}
 
 ## Run
 
 ```bash
-npx next start -H 127.0.0.1 -p 3000
+{{RUN_COMMAND}}
 ```
 
-The app is then at http://127.0.0.1:3000/login.
+The app is then at {{APP_URL}}.
 
 ## Test
 
 ```bash
-npm test
+{{TEST_COMMAND}}
 ```
 
-Repository tests (`*.int.test.ts`) run only when DATABASE_URL points at a migrated Postgres.
+{{TEST_NOTES}}
 
 ## Verify
 
-1. Sign in at /login as alice@acme.test / ledgerly-demo-pass.
-2. /dashboard, /invoices (INV-1001 present), /settings/billing.
-3. GET /api/health returns 200.
+How to see for yourself that the app works, as a developer would:
+
+{{VERIFY_STEPS}}
 
 ## Seed data
 
 ```bash
-npm run db:reset
+{{SEED_COMMAND}}
 ```
 
-Migrates and seeds Acme Studio with 3 customers and 6 invoices.
+{{SEED_NOTES}}
 
 ## Commands that change persistent state
 
+These are kept out of the build path on purpose. Each one writes to something
+that outlives the process, so running it against the wrong target is the kind
+of mistake that cannot be undone by reverting a commit.
+
 | Command | Writes to | Only when |
 | --- | --- | --- |
-| npm run db:reset | DATABASE_URL database (drops schema) | the database is the throwaway sandbox one |
-| npm run db:migrate | DATABASE_URL database | same |
+{{STATEFUL_COMMAND_ROWS}}
 
 ## Services this app needs
 
 | Service | How it starts | Reached at |
 | --- | --- | --- |
-| Postgres 16 | postgres:16-alpine (compose.yaml / sandbox service) | 127.0.0.1:5432 |
+{{SERVICE_ROWS}}
 
 ## The sandbox's environment
 
+Built from this list, and from nothing else. It does not inherit a
+developer's environment and it does not read any `.env` file, because a
+documented build command that runs a migration would otherwise migrate
+whatever a developer's credentials happen to point at.
+
 | Variable | Value in the sandbox |
 | --- | --- |
-| DATABASE_URL | postgres://ledgerly:ledgerly@127.0.0.1:5432/ledgerly |
-| NEXTAUTH_URL | http://127.0.0.1:3000 |
-| NEXTAUTH_SECRET | sandbox-only plain word |
-| NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY, STRIPE_SECRET_KEY | from repository secrets (test mode) |
-| STRIPE_WEBHOOK_SECRET, RESEND_API_KEY | inert placeholders |
-| EMAIL_TRANSPORT | log |
+{{SANDBOX_ENV_ROWS}}
