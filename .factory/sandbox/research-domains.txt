@@ -1,0 +1,7 @@
+nextjs.org
+next-auth.js.org
+react.dev
+node-postgres.com
+docs.stripe.com
+resend.com
+vitest.dev
