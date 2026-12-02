@@ -10,7 +10,7 @@ stand in for a person reading it.
 ### What to look at
 
 - `assessment.md` — what the factory found in this repository, and what it
-  concluded. It is deleted when the setup PR merges, so read it here.
+  concluded. Read it here; the final setup PR cleans it up on merge.
 - `.factory/definition/context/practices.md` — the product answers, in your
   words. Everything the factory builds is judged against these.
 - `.factory/definition/policy.yaml` — what the factory may change, and what
@@ -18,9 +18,9 @@ stand in for a person reading it.
 
 ### What happens when you merge
 
-`factory-setup` starts by itself and designs the sandbox: it reads the
-repository, brings up what it declares, measures how far verification can
-actually go, and opens a second pull request with the result. That one is the
-factory switching on.
+Nothing starts automatically on merge (so no surprise cloud spend). Your coding
+agent continues setup locally on a `factory/setup` branch — designing the sandbox,
+verifying it via `factory-setup-boot.yml` on GitHub Actions, proving guardrails,
+and opening the final setup PR that switches the factory on.
 
-
+Built with [Build Your Software Factory](https://github.com/ChampPhil/build-software-factory) by Philip Valcin

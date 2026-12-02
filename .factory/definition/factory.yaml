@@ -14,6 +14,9 @@ models:
   spec: claude-opus-5-5
   builder: claude-sonnet-5-5
   verifier: claude-haiku-5-5
+  # Writes the briefing a person reads before the diff. Long, exact prose is
+  # the work, so it is a writing model, not the cheapest one.
+  briefer: claude-sonnet-5-5
   gardener: claude-sonnet-5-5
   hardener: claude-sonnet-5-5
   scorer: claude-haiku-5-5
@@ -58,7 +61,7 @@ budget:
   # estimate. Every agent step reserves the most it could cost before it
   # starts, and does not start if that could pass this or its share (below),
   # so the factory may stop with a little left but never spends past it.
-  monthly_usd: 70
+  monthly_usd: 35
   # Defaults to the plan's included minutes; null on public repos, where
   # standard runners are free.
   monthly_actions_minutes: 2000
