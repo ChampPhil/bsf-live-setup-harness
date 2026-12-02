@@ -55,9 +55,18 @@ export const authOptions: NextAuthOptions = {
   },
 };
 
-/** The signed-in user, or a redirect to the sign-in page. */
-export async function requireUser(): Promise<{ id: number; orgId: number; name: string; email: string }> {
+type SessionUser = { id: number; orgId: number; name: string; email: string };
+
+/** The signed-in user, or null. Never redirects, so it is safe in layouts that wrap /login. */
+export async function currentUser(): Promise<SessionUser | null> {
   const session = await getServerSession(authOptions);
-  if (!session?.user?.orgId) redirect("/login");
+  if (!session?.user?.orgId) return null;
   return session.user;
+}
+
+/** The signed-in user, or a redirect to the sign-in page. */
+export async function requireUser(): Promise<SessionUser> {
+  const user = await currentUser();
+  if (user === null) redirect("/login");
+  return user;
 }
