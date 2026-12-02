@@ -243,12 +243,20 @@ post-steps:
       name: budget-${{ inputs.budget_key || format('{0}-{1}-x', github.run_id, github.run_attempt) }}
       path: /tmp/gh-aw/bsf-budget/measure.json
       if-no-files-found: ignore
+  - name: Copy writer error diagnostics for finishStep
+    if: always()
+    shell: bash
+    run: |
+      mkdir -p /tmp/gh-aw/agent/bsf/setup/_agent-diag
+      if [ -f /tmp/gh-aw/agent-errors.jsonl ]; then cp /tmp/gh-aw/agent-errors.jsonl /tmp/gh-aw/agent/bsf/setup/_agent-diag/agent-errors.jsonl; fi
+      if [ -f /tmp/gh-aw/agent-stdio.log ]; then tail -n 120 /tmp/gh-aw/agent-stdio.log > /tmp/gh-aw/agent/bsf/setup/_agent-diag/agent-stdio.log; fi
   - name: Keep this round's design for the trial
+    if: always()
     uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
     with:
       name: setup-round-${{ inputs.round }}
       path: /tmp/gh-aw/agent/bsf/setup/
-      if-no-files-found: error
+      if-no-files-found: ignore
 ---
 
 # Setup
@@ -326,10 +334,18 @@ shows the journey was clicked; empty only when this recipe starts no server.
 Then do these in order, and do not install guardrails:
 
 1. If the repo already has a way to start its local services, use that. Do not
-   invent a second database beside the one the repo starts. `commands.seed`
+   invent a second database beside the one the repo starts. Images that need
+   a subcommand (such as MinIO `["server", "/data"]` or Inngest) can pass
+   `command` and `entrypoint` on the service entry. `commands.seed`
    writes a marker into the empty store this boot creates, and one journey's
    probe shows that marker. An app with no stored data leaves `commands.seed`
-   null. Bind the server to `127.0.0.1` and set `app_url` to that same host.
+   null. Bind the server to `0.0.0.0` or `localhost` and set `app_url` to
+   `http://localhost:<port>/...` (avoid `-H 127.0.0.1` on Next.js/Clerk,
+   where `127.0.0.1` vs `localhost` triggers an infinite middleware proxy
+   loop). For Python seed or sign-in scripts run from the repo root, set
+   `PYTHONPATH=.` and send a non-default `User-Agent` header (or use `httpx`
+   / `requests`) when calling Clerk or other Cloudflare-fronted APIs so
+   Cloudflare does not reject `Python-urllib` with HTTP 403.
    Keep every `cd` in a subshell, as the launch rules below say.
 2. `commands.test` is the test script the repo already declares. If the repo
    declares both a package test and pytest, run both. Do not narrow the
@@ -342,10 +358,37 @@ Then do these in order, and do not install guardrails:
 as needed. Do not install guardrails. The last failure, if any, is in the
 amend under `last_failure`.
 
-The app and the browser on the boot can reach the public internet. There is
-no list of allowed hosts. Leave `egress` empty. A local stand-in, and a hosts
-redirect onto that stand-in, exists only for a name the amend lists as marked
-to fake. Do not stub a vendor that has a development key.
+The boot trial runs on the runner, which can reach the public internet. The
+journey walkthrough and the builder run inside a firewall that rejects a
+match-all domain. Put every host the running app calls — and that you did
+not replace with a local stub — in `egress`, as the host only
+(`api.example.com`, never a URL and never `*`). The walkthrough is given
+that list when it starts. Follow the **4-Tier Fidelity**
+Hierarchy** — never wave away backend subsystems with `"no egress"`,
+`"cannot run offline"`, `"not needed to render"`, or `"third parties not
+stubbed"`:
+
+1. **Real local containers & worker processes** — start every backing
+   container from the repo's `docker-compose*.yml` in `services[]` (with
+   `command`/`entrypoint` as needed) and run repo background workers alongside
+   the web/API servers in `commands.run`.
+2. **Real dev/test keys from `FACTORY_SANDBOX_ENV`** — wire every
+   non-machine-only key present in `FACTORY_SANDBOX_ENV` that the repo's code
+   reads using `{ kind: "test_mode", secret: "<NAME>" }`. Never ignore an
+   available dev key or downgrade it to `inert`.
+3. **Stateful local HTTP/HTTPS stubs** — whenever a third-party API has no
+   dev key in `FACTORY_SANDBOX_ENV`, write a realistic stateful local server
+   under `.factory/sandbox/stubs/<name>/` and declare `hosts`, `port`, and
+   `start` so the runner's `stubs.ts` intercepts HTTPS/HTTP traffic via
+   `/etc/hosts` and a run-local CA.
+4. **Last-resort `inert`** — only for third parties with no local container,
+   no key in `FACTORY_SANDBOX_ENV`, and genuinely out-of-scope interactive UI.
+
+A first design aims at the real stand-in. On a later round, a sandbox that
+boots and is realistic except for one named yield is ahead of a sandbox that
+never boots. The method is "How a failed boot is repaired" below. The recipe
+uses whatever this repo already uses. Do not add a tool, a package manager,
+a framework flag, or a host catalog because some other repo needed them.
 
 A secret is a name in the `secret` field, looked up in `FACTORY_SANDBOX_ENV`,
 or a value this boot created: a local address, a plain flag, or a plain word.
@@ -357,14 +400,18 @@ A value that only the owner's machine can reach (`localhost`, `127.0.0.1` for
 something this boot did not start, a file on their disk, a Windows drive path)
 is replaced by something this boot starts. Names the browser bundle reads
 (`NEXT_PUBLIC_`, `VITE_`, `PUBLIC_`, `REACT_APP_`) are set for the build, not
-only for the server. `bsf setup submit` refuses a recipe that omits those
-names, that runs a thinner test than the repo already declares, that starts
-a store with no seeded marker, or that invents a fake website. Correct those
-at submit. The boot does not skip install and then start the server.
+only for the server. `bsf sandbox check` and `bsf setup submit` refuse a
+recipe that omits those names, runs a thinner test than the repo already
+declares, starts a database service with no seeded marker, drops Compose
+backing/worker services without a valid technical reason, ignores dev keys
+from `FACTORY_SANDBOX_ENV`, or uses false defeatist excuses. Correct those
+before booting. The boot does not skip install and then start the server.
 
-Do not open a vendor's login page and do not type into one. The boot uses the
-test token or the connection from the first screen. A page that is still
-waiting on a vendor login widget fails the boot.
+Do not interactively log in through an external identity provider UI (CAPTCHAs,
+MFA, personal accounts). Use `sign_in` to mint a deterministic test session
+the way the app's own auth makes one, or wire test-mode credentials from
+`FACTORY_SANDBOX_ENV`. Stage 1 verifies authenticated routes via HTTP status
+and redirect protocol checks, and Stage 2 verifies live rendering in Chromium.
 
 `previous/` may contain `seed-round-0`. That is an empty earlier round, not a
 design. Read `trial.json` in the amend when it is there: it is the last boot.
@@ -437,16 +484,19 @@ genuinely work:
   credentials) and point the variable at `127.0.0.1:<port>`. A migration that
   runs at build time then migrates the throwaway, which is exactly what should
   happen.
-- **`stub`** — only for a name the amend lists as marked to fake. Write a
-  small local server under `stubs/<name>/` and, when the client library has a
-  fixed host, give the stub `hosts`, a `port` and a `start` command. Do not
-  stub anything else. The boot refuses a stub that is not for a faked name.
+- **`stub`** — a realistic local stand-in under `.factory/sandbox/stubs/<name>/`
+  when a third party has no dev key in `FACTORY_SANDBOX_ENV` (or for build-time
+  hooks). When the client library calls a fixed external host, give the stub
+  `hosts`, a `port`, and a `start` command so `stubs.ts` intercepts HTTPS/HTTP
+  traffic cleanly with a run-local CA.
 - **`test_mode`** — a real development or test credential. Set `secret` to
   the name. Do not set `value`. The boot looks the name up in
-  `FACTORY_SANDBOX_ENV`. You never see the value.
-- **`inert`** — present so the app starts; any path needing it will not work
-  here. Use it last, and list what it costs under `capabilities.not_exercised`.
-  Sign-in is never a reason for `inert`: see "Sign-in" below.
+  `FACTORY_SANDBOX_ENV` (kept strictly on the runner host, never written into
+  the untrusted agent container's workspace). You never see the value.
+- **`inert`** — last resort ONLY, when no local container, no dev key in
+  `FACTORY_SANDBOX_ENV`, and no local stub applies. Record the concrete scope
+  cost under `capabilities.not_exercised` without false `"no egress"` or
+  `"offline"` excuses. Sign-in is never a reason for `inert`: see "Sign-in".
 
 **No credential of the owner's goes in the recipe.** A secret is a name. The
 value stays in the GitHub secret. A value you write is a local address, a
@@ -469,39 +519,42 @@ what crashed:
   "why": "team pages read follows and users from it" }
 ```
 
-`stand_in` is how the sandbox stands in for it, simplest first: the app's own
-`test_mode`; a `session` (sign-in, below); a `service` you run; a `stub`;
-`inert` last. `probe` is a request to the running app that **only succeeds
-when that stand-in works**: a page that reads the database, a page that calls
-the stubbed API and shows what it returned. The trial sends it, follows the
-app's own redirects, and passes it only when the app ends on that same path
-with a 2xx (and `expect_text`, if given). Pick a probe that would fail if the
-stand-in were missing. Use `null` only when no request can show it (an email
-sent only by a scheduled job), and say so in `why`.
+`stand_in` is how the sandbox stands in for it, highest fidelity first:
+a `service` you run; `test_mode` (real dev key from `FACTORY_SANDBOX_ENV`);
+a `session` (sign-in, below); a stateful local `stub`; `inert` last. `probe`
+is either an app-origin request (`path`) or a direct loopback service request
+(`url`, e.g. `http://127.0.0.1:8288/health` or `http://127.0.0.1:9000/minio/health/live`)
+that **only succeeds when that stand-in works**. The trial follows same-origin
+redirects and passes it only when the target ends on that same path with a
+2xx (and `expect_text`, if given). Runtime `service` and runtime `stub`
+dependencies MUST declare a working `probe`; `probe: null` is valid only for
+pure build-time stubs (verified by `commands.build`) or justified `inert` entries.
 
-A round is not done until every probe passes. What still fails after the last
-round is frozen as not exercised, with what happened, so no role is told the
-sandbox can do something it cannot.
+A round is not done until every runtime probe passes. What still fails after
+the last round is frozen as not exercised, with what happened, so no role is
+told the sandbox can do something it cannot.
 
 ### External hosts the app loads to render
 
 A page that front-loads a library from a CDN loads it from the public
-internet. The boot can reach it. Do not stub it and do not add it to `egress`.
+internet. The boot can reach it. Do not stub CDN asset hosts and do not add
+them to `egress`.
 
 ```bash
 .factory/bin/bsf scan-asset-hosts --why
 ```
 
-That command lists the hosts. Leave them as real hosts. A stub is only for a
-name marked to fake.
+That command lists the hosts. Leave them as real hosts. Use local stateful
+stubs only for third-party APIs that lack dev keys in `FACTORY_SANDBOX_ENV`.
 
 ## Sign-in
 
-The boot can open the app. It does not open Google, Clerk's login page, or
-any other vendor's login, and it does not type into a login widget. A page
-that is still waiting on one fails the boot. Use the test token or the
-connection from the first screen: a `test_mode` secret whose name is the
-credential, or a session the app can mint for its own test user.
+Do not interactively type into a third-party vendor login page (CAPTCHAs,
+MFA, personal accounts). Use `test_mode` credentials from
+`FACTORY_SANDBOX_ENV` or mint a deterministic test session via `sign_in` the
+way the app's own auth makes one. For Python seed or sign-in scripts invoked
+by file path, run with `PYTHONPATH=.` and set an explicit `User-Agent` header
+when calling WAF-fronted APIs.
 
 When any page needs a signed-in user, write `sign_in`: a command that prints
 a session for a throwaway test user, made **the way the app's own auth makes
@@ -534,10 +587,10 @@ that on the runner.
 Set `tier` to what you believe the trial will reach: `renders` if the app will
 start and show its main screen, `build_and_test` if it will build and test but
 not start, `static` if neither. Set `app_url` to the page a person would land
-on. Bind the server on `127.0.0.1` and use that same host and port in
-`app_url` (`http://127.0.0.1:<port>/...`). On the runner, `localhost` is a
-different socket from `127.0.0.1`, and a check of one does not reach a server
-bound to the other. Any `cd` in `commands.build` or `commands.run` sits in a
+on. Bind the server on `0.0.0.0` or `localhost` and set `app_url` to
+`http://localhost:<port>/...` — do not force `-H 127.0.0.1` (frameworks such
+as Next.js with `@clerk/nextjs` normalize request URLs to `localhost` and
+enter an infinite self-proxy loop when bound to `127.0.0.1`). Any `cd` in `commands.build` or `commands.run` sits in a
 subshell, `(cd dir && cmd)`, so the process that stays up still starts at the
 repository root. A type-check is its own command. It is not the start of the
 server command. Fill `capabilities` honestly: what verification here can exercise, and
@@ -623,34 +676,112 @@ git diff > /tmp/gh-aw/agent/bsf/setup/guardrails.patch
 
 `guardrails.json`: `{ "installed": [{ "rule", "tool", "file" }], "skipped": [{ "rule", "why" }] }`.
 
-## If this is not the first round
+## How a failed boot is repaired
 
 `previous/` holds the last round's design (`setup-round-1`, `setup-round-2`)
 and what the trial measured (`trial-round-*/trial.json`): each step's command,
 whether it passed, and the last lines of its output, then `sign_in` and each
-dependency's probe in `probes`, with what the app did. Read the failing step's
-output or probe's detail, change the smallest thing that explains it, and
-write the whole manifest again. Ignore `seed-round-0`, `setup-round-8` and
+dependency's probe in `probes`. Ignore `seed-round-0`, `setup-round-8` and
 `setup-round-9`: those are the journey list and the standard rules, not a
 sandbox design.
+
+The aim is a high-fidelity sandbox: this repo's own install, build, test, and
+run, its own services, and its real dev credentials. A sandbox that boots and
+is realistic except for one named yield is ahead of a sandbox that never
+boots. Yield one stand-in that has been shown not to work here. Leave
+everything that already works. This is for whatever the repo already is. A
+library with no server does not grow a website. A repo whose finish line is
+its tests does not get those tests shrunk. A yield is a line in this recipe,
+not a new factory feature.
+
+Answer these from the trial, then write the whole manifest again.
+
+1. **What already passed?** Those steps and probes stay. Do not redesign them.
+2. **What failed, in the trial's words?** The step, the exit, the tail. Read
+   the source that command ran before you name the cause.
+3. **Which kind of failure is it?** A wrong fact (a path, a port, a missing
+   configuration name, a command other than the one the repo already uses).
+   A stand-in that cannot exist here. Or a factory failure (the workflow, its
+   lock, or a match-all domain the firewall rejected). A factory failure is
+   not repaired by stubbing the app.
+4. **Can this stand-in still be the real one?** Prefer a process the repo
+   already runs, then a dev key already in `FACTORY_SANDBOX_ENV`, then a
+   stateful local stub. `inert` is last. A dev key that is present and works
+   is not downgraded.
+5. **Has this approach already failed?** The same error twice, or a second
+   boot that fails one layer further down the same design, means the last
+   edit missed the cause. Yield that one piece. Do not push a third tweak.
+6. **What will the next boot prove that this one did not?** If you cannot
+   say, the edit is not ready.
+
+A small edit is for a wrong fact inside an approach that can work. It is not
+the response to a stand-in that cannot exist. Changing a header, a flag, or
+a comment is how a boot dies with a new last line every time.
+
+Yield when the same approach failed twice, when the dependency needs a person
+at a vendor screen, when no dev key is in `FACTORY_SANDBOX_ENV` and the repo
+starts no local process for it, when a dev key is present and the same call
+still failed twice, or when the firewall cannot express the access. A
+match-all token is not a host. A concrete host goes in `egress`, or that
+host is stubbed.
+
+A yield replaces that one dependency with a stateful stub under
+`.factory/sandbox/stubs/<name>/` (`hosts`, `port`, `start`) and records
+`capabilities.not_exercised` as `{ "what", "why" }`. The why names what was
+tried and what came back. It does not say "no egress", "unreachable",
+"not needed to render", "third parties not stubbed", or "no provider keys".
+Keep the repo's full test command and every journey that does not need the
+yielded piece. A journey that only talks to the yielded dependency is marked
+not exercised, not faked green. The stub must return stored state on the
+next call. A stub that forgets is a hole.
+
+**A chain of different errors.** Bad: patch the last line and push, twelve
+times, and never reconsider the design. Good: the steps that passed stay.
+A wrong path is one fact. A third party that failed twice, with no working
+dev path, is one stub.
+
+**A third party refuses the sandbox.** Bad: change the client, the header,
+or the URL and call the same host again. Good: that one dependency becomes
+a stateful stub. The other services and keys stay real. The why names the
+refusal.
+
+**The suite is red.** Bad: add a filter or a path so only the passing tests
+run. Good: the command stays the one the repo declares. Stub the one
+dependency that cannot exist here and run the same command. If the failures
+are the app's own logic, the boot stays red. A red suite does not mean the
+process never started.
+
+**Stage 1 passed and Stage 2 never starts.** Bad: redesign the recipe, or
+write vendor names into a workflow. Good: a lock mismatch or a rejected
+match-all token is a factory failure. Hosts the app calls, and that were
+not stubbed, go in `egress` as hostnames. Do not rerun the trial unless an
+install, build, seed, test, or run command changed. CDN asset hosts stay
+real: do not stub them and do not add them to `egress`.
+
+**A repo with no server.** Bad: invent a website and a run command. Good:
+`commands.run` and `app_url` stay null and the tier is `build_and_test`.
+A dependency the tests cannot reach, and that cannot exist here, is still
+one named stub. The test command stays whole.
 
 ## If this is an amendment
 
 `amend.json` holds `reports`: one or more reports from roles that could not
 exercise what a change needed. Several may describe the same shortfall in
 different words; treat them as one need. Start from the current
-`.factory/sandbox/manifest.json` and extend it to cover what the reports ask
-for. Keep everything that already works: its stand-ins, its `sign_in`, and
-every probe that passes today.
+`.factory/sandbox/manifest.json`. Keep every probe that passes, the sign-in,
+and the services. Repair the one gap with the method above.
 
-Find the cause, not the symptom. A role that could not reach a provider's
-sign-in page needs a `sign_in` session, not a better stub of the provider. A
-role that could not start the app needs the run command fixed, not
-instructions to start it differently. Add a dependency and probe for what was
-missing, so the trial proves the repair.
+Bad: rewrite the working recipe, stub a provider the report never named, or
+shrink the tests. Good: add a session, a service, or one stub for the gap.
+A role that could not reach a provider's sign-in page needs a `sign_in`
+session, not a better stub of the provider. A role that could not start the
+app needs the run command fixed, not instructions to start it differently.
+Add a dependency and probe for what was missing, so the trial proves the
+repair, and the trial must still prove everything it proved before.
 
 An amendment merges itself, with no person, when it changes only the sandbox,
 adds no host to `egress` and no secret to `env`, and its trial proves at least
-what the current sandbox does. The boot can already reach the public internet,
-so a new host is not a secret. A new configuration name waits for the person
-on the screen. Write the name in the report. Do not invent the value.
+what the current sandbox does. The trial can already reach the public
+internet, so a new host is not a secret. A new configuration name waits for
+the person on the screen. Write the name in the report. Do not invent the
+value.
