@@ -1,0 +1,61 @@
+{
+  "schema": "journeys/1",
+  "journeys": [
+    {
+      "name": "Sign in with email and password",
+      "how_a_person_gets_there": "Open /login, enter alice@acme.test and the demo password, submit; wrong passwords show an error.",
+      "what_proves_it": "Lands on the dashboard signed in; a wrong password stays on /login with an error message.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "sign_in mints a session JWT for the seeded alice@acme.test; the walkthrough opens /login for the form and uses the session for the rest.",
+      "check": "next-auth sign-in"
+    },
+    {
+      "name": "See what is outstanding on the dashboard",
+      "how_a_person_gets_there": "Signed in, open /dashboard.",
+      "what_proves_it": "Page shows the outstanding amount and the count of overdue invoices.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open /dashboard signed in against the seeded database and read Outstanding and Overdue.",
+      "check": "next-auth sign-in"
+    },
+    {
+      "name": "Browse invoices",
+      "how_a_person_gets_there": "Signed in, open /invoices.",
+      "what_proves_it": "The list shows the org's invoices and each links to its detail page.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open /invoices signed in; seeded invoices INV-1001..1006 come from Postgres.",
+      "check": "Postgres"
+    },
+    {
+      "name": "Export invoices as CSV",
+      "how_a_person_gets_there": "On /invoices, click Export N invoices as CSV.",
+      "what_proves_it": "A CSV downloads containing only sent and paid invoices.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Click the export link on /invoices and inspect the CSV from the seeded data.",
+      "check": "Postgres"
+    },
+    {
+      "name": "Send a draft invoice",
+      "how_a_person_gets_there": "Open a draft invoice at /invoices/<id> and click send.",
+      "what_proves_it": "Invoice status becomes sent and the email appears in the server log.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open seeded draft INV-1004, click send; the email is printed to the server log (log transport).",
+      "check": "Postgres"
+    },
+    {
+      "name": "Pay an invoice by card",
+      "how_a_person_gets_there": "Open a sent invoice and click pay, which redirects to Stripe Checkout; Stripe then calls the webhook.",
+      "what_proves_it": "After checkout completes the invoice shows as paid.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Click pay on a sent invoice; checkout session is created with the Stripe test key. Completion/webhook is not exercised.",
+      "check": "Stripe"
+    },
+    {
+      "name": "Check Stripe connection in billing settings",
+      "how_a_person_gets_there": "Signed in, open /settings/billing.",
+      "what_proves_it": "Page shows whether Stripe is connected based on the publishable key.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open /settings/billing signed in; shows test mode from the publishable key.",
+      "check": "Stripe"
+    }
+  ]
+}
