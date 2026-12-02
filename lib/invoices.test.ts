@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canPay, canSend, exportable, isOverdue, outstandingCents, overdueCount, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -36,6 +36,19 @@ describe("invoices", () => {
     expect(isOverdue(invoice({ dueOn: "2026-11-01" }), "2026-11-28")).toBe(true);
     expect(isOverdue(invoice({ dueOn: "2026-12-01" }), "2026-11-28")).toBe(false);
     expect(isOverdue(invoice({ status: "paid", dueOn: "2026-11-01" }), "2026-11-28")).toBe(false);
+  });
+
+  it("counts overdue invoices, ignoring paid, draft, void and not-yet-due ones", () => {
+    const list = [
+      invoice({ id: 1, dueOn: "2026-11-01" }),
+      invoice({ id: 2, dueOn: "2026-11-20" }),
+      invoice({ id: 3, dueOn: "2026-12-05" }),
+      invoice({ id: 4, status: "paid", dueOn: "2026-11-01" }),
+      invoice({ id: 5, status: "draft", dueOn: "2026-11-01" }),
+      invoice({ id: 6, status: "void", dueOn: "2026-11-01" }),
+    ];
+    expect(overdueCount(list, "2026-12-02")).toBe(2);
+    expect(overdueCount([], "2026-12-02")).toBe(0);
   });
 
   it("only sends drafts and only takes payment for sent invoices", () => {
