@@ -147,6 +147,12 @@
       "tried": "Previous round booted and reached renders with the same design; its PR push was rejected because .factory/sandbox/command-cache tarballs (install 558 MB, build 80 MB) were committed.",
       "observed": "No design failure; the push failure is a factory artifact size problem, not an app problem.",
       "changed": "Rewrote the same recipe unchanged. The cache directory is runner output and should not be committed."
+    },
+    {
+      "attempt": 2,
+      "tried": "Amendment for a builder report: app at host.docker.internal:8787 returned 502 for every page, so the change was never clicked.",
+      "observed": "The current recipe already booted to renders with all three probes passing; a 502 from the builder's proxy is a factory/harness failure (nothing in the recipe's run command, port 3000 or env), not a wrong fact in the sandbox.",
+      "changed": "Kept the recipe unchanged (run on localhost:3000, services, sign-in, probes). No new host or secret."
     }
   ],
   "frozen_at": "2026-12-02T00:00:00Z",
