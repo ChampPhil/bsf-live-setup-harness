@@ -120,7 +120,6 @@
       "sign-in as the seeded user via a minted next-auth JWT",
       "dashboard, invoice list, invoice detail, CSV export against seeded Postgres",
       "send draft invoice (email printed to the log)",
-      "creating a Stripe test-mode Checkout session",
       "billing settings page reading the publishable key",
       "full vitest suite including the Postgres repository tests"
     ],
@@ -138,6 +137,14 @@
           "lib/email.ts"
         ],
         "why": "RESEND_API_KEY is a fake placeholder; EMAIL_TRANSPORT=log is used so the send path runs but nothing reaches api.resend.com"
+      },
+      {
+        "what": "Pay with card (Stripe Checkout session creation)",
+        "paths": [
+          "lib/stripe.ts",
+          "app/invoices/actions.ts"
+        ],
+        "why": "the sandbox Stripe key in FACTORY_SANDBOX_ENV is a synthetic placeholder (sk_test_synthetic…), so api.stripe.com rejects it and the server action returns 500 (live boot 47207830037); a real test-mode key would exercise it"
       }
     ]
   },
