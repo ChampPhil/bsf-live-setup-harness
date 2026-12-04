@@ -15,6 +15,8 @@ npm run dev                   # http://localhost:3000
 
 Sign in as `alice@acme.test` / `ledgerly-demo-pass` (seeded demo user).
 
+In the seeded data, alice is the studio owner.
+
 ## Main flows
 
 1. **Sign in** at `/login`. Wrong passwords show an error and do not sign in.
