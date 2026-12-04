@@ -23,7 +23,14 @@ export default async function InvoicesPage() {
           {invoices.map((inv) => (
             <tr key={inv.id}>
               <td><a href={`/invoices/${inv.id}`}>{inv.number}</a></td>
-              <td>{inv.customerName}</td>
+              <td>
+                <span
+                  title={inv.customerName}
+                  style={{ display: "block", maxWidth: 240, overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" }}
+                >
+                  {inv.customerName}
+                </span>
+              </td>
               <td>{inv.status}</td>
               <td>{formatMoney(inv.amountCents, inv.currency)}</td>
               <td>{inv.dueOn}</td>
