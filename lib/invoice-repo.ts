@@ -1,4 +1,5 @@
 import { query } from "./db";
+import { invoiceOrderBy, type InvoiceSort } from "./invoice-sort";
 import type { Invoice, InvoiceStatus } from "./invoices";
 
 interface InvoiceRow {
@@ -32,9 +33,13 @@ function toInvoice(row: InvoiceRow): Invoice {
   };
 }
 
-/** Every invoice of one org, newest number first. */
-export async function listInvoices(orgId: number): Promise<Invoice[]> {
-  const rows = await query<InvoiceRow>(`${SELECT} WHERE i.org_id = $1 ORDER BY i.number DESC`, [orgId]);
+/**
+ * Every invoice of one org.
+ * @param orgId The org whose invoices to list.
+ * @param sort How to order them; defaults to newest number first.
+ */
+export async function listInvoices(orgId: number, sort: InvoiceSort = "number_desc"): Promise<Invoice[]> {
+  const rows = await query<InvoiceRow>(`${SELECT} WHERE i.org_id = $1 ORDER BY ${invoiceOrderBy(sort)}`, [orgId]);
   return rows.map(toInvoice);
 }
 

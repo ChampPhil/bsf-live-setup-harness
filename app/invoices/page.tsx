@@ -1,13 +1,17 @@
 import { requireUser } from "@/lib/auth";
 import { listInvoices } from "@/lib/invoice-repo";
+import { dueHeader, parseInvoiceSort } from "@/lib/invoice-sort";
 import { exportable } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
 
 export const dynamic = "force-dynamic";
 
-export default async function InvoicesPage() {
+export default async function InvoicesPage({ searchParams }: { searchParams: Promise<{ sort?: string | string[] }> }) {
   const user = await requireUser();
-  const invoices = await listInvoices(user.orgId);
+  const search = await searchParams;
+  const sort = parseInvoiceSort(search.sort);
+  const h = dueHeader(sort);
+  const invoices = await listInvoices(user.orgId, sort);
   const shareable = exportable(invoices).length;
   return (
     <section>
@@ -17,7 +21,7 @@ export default async function InvoicesPage() {
       </p>
       <table cellPadding={6}>
         <thead>
-          <tr><th>Number</th><th>Customer</th><th>Status</th><th>Amount</th><th>Due</th></tr>
+          <tr><th>Number</th><th>Customer</th><th>Status</th><th>Amount</th><th aria-sort={h.ariaSort}><a href={h.href}>Due{h.arrow ? ` ${h.arrow}` : ""}</a></th></tr>
         </thead>
         <tbody>
           {invoices.map((inv) => (
