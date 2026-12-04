@@ -37,3 +37,7 @@ npm test                      # unit tests; repository tests run when DATABASE_U
 npm run typecheck
 npm run lint
 ```
+
+## Support
+
+Open an issue on this repository.
