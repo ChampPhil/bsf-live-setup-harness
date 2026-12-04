@@ -53,6 +53,24 @@ export async function markSent(orgId: number, id: number): Promise<boolean> {
   return rows.length === 1;
 }
 
+/**
+ * The internal note of one invoice, or null when the invoice does not exist in this org.
+ * `orgId` is the signed-in user's org; `id` is the invoice id. Kept off `Invoice` so it never leaves the team.
+ */
+export async function getInvoiceNote(orgId: number, id: number): Promise<string | null> {
+  const rows = await query<{ internal_note: string }>("SELECT internal_note FROM invoices WHERE org_id = $1 AND id = $2", [orgId, id]);
+  return rows[0] === undefined ? null : rows[0].internal_note;
+}
+
+/**
+ * Overwrite the internal note of one invoice. `orgId` is the signed-in user's org, `id` the invoice id,
+ * `note` the new text (empty clears it). Returns false when the invoice is not in this org.
+ */
+export async function setInvoiceNote(orgId: number, id: number, note: string): Promise<boolean> {
+  const rows = await query<{ id: number }>("UPDATE invoices SET internal_note = $3 WHERE org_id = $1 AND id = $2 RETURNING id", [orgId, id, note]);
+  return rows.length === 1;
+}
+
 /** Record a completed Stripe checkout and mark the invoice paid. Safe to call twice for one session. */
 export async function recordPayment(invoiceId: number, sessionId: string, amountCents: number): Promise<void> {
   await query(
