@@ -1,8 +1,9 @@
 import { requireUser } from "@/lib/auth";
 import { listInvoices } from "@/lib/invoice-repo";
-import { isOverdue, outstandingCents } from "@/lib/invoices";
+import { outstandingCents } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
 import { SignOutButton } from "@/components/SignOutButton";
+import { overdueSummary } from "./overdue";
 
 export const dynamic = "force-dynamic";
 
@@ -10,15 +11,34 @@ export default async function Dashboard() {
   const user = await requireUser();
   const invoices = await listInvoices(user.orgId);
   const today = new Date().toISOString().slice(0, 10);
-  const overdue = invoices.filter((inv) => isOverdue(inv, today));
+  const summary = overdueSummary(invoices, today);
+  const alert = summary.tone === "alert";
+  const color = alert ? "#b91c1c" : "#111";
   return (
     <section>
       <h1>{`Welcome back, ${user.name}`}</h1>
+      <div
+        data-testid="overdue-tile"
+        data-tone={summary.tone}
+        style={{
+          display: "inline-block",
+          minWidth: 200,
+          padding: "16px 20px",
+          marginBottom: 16,
+          borderRadius: 8,
+          border: alert ? "1px solid #fca5a5" : "1px solid #ddd",
+          background: alert ? "#fef2f2" : "#f5f5f5",
+          color,
+        }}
+      >
+        <p style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>Overdue invoices</p>
+        <p data-testid="overdue" style={{ margin: 0, fontSize: 40, fontWeight: 700, lineHeight: 1.1, color }}>
+          {summary.count}
+        </p>
+      </div>
       <dl>
         <dt>Outstanding</dt>
         <dd data-testid="outstanding">{formatMoney(outstandingCents(invoices))}</dd>
-        <dt>Overdue invoices</dt>
-        <dd data-testid="overdue">{overdue.length}</dd>
         <dt>Drafts</dt>
         <dd>{invoices.filter((inv) => inv.status === "draft").length}</dd>
       </dl>
