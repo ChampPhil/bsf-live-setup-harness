@@ -76,3 +76,21 @@ export async function findUserByEmail(email: string): Promise<{ id: number; orgI
   const row = rows[0];
   return row === undefined ? null : { id: row.id, orgId: row.org_id, name: row.name, passwordHash: row.password_hash };
 }
+
+/**
+ * The internal note of one invoice, or null when the invoice does not exist in this org.
+ * `orgId` is the signed-in user's org; `id` is the invoice id. Kept off the Invoice type on purpose.
+ */
+export async function getInvoiceNote(orgId: number, id: number): Promise<string | null> {
+  const rows = await query<{ internal_note: string }>("SELECT internal_note FROM invoices WHERE org_id = $1 AND id = $2", [orgId, id]);
+  return rows[0] === undefined ? null : rows[0].internal_note;
+}
+
+/**
+ * Overwrite the internal note of one invoice. `orgId` is the signed-in user's org, `id` the invoice id,
+ * `note` the new text (empty clears it). Returns false when no invoice in this org matched.
+ */
+export async function setInvoiceNote(orgId: number, id: number, note: string): Promise<boolean> {
+  const rows = await query<{ id: number }>("UPDATE invoices SET internal_note = $3 WHERE org_id = $1 AND id = $2 RETURNING id", [orgId, id, note]);
+  return rows.length === 1;
+}
