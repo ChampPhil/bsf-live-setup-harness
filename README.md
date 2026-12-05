@@ -9,7 +9,7 @@ Requires Node 22.
 
 ```bash
 cp .env.example .env          # then fill in your own test-mode keys
-docker compose up -d db
+docker compose up -d db       # starts Postgres
 npm ci
 npm run db:reset              # migrations + demo data
 npm run dev                   # http://localhost:3000
