@@ -11,12 +11,17 @@ interface InvoiceRow {
   currency: string;
   due_on: string;
   sent_at: Date | null;
+  disputed_reason: string | null;
+  disputed_at: Date | null;
+  disputed_by_name: string | null;
 }
 
 const SELECT = `
   SELECT i.id, i.number, c.name AS customer_name, c.email AS customer_email, i.status,
-         i.amount_cents, i.currency, to_char(i.due_on, 'YYYY-MM-DD') AS due_on, i.sent_at
-    FROM invoices i JOIN customers c ON c.id = i.customer_id`;
+         i.amount_cents, i.currency, to_char(i.due_on, 'YYYY-MM-DD') AS due_on, i.sent_at,
+         i.disputed_reason, i.disputed_at, du.name AS disputed_by_name
+    FROM invoices i JOIN customers c ON c.id = i.customer_id
+    LEFT JOIN users du ON du.id = i.disputed_by`;
 
 function toInvoice(row: InvoiceRow): Invoice {
   return {
@@ -29,6 +34,10 @@ function toInvoice(row: InvoiceRow): Invoice {
     currency: row.currency,
     dueOn: row.due_on,
     sentAt: row.sent_at === null ? null : row.sent_at.toISOString(),
+    dispute:
+      row.disputed_at === null
+        ? null
+        : { reason: row.disputed_reason ?? "", byName: row.disputed_by_name ?? "", at: row.disputed_at.toISOString() },
   };
 }
 
@@ -48,6 +57,24 @@ export async function getInvoice(orgId: number, id: number): Promise<Invoice | n
 export async function markSent(orgId: number, id: number): Promise<boolean> {
   const rows = await query<{ id: number }>(
     "UPDATE invoices SET status = 'sent', sent_at = now() WHERE org_id = $1 AND id = $2 AND status = 'draft' RETURNING id",
+    [orgId, id],
+  );
+  return rows.length === 1;
+}
+
+/** Mark a sent invoice as disputed by this user. Returns false when it was not sent or already disputed. */
+export async function markDisputed(orgId: number, id: number, userId: number, reason: string): Promise<boolean> {
+  const rows = await query<{ id: number }>(
+    "UPDATE invoices SET disputed_reason = $4, disputed_by = $3, disputed_at = now() WHERE org_id = $1 AND id = $2 AND status = 'sent' AND disputed_at IS NULL RETURNING id",
+    [orgId, id, userId, reason],
+  );
+  return rows.length === 1;
+}
+
+/** Remove a dispute. Returns false when the invoice was not disputed. */
+export async function clearDispute(orgId: number, id: number): Promise<boolean> {
+  const rows = await query<{ id: number }>(
+    "UPDATE invoices SET disputed_reason = NULL, disputed_by = NULL, disputed_at = NULL WHERE org_id = $1 AND id = $2 AND disputed_at IS NOT NULL RETURNING id",
     [orgId, id],
   );
   return rows.length === 1;

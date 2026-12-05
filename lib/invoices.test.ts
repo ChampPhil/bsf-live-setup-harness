@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canDispute, canPay, canSend, disputeReason, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -12,6 +12,7 @@ function invoice(over: Partial<Invoice>): Invoice {
     currency: "usd",
     dueOn: "2026-12-01",
     sentAt: "2026-11-10T15:00:00.000Z",
+    dispute: null,
     ...over,
   };
 }
@@ -76,5 +77,37 @@ describe("customer search", () => {
   it("returns everything for an empty term and nothing when no one matches", () => {
     expect(matchingCustomer(people, "")).toHaveLength(2);
     expect(matchingCustomer(people, "zzz")).toEqual([]);
+  });
+});
+
+describe("disputes", () => {
+  const dispute = { reason: "Overbilled", byName: "Alice Moreno", at: "2026-12-05T10:00:00.000Z" };
+
+  it("is not overdue while disputed, but is still outstanding", () => {
+    const disputed = invoice({ dispute });
+    expect(isOverdue(invoice({}), "2026-12-05")).toBe(true);
+    expect(isOverdue(disputed, "2026-12-05")).toBe(false);
+    expect(outstandingCents([disputed])).toBe(1000);
+  });
+
+  it("can be disputed only when sent and not yet disputed", () => {
+    expect(canDispute(invoice({}))).toBe(true);
+    expect(canDispute(invoice({ dispute }))).toBe(false);
+    expect(canDispute(invoice({ status: "draft" }))).toBe(false);
+    expect(canDispute(invoice({ status: "paid" }))).toBe(false);
+    expect(canDispute(invoice({ status: "void" }))).toBe(false);
+  });
+
+  it("validates the reason", () => {
+    expect(disputeReason("  too long ago  ")).toBe("too long ago");
+    expect(disputeReason("   ")).toBeNull();
+    expect(disputeReason(null)).toBeNull();
+    expect(disputeReason(new File([], "a.txt"))).toBeNull();
+    expect(disputeReason("a".repeat(200))).toBe("a".repeat(200));
+    expect(disputeReason("a".repeat(201))).toBeNull();
+  });
+
+  it("leaves the CSV unchanged for a disputed invoice", () => {
+    expect(toCsv([invoice({ dispute })])).toBe(toCsv([invoice({})]));
   });
 });

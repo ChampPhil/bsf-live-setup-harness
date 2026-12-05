@@ -12,6 +12,7 @@ export interface Invoice {
   currency: string;
   dueOn: string;
   sentAt: string | null;
+  dispute: { reason: string; byName: string; at: string } | null;
 }
 
 /** Invoices a customer actually received: sent or paid. Drafts and voids never left the building. */
@@ -24,9 +25,11 @@ export function exportable(invoices: readonly Invoice[]): Invoice[] {
  *
  * invoice: the invoice.
  * today: the date to compare against, as YYYY-MM-DD.
+ *
+ * A disputed invoice is never overdue: the customer is not being chased while the dispute stands.
  */
 export function isOverdue(invoice: Invoice, today: string): boolean {
-  return invoice.status === "sent" && invoice.dueOn < today;
+  return invoice.status === "sent" && invoice.dispute === null && invoice.dueOn < today;
 }
 
 /** Money still owed: every sent invoice that is not paid yet. */
@@ -42,6 +45,26 @@ export function canSend(invoice: Invoice): boolean {
 /** Whether a customer can pay this invoice online. */
 export function canPay(invoice: Invoice): boolean {
   return invoice.status === "sent";
+}
+
+/**
+ * Whether an invoice can be marked as disputed. Only sent invoices that are not already disputed can.
+ *
+ * invoice: the invoice to check.
+ */
+export function canDispute(invoice: Invoice): boolean {
+  return invoice.status === "sent" && invoice.dispute === null;
+}
+
+/**
+ * The dispute reason from a submitted form, ready to store.
+ *
+ * raw: the form field as the server action reads it: missing, a file, or a string. It is trimmed; anything that is not a string, is empty after trimming, or is longer than 200 characters gives null.
+ */
+export function disputeReason(raw: FormDataEntryValue | null): string | null {
+  if (typeof raw !== "string") return null;
+  const reason = raw.trim();
+  return reason.length === 0 || reason.length > 200 ? null : reason;
 }
 
 function csvCell(value: string): string {

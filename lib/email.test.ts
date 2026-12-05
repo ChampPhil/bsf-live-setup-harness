@@ -12,6 +12,7 @@ const invoice: Invoice = {
   currency: "usd",
   dueOn: "2026-12-15",
   sentAt: null,
+  dispute: null,
 };
 
 afterEach(() => {
