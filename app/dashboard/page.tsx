@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/auth";
 import { listInvoices } from "@/lib/invoice-repo";
-import { isOverdue, outstandingCents } from "@/lib/invoices";
+import { isOverdue, outstandingCents, paidCents } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
 import { SignOutButton } from "@/components/SignOutButton";
 
@@ -19,6 +19,9 @@ export default async function Dashboard() {
         <dd data-testid="outstanding">{formatMoney(outstandingCents(invoices))}</dd>
         <dt>Overdue invoices</dt>
         <dd data-testid="overdue">{overdue.length}</dd>
+        <dt>Paid invoices</dt>
+        <dd data-testid="paid">{invoices.filter((inv) => inv.status === "paid").length}</dd>
+        <dd data-testid="paid-total">{formatMoney(paidCents(invoices))}</dd>
         <dt>Drafts</dt>
         <dd>{invoices.filter((inv) => inv.status === "draft").length}</dd>
       </dl>

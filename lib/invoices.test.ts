@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canPay, canSend, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, paidCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -30,6 +30,12 @@ describe("invoices", () => {
 
   it("counts only unpaid sent invoices as outstanding", () => {
     expect(outstandingCents(all)).toBe(125000);
+  });
+
+  it("sums only paid invoices as paid", () => {
+    expect(paidCents(all)).toBe(48000);
+    const more = [...all, invoice({ id: 5, status: "paid", amountCents: 2000 })];
+    expect(paidCents(more)).toBe(50000);
   });
 
   it("calls a sent invoice overdue after its due date, never a paid one", () => {
