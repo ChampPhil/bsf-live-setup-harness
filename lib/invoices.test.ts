@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canDispute, canPay, canSend, exportable, isOverdue, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -43,6 +43,9 @@ describe("invoices", () => {
     expect(canSend(invoice({ status: "sent" }))).toBe(false);
     expect(canPay(invoice({ status: "sent" }))).toBe(true);
     expect(canPay(invoice({ status: "void" }))).toBe(false);
+    expect(canDispute(invoice({ status: "sent" }))).toBe(true);
+    expect(canDispute(invoice({ status: "paid" }))).toBe(false);
+    expect(canPay(invoice({ status: "disputed" }))).toBe(false);
   });
 
   it("writes a header and one row per exported invoice, quoting commas", () => {

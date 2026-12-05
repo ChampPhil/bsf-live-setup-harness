@@ -1,6 +1,6 @@
 import { sumCents } from "./money";
 
-export type InvoiceStatus = "draft" | "sent" | "paid" | "void";
+export type InvoiceStatus = "draft" | "sent" | "paid" | "void" | "disputed";
 
 export interface Invoice {
   id: number;
@@ -41,6 +41,11 @@ export function canSend(invoice: Invoice): boolean {
 
 /** Whether a customer can pay this invoice online. */
 export function canPay(invoice: Invoice): boolean {
+  return invoice.status === "sent";
+}
+
+/** Whether the owner can mark this invoice as disputed. Only sent invoices can be. */
+export function canDispute(invoice: Invoice): boolean {
   return invoice.status === "sent";
 }
 

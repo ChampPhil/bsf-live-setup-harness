@@ -53,6 +53,15 @@ export async function markSent(orgId: number, id: number): Promise<boolean> {
   return rows.length === 1;
 }
 
+/** Mark a sent invoice as disputed. Returns false when it was not sent. */
+export async function markDisputed(orgId: number, id: number): Promise<boolean> {
+  const rows = await query<{ id: number }>(
+    "UPDATE invoices SET status = 'disputed' WHERE org_id = $1 AND id = $2 AND status = 'sent' RETURNING id",
+    [orgId, id],
+  );
+  return rows.length === 1;
+}
+
 /** Record a completed Stripe checkout and mark the invoice paid. Safe to call twice for one session. */
 export async function recordPayment(invoiceId: number, sessionId: string, amountCents: number): Promise<void> {
   await query(
