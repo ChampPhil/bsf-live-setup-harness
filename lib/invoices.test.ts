@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canDispute, canPay, canSend, exportable, isDisputed, isOverdue, parseDisputeReason, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -12,6 +12,7 @@ function invoice(over: Partial<Invoice>): Invoice {
     currency: "usd",
     dueOn: "2026-12-01",
     sentAt: "2026-11-10T15:00:00.000Z",
+    disputeReason: null,
     ...over,
   };
 }
@@ -52,5 +53,31 @@ describe("invoices", () => {
     expect(lines).toHaveLength(4);
     expect(lines[3]).toBe('INV-1009,"Globex, Inc.",sent,99.00,usd,2026-12-01');
     expect(csv).not.toContain("INV-1004");
+  });
+
+  it("lets only an undisputed sent invoice be disputed", () => {
+    expect(canDispute(invoice({}))).toBe(true);
+    for (const status of ["draft", "paid", "void"] as const) expect(canDispute(invoice({ status }))).toBe(false);
+    const flagged = invoice({ disputeReason: "not delivered" });
+    expect(isDisputed(flagged)).toBe(true);
+    expect(isDisputed(invoice({}))).toBe(false);
+    expect(canDispute(flagged)).toBe(false);
+  });
+
+  it("does not chase or let anyone pay a disputed invoice, but still counts it as owed", () => {
+    const flagged = invoice({ disputeReason: "not delivered", dueOn: "2026-11-01" });
+    expect(isOverdue(flagged, "2026-11-28")).toBe(false);
+    expect(canPay(flagged)).toBe(false);
+    expect(outstandingCents([flagged])).toBe(1000);
+  });
+
+  it("cleans up dispute reasons", () => {
+    expect(parseDisputeReason("  late  ")).toBe("late");
+    expect(parseDisputeReason(null)).toBeNull();
+    expect(parseDisputeReason(5)).toBeNull();
+    expect(parseDisputeReason("   ")).toBeNull();
+    expect(parseDisputeReason("")).toBeNull();
+    expect(parseDisputeReason("a".repeat(200))).toBe("a".repeat(200));
+    expect(parseDisputeReason("a".repeat(201))).toBeNull();
   });
 });

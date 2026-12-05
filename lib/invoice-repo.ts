@@ -11,11 +11,12 @@ interface InvoiceRow {
   currency: string;
   due_on: string;
   sent_at: Date | null;
+  dispute_reason: string | null;
 }
 
 const SELECT = `
   SELECT i.id, i.number, c.name AS customer_name, c.email AS customer_email, i.status,
-         i.amount_cents, i.currency, to_char(i.due_on, 'YYYY-MM-DD') AS due_on, i.sent_at
+         i.amount_cents, i.currency, to_char(i.due_on, 'YYYY-MM-DD') AS due_on, i.sent_at, i.dispute_reason
     FROM invoices i JOIN customers c ON c.id = i.customer_id`;
 
 function toInvoice(row: InvoiceRow): Invoice {
@@ -29,6 +30,7 @@ function toInvoice(row: InvoiceRow): Invoice {
     currency: row.currency,
     dueOn: row.due_on,
     sentAt: row.sent_at === null ? null : row.sent_at.toISOString(),
+    disputeReason: row.dispute_reason,
   };
 }
 
@@ -48,6 +50,24 @@ export async function getInvoice(orgId: number, id: number): Promise<Invoice | n
 export async function markSent(orgId: number, id: number): Promise<boolean> {
   const rows = await query<{ id: number }>(
     "UPDATE invoices SET status = 'sent', sent_at = now() WHERE org_id = $1 AND id = $2 AND status = 'draft' RETURNING id",
+    [orgId, id],
+  );
+  return rows.length === 1;
+}
+
+/** Flag a sent invoice as disputed with a reason. Returns false when it was not sent or is already disputed. */
+export async function markDisputed(orgId: number, id: number, reason: string): Promise<boolean> {
+  const rows = await query<{ id: number }>(
+    "UPDATE invoices SET dispute_reason = $3 WHERE org_id = $1 AND id = $2 AND status = 'sent' AND dispute_reason IS NULL RETURNING id",
+    [orgId, id, reason],
+  );
+  return rows.length === 1;
+}
+
+/** Remove a dispute flag. Returns false when the invoice was not disputed. */
+export async function clearDispute(orgId: number, id: number): Promise<boolean> {
+  const rows = await query<{ id: number }>(
+    "UPDATE invoices SET dispute_reason = NULL WHERE org_id = $1 AND id = $2 AND dispute_reason IS NOT NULL RETURNING id",
     [orgId, id],
   );
   return rows.length === 1;
