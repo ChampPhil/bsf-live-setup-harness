@@ -70,7 +70,7 @@ describe("invoices", () => {
   });
 
   it("protects every text column", () => {
-    const line = toCsv([invoice({ number: "@INV", currency: "+usd" })]).trim().split("\n")[1]!;
+    const line = toCsv([invoice({ number: "@INV", currency: "+usd" })]).trim().split("\n")[1] ?? "";
     expect(line.startsWith("'@INV,")).toBe(true);
     expect(line).toContain(",'+usd,");
   });
