@@ -12,7 +12,11 @@ export interface Invoice {
   currency: string;
   dueOn: string;
   sentAt: string | null;
+  disputeReason: string | null;
 }
+
+/** The longest dispute reason we accept, in characters. */
+export const DISPUTE_REASON_MAX = 200;
 
 /** Invoices a customer actually received: sent or paid. Drafts and voids never left the building. */
 export function exportable(invoices: readonly Invoice[]): Invoice[] {
@@ -20,13 +24,14 @@ export function exportable(invoices: readonly Invoice[]): Invoice[] {
 }
 
 /**
- * Whether a sent invoice is past its due date.
+ * Whether a sent invoice is past its due date and not disputed.
+ * A disputed invoice is not chased, so it is never overdue.
  *
  * invoice: the invoice.
  * today: the date to compare against, as YYYY-MM-DD.
  */
 export function isOverdue(invoice: Invoice, today: string): boolean {
-  return invoice.status === "sent" && invoice.dueOn < today;
+  return invoice.status === "sent" && !isDisputed(invoice) && invoice.dueOn < today;
 }
 
 /** Money still owed: every sent invoice that is not paid yet. */
@@ -39,9 +44,31 @@ export function canSend(invoice: Invoice): boolean {
   return invoice.status === "draft";
 }
 
-/** Whether a customer can pay this invoice online. */
+/** Whether a customer can pay this invoice online. A disputed invoice cannot be paid until the dispute is cleared. */
 export function canPay(invoice: Invoice): boolean {
-  return invoice.status === "sent";
+  return invoice.status === "sent" && !isDisputed(invoice);
+}
+
+/** Whether the customer disputes this invoice. A dispute reason means yes; the status does not change. */
+export function isDisputed(invoice: Invoice): boolean {
+  return invoice.disputeReason !== null;
+}
+
+/** Whether an invoice can be marked as disputed. Only a sent invoice that is not disputed already can. */
+export function canDispute(invoice: Invoice): boolean {
+  return invoice.status === "sent" && !isDisputed(invoice);
+}
+
+/**
+ * Check a dispute reason typed by a person.
+ *
+ * value: the raw form value.
+ * Returns the trimmed reason when it is a string of 1 to 200 characters after trimming, otherwise null.
+ */
+export function parseDisputeReason(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const reason = value.trim();
+  return reason.length >= 1 && reason.length <= DISPUTE_REASON_MAX ? reason : null;
 }
 
 function csvCell(value: string): string {
