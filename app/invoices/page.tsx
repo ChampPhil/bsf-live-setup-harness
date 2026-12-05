@@ -17,7 +17,7 @@ export default async function InvoicesPage({
   const shareable = exportable(invoices).length;
   return (
     <section>
-      <h1>Invoices</h1>
+      <h1>{`Invoices (${invoices.length})`}</h1>
       <p>
         <a href="/invoices/export" download>Export {shareable} invoices as CSV</a>
       </p>
