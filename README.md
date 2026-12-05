@@ -15,6 +15,8 @@ npm run db:reset              # migrations + demo data
 npm run dev                   # http://localhost:3000
 ```
 
+Set your Stripe test-mode secret key as `STRIPE_SECRET_KEY` in `.env`.
+
 Sign in as `alice@acme.test` / `ledgerly-demo-pass` (seeded demo user).
 
 ## Main flows
