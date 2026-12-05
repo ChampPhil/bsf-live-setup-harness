@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canPay, canSend, daysLateLabel, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -76,5 +76,27 @@ describe("customer search", () => {
   it("returns everything for an empty term and nothing when no one matches", () => {
     expect(matchingCustomer(people, "")).toHaveLength(2);
     expect(matchingCustomer(people, "zzz")).toEqual([]);
+  });
+});
+
+describe("daysLateLabel", () => {
+  const today = "2026-12-05";
+  it("labels singular and plural", () => {
+    expect(daysLateLabel(invoice({ dueOn: "2026-12-04" }), today)).toBe("1 day late");
+    expect(daysLateLabel(invoice({ dueOn: "2026-11-20" }), today)).toBe("15 days late");
+  });
+
+  it("adds chase now from 30 days, inclusive", () => {
+    expect(daysLateLabel(invoice({ dueOn: "2026-11-06" }), today)).toBe("29 days late");
+    expect(daysLateLabel(invoice({ dueOn: "2026-11-05" }), today)).toBe("30 days late, chase now");
+    expect(daysLateLabel(invoice({ dueOn: "2026-10-20" }), today)).toBe("46 days late, chase now");
+  });
+
+  it("is null when not overdue", () => {
+    expect(daysLateLabel(invoice({ dueOn: today }), today)).toBeNull();
+    expect(daysLateLabel(invoice({ dueOn: "2027-01-05" }), today)).toBeNull();
+    for (const status of ["paid", "draft", "void"] as const) {
+      expect(daysLateLabel(invoice({ status, dueOn: "2026-11-01" }), today)).toBeNull();
+    }
   });
 });

@@ -29,6 +29,19 @@ export function isOverdue(invoice: Invoice, today: string): boolean {
   return invoice.status === "sent" && invoice.dueOn < today;
 }
 
+/**
+ * How late an overdue invoice is, as a short label, or null when it is not overdue.
+ *
+ * invoice: the invoice; only a sent invoice past its due date gets a label (see isOverdue).
+ * today: the date to compare against, as YYYY-MM-DD. The label adds ", chase now" once the invoice is 30 or more days late.
+ */
+export function daysLateLabel(invoice: Invoice, today: string): string | null {
+  if (!isOverdue(invoice, today)) return null;
+  const days = (Date.parse(today) - Date.parse(invoice.dueOn)) / 86400000;
+  const label = `${days} ${days === 1 ? "day" : "days"} late`;
+  return days >= 30 ? `${label}, chase now` : label;
+}
+
 /** Money still owed: every sent invoice that is not paid yet. */
 export function outstandingCents(invoices: readonly Invoice[]): number {
   return sumCents(invoices.filter((inv) => inv.status === "sent").map((inv) => inv.amountCents));
