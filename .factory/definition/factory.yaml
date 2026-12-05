@@ -107,7 +107,7 @@ human_prs:
   verify_label: "factory:verify"
 
 existing_ci:
-  test_check: null
+  test_check: test
   wait_minutes: 15
 
 # The second, minimal App that recompiles gh-aw lock files in Actions. Without
