@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canPay, canSend, daysLateLabel, exportable, isOverdue, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -52,5 +52,35 @@ describe("invoices", () => {
     expect(lines).toHaveLength(4);
     expect(lines[3]).toBe('INV-1009,"Globex, Inc.",sent,99.00,usd,2026-12-01');
     expect(csv).not.toContain("INV-1004");
+  });
+});
+
+describe("daysLateLabel", () => {
+  const today = "2026-12-05";
+  const label = (over: Partial<Invoice>) => daysLateLabel(invoice(over), today);
+
+  it("says 1 day late in the singular", () => {
+    expect(label({ dueOn: "2026-12-04" })).toBe("1 day late");
+  });
+  it("says N days late in the plural", () => {
+    expect(label({ dueOn: "2026-11-20" })).toBe("15 days late");
+  });
+  it("does not say chase now at 29 days", () => {
+    expect(label({ dueOn: "2026-11-06" })).toBe("29 days late");
+  });
+  it("says chase now at exactly 30 days", () => {
+    expect(label({ dueOn: "2026-11-05" })).toBe("30 days late, chase now");
+  });
+  it("says chase now beyond 30 days", () => {
+    expect(label({ dueOn: "2026-10-20" })).toBe("46 days late, chase now");
+  });
+  it("is null when due today or later", () => {
+    expect(label({ dueOn: "2026-12-05" })).toBeNull();
+    expect(label({ dueOn: "2026-12-06" })).toBeNull();
+  });
+  it("is null for paid, draft and void invoices past due", () => {
+    for (const status of ["paid", "draft", "void"] as const) {
+      expect(label({ status, dueOn: "2026-11-01" })).toBeNull();
+    }
   });
 });
