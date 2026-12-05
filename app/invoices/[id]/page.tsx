@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { getInvoice } from "@/lib/invoice-repo";
-import { canPay, canSend } from "@/lib/invoices";
+import { canDispute, canPay, canSend } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
-import { payInvoice, sendInvoice } from "../actions";
+import { clearInvoiceDispute, disputeInvoice, payInvoice, sendInvoice } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +35,27 @@ export default async function InvoicePage({
           <input type="hidden" name="id" value={invoice.id} />
           <button type="submit">Send invoice</button>
         </form>
+      )}
+      {canDispute(invoice) && (
+        <form action={disputeInvoice}>
+          <input type="hidden" name="id" value={invoice.id} />
+          <label>
+            Reason <input type="text" name="reason" required maxLength={200} />
+          </label>
+          <button type="submit">Mark as disputed</button>
+        </form>
+      )}
+      {invoice.dispute !== null && (
+        <div data-testid="dispute">
+          <p>
+            Disputed by {invoice.dispute.byName} on{" "}
+            <time dateTime={invoice.dispute.at}>{`${invoice.dispute.at.slice(0, 16).replace("T", " ")} UTC`}</time>: {invoice.dispute.reason}
+          </p>
+          <form action={clearInvoiceDispute}>
+            <input type="hidden" name="id" value={invoice.id} />
+            <button type="submit">Clear dispute</button>
+          </form>
+        </div>
       )}
       {canPay(invoice) && (
         <form action={payInvoice}>

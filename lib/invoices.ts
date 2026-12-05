@@ -12,6 +12,7 @@ export interface Invoice {
   currency: string;
   dueOn: string;
   sentAt: string | null;
+  dispute: { reason: string; byName: string; at: string } | null;
 }
 
 /** Invoices a customer actually received: sent or paid. Drafts and voids never left the building. */
@@ -26,7 +27,27 @@ export function exportable(invoices: readonly Invoice[]): Invoice[] {
  * today: the date to compare against, as YYYY-MM-DD.
  */
 export function isOverdue(invoice: Invoice, today: string): boolean {
-  return invoice.status === "sent" && invoice.dueOn < today;
+  return invoice.status === "sent" && invoice.dispute === null && invoice.dueOn < today;
+}
+
+/**
+ * Whether a dispute can be recorded on this invoice. Only sent invoices that are not already disputed can.
+ *
+ * invoice: the invoice.
+ */
+export function canDispute(invoice: Invoice): boolean {
+  return invoice.status === "sent" && invoice.dispute === null;
+}
+
+/**
+ * The dispute reason from a submitted form field, or null when it is not usable.
+ *
+ * raw: the form value as Next hands it over. Only a string counts; it is trimmed, and an empty result or one longer than 200 characters gives null.
+ */
+export function disputeReason(raw: FormDataEntryValue | null): string | null {
+  if (typeof raw !== "string") return null;
+  const reason = raw.trim();
+  return reason.length === 0 || reason.length > 200 ? null : reason;
 }
 
 /** Money still owed: every sent invoice that is not paid yet. */
