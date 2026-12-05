@@ -54,6 +54,8 @@ brainstorm:
 
 limits:
   retry_cap: 3
+  # Test L12b: one step's allowance may not exceed 5 cents.
+  max_step_usd: 0.05
   # The longest any one role may run. The builder's write, run, look, fix
   # loop is the longest; each role workflow's timeout stays within this.
   step_time_budget_sec: 4500
