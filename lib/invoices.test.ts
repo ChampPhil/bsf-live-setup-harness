@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canPay, canSend, exportable, isOverdue, matchingCustomer, outstandingCents, searchTerm, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -52,5 +52,24 @@ describe("invoices", () => {
     expect(lines).toHaveLength(4);
     expect(lines[3]).toBe('INV-1009,"Globex, Inc.",sent,99.00,usd,2026-12-01');
     expect(csv).not.toContain("INV-1004");
+  });
+});
+
+describe("customer search", () => {
+  it("reads the search term from the URL value", () => {
+    expect(searchTerm(undefined)).toBe("");
+    expect(searchTerm("  north ")).toBe("north");
+    expect(searchTerm(["a", "b"])).toBe("a");
+  });
+
+  it("matches customer names by case-insensitive substring", () => {
+    const mixed = [
+      invoice({ id: 1, number: "INV-1" }),
+      invoice({ id: 2, number: "INV-2", customerName: "Globex Corporation" }),
+    ];
+    expect(matchingCustomer(mixed, "GLOBEX").map((inv) => inv.number)).toEqual(["INV-2"]);
+    expect(matchingCustomer(mixed, "north").map((inv) => inv.number)).toEqual(["INV-1"]);
+    expect(matchingCustomer(mixed, "")).toHaveLength(2);
+    expect(matchingCustomer(mixed, "zzz")).toEqual([]);
   });
 });
