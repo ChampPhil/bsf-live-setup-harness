@@ -60,3 +60,25 @@ export function toCsv(invoices: readonly Invoice[]): string {
   }
   return `${rows.map((row) => row.map(csvCell).join(",")).join("\n")}\n`;
 }
+
+/**
+ * The search term from the page's `q` query parameter.
+ *
+ * raw: the raw query value; a list when the parameter repeats, in which case the first value is used, or undefined when absent.
+ */
+export function searchTerm(raw: string | string[] | undefined): string {
+  const first = Array.isArray(raw) ? raw[0] : raw;
+  return (first ?? "").trim();
+}
+
+/**
+ * Invoices whose customer name contains the term, ignoring case.
+ *
+ * invoices: every invoice to search, of any status.
+ * term: the trimmed search text; when empty, every invoice is returned.
+ */
+export function matchingCustomer(invoices: readonly Invoice[], term: string): Invoice[] {
+  if (term === "") return [...invoices];
+  const needle = term.toLowerCase();
+  return invoices.filter((inv) => inv.customerName.toLowerCase().includes(needle));
+}

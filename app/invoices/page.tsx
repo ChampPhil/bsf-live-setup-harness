@@ -1,26 +1,44 @@
 import { requireUser } from "@/lib/auth";
 import { listInvoices } from "@/lib/invoice-repo";
-import { exportable } from "@/lib/invoices";
+import { exportable, matchingCustomer, searchTerm } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
 
 export const dynamic = "force-dynamic";
 
-export default async function InvoicesPage() {
+export default async function InvoicesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string | string[] }>;
+}) {
   const user = await requireUser();
+  const { q } = await searchParams;
+  const term = searchTerm(q);
   const invoices = await listInvoices(user.orgId);
   const shareable = exportable(invoices).length;
+  const shown = matchingCustomer(invoices, term);
   return (
     <section>
       <h1>Invoices</h1>
       <p>
         <a href="/invoices/export" download>Export {shareable} invoices as CSV</a>
       </p>
+      <form method="get" action="/invoices" role="search">
+        <label>
+          Search by customer name <input type="search" name="q" defaultValue={term} />
+        </label>{" "}
+        <button type="submit">Search</button>
+      </form>
+      {term !== "" && shown.length === 0 ? (
+        <p>
+          No invoices match &quot;{term}&quot;. <a href="/invoices">Clear search</a>
+        </p>
+      ) : (
       <table cellPadding={6}>
         <thead>
           <tr><th>Number</th><th>Customer</th><th>Status</th><th>Amount</th><th>Due</th></tr>
         </thead>
         <tbody>
-          {invoices.map((inv) => (
+          {shown.map((inv) => (
             <tr key={inv.id}>
               <td><a href={`/invoices/${inv.id}`}>{inv.number}</a></td>
               <td>{inv.customerName}</td>
@@ -31,6 +49,7 @@ export default async function InvoicesPage() {
           ))}
         </tbody>
       </table>
+      )}
     </section>
   );
 }
