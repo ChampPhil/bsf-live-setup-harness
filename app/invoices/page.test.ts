@@ -56,4 +56,22 @@ describe("InvoicesPage", () => {
     expect(all).toContain("Clear search");
     expect(all).not.toContain("INV-1001");
   });
+
+  it("shows the org's invoice count in the heading", async () => {
+    listInvoices.mockResolvedValue(Array.from({ length: 12 }, (_, n) => inv(n + 1, `INV-${n + 1}`, "Globex Corporation", "paid")));
+    const all = texts(await InvoicesPage({ searchParams: Promise.resolve({}) }));
+    expect(all).toContain("Invoices (12)");
+    expect(listInvoices).toHaveBeenCalledWith(7);
+  });
+
+  it("shows zero when the org has no invoices", async () => {
+    listInvoices.mockResolvedValue([]);
+    const all = texts(await InvoicesPage({ searchParams: Promise.resolve({}) }));
+    expect(all).toContain("Invoices (0)");
+  });
+
+  it("keeps the heading count unfiltered when searching", async () => {
+    const all = texts(await InvoicesPage({ searchParams: Promise.resolve({ q: "north" }) }));
+    expect(all).toContain("Invoices (3)");
+  });
 });
