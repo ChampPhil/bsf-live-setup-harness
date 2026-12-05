@@ -33,6 +33,7 @@ Sign in as `alice@acme.test` / `ledgerly-demo-pass` (seeded demo user).
    from the publishable key baked into the browser bundle at build time.
 
 `/api/health` answers 200 when the database is reachable.
+Each request to the health check is logged with its response time in milliseconds.
 
 ## Tests
 
