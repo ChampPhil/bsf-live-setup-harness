@@ -1,12 +1,12 @@
 # Settle one agent step's budget hold with what gh-aw measured it spent.
 #
-# Each role holds its ceiling before its agent starts (`bsf budget reserve`,
+# Each role holds its allowance before its agent starts (`bsf budget reserve`,
 # in the role workflow) and, after it, uploads what the agent measured as the
 # artifact budget-<key>. The caller runs this right after the role, before
 # the next role starts: it reads that measure and the role's threat-detection
 # usage, and the hold becomes the real charge. A cost that cannot be read is
-# charged at the ceiling, never as zero. A hold nobody settles (a cancelled
-# run) is charged at its ceiling by the rollup after four hours.
+# charged its allowance, never as zero. A hold nobody settles (a cancelled
+# run) is charged its allowance by the rollup after four hours.
 name: factory-budget-settle
 
 on:
@@ -31,7 +31,9 @@ permissions:
 jobs:
   settle:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # A spent hour of GitHub requests is waited out (up to 15 minutes): a
+    # settle cut off while waiting leaves its hold on the budget.
+    timeout-minutes: 25
     steps:
       - name: Fetch the factory runner from the default branch
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
