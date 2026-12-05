@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canPay, daysLateLabel, canSend, exportable, isOverdue, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -52,5 +52,20 @@ describe("invoices", () => {
     expect(lines).toHaveLength(4);
     expect(lines[3]).toBe('INV-1009,"Globex, Inc.",sent,99.00,usd,2026-12-01');
     expect(csv).not.toContain("INV-1004");
+  });
+
+  it("labels how late an overdue invoice is, and only chases from 30 days", () => {
+    const today = "2026-12-05";
+    const late = (dueOn: string) => daysLateLabel(invoice({ dueOn }), today);
+    expect(late("2026-12-04")).toBe("1 day late");
+    expect(late("2026-11-20")).toBe("15 days late");
+    expect(late("2026-11-06")).toBe("29 days late");
+    expect(late("2026-11-05")).toBe("30 days late, chase now");
+    expect(late("2026-10-20")).toBe("46 days late, chase now");
+    expect(late("2026-12-05")).toBeNull();
+    expect(late("2026-12-20")).toBeNull();
+    for (const status of ["paid", "draft", "void"] as const) {
+      expect(daysLateLabel(invoice({ status, dueOn: "2026-11-01" }), today)).toBeNull();
+    }
   });
 });
