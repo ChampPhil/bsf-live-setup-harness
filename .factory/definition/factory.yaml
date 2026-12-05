@@ -48,6 +48,10 @@ review:
   run_early_at_runs: 50
   skip_below_runs: 5
 
+# Short for the live proof of parking; the default is 20.
+brainstorm:
+  idle_minutes: 3
+
 limits:
   retry_cap: 3
   # The longest any one role may run. The builder's write, run, look, fix
