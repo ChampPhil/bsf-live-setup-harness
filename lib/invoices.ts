@@ -44,7 +44,13 @@ export function canPay(invoice: Invoice): boolean {
   return invoice.status === "sent";
 }
 
-function csvCell(value: string): string {
+/** Defuse spreadsheet formulas: prefix an apostrophe unless the cell is a plain number. */
+function neutralise(value: string): string {
+  return /^[=+\-@]/.test(value) && !/^[+-]?\d+(\.\d+)?$/.test(value) ? `'${value}` : value;
+}
+
+function csvCell(raw: string): string {
+  const value = neutralise(raw);
   return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
 }
 

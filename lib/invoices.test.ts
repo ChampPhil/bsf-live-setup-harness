@@ -53,4 +53,25 @@ describe("invoices", () => {
     expect(lines[3]).toBe('INV-1009,"Globex, Inc.",sent,99.00,usd,2026-12-01');
     expect(csv).not.toContain("INV-1004");
   });
+
+  it("exports a formula-like customer name as text with a leading apostrophe", () => {
+    const lines = toCsv([invoice({ customerName: "=1+1" })]).trim().split("\n");
+    expect(lines[1]).toContain(",'=1+1,");
+    expect(lines[1]).not.toContain(",=1+1,");
+    expect(toCsv([invoice({ customerName: "=SUM(1,2)" })])).toContain(`,"'=SUM(1,2)",`);
+  });
+
+  it("leaves a normal name with a comma unchanged", () => {
+    expect(toCsv([invoice({ customerName: "Globex, Inc." })])).toContain(',"Globex, Inc.",');
+  });
+
+  it("leaves a plain negative number alone", () => {
+    expect(toCsv([invoice({ amountCents: -500 })])).toContain(",-5.00,");
+  });
+
+  it("protects every text column", () => {
+    const line = toCsv([invoice({ number: "@INV", currency: "+usd" })]).trim().split("\n")[1];
+    expect(line.startsWith("'@INV,")).toBe(true);
+    expect(line).toContain(",'+usd,");
+  });
 });
