@@ -3,7 +3,7 @@ setlocal enableextensions
 set "HERE=%~dp0"
 if exist "%HERE%bsf.mjs" goto direct
 if not defined TMPDIR set "TMPDIR=%TEMP%"
-set "CACHE=%TMPDIR%\bsf-cc79f98b4f93"
+set "CACHE=%TMPDIR%\bsf-61bf6bdcc8e4"
 if exist "%CACHE%\bsf.mjs" goto run
 if exist "%CACHE%" rmdir /s /q "%CACHE%" >nul 2>&1
 set "STAGE=%TMPDIR%\bsf-unpack.%RANDOM%%RANDOM%"
