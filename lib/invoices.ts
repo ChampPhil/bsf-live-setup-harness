@@ -12,21 +12,47 @@ export interface Invoice {
   currency: string;
   dueOn: string;
   sentAt: string | null;
+  disputeReason: string | null;
 }
+
+/** The longest dispute reason we accept, in characters. */
+export const DISPUTE_REASON_MAX = 200;
 
 /** Invoices a customer actually received: sent or paid. Drafts and voids never left the building. */
 export function exportable(invoices: readonly Invoice[]): Invoice[] {
   return invoices.filter((inv) => inv.status === "sent" || inv.status === "paid");
 }
 
+/** Whether the customer has disputed this invoice. A reason on file means it is disputed. */
+export function isDisputed(invoice: Invoice): boolean {
+  return invoice.disputeReason !== null;
+}
+
+/** Whether an invoice can be marked as disputed. Only a sent invoice that is not already disputed can. */
+export function canDispute(invoice: Invoice): boolean {
+  return invoice.status === "sent" && !isDisputed(invoice);
+}
+
 /**
- * Whether a sent invoice is past its due date.
+ * Clean up a dispute reason typed by a person.
+ *
+ * value: the raw form value.
+ * Returns the trimmed reason, or null when it is not a string or is empty or too long once trimmed.
+ */
+export function parseDisputeReason(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const reason = value.trim();
+  return reason.length >= 1 && reason.length <= DISPUTE_REASON_MAX ? reason : null;
+}
+
+/**
+ * Whether a sent invoice is past its due date and still being chased. A disputed invoice is not.
  *
  * invoice: the invoice.
  * today: the date to compare against, as YYYY-MM-DD.
  */
 export function isOverdue(invoice: Invoice, today: string): boolean {
-  return invoice.status === "sent" && invoice.dueOn < today;
+  return invoice.status === "sent" && !isDisputed(invoice) && invoice.dueOn < today;
 }
 
 /** Money still owed: every sent invoice that is not paid yet. */
@@ -39,9 +65,9 @@ export function canSend(invoice: Invoice): boolean {
   return invoice.status === "draft";
 }
 
-/** Whether a customer can pay this invoice online. */
+/** Whether a customer can pay this invoice online. A disputed invoice cannot be paid until the dispute is cleared. */
 export function canPay(invoice: Invoice): boolean {
-  return invoice.status === "sent";
+  return invoice.status === "sent" && !isDisputed(invoice);
 }
 
 function csvCell(value: string): string {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { DISPUTE_REASON_MAX, canDispute, canPay, canSend, exportable, isDisputed, isOverdue, parseDisputeReason, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -12,6 +12,7 @@ function invoice(over: Partial<Invoice>): Invoice {
     currency: "usd",
     dueOn: "2026-12-01",
     sentAt: "2026-11-10T15:00:00.000Z",
+    disputeReason: null,
     ...over,
   };
 }
@@ -52,5 +53,28 @@ describe("invoices", () => {
     expect(lines).toHaveLength(4);
     expect(lines[3]).toBe('INV-1009,"Globex, Inc.",sent,99.00,usd,2026-12-01');
     expect(csv).not.toContain("INV-1004");
+  });
+});
+
+describe("disputes", () => {
+  const disputed = invoice({ disputeReason: "Not delivered" });
+  it("only an undisputed sent invoice can be disputed", () => {
+    expect(isDisputed(disputed)).toBe(true);
+    expect(canDispute(invoice({}))).toBe(true);
+    for (const status of ["draft", "paid", "void"] as const) expect(canDispute(invoice({ status }))).toBe(false);
+    expect(canDispute(disputed)).toBe(false);
+  });
+  it("a disputed invoice is not overdue and cannot be paid, but is still owed", () => {
+    expect(isOverdue(disputed, "2026-12-05")).toBe(false);
+    expect(isOverdue(invoice({}), "2026-12-05")).toBe(true);
+    expect(canPay(disputed)).toBe(false);
+    expect(outstandingCents([disputed])).toBe(1000);
+  });
+  it("parses reasons", () => {
+    expect(parseDisputeReason("  hi  ")).toBe("hi");
+    expect(parseDisputeReason(null)).toBeNull();
+    expect(parseDisputeReason("   ")).toBeNull();
+    expect(parseDisputeReason("a".repeat(DISPUTE_REASON_MAX))).not.toBeNull();
+    expect(parseDisputeReason("a".repeat(DISPUTE_REASON_MAX + 1))).toBeNull();
   });
 });
