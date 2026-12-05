@@ -5,6 +5,8 @@ next-auth (email and password), Stripe Checkout, and Resend for email.
 
 ## Local development
 
+Requires Node 22.
+
 ```bash
 cp .env.example .env          # then fill in your own test-mode keys
 docker compose up -d db
