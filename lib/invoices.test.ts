@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canPay, canSend, csvCell, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -52,6 +52,28 @@ describe("invoices", () => {
     expect(lines).toHaveLength(4);
     expect(lines[3]).toBe('INV-1009,"Globex, Inc.",sent,99.00,usd,2026-12-01');
     expect(csv).not.toContain("INV-1004");
+  });
+
+  it("puts an apostrophe before a customer name that would run as a formula", () => {
+    const csv = toCsv([invoice({ customerName: "=1+1" })]);
+    expect(csv.trim().split("\n")).toContain("INV-1,'=1+1,sent,10.00,usd,2026-12-01");
+  });
+
+  it("leaves a normal name with a comma unchanged", () => {
+    expect(csvCell("Globex, Inc.")).toBe('"Globex, Inc."');
+  });
+
+  it("leaves a plain negative number alone", () => {
+    expect(csvCell("-5.00")).toBe("-5.00");
+    const csv = toCsv([invoice({ amountCents: -500 })]);
+    expect(csv).toContain(",sent,-5.00,usd,");
+  });
+
+  it("protects every text column and quotes after the apostrophe", () => {
+    const csv = toCsv([invoice({ number: "@INV", currency: "+usd" })]);
+    expect(csv).toContain("'@INV,");
+    expect(csv).toContain(",'+usd,");
+    expect(csvCell("=SUM(1,2)")).toBe('"\'=SUM(1,2)"');
   });
 });
 

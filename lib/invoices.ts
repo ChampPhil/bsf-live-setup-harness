@@ -44,7 +44,14 @@ export function canPay(invoice: Invoice): boolean {
   return invoice.status === "sent";
 }
 
-function csvCell(value: string): string {
+/** Stops a spreadsheet running a cell as a formula: a leading apostrophe, except on plain numbers. */
+function neutralizeFormula(value: string): string {
+  if (/^[=+\-@]/.test(value) && !/^[+-]?\d+(\.\d+)?$/.test(value)) return `'${value}`;
+  return value;
+}
+
+export function csvCell(raw: string): string {
+  const value = neutralizeFormula(raw);
   return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
 }
 
