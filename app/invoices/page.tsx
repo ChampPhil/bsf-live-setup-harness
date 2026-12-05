@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/auth";
 import { listInvoices } from "@/lib/invoice-repo";
-import { exportable } from "@/lib/invoices";
+import { exportable, isDisputed } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +24,7 @@ export default async function InvoicesPage() {
             <tr key={inv.id}>
               <td><a href={`/invoices/${inv.id}`}>{inv.number}</a></td>
               <td>{inv.customerName}</td>
-              <td>{inv.status}</td>
+              <td>{inv.status}{isDisputed(inv) && <> <span data-testid="disputed-label">Disputed</span></>}</td>
               <td>{formatMoney(inv.amountCents, inv.currency)}</td>
               <td>{inv.dueOn}</td>
             </tr>

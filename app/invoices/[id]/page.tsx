@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { getInvoice } from "@/lib/invoice-repo";
-import { canPay, canSend } from "@/lib/invoices";
+import { DISPUTE_REASON_MAX, canDispute, canPay, canSend, isDisputed } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
-import { payInvoice, sendInvoice } from "../actions";
+import { clearInvoiceDispute, disputeInvoice, payInvoice, sendInvoice } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +29,11 @@ export default async function InvoicePage({
         <dt>Status</dt><dd data-testid="status">{invoice.status}</dd>
         <dt>Amount</dt><dd>{formatMoney(invoice.amountCents, invoice.currency)}</dd>
         <dt>Due</dt><dd>{invoice.dueOn}</dd>
+        {isDisputed(invoice) && (
+          <>
+            <dt>Dispute</dt><dd data-testid="dispute">Disputed: {invoice.disputeReason}</dd>
+          </>
+        )}
       </dl>
       {canSend(invoice) && (
         <form action={sendInvoice}>
@@ -40,6 +45,19 @@ export default async function InvoicePage({
         <form action={payInvoice}>
           <input type="hidden" name="id" value={invoice.id} />
           <button type="submit">Pay with card</button>
+        </form>
+      )}
+      {canDispute(invoice) && (
+        <form action={disputeInvoice}>
+          <input type="hidden" name="id" value={invoice.id} />
+          <label>Dispute reason <input name="reason" required maxLength={DISPUTE_REASON_MAX} /></label>
+          <button type="submit">Mark as disputed</button>
+        </form>
+      )}
+      {isDisputed(invoice) && (
+        <form action={clearInvoiceDispute}>
+          <input type="hidden" name="id" value={invoice.id} />
+          <button type="submit">Clear dispute</button>
         </form>
       )}
     </section>

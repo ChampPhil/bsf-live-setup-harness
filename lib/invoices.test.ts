@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canDispute, canPay, canSend, exportable, isDisputed, isOverdue, outstandingCents, parseDisputeReason, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -12,6 +12,7 @@ function invoice(over: Partial<Invoice>): Invoice {
     currency: "usd",
     dueOn: "2026-12-01",
     sentAt: "2026-11-10T15:00:00.000Z",
+    disputeReason: null,
     ...over,
   };
 }
@@ -43,6 +44,30 @@ describe("invoices", () => {
     expect(canSend(invoice({ status: "sent" }))).toBe(false);
     expect(canPay(invoice({ status: "sent" }))).toBe(true);
     expect(canPay(invoice({ status: "void" }))).toBe(false);
+  });
+
+  it("leaves disputed invoices out of outstanding and overdue, and blocks payment", () => {
+    const disputed = invoice({ dueOn: "2026-11-01", disputeReason: "Wrong amount" });
+    expect(isDisputed(disputed)).toBe(true);
+    expect(outstandingCents([...all, disputed])).toBe(125000);
+    expect(isOverdue(disputed, "2026-11-28")).toBe(false);
+    expect(canPay(disputed)).toBe(false);
+  });
+
+  it("only lets an undisputed sent invoice be disputed", () => {
+    expect(canDispute(invoice({}))).toBe(true);
+    for (const status of ["draft", "paid", "void"] as const) expect(canDispute(invoice({ status }))).toBe(false);
+    expect(canDispute(invoice({ disputeReason: "x" }))).toBe(false);
+  });
+
+  it("parses a dispute reason", () => {
+    expect(parseDisputeReason("  Wrong amount ")).toBe("Wrong amount");
+    expect(parseDisputeReason("   ")).toBeNull();
+    expect(parseDisputeReason("")).toBeNull();
+    expect(parseDisputeReason(5)).toBeNull();
+    expect(parseDisputeReason(null)).toBeNull();
+    expect(parseDisputeReason("a".repeat(201))).toBeNull();
+    expect(parseDisputeReason("a".repeat(200))).toBe("a".repeat(200));
   });
 
   it("writes a header and one row per exported invoice, quoting commas", () => {

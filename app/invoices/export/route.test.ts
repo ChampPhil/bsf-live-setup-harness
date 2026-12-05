@@ -25,8 +25,8 @@ describe("GET /invoices/export", () => {
   it("downloads the signed-in org's sent and paid invoices", async () => {
     getServerSession.mockResolvedValue({ user: { orgId: 7 } });
     listInvoices.mockResolvedValue([
-      { id: 1, number: "INV-1001", customerName: "Northwind", customerEmail: "a@n.test", status: "sent", amountCents: 125000, currency: "usd", dueOn: "2026-12-01", sentAt: null },
-      { id: 2, number: "INV-1004", customerName: "Northwind", customerEmail: "a@n.test", status: "draft", amountCents: 32000, currency: "usd", dueOn: "2026-12-15", sentAt: null },
+      { id: 1, number: "INV-1001", customerName: "Northwind", customerEmail: "a@n.test", status: "sent", amountCents: 125000, currency: "usd", dueOn: "2026-12-01", sentAt: null, disputeReason: null },
+      { id: 2, number: "INV-1004", customerName: "Northwind", customerEmail: "a@n.test", status: "draft", amountCents: 32000, currency: "usd", dueOn: "2026-12-15", sentAt: null, disputeReason: null },
     ]);
     const res = await GET();
     expect(listInvoices).toHaveBeenCalledWith(7);
