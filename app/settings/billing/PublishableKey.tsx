@@ -2,6 +2,7 @@
 
 import { stripeMode } from "@/lib/stripe-mode";
 
+/** PublishableKey: exported entry point for this module. */
 export function PublishableKey() {
   const mode = stripeMode(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
   return (

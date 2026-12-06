@@ -1,5 +1,6 @@
 import { appName } from "@/lib/brand";
 
+/** Home: exported entry point for this module. */
 export default function Home() {
   return (
     <section>

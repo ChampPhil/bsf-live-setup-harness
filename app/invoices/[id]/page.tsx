@@ -7,6 +7,7 @@ import { payInvoice, sendInvoice } from "../actions";
 
 export const dynamic = "force-dynamic";
 
+/** InvoicePage: exported entry point for this module. */
 export default async function InvoicePage({
   params,
   searchParams,

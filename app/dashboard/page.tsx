@@ -6,6 +6,7 @@ import { SignOutButton } from "@/components/SignOutButton";
 
 export const dynamic = "force-dynamic";
 
+/** Dashboard: exported entry point for this module. */
 export default async function Dashboard() {
   const user = await requireUser();
   const invoices = await listInvoices(user.orgId);

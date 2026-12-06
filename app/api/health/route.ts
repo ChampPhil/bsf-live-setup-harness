@@ -3,6 +3,7 @@ import { telemetryEnabled } from "@/lib/telemetry";
 
 export const dynamic = "force-dynamic";
 
+/** GET: exported entry point for this module. */
 export async function GET(): Promise<Response> {
   try {
     const rows = await query<{ invoices: string }>("SELECT count(*)::text AS invoices FROM invoices");

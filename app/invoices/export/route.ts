@@ -5,6 +5,7 @@ import { toCsv } from "@/lib/invoices";
 
 export const dynamic = "force-dynamic";
 
+/** GET: exported entry point for this module. */
 export async function GET(): Promise<Response> {
   const session = await getServerSession(authOptions);
   if (!session?.user?.orgId) return new Response("sign in first", { status: 401 });

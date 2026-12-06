@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: "Invoices and payments for small studios",
 };
 
+/** RootLayout: exported entry point for this module. */
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">

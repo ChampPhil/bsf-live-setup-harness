@@ -3,6 +3,7 @@ import { PublishableKey } from "./PublishableKey";
 
 export const dynamic = "force-dynamic";
 
+/** BillingSettings: exported entry point for this module. */
 export default async function BillingSettings() {
   const user = await requireUser();
   return (

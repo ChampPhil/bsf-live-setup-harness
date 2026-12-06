@@ -5,6 +5,7 @@ import { formatMoney } from "@/lib/money";
 
 export const dynamic = "force-dynamic";
 
+/** InvoicesPage: exported entry point for this module. */
 export default async function InvoicesPage({
   searchParams,
 }: {
