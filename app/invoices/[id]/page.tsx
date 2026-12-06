@@ -4,6 +4,7 @@ import { getInvoice } from "@/lib/invoice-repo";
 import { canPay, canSend } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
 import { payInvoice, sendInvoice } from "../actions";
+import { CopyLinkButton } from "./CopyLinkButton";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,7 @@ export default async function InvoicePage({
         <dt>Amount</dt><dd>{formatMoney(invoice.amountCents, invoice.currency)}</dd>
         <dt>Due</dt><dd>{invoice.dueOn}</dd>
       </dl>
+      <CopyLinkButton />
       {canSend(invoice) && (
         <form action={sendInvoice}>
           <input type="hidden" name="id" value={invoice.id} />
