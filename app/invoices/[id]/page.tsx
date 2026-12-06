@@ -4,6 +4,7 @@ import { getInvoice } from "@/lib/invoice-repo";
 import { canPay, canSend } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
 import { payInvoice, sendInvoice } from "../actions";
+import { CopyNumberButton } from "./CopyNumberButton";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,8 @@ export default async function InvoicePage({
   if (invoice === null) notFound();
   return (
     <section>
-      <h1>Invoice {invoice.number}</h1>
+      <h1>Invoice <span id="invoice-number">{invoice.number}</span></h1>
+      <CopyNumberButton number={invoice.number} targetId="invoice-number" />
       {flags.sent === "1" && <p role="status">Invoice sent to {invoice.customerEmail}.</p>}
       {flags.paid === "1" && <p role="status">Payment received. Thank you.</p>}
       <dl>
