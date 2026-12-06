@@ -16,14 +16,16 @@ export function stripe(): Stripe {
 /**
  * Start a hosted checkout for one invoice and return the URL to send the customer to.
  *
+ * orgId: the org that owns the invoice; Stripe echoes it back on the webhook.
  * invoice: a sent invoice.
  * baseUrl: where Stripe sends the customer back, normally NEXTAUTH_URL.
  */
-export async function createCheckout(invoice: Invoice, baseUrl: string): Promise<string> {
+export async function createCheckout(orgId: number, invoice: Invoice, baseUrl: string): Promise<string> {
   const session = await stripe().checkout.sessions.create({
     mode: "payment",
     customer_email: invoice.customerEmail,
     client_reference_id: String(invoice.id),
+    metadata: { org_id: String(orgId) },
     line_items: [{
       quantity: 1,
       price_data: { currency: invoice.currency, unit_amount: invoice.amountCents, product_data: { name: `Invoice ${invoice.number}` } },

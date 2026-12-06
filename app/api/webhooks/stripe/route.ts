@@ -16,8 +16,9 @@ export async function POST(request: Request): Promise<Response> {
   }
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
-    if (session.client_reference_id && session.amount_total !== null) {
-      await recordPayment(Number(session.client_reference_id), session.id, session.amount_total);
+    const orgId = Number(session.metadata?.org_id);
+    if (session.client_reference_id && session.amount_total !== null && Number.isInteger(orgId)) {
+      await recordPayment(orgId, Number(session.client_reference_id), session.id, session.amount_total);
     }
   }
   return Response.json({ received: true });

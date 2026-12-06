@@ -54,17 +54,24 @@ export async function markSent(orgId: number, id: number): Promise<boolean> {
 }
 
 /** Record a completed Stripe checkout and mark the invoice paid. Safe to call twice for one session. */
-export async function recordPayment(invoiceId: number, sessionId: string, amountCents: number): Promise<void> {
-  await query(
-    "INSERT INTO payments (invoice_id, stripe_session_id, amount_cents) VALUES ($1, $2, $3) ON CONFLICT (stripe_session_id) DO NOTHING",
-    [invoiceId, sessionId, amountCents],
+export async function recordPayment(orgId: number, invoiceId: number, sessionId: string, amountCents: number): Promise<void> {
+  const inserted = await query<{ id: number }>(
+    `INSERT INTO payments (invoice_id, stripe_session_id, amount_cents)
+     SELECT i.id, $3, $4 FROM invoices i WHERE i.org_id = $1 AND i.id = $2
+     ON CONFLICT (stripe_session_id) DO NOTHING RETURNING id`,
+    [orgId, invoiceId, sessionId, amountCents],
   );
-  await query("UPDATE invoices SET status = 'paid' WHERE id = $1 AND status = 'sent'", [invoiceId]);
+  if (inserted.length === 0) return;
+  await query("UPDATE invoices SET status = 'paid' WHERE org_id = $1 AND id = $2 AND status = 'sent'", [orgId, invoiceId]);
 }
 
 /** Keep a record of every invoice email, whichever transport sent it. */
-export async function logEmail(invoiceId: number, recipient: string, subject: string, transport: string): Promise<void> {
-  await query("INSERT INTO email_log (invoice_id, recipient, subject, transport) VALUES ($1, $2, $3, $4)", [invoiceId, recipient, subject, transport]);
+export async function logEmail(orgId: number, invoiceId: number, recipient: string, subject: string, transport: string): Promise<void> {
+  await query(
+    `INSERT INTO email_log (invoice_id, recipient, subject, transport)
+     SELECT i.id, $3, $4, $5 FROM invoices i WHERE i.org_id = $1 AND i.id = $2`,
+    [orgId, invoiceId, recipient, subject, transport],
+  );
 }
 
 /** Look up a user for sign-in. */

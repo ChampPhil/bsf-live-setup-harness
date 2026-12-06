@@ -22,3 +22,8 @@ export async function query<T extends QueryResultRow>(text: string, params: read
   const result = await db().query<T>(text, params as unknown[]);
   return result.rows;
 }
+
+/** Throws when the database cannot be reached. Reads no tenant data. */
+export async function databaseUp(): Promise<void> {
+  await query("SELECT 1");
+}
