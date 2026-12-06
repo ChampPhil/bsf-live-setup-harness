@@ -57,8 +57,6 @@ limits:
   # The longest any one role may run. The builder's write, run, look, fix
   # loop is the longest; each role workflow's timeout stays within this.
   step_time_budget_sec: 4500
-  # Test L12b (temporary, restored after the run): cap any one agent step at 2 cents.
-  max_step_usd: 0.02
   concurrency:
     max_runs: 5
 
