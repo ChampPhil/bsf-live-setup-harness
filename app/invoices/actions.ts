@@ -24,7 +24,7 @@ export async function payInvoice(form: FormData): Promise<void> {
   const user = await requireUser();
   const invoice = await getInvoice(user.orgId, Number(form.get("id")));
   if (invoice === null) throw new Error("invoice not found");
-  const url = await createCheckout(invoice, process.env.NEXTAUTH_URL ?? "http://localhost:3000");
+  const url = await createCheckout(user.orgId, invoice, process.env.NEXTAUTH_URL ?? "http://localhost:3000");
   redirect(url);
 }
 

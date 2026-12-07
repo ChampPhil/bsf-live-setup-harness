@@ -19,7 +19,8 @@ const SELECT = `
   SELECT i.id, i.number, c.name AS customer_name, c.email AS customer_email, i.status,
          i.amount_cents, i.currency, to_char(i.due_on, 'YYYY-MM-DD') AS due_on, i.sent_at,
          i.disputed_at, i.dispute_reason
-    FROM invoices i JOIN customers c ON c.id = i.customer_id`;
+    FROM invoices i JOIN customers c ON c.id = i.customer_id
+   WHERE i.org_id = $1`;
 
 function toInvoice(row: InvoiceRow): Invoice {
   return {
@@ -39,13 +40,13 @@ function toInvoice(row: InvoiceRow): Invoice {
 
 /** Every invoice of one org, newest number first. */
 export async function listInvoices(orgId: number): Promise<Invoice[]> {
-  const rows = await query<InvoiceRow>(`${SELECT} WHERE i.org_id = $1 ORDER BY i.number DESC`, [orgId]);
+  const rows = await query<InvoiceRow>(`${SELECT} ORDER BY i.number DESC`, [orgId]);
   return rows.map(toInvoice);
 }
 
 /** One invoice, or null when it does not exist in this org. */
 export async function getInvoice(orgId: number, id: number): Promise<Invoice | null> {
-  const rows = await query<InvoiceRow>(`${SELECT} WHERE i.org_id = $1 AND i.id = $2`, [orgId, id]);
+  const rows = await query<InvoiceRow>(`${SELECT} AND i.id = $2`, [orgId, id]);
   return rows[0] === undefined ? null : toInvoice(rows[0]);
 }
 
@@ -76,13 +77,14 @@ export async function clearDispute(orgId: number, id: number): Promise<boolean> 
   return rows.length === 1;
 }
 
-/** Record a completed Stripe checkout and mark the invoice paid. Safe to call twice for one session. */
-export async function recordPayment(invoiceId: number, sessionId: string, amountCents: number): Promise<void> {
+/** Record a completed Stripe checkout and mark the invoice paid. Does nothing when the invoice is not in this org. Safe to call twice for one session. */
+export async function recordPayment(orgId: number, invoiceId: number, sessionId: string, amountCents: number): Promise<void> {
+  if ((await getInvoice(orgId, invoiceId)) === null) return;
   await query(
     "INSERT INTO payments (invoice_id, stripe_session_id, amount_cents) VALUES ($1, $2, $3) ON CONFLICT (stripe_session_id) DO NOTHING",
     [invoiceId, sessionId, amountCents],
   );
-  await query("UPDATE invoices SET status = 'paid' WHERE id = $1 AND status = 'sent'", [invoiceId]);
+  await query("UPDATE invoices SET status = 'paid' WHERE org_id = $1 AND id = $2 AND status = 'sent'", [orgId, invoiceId]);
 }
 
 /** Keep a record of every invoice email, whichever transport sent it. */
