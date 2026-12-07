@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canDispute, canPay, canSend, disputeReason, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canDispute, canPay, canSend, disputeReason, exportable, isOverdue, matchingCustomer, overdueCount, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -106,5 +106,22 @@ describe("customer search", () => {
   it("returns everything for an empty term and nothing when no one matches", () => {
     expect(matchingCustomer(people, "")).toHaveLength(2);
     expect(matchingCustomer(people, "zzz")).toEqual([]);
+  });
+});
+
+describe("overdueCount", () => {
+  it("counts only sent invoices due before today", () => {
+    const list = [
+      invoice({ id: 1, dueOn: "2026-12-01" }),
+      invoice({ id: 2, dueOn: "2026-11-20" }),
+      invoice({ id: 3, status: "paid", dueOn: "2026-11-01" }),
+      invoice({ id: 4, status: "draft", dueOn: "2026-11-01" }),
+      invoice({ id: 5, status: "void", dueOn: "2026-11-01" }),
+      invoice({ id: 6, dueOn: "2026-12-10" }),
+    ];
+    expect(overdueCount(list, "2026-12-02")).toBe(2);
+  });
+  it("returns 0 for an empty list", () => {
+    expect(overdueCount([], "2026-12-02")).toBe(0);
   });
 });

@@ -31,6 +31,16 @@ export function isOverdue(invoice: Invoice, today: string): boolean {
   return invoice.status === "sent" && invoice.disputedAt === null && invoice.dueOn < today;
 }
 
+/**
+ * How many invoices are overdue.
+ *
+ * invoices: the invoices to count, already limited to one organisation.
+ * today: the date to compare against, as YYYY-MM-DD.
+ */
+export function overdueCount(invoices: readonly Invoice[], today: string): number {
+  return invoices.filter((inv) => isOverdue(inv, today)).length;
+}
+
 /** Money still owed: every sent invoice that is not paid yet. */
 export function outstandingCents(invoices: readonly Invoice[]): number {
   return sumCents(invoices.filter((inv) => inv.status === "sent").map((inv) => inv.amountCents));
