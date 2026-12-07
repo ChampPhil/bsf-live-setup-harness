@@ -25,6 +25,15 @@ function texts(node: ReactNode): string[] {
   return texts((node as { props?: { children?: ReactNode } }).props?.children);
 }
 
+/** The title of every element whose only child is "Paid". */
+function findBadges(node: ReactNode): string[] {
+  if (node === null || node === undefined || typeof node === "boolean" || typeof node === "string" || typeof node === "number") return [];
+  if (Array.isArray(node)) return node.flatMap(findBadges);
+  const props = (node as { props?: { children?: ReactNode; title?: string } }).props;
+  const own = props?.children === "Paid" && props.title !== undefined ? [props.title] : [];
+  return [...own, ...findBadges(props?.children)];
+}
+
 beforeEach(() => {
   requireUser.mockResolvedValue({ orgId: 7 });
   listInvoices.mockReset();
@@ -65,5 +74,21 @@ describe("InvoicesPage", () => {
     expect(all).toContain('No invoices match "zzz".');
     expect(all).toContain("Clear search");
     expect(all).not.toContain("INV-1001");
+  });
+
+  it("badges a paid invoice with its paid date and no other row", async () => {
+    listInvoices.mockResolvedValue([
+      inv(1, "INV-1001", "Northwind Traders", "sent"),
+      { ...inv(2, "INV-1002", "Globex Corporation", "paid"), paidOn: "2026-11-28" },
+      inv(3, "INV-1004", "Northwind Traders", "draft"),
+    ]);
+    const badges = findBadges(await InvoicesPage({ searchParams: Promise.resolve({}) }));
+    expect(badges).toEqual(["Paid on 2026-11-28"]);
+  });
+
+  it("titles the badge just Paid when there is no payment", async () => {
+    listInvoices.mockResolvedValue([{ ...inv(2, "INV-1002", "Globex Corporation", "paid"), paidOn: null }]);
+    const badges = findBadges(await InvoicesPage({ searchParams: Promise.resolve({}) }));
+    expect(badges).toEqual(["Paid"]);
   });
 });

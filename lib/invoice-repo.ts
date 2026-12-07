@@ -13,12 +13,14 @@ interface InvoiceRow {
   sent_at: Date | null;
   disputed_at: Date | null;
   dispute_reason: string | null;
+  paid_on: string | null;
 }
 
 const SELECT = `
   SELECT i.id, i.number, c.name AS customer_name, c.email AS customer_email, i.status,
          i.amount_cents, i.currency, to_char(i.due_on, 'YYYY-MM-DD') AS due_on, i.sent_at,
-         i.disputed_at, i.dispute_reason
+         i.disputed_at, i.dispute_reason,
+         (SELECT to_char(max(p.paid_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD') FROM payments p WHERE p.invoice_id = i.id) AS paid_on
     FROM invoices i JOIN customers c ON c.id = i.customer_id`;
 
 function toInvoice(row: InvoiceRow): Invoice {
@@ -34,6 +36,7 @@ function toInvoice(row: InvoiceRow): Invoice {
     sentAt: row.sent_at === null ? null : row.sent_at.toISOString(),
     disputedAt: row.disputed_at === null ? null : row.disputed_at.toISOString(),
     disputeReason: row.dispute_reason,
+    paidOn: row.paid_on,
   };
 }
 

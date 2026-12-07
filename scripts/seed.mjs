@@ -45,10 +45,16 @@ try {
     ["INV-1006", customers[2], "draft", 210000, "2027-01-05", false],
   ];
   for (const [number, customer, status, amount, due, sent] of invoices) {
-    await client.query(
-      "INSERT INTO invoices (org_id, customer_id, number, status, amount_cents, due_on, sent_at) VALUES ($1, $2, $3, $4, $5, $6, $7)",
+    const id = (await client.query(
+      "INSERT INTO invoices (org_id, customer_id, number, status, amount_cents, due_on, sent_at) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id",
       [org, customer, number, status, amount, due, sent ? new Date("2026-11-10T15:00:00Z") : null],
-    );
+    )).rows[0].id;
+    if (number === "INV-1002") {
+      await client.query(
+        "INSERT INTO payments (invoice_id, stripe_session_id, amount_cents, paid_at) VALUES ($1, 'cs_test_seed_inv_1002', 48000, '2026-11-28T12:00:00Z')",
+        [id],
+      );
+    }
   }
   await client.query("COMMIT");
   console.log(`seeded Acme Studio: 3 customers, ${invoices.length} invoices. Sign in as ${DEMO_EMAIL} / ${DEMO_PASSWORD}`);

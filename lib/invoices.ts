@@ -14,6 +14,7 @@ export interface Invoice {
   sentAt: string | null;
   disputedAt: string | null;
   disputeReason: string | null;
+  paidOn?: string | null;
 }
 
 /** Invoices a customer actually received: sent or paid. Drafts and voids never left the building. */

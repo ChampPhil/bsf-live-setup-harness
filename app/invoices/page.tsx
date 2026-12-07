@@ -41,7 +41,21 @@ export default async function InvoicesPage({
             <tr key={inv.id}>
               <td><a href={`/invoices/${inv.id}`}>{inv.number}</a></td>
               <td>{inv.customerName}</td>
-              <td>{inv.status}{inv.disputedAt !== null && " Disputed"}</td>
+              <td>
+                {inv.status}
+                {inv.status === "paid" && (
+                  <>
+                    {" "}
+                    <span
+                      title={inv.paidOn ? `Paid on ${inv.paidOn}` : "Paid"}
+                      style={{ background: "#dcfce7", color: "#166534", padding: "1px 6px", borderRadius: 8, fontSize: "0.8em" }}
+                    >
+                      Paid
+                    </span>
+                  </>
+                )}
+                {inv.disputedAt !== null && " Disputed"}
+              </td>
               <td>{formatMoney(inv.amountCents, inv.currency)}</td>
               <td>{inv.dueOn}</td>
             </tr>

@@ -30,6 +30,14 @@ describe.skipIf(!hasDb)("invoice repository against Postgres", () => {
     expect((await getInvoice(user.orgId, draft.id))?.status).toBe("sent");
   });
 
+  it("returns the UTC paid date for a paid invoice and null otherwise", async () => {
+    const user = await findUserByEmail("alice@acme.test");
+    if (!user) throw new Error("seeded user missing");
+    const invoices = await listInvoices(user.orgId);
+    expect(invoices.find((i) => i.number === "INV-1002")?.paidOn).toBe("2026-11-28");
+    expect(invoices.find((i) => i.number === "INV-1001")?.paidOn).toBeNull();
+  });
+
   it("disputes a sent invoice once, scoped by org, and clears it", async () => {
     const user = await findUserByEmail("alice@acme.test");
     if (!user) throw new Error("seeded user missing");
