@@ -64,3 +64,23 @@ describe("InvoicePage disputes", () => {
     await expect(InvoicePage({ params: Promise.resolve({ id: "9" }), searchParams: Promise.resolve({}) })).rejects.toThrow("notFound");
   });
 });
+
+describe("InvoicePage copy number", () => {
+  it("wraps the number in a span and renders the copy button", async () => {
+    getInvoice.mockResolvedValue({ ...base, number: "INV-1001" });
+    const tree = await InvoicePage({ params: Promise.resolve({ id: "3" }), searchParams: Promise.resolve({}) });
+    expect(getInvoice).toHaveBeenCalledWith(7, 3);
+    const found: { type: unknown; props: Record<string, unknown> }[] = [];
+    const walk = (n: ReactNode): void => {
+      if (Array.isArray(n)) return n.forEach(walk);
+      if (n === null || typeof n !== "object") return;
+      const el = n as { type: unknown; props: { children?: ReactNode } & Record<string, unknown> };
+      found.push(el);
+      walk(el.props.children);
+    };
+    walk(tree);
+    expect(found.some((e) => e.type === "span" && e.props.id === "invoice-number" && e.props.children === "INV-1001")).toBe(true);
+    expect(found.some((e) => typeof e.type === "function" && e.props.number === "INV-1001")).toBe(true);
+    expect(texts(tree).join("")).toContain("Invoice INV-1001");
+  });
+});
