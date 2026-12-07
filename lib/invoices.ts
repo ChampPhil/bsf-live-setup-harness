@@ -62,7 +62,9 @@ export function disputeReason(raw: FormDataEntryValue | null): string | null {
   return reason.length >= 1 && reason.length <= 200 ? reason : null;
 }
 
-function csvCell(value: string): string {
+/** Stops a spreadsheet running a cell as a formula: a leading apostrophe, except on plain numbers. */
+function csvCell(raw: string): string {
+  const value = /^[=+\-@]/.test(raw) && !/^[+-]?\d+(\.\d+)?$/.test(raw) ? `'${raw}` : raw;
   return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
 }
 

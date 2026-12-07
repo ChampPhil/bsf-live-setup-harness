@@ -55,6 +55,15 @@ describe("invoices", () => {
     expect(lines[3]).toBe('INV-1009,"Globex, Inc.",sent,99.00,usd,2026-12-01');
     expect(csv).not.toContain("INV-1004");
   });
+
+  it("keeps a spreadsheet from running text cells as formulas", () => {
+    const line = (o: Partial<Invoice>) => toCsv([invoice(o)]).trim().split("\n")[1];
+    expect(line({ customerName: "=1+1" })).toContain(",'=1+1,");
+    expect(line({ customerName: "Globex, Inc." })).toContain(',"Globex, Inc.",');
+    expect(line({ amountCents: -500 })).toContain(",-5.00,");
+    expect(line({ number: "@INV", currency: "+usd" })).toMatch(/^'@INV,.*,'\+usd,/);
+    expect(line({ customerName: '=SUM(1,"a")' })).toContain(`,"'=SUM(1,""a"")",`);
+  });
 });
 
 describe("disputes", () => {
