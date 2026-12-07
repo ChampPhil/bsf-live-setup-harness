@@ -3,7 +3,8 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { sendInvoiceEmail } from "@/lib/email";
-import { getInvoice, logEmail, markSent } from "@/lib/invoice-repo";
+import { clearDispute, getInvoice, logEmail, markSent, setDispute } from "@/lib/invoice-repo";
+import { disputeReason } from "@/lib/invoices";
 import { createCheckout } from "@/lib/stripe";
 
 /** Mark a draft as sent and email it to the customer. */
@@ -25,4 +26,22 @@ export async function payInvoice(form: FormData): Promise<void> {
   if (invoice === null) throw new Error("invoice not found");
   const url = await createCheckout(invoice, process.env.NEXTAUTH_URL ?? "http://localhost:3000");
   redirect(url);
+}
+
+/** Flag a sent invoice as disputed, with the reason the user typed. */
+export async function disputeInvoice(form: FormData): Promise<void> {
+  const user = await requireUser();
+  const id = Number(form.get("id"));
+  const reason = disputeReason(form.get("reason"));
+  if (reason === null) redirect(`/invoices/${id}?dispute_error=1`);
+  if (!(await setDispute(user.orgId, id, reason))) throw new Error("invoice is not sent");
+  redirect(`/invoices/${id}`);
+}
+
+/** Remove the dispute flag from an invoice. */
+export async function clearInvoiceDispute(form: FormData): Promise<void> {
+  const user = await requireUser();
+  const id = Number(form.get("id"));
+  if (!(await clearDispute(user.orgId, id))) throw new Error("invoice is not disputed");
+  redirect(`/invoices/${id}`);
 }

@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { getInvoice } from "@/lib/invoice-repo";
-import { canPay, canSend } from "@/lib/invoices";
+import { canDispute, canPay, canSend } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
-import { payInvoice, sendInvoice } from "../actions";
+import { clearInvoiceDispute, disputeInvoice, payInvoice, sendInvoice } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ export default async function InvoicePage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ paid?: string; sent?: string }>;
+  searchParams: Promise<{ paid?: string; sent?: string; dispute_error?: string }>;
 }) {
   const user = await requireUser();
   const { id } = await params;
@@ -26,9 +26,12 @@ export default async function InvoicePage({
       {flags.paid === "1" && <p role="status">Payment received. Thank you.</p>}
       <dl>
         <dt>Customer</dt><dd>{invoice.customerName}</dd>
-        <dt>Status</dt><dd data-testid="status">{invoice.status}</dd>
+        <dt>Status</dt><dd data-testid="status">{invoice.status}
+          {invoice.disputedAt !== null && <> <strong data-testid="disputed">Disputed</strong></>}
+        </dd>
         <dt>Amount</dt><dd>{formatMoney(invoice.amountCents, invoice.currency)}</dd>
         <dt>Due</dt><dd>{invoice.dueOn}</dd>
+        {invoice.disputedAt !== null && <><dt>Reason</dt><dd>{invoice.disputeReason}</dd></>}
       </dl>
       {canSend(invoice) && (
         <form action={sendInvoice}>
@@ -42,6 +45,22 @@ export default async function InvoicePage({
           <button type="submit">Pay with card</button>
         </form>
       )}
+      {invoice.disputedAt !== null && (
+        <form action={clearInvoiceDispute}>
+          <input type="hidden" name="id" value={invoice.id} />
+          <button type="submit">Clear dispute</button>
+        </form>
+      )}
+      {canDispute(invoice) && (
+        <form action={disputeInvoice}>
+          <input type="hidden" name="id" value={invoice.id} />
+          <label>
+            Dispute reason <input type="text" name="reason" required maxLength={200} />
+          </label>{" "}
+          <button type="submit">Mark as disputed</button>
+        </form>
+      )}
+      {flags.dispute_error === "1" && <p role="alert">Give a reason of 1 to 200 characters.</p>}
     </section>
   );
 }
