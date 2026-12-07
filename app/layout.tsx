@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { appName } from "@/lib/brand";
+import { currentUser } from "@/lib/auth";
+import { listInvoices } from "@/lib/invoice-repo";
+import { overdueCount } from "@/lib/invoices";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: appName(),
   description: "Invoices and payments for small studios",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const user = await currentUser();
+  const overdue = user === null ? 0 : overdueCount(await listInvoices(user.orgId), new Date().toISOString().slice(0, 10));
   return (
     <html lang="en">
       <body style={{ fontFamily: "system-ui, sans-serif", margin: 0, color: "#111" }}>
@@ -16,6 +23,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <nav style={{ display: "flex", gap: 12 }}>
             <a href="/dashboard">Dashboard</a>
             <a href="/invoices">Invoices</a>
+            {overdue > 0 && (
+              <span
+                data-testid="overdue-badge"
+                aria-label={`${overdue} overdue invoices`}
+                style={{ background: "#c00", color: "#fff", borderRadius: 10, padding: "0 7px", fontSize: 12, alignSelf: "center" }}
+              >
+                {overdue}
+              </span>
+            )}
             <a href="/settings/billing">Billing</a>
           </nav>
         </header>
