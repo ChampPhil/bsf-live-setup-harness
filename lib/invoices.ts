@@ -99,3 +99,15 @@ export function matchingCustomer(invoices: readonly Invoice[], term: string): In
   const needle = term.toLowerCase();
   return invoices.filter((inv) => inv.customerName.toLowerCase().includes(needle));
 }
+
+/**
+ * How late an overdue invoice is, as a short label, or null when it is not overdue.
+ *
+ * invoice: the invoice; only one that isOverdue gets a label.
+ * today: the date to compare against, as YYYY-MM-DD. The label counts whole days since the due date and adds ", chase now" from 30 days on.
+ */
+export function daysLateLabel(invoice: Invoice, today: string): string | null {
+  if (!isOverdue(invoice, today)) return null;
+  const days = (Date.parse(today) - Date.parse(invoice.dueOn)) / 86400000;
+  return `${days} ${days === 1 ? "day" : "days"} late${days >= 30 ? ", chase now" : ""}`;
+}

@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/auth";
 import { listInvoices } from "@/lib/invoice-repo";
-import { exportable, matchingCustomer, searchTerm } from "@/lib/invoices";
+import { daysLateLabel, exportable, matchingCustomer, searchTerm, type Invoice } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,9 @@ export default async function InvoicesPage({
   const user = await requireUser();
   const invoices = await listInvoices(user.orgId);
   const shown = matchingCustomer(invoices, term);
+  const today = new Date().toISOString().slice(0, 10);
   const shareable = exportable(invoices).length;
+  const late = (inv: Invoice) => daysLateLabel(inv, today);
   return (
     <section>
       <h1>Invoices</h1>
@@ -43,7 +45,14 @@ export default async function InvoicesPage({
               <td>{inv.customerName}</td>
               <td>{inv.status}{inv.disputedAt !== null && " Disputed"}</td>
               <td>{formatMoney(inv.amountCents, inv.currency)}</td>
-              <td>{inv.dueOn}</td>
+              <td>
+                {inv.dueOn}
+                {late(inv) !== null && (
+                  <>
+                    <br /><small data-testid="days-late">{late(inv)}</small>
+                  </>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>
