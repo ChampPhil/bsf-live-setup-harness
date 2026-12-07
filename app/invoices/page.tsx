@@ -41,7 +41,7 @@ export default async function InvoicesPage({
             <tr key={inv.id}>
               <td><a href={`/invoices/${inv.id}`}>{inv.number}</a></td>
               <td>{inv.customerName}</td>
-              <td>{inv.status}</td>
+              <td>{inv.status}{inv.disputedAt !== null && " Disputed"}</td>
               <td>{formatMoney(inv.amountCents, inv.currency)}</td>
               <td>{inv.dueOn}</td>
             </tr>

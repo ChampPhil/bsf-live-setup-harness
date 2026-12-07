@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canDispute, canPay, canSend, disputeReason, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -12,6 +12,8 @@ function invoice(over: Partial<Invoice>): Invoice {
     currency: "usd",
     dueOn: "2026-12-01",
     sentAt: "2026-11-10T15:00:00.000Z",
+    disputedAt: null,
+    disputeReason: null,
     ...over,
   };
 }
@@ -52,6 +54,34 @@ describe("invoices", () => {
     expect(lines).toHaveLength(4);
     expect(lines[3]).toBe('INV-1009,"Globex, Inc.",sent,99.00,usd,2026-12-01');
     expect(csv).not.toContain("INV-1004");
+  });
+});
+
+describe("disputes", () => {
+  const disputed = { disputedAt: "2026-12-05T10:00:00.000Z", disputeReason: "Not delivered" };
+
+  it("stops calling a disputed invoice overdue but keeps it outstanding", () => {
+    expect(isOverdue(invoice({ dueOn: "2026-11-01", ...disputed }), "2026-11-28")).toBe(false);
+    expect(isOverdue(invoice({ dueOn: "2026-11-01" }), "2026-11-28")).toBe(true);
+    expect(outstandingCents([invoice({ amountCents: 500, ...disputed })])).toBe(500);
+  });
+
+  it("only lets a sent, unflagged invoice be disputed", () => {
+    expect(canDispute(invoice({}))).toBe(true);
+    expect(canDispute(invoice({ status: "draft" }))).toBe(false);
+    expect(canDispute(invoice({ status: "paid" }))).toBe(false);
+    expect(canDispute(invoice({ status: "void" }))).toBe(false);
+    expect(canDispute(invoice(disputed))).toBe(false);
+  });
+
+  it("accepts a trimmed reason of 1 to 200 characters and nothing else", () => {
+    expect(disputeReason("  not delivered ")).toBe("not delivered");
+    expect(disputeReason("a".repeat(200))).toBe("a".repeat(200));
+    expect(disputeReason("a".repeat(201))).toBeNull();
+    expect(disputeReason(null)).toBeNull();
+    expect(disputeReason("")).toBeNull();
+    expect(disputeReason("   ")).toBeNull();
+    expect(disputeReason(new File(["x"], "x.txt"))).toBeNull();
   });
 });
 
