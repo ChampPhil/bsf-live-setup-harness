@@ -36,6 +36,11 @@ export function outstandingCents(invoices: readonly Invoice[]): number {
   return sumCents(invoices.filter((inv) => inv.status === "sent").map((inv) => inv.amountCents));
 }
 
+/** Money already settled: every paid invoice. */
+export function paidCents(invoices: readonly Invoice[]): number {
+  return sumCents(invoices.filter((inv) => inv.status === "paid").map((inv) => inv.amountCents));
+}
+
 /** Whether an invoice can still be sent. Only drafts can. */
 export function canSend(invoice: Invoice): boolean {
   return invoice.status === "draft";
