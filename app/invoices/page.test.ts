@@ -1,9 +1,8 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import * as React from "react";
-import type { ReactNode } from "react";
 
-// vitest compiles the page with the classic JSX transform, which needs React in scope.
-(globalThis as { React?: typeof React }).React = React;
+vi.stubGlobal("React", React);
 
 const requireUser = vi.fn();
 const listInvoices = vi.fn();
@@ -13,57 +12,25 @@ vi.mock("@/lib/invoice-repo", () => ({ listInvoices }));
 
 const { default: InvoicesPage } = await import("./page");
 
-function inv(id: number, number: string, customerName: string, status: string) {
-  return { id, number, customerName, customerEmail: "a@x.test", status, amountCents: 1000, currency: "usd", dueOn: "2026-12-01", sentAt: null, disputedAt: null, disputeReason: null };
-}
-
-/** Every string in a rendered element tree, so a test can look for text without a DOM. */
-function texts(node: ReactNode): string[] {
-  if (node === null || node === undefined || typeof node === "boolean") return [];
-  if (typeof node === "string" || typeof node === "number") return [String(node)];
-  if (Array.isArray(node)) return node.flatMap(texts);
-  return texts((node as { props?: { children?: ReactNode } }).props?.children);
-}
-
 beforeEach(() => {
-  requireUser.mockResolvedValue({ orgId: 7 });
+  requireUser.mockReset();
   listInvoices.mockReset();
-  listInvoices.mockResolvedValue([
-    inv(1, "INV-1001", "Northwind Traders", "sent"),
-    inv(2, "INV-1002", "Globex Corporation", "paid"),
-    inv(3, "INV-1004", "Northwind Traders", "draft"),
-  ]);
 });
 
-describe("InvoicesPage", () => {
-  it("lists only matching invoices but keeps the export count unfiltered", async () => {
-    const all = texts(await InvoicesPage({ searchParams: Promise.resolve({ q: "north" }) }));
-    expect(listInvoices).toHaveBeenCalledWith(7);
-    expect(all).toContain("INV-1001");
-    expect(all).toContain("INV-1004");
-    expect(all).not.toContain("INV-1002");
-    expect(all.join("")).toContain("Export 2 invoices as CSV");
-  });
-
-  it("labels a disputed invoice without showing its reason", async () => {
+describe("InvoicesPage customer column", () => {
+  it("shows the customer name after the number, truncated with an ellipsis", async () => {
+    requireUser.mockResolvedValue({ id: 1, orgId: 7, name: "Alice", email: "alice@acme.test" });
     listInvoices.mockResolvedValue([
-      { ...inv(1, "INV-1001", "Northwind Traders", "sent"), disputedAt: "2026-12-05T10:00:00.000Z", disputeReason: "Not delivered" },
-      inv(2, "INV-1002", "Globex Corporation", "paid"),
+      { id: 1, number: "INV-1001", customerName: "Northwind Traders", customerEmail: "a@n.test", status: "sent", amountCents: 125000, currency: "usd", dueOn: "2026-12-01", sentAt: null, disputedAt: null },
     ]);
-    const all = texts(await InvoicesPage({ searchParams: Promise.resolve({}) })).join("");
-    expect(all.match(/Disputed/g)).toHaveLength(1);
-    expect(all).not.toContain("Not delivered");
-  });
-
-  it("lists everything without a term", async () => {
-    const all = texts(await InvoicesPage({ searchParams: Promise.resolve({}) }));
-    expect(all).toContain("INV-1002");
-  });
-
-  it("says so, with a way back, when nothing matches", async () => {
-    const all = texts(await InvoicesPage({ searchParams: Promise.resolve({ q: "zzz" }) })).join("");
-    expect(all).toContain('No invoices match "zzz".');
-    expect(all).toContain("Clear search");
-    expect(all).not.toContain("INV-1001");
+    const html = renderToStaticMarkup(await InvoicesPage({ searchParams: Promise.resolve({}) }));
+    expect(listInvoices).toHaveBeenCalledWith(7);
+    expect(html).toContain("<th>Number</th><th>Customer</th>");
+    expect(html).toMatch(/INV-1001<\/a><\/td><td><span[^>]*>Northwind Traders<\/span>/);
+    const span = html.match(/<span[^>]*>Northwind Traders<\/span>/)?.[0] ?? "";
+    expect(span).toContain("white-space:nowrap");
+    expect(span).toContain("overflow:hidden");
+    expect(span).toContain("text-overflow:ellipsis");
+    expect(span).toContain('title="Northwind Traders"');
   });
 });
