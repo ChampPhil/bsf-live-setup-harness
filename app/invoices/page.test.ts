@@ -14,7 +14,7 @@ vi.mock("@/lib/invoice-repo", () => ({ listInvoices }));
 const { default: InvoicesPage } = await import("./page");
 
 function inv(id: number, number: string, customerName: string, status: string) {
-  return { id, number, customerName, customerEmail: "a@x.test", status, amountCents: 1000, currency: "usd", dueOn: "2026-12-01", sentAt: null };
+  return { id, number, customerName, customerEmail: "a@x.test", status, amountCents: 1000, currency: "usd", dueOn: "2026-12-01", sentAt: null, disputedAt: null as string | null, disputeReason: null as string | null };
 }
 
 /** Every string in a rendered element tree, so a test can look for text without a DOM. */
@@ -55,5 +55,15 @@ describe("InvoicesPage", () => {
     expect(all).toContain('No invoices match "zzz".');
     expect(all).toContain("Clear search");
     expect(all).not.toContain("INV-1001");
+  });
+
+  it("labels a disputed row without showing its reason", async () => {
+    listInvoices.mockResolvedValue([
+      { ...inv(1, "INV-1001", "Northwind Traders", "sent"), disputedAt: "2026-12-02T00:00:00.000Z", disputeReason: "Not delivered" },
+      inv(2, "INV-1002", "Globex Corporation", "paid"),
+    ]);
+    const all = texts(await InvoicesPage({ searchParams: Promise.resolve({}) }));
+    expect(all.filter((t) => t.includes("Disputed"))).toHaveLength(1);
+    expect(all.join("")).not.toContain("Not delivered");
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPay, canSend, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canDispute, canPay, disputeReason, canSend, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -12,6 +12,8 @@ function invoice(over: Partial<Invoice>): Invoice {
     currency: "usd",
     dueOn: "2026-12-01",
     sentAt: "2026-11-10T15:00:00.000Z",
+    disputedAt: null,
+    disputeReason: null,
     ...over,
   };
 }
@@ -76,5 +78,25 @@ describe("customer search", () => {
   it("returns everything for an empty term and nothing when no one matches", () => {
     expect(matchingCustomer(people, "")).toHaveLength(2);
     expect(matchingCustomer(people, "zzz")).toEqual([]);
+  });
+
+  it("does not count a disputed invoice as overdue but still as outstanding", () => {
+    const disputed = invoice({ disputedAt: "2026-12-02T00:00:00.000Z", disputeReason: "Not delivered" });
+    expect(isOverdue(invoice({}), "2026-12-07")).toBe(true);
+    expect(isOverdue(disputed, "2026-12-07")).toBe(false);
+    expect(outstandingCents([disputed])).toBe(1000);
+  });
+
+  it("lets only a sent, unflagged invoice be disputed", () => {
+    expect(canDispute(invoice({}))).toBe(true);
+    for (const status of ["draft", "paid", "void"] as const) expect(canDispute(invoice({ status }))).toBe(false);
+    expect(canDispute(invoice({ disputedAt: "2026-12-02T00:00:00.000Z", disputeReason: "x" }))).toBe(false);
+  });
+
+  it("accepts a trimmed reason of 1 to 200 characters", () => {
+    expect(disputeReason("  Not delivered ")).toBe("Not delivered");
+    expect(disputeReason("a".repeat(200))).toBe("a".repeat(200));
+    expect(disputeReason("a".repeat(201))).toBeNull();
+    for (const bad of [null, "", "   ", new File([], "r.txt")]) expect(disputeReason(bad)).toBeNull();
   });
 });
