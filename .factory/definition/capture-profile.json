@@ -1,0 +1,14 @@
+{
+  "schema": "capture-profile/1",
+  "surfaces": [
+    {
+      "kind": "web_page",
+      "name": "ledgerly",
+      "paths": [
+        "**"
+      ],
+      "start": "npm run dev",
+      "sizes": null
+    }
+  ]
+}
