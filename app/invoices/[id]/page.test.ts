@@ -6,14 +6,15 @@ import type { ReactNode } from "react";
 
 const requireUser = vi.fn();
 const getInvoice = vi.fn();
+const getInvoiceNote = vi.fn(() => Promise.resolve(""));
 const notFound = vi.fn(() => {
   throw new Error("notFound");
 });
 
 vi.mock("next/navigation", () => ({ notFound }));
 vi.mock("@/lib/auth", () => ({ requireUser }));
-vi.mock("@/lib/invoice-repo", () => ({ getInvoice }));
-vi.mock("../actions", () => ({ payInvoice: vi.fn(), sendInvoice: vi.fn(), disputeInvoice: vi.fn(), clearInvoiceDispute: vi.fn() }));
+vi.mock("@/lib/invoice-repo", () => ({ getInvoice, getInvoiceNote }));
+vi.mock("../actions", () => ({ payInvoice: vi.fn(), sendInvoice: vi.fn(), disputeInvoice: vi.fn(), clearInvoiceDispute: vi.fn(), saveInvoiceNote: vi.fn() }));
 
 const { default: InvoicePage } = await import("./page");
 
