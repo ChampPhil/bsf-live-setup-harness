@@ -43,6 +43,20 @@ export async function listInvoices(orgId: number): Promise<Invoice[]> {
   return rows.map(toInvoice);
 }
 
+/**
+ * How many different customers of one org have at least one invoice, in any status.
+ * Customers are counted by record, so two customers with the same name count as two.
+ *
+ * orgId: the signed-in user's organisation; only its invoices are counted.
+ */
+export async function countInvoicedCustomers(orgId: number): Promise<number> {
+  const rows = await query<{ n: number }>(
+    "SELECT count(DISTINCT customer_id)::int AS n FROM invoices WHERE org_id = $1",
+    [orgId],
+  );
+  return rows[0]?.n ?? 0;
+}
+
 /** One invoice, or null when it does not exist in this org. */
 export async function getInvoice(orgId: number, id: number): Promise<Invoice | null> {
   const rows = await query<InvoiceRow>(`${SELECT} WHERE i.org_id = $1 AND i.id = $2`, [orgId, id]);
