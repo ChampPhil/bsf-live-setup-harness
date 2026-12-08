@@ -1,11 +1,54 @@
 {
   "schema": "brainstorm/1",
   "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",
-  "turns": [],
+  "turns": [
+    {
+      "at": "2026-12-08T11:18:43.086Z",
+      "who": "factory",
+      "text": "Here's how I read it. The dashboard already shows Outstanding, Overdue invoices and Drafts, and you want a fourth line, Customers, placed after Drafts. It should count the distinct customers in your organisation who appear on the Invoices page. The field calls this a distinct count, or \"unique customers\".\n\nOne thing decides the number. The Invoices page lists customers only through their invoices, so a customer record with no invoices never appears there:\n\n1. Should Customers count only customers who have at least one invoice? I recommend yes. That is exactly what the Invoices page shows, so the two numbers always match. The alternative is counting every customer record in your organisation, including ones with no invoices, but then the number would not match the Invoices page, which contradicts what you asked for.\n\nI'm treating void invoices as still counting, because the Invoices page lists them, so a customer whose only invoice is void still shows there. Tell me if you'd rather exclude those.",
+      "comment": 7515223332,
+      "activity": [
+        {
+          "kind": "thought",
+          "text": "I'm going to check the dashboard page and the invoice repo to see how customers get counted."
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `app/dashboard/page.tsx`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `app/invoices/page.tsx`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `lib/invoice-repo.ts`"
+        },
+        {
+          "kind": "thought",
+          "text": "I'm checking whether customers with no invoices should count, since the user's wording (\"customers in my organisation\" vs. \"customers on the Invoices page\") would only match if every customer has at least one invoice. I still need to look at the customers table to see whether cu…"
+        },
+        {
+          "kind": "tool",
+          "text": "Searching for `customers`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `db/migrations/001_init.sql`"
+        },
+        {
+          "kind": "thought",
+          "text": "I'm going to check the matchingCustomer function in lib/invoices.ts and skim the dashboard test, though those probably don't need changes. The real question is what to do with customers who have no invoices: the Invoices page only lists customers through their invoices, and no o…"
+        }
+      ]
+    }
+  ],
   "understood": null,
   "open": [],
   "issue": 226,
-  "state": "writing",
+  "state": "waiting",
   "holder": "48048398476",
-  "heartbeat_at": "2026-12-08T11:18:32.248Z"
+  "heartbeat_at": "2026-12-08T11:18:43.440Z",
+  "last_comment_id": 0,
+  "spent_usd": 0.0026
 }
