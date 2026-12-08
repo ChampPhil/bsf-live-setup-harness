@@ -1,0 +1,55 @@
+{
+  "role": "briefer",
+  "attempt": 1,
+  "commit": "623a9ad3baeebdb144cca2fee028a49a3e7b4af6",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Unverified: no verifier report exists, and the only picture shows Outstanding $3,449.00 and Drafts 1, not the expected $1,349.00 and 2.",
+      "Adds a Customers line after Drafts on the dashboard: the count of distinct customer names across the org's invoices.",
+      "Alice sees Customers 3 on /dashboard. Customers with no invoices are not counted."
+    ],
+    "blocks": [
+      {
+        "type": "diagram",
+        "title": "Where the Customers number comes from",
+        "mermaid": "flowchart LR\n  A[Dashboard page] --> B[listInvoices with user.orgId]\n  B --> C[Invoice list for the org]\n  C --> D[customerCount]\n  D --> E[Set of customerName values]\n  E --> F[dd data-testid customers]"
+      },
+      {
+        "type": "file",
+        "file": "@builder/files/after.png",
+        "caption": "The dashboard signed in as Alice Moreno: the list ends with Customers 3 straight after Drafts, as a plain number. Look at the other values too: Outstanding reads $3,449.00 and Drafts reads 1, but the spec expects $1,349.00 and Drafts 2."
+      }
+    ],
+    "focus": [
+      {
+        "title": "Picture contradicts the spec's unchanged-values check",
+        "detail": "The spec says Outstanding must be $1,349.00 and Drafts 2 for the seeded data. The builder's screenshot shows $3,449.00 and 1, yet the builder marked it as holding. The diff does not touch those lines, so the seed data in that run may differ, but nobody has confirmed this.",
+        "files": [
+          "app/dashboard/page.tsx"
+        ]
+      },
+      {
+        "title": "Counts names on invoices, not customer records",
+        "detail": "The count is the number of distinct customerName strings in the invoice list. A customer with no invoices is not counted, and two records with the same name count once. This is what the spec asks for, and it matches the invoices page.",
+        "files": [
+          "lib/invoices.ts"
+        ]
+      },
+      {
+        "title": "Org scoping relies on the existing query",
+        "detail": "The new code does no querying. It trusts listInvoices(user.orgId) to return only the signed-in org's invoices. Another org's customer cannot be counted as long as that stays true.",
+        "files": [
+          "app/dashboard/page.tsx"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "1793e363ee04432397b2e3ac313939d93bd6f1bf",
+  "media_prefix": "reports/2026-12-08/wi_01M9BZ1W9X1TNBY4GZNAECV8M3/briefer-1",
+  "inline": {},
+  "problems": [],
+  "stored_at": "2026-12-08T23:38:13.716Z"
+}
