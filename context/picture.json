@@ -1,7 +1,7 @@
 {
   "schema": "picture/1",
-  "built_at": "2026-12-08T21:04:28.765Z",
-  "commit": "60019993e3682efdcf44eee1a4253a2b9133ce6d",
+  "built_at": "2026-12-08T22:09:57.423Z",
+  "commit": "68234156e1b20bed2c89fc5feb6be941250bc52c",
   "top_dirs": [
     ".github",
     "app",
@@ -14,13 +14,30 @@
   "unproven": [
     {
       "name": "ledgerly web app",
-      "evidence": "app/page.tsx, app/login/page.tsx, app/dashboard/page.tsx, app/invoices/page.tsx, app/invoices/[id]/page.tsx, app/settings/billing/page.tsx are Next.js App Router pages; package.json script dev is `next dev`",
-      "why": "starting it needs a .env with NEXTAUTH_SECRET and a Postgres database; I may not create credentials, and node_modules is not installed"
+      "why": "starting needs a .env with NEXTAUTH_SECRET and a Postgres database; credentials may not be created and node_modules is not installed",
+      "evidence": "These are Next.js App Router pages; package.json script dev is `next dev`",
+      "kind": "web_page",
+      "paths": [
+        "app/page.tsx",
+        "app/login/page.tsx",
+        "app/dashboard/page.tsx",
+        "app/invoices/page.tsx",
+        "app/invoices/[id]/page.tsx",
+        "app/settings/billing/page.tsx",
+        "app/layout.tsx"
+      ]
     },
     {
       "name": "ledgerly API routes",
-      "evidence": "app/api/health/route.ts, app/api/webhooks/stripe/route.ts, app/api/auth/[...nextauth]/route.ts, app/invoices/export/route.ts",
-      "why": "same Next.js server; not started in this run"
+      "why": "same Next.js server; needs database and secrets",
+      "evidence": "Next.js route handlers: health check, Stripe webhook, next-auth, CSV export",
+      "kind": "api_only",
+      "paths": [
+        "app/api/health/route.ts",
+        "app/api/webhooks/stripe/route.ts",
+        "app/api/auth/[...nextauth]/route.ts",
+        "app/invoices/export/route.ts"
+      ]
     }
   ],
   "not_mapped": [
@@ -29,8 +46,8 @@
       "why": "automation, not product surfaces; not read in detail"
     },
     {
-      "what": "git history before 6001999",
-      "why": "checkout has one commit; the previous picture's `since` commit is absent"
+      "what": "commits since the previous picture",
+      "why": "commits-since.txt was not provided and the previous commit is absent from the checkout; notes were re-checked against the file list only"
     }
   ],
   "parts": [
