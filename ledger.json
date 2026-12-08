@@ -1,14 +1,16 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-08T23:07:27.275Z",
+  "updated_at": "2026-12-08T23:08:17.573Z",
   "open": [
     {
       "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
       "pipeline": "product_work",
       "status": "escalated",
+      "priority": "normal",
+      "created_at": "2026-12-08T22:13:17.920Z",
+      "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
       "pr": 241,
-      "request_kind": "feature",
-      "last_error": "the verification gate failed on attempt 3 of 3: a human takes it from here"
+      "source_ref": "#240"
     }
   ],
   "recent": [
@@ -29,12 +31,6 @@
       "status": "rejected",
       "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
       "pr": 237
-    },
-    {
-      "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
-      "status": "rejected",
-      "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
-      "pr": 241
     }
   ],
   "merge_queue": []
