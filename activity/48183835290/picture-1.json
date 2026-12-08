@@ -1,0 +1,61 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48183835290,
+  "role": "picture",
+  "attempt": 1,
+  "work_item": "picture",
+  "check_id": 147894228510,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48183835290",
+  "started_at": "2026-12-08T23:10:30.632Z",
+  "ended_at": "2026-12-08T23:12:09.993Z",
+  "finished": "success",
+  "spent_usd": 0.1301395,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat repo-prose.md | head -50; head …",
+      "at": "2026-12-08T23:11:43.204Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; cat commits-since.txt | head -40; ls …",
+      "at": "2026-12-08T23:11:43.204Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git log --stat --oneline | head …",
+      "at": "2026-12-08T23:11:48.703Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; grep -n \"export async function\\|export function\" …",
+      "at": "2026-12-08T23:11:48.703Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; for f in feature-map journeys practices; …",
+      "at": "2026-12-08T23:11:58.711Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T23:11:58.711Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote `draft.json` and the six notes (`feature-map.md`, `fundamentals.md`, `practices.md`, `history.md`, `journeys.md`, `runbook.md`) to …",
+      "at": "2026-12-08T23:12:03.715Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T23:12:03.715Z"
+    }
+  ]
+}
