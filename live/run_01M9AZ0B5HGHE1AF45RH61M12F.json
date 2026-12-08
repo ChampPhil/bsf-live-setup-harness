@@ -8,14 +8,26 @@
   "started_at": "2026-12-08T13:55:33.169Z",
   "actions_run": 48075376229,
   "phase": {
-    "name": "starting_up",
-    "since": "2026-12-08T13:55:33.169Z"
+    "name": "working",
+    "since": "2026-12-08T13:56:40.261Z"
   },
   "phases": [
     {
       "name": "starting_up",
       "at": "2026-12-08T13:55:33.169Z",
+      "ended_at": "2026-12-08T13:56:40.261Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-08T13:56:40.261Z",
       "ended_at": null
     }
-  ]
+  ],
+  "progress": {
+    "check_id": 147509854215,
+    "sha": "9a56be51f76de7868dbfabe91aeb295a74499660",
+    "role": "spec"
+  },
+  "detail": null,
+  "updated_at": "2026-12-08T13:56:40.261Z"
 }
