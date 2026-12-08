@@ -15,8 +15,10 @@
   "body": "### What do you want?\n\nOn the dashboard, next to Drafts, I want a line called \"Customers\" with the number of customers in my organisation. It must match the number of different customers on the Invoices page.\n",
   "priority": "normal",
   "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
-  "status": "queued",
-  "runs": [],
+  "status": "running",
+  "runs": [
+    "run_01M9BQVN2WC1ATBT0K65K8QY7Y"
+  ],
   "pr": null,
   "parent": null,
   "related": [],
@@ -44,5 +46,6 @@
       "No change to the Invoices page itself."
     ],
     "details": "Dashboard (app/dashboard/page.tsx) already loads listInvoices(user.orgId), which is org-scoped and is the same list the Invoices page renders unfiltered (app/invoices/page.tsx uses listInvoices then matchingCustomer for search). Plan: add a pure helper in lib/invoices.ts, e.g. customerCount(invoices): number = new Set(invoices.map(i => i.customerName)).size, with a doc comment describing the parameter, and a colocated unit test in lib/invoices.test.ts covering: distinct names, duplicate names counted once, draft/void included, empty list = 0. Render <dt>Customers</dt><dd data-testid=\"customers\">{customerCount(invoices)}</dd> after the Drafts entry. No new SQL, so no new query and the org_id scoping rule is met by reusing listInvoices. Org-scoping can be covered by the existing Postgres repository tests and/or an int test that seeds a second org. The only places that count or list customers are the Invoices page and, after this change, the dashboard; there are no other paths (no API, export or job shows a customer count). Seed data has 3 customers, all with invoices → 3. All promises can be checked on the running app in the sandbox (dashboard against the seeded Postgres) plus vitest."
-  }
+  },
+  "last_error": null
 }
