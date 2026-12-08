@@ -52,14 +52,51 @@
       "text": "Just a count on the dashboard, no link and no chart. The label is exactly: Customers. Go with your recommendation for the rest.",
       "comment": 7519153159,
       "login": "ChampPhil"
+    },
+    {
+      "at": "2026-12-08T13:54:34.946Z",
+      "who": "factory",
+      "text": "The promises are posted above for you to agree to.",
+      "comment": 7519155259
+    },
+    {
+      "at": "2026-12-08T13:54:34.946Z",
+      "who": "factory",
+      "text": "Proposed summary v1:\nOn the dashboard, directly after the \"Drafts\" line, a new line labelled \"Customers\" shows a plain number: how many different customers in your organisation have at least one invoice. The number is the same count you would get by counting the distinct customers across every row on the Invoices page, whatever each invoice's status (draft, sent, paid or void). There is no link and no chart. Customer records that have no invoices are not counted, so the number never disagrees with the Invoices page.\nPromises (each must be true when it is done):\n1. The dashboard shows a line labelled exactly \"Customers\" directly after the \"Drafts\" line.\n2. The number on the Customers line equals the count of different customers across all invoices shown on the Invoices page, including draft, sent, paid and void invoices.\n3. Two invoices for the same customer count as one on the Customers line.\n4. A customer record with no invoices is not counted on the Customers line.\n5. The Customers line is a plain number with no link and no chart.\n6. The count only includes customers of the signed-in user's organisation; another organisation's customers never change the number.\nDecided: Count only customers who have at least one invoice, so the number matches the Invoices page.\nLeft out: A link from the Customers line to a customers page or list.; A chart or trend of customer numbers over time.; A separate customers list or customers page.\nDetails: Search of the code: the dashboard is the only place this figure appears. app/dashboard/page.tsx already loads every invoice of the user's org via listInvoices(user.orgId), which is scoped by org_id, so the new count can be derived from that same list and needs no new query. Distinct count is by customer identity (customer id), not by name, so two different customers with the same name count twice, matching the Invoices page rows. Invoices page lists every status (no status filter in app/invoices/page.tsx or listInvoices), so void and draft invoices contribute customers. Customer records without invoices are excluded by construction because the count is derived from invoices. Only the dashboard file changes; no migration, no API route, no new query.",
+      "comment": 7519159906
     }
   ],
-  "understood": null,
+  "understood": "On the dashboard, directly after the \"Drafts\" line, a new line labelled \"Customers\" shows a plain number: how many different customers in your organisation have at least one invoice. The number is the same count you would get by counting the distinct customers across every row on the Invoices page, whatever each invoice's status (draft, sent, paid or void). There is no link and no chart. Customer records that have no invoices are not counted, so the number never disagrees with the Invoices page.\nPromises (each must be true when it is done):\n1. The dashboard shows a line labelled exactly \"Customers\" directly after the \"Drafts\" line.\n2. The number on the Customers line equals the count of different customers across all invoices shown on the Invoices page, including draft, sent, paid and void invoices.\n3. Two invoices for the same customer count as one on the Customers line.\n4. A customer record with no invoices is not counted on the Customers line.\n5. The Customers line is a plain number with no link and no chart.\n6. The count only includes customers of the signed-in user's organisation; another organisation's customers never change the number.\nDecided: Count only customers who have at least one invoice, so the number matches the Invoices page.\nLeft out: A link from the Customers line to a customers page or list.; A chart or trend of customer numbers over time.; A separate customers list or customers page.\nDetails: Search of the code: the dashboard is the only place this figure appears. app/dashboard/page.tsx already loads every invoice of the user's org via listInvoices(user.orgId), which is scoped by org_id, so the new count can be derived from that same list and needs no new query. Distinct count is by customer identity (customer id), not by name, so two different customers with the same name count twice, matching the Invoices page rows. Invoices page lists every status (no status filter in app/invoices/page.tsx or listInvoices), so void and draft invoices contribute customers. Customer records without invoices are excluded by construction because the count is derived from invoices. Only the dashboard file changes; no migration, no API route, no new query.",
   "open": [],
   "issue": 230,
-  "state": "writing",
+  "state": "waiting",
   "holder": "48074924225",
-  "heartbeat_at": "2026-12-08T13:54:28.322Z",
+  "heartbeat_at": "2026-12-08T13:54:39.791Z",
   "last_comment_id": 7519153159,
-  "spent_usd": 0.0028
+  "spent_usd": 0.0037,
+  "summaries": [
+    {
+      "build": "On the dashboard, directly after the \"Drafts\" line, a new line labelled \"Customers\" shows a plain number: how many different customers in your organisation have at least one invoice. The number is the same count you would get by counting the distinct customers across every row on the Invoices page, whatever each invoice's status (draft, sent, paid or void). There is no link and no chart. Customer records that have no invoices are not counted, so the number never disagrees with the Invoices page.",
+      "promises": [
+        "The dashboard shows a line labelled exactly \"Customers\" directly after the \"Drafts\" line.",
+        "The number on the Customers line equals the count of different customers across all invoices shown on the Invoices page, including draft, sent, paid and void invoices.",
+        "Two invoices for the same customer count as one on the Customers line.",
+        "A customer record with no invoices is not counted on the Customers line.",
+        "The Customers line is a plain number with no link and no chart.",
+        "The count only includes customers of the signed-in user's organisation; another organisation's customers never change the number."
+      ],
+      "decisions": [
+        "Count only customers who have at least one invoice, so the number matches the Invoices page."
+      ],
+      "left_out": [
+        "A link from the Customers line to a customers page or list.",
+        "A chart or trend of customer numbers over time.",
+        "A separate customers list or customers page."
+      ],
+      "details": "Search of the code: the dashboard is the only place this figure appears. app/dashboard/page.tsx already loads every invoice of the user's org via listInvoices(user.orgId), which is scoped by org_id, so the new count can be derived from that same list and needs no new query. Distinct count is by customer identity (customer id), not by name, so two different customers with the same name count twice, matching the Invoices page rows. Invoices page lists every status (no status filter in app/invoices/page.tsx or listInvoices), so void and draft invoices contribute customers. Customer records without invoices are excluded by construction because the count is derived from invoices. Only the dashboard file changes; no migration, no API route, no new query.",
+      "version": 1,
+      "at": "2026-12-08T13:54:34.946Z",
+      "comment": 7519159906
+    }
+  ]
 }
