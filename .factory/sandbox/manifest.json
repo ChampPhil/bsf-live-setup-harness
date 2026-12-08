@@ -7,7 +7,7 @@
     "build": "npm run build",
     "run": "npm run start -- -p 3000",
     "test": "npm test",
-    "seed": "npm run db:migrate && npm run db:seed",
+    "seed": "npm run db:migrate && npm run db:seed && node .factory/sandbox/stubs/seed/seed-beta.mjs",
     "coverage": "npx vitest run --coverage"
   },
   "app_url": "http://localhost:3000/dashboard",
@@ -121,7 +121,8 @@
       "dashboard, invoice list, invoice detail, CSV export against seeded Postgres",
       "send draft invoice (email printed to the log)",
       "billing settings page reading the publishable key",
-      "full vitest suite including the Postgres repository tests"
+      "full vitest suite including the Postgres repository tests",
+      "second org (Beta Studio, bob@beta.test / beta-pass) seeded for cross-org isolation checks"
     ],
     "not_exercised": [
       {
@@ -154,6 +155,12 @@
       "tried": "Previous round booted and reached renders with the same design; its PR push was rejected because .factory/sandbox/command-cache tarballs (install 558 MB, build 80 MB) were committed.",
       "observed": "No design failure; the push failure is a factory artifact size problem, not an app problem.",
       "changed": "Rewrote the same recipe unchanged. The cache directory is runner output and should not be committed."
+    },
+    {
+      "attempt": 2,
+      "tried": "Amendment for builder/verifier reports: no second org to probe cross-org isolation, no way to sign in as another org.",
+      "observed": "scripts/seed.mjs seeds only Acme Studio. The 502, missing app.log and non-secure origin reports concern the runner proxy at host.docker.internal:8787, not the recipe (the app is on http://localhost:3000). Stripe checkout still needs a real test key; no new name is missing.",
+      "changed": "Seed now also runs stubs/seed/seed-beta.mjs (repeatable): Beta Studio org, bob@beta.test / beta-pass, invoices BETA-2001 and BETA-2002. Everything else unchanged."
     }
   ],
   "frozen_at": "2026-12-02T00:00:00Z",
