@@ -1,0 +1,14 @@
+{"schema":"pr-report/2","summary":["Drove /dashboard and /invoices as alice and arranged each case in the test DB; Customers behaved as promised."],
+"answers":[
+{"promise":"The dashboard shows a line labelled exactly \"Customers\" straight after Drafts, with a plain number and no link or chart.","answer":"holds","seen":"directly","evidence":"dl innerHTML ends <dt>Drafts</dt><dd>2</dd><dt>Customers</dt><dd data-testid=\"customers\">3</dd>","files":["dash.png"]},
+{"promise":"The Customers number equals the count of different customer names in the unsearched Invoices list (3 for the demo organisation).","answer":"holds","seen":"directly","evidence":"/invoices listed 6 rows with 3 distinct names; dashboard showed 3","files":["dash.png"]},
+{"promise":"A customer is counted whatever the status of their invoices, including draft, sent, paid and void.","answer":"holds","seen":"directly","evidence":"Seed has Globex with paid+void and Northwind sent+draft, all counted; new customer with a draft invoice raised the count to 4","files":["dash2.png"]},
+{"promise":"A customer with no invoices is not counted.","answer":"holds","seen":"directly","evidence":"Inserted Acme Studio with no invoices; stayed 3; after a draft invoice, 4","files":["dash2.png"]},
+{"promise":"Two customer records with the same name count as one customer.","answer":"holds","seen":"directly","evidence":"Inserted second Initech with a void invoice; stayed 4 (no increase)","files":["dash2.png"]},
+{"promise":"Only customers from the signed-in person's own organisation are counted; other organisations' customers never affect the number.","answer":"holds","seen":"directly","evidence":"Added org Other with Umbrella Corp and an invoice; stayed 3","files":["dash2.png"]},
+{"promise":"Searching on the Invoices page does not change the dashboard's Customers number.","answer":"holds","seen":"directly","evidence":"/invoices?q=Initech showed 2 rows; dashboard still 3","files":["dash.png"]},
+{"promise":"The existing Outstanding, Overdue invoices and Drafts lines on the dashboard are unchanged.","answer":"holds","seen":"directly","evidence":"Outstanding $1,349.00, Overdue 2, Drafts 2 on seeded data (Drafts 3 only after my added draft invoice)","files":["dash.png"]},
+{"promise":"Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did","answer":"holds","seen":"tests","evidence":"Diff of the change touches only added tests, page.tsx, invoices.ts and .gitignore; no test removed, skipped, and no runner config changes."}
+],
+"blocks":[{"type":"file","file":"dash.png","caption":"PASS: dashboard shows Customers 3 right after Drafts"},{"type":"file","file":"dash2.png","caption":"PASS: count follows own-org distinct customers with invoices (4 after adding one)"}],
+"problems":[]}
