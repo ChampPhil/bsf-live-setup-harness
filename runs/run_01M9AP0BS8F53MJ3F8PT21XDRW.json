@@ -1,0 +1,37 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9AP0BS8F53MJ3F8PT21XDRW",
+  "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",
+  "pipeline": "product_work",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-08T11:18:16.616Z",
+  "ended_at": "2026-12-08T11:19:43.558Z",
+  "duration_sec": 87,
+  "outcome": "talked",
+  "summary": "proposed v1: On the dashboard, a new line labelled \"Customers\" sits directly after \"Drafts\" and shows how many different customers in your organisation have an invoice. It is a plain number with no link and no chart. It matches the number of different customers listed on the Invoices page when that page is not filtered by search. Customers with no invoices are not counted, and customers from other organisations are never counted. Nothing else on the dashboard or the Invoices page changes.",
+  "activity": [
+    "activity/48048398476/talk-1.json"
+  ],
+  "pr": null,
+  "steps": [
+    {
+      "role": "talk",
+      "model": "claude-haiku-5-5",
+      "attempt": 1,
+      "duration_sec": 87,
+      "tokens": {
+        "in": 15079,
+        "out": 2862,
+        "cached": 45079
+      },
+      "cost_usd": 0.0038,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.0038,
+  "escalated": false
+}

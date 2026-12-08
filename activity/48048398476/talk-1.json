@@ -1,0 +1,70 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48048398476,
+  "role": "talk",
+  "attempt": 1,
+  "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",
+  "check_id": null,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48048398476",
+  "started_at": "2026-12-08T11:18:16.616Z",
+  "ended_at": "2026-12-08T11:19:43.558Z",
+  "finished": "success",
+  "spent_usd": 0.0038,
+  "lines": [
+    {
+      "kind": "tool",
+      "text": "Reading the request",
+      "at": "2026-12-08T11:18:43.086Z"
+    },
+    {
+      "kind": "say",
+      "text": "I'm going to check the dashboard page and the invoice repo to see how customers get counted.",
+      "at": "2026-12-08T11:18:43.086Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading `app/dashboard/page.tsx`",
+      "at": "2026-12-08T11:18:43.086Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading `app/invoices/page.tsx`",
+      "at": "2026-12-08T11:18:43.086Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading `lib/invoice-repo.ts`",
+      "at": "2026-12-08T11:18:43.086Z"
+    },
+    {
+      "kind": "say",
+      "text": "I'm checking whether customers with no invoices should count, since the user's wording (\"customers in my organisation\" vs. \"customers on the Invoices page\") would only match if every customer has at least one invoice. I still need to look at the customers table to see whether cu…",
+      "at": "2026-12-08T11:18:43.086Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Searching for `customers`",
+      "at": "2026-12-08T11:18:43.086Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading `db/migrations/001_init.sql`",
+      "at": "2026-12-08T11:18:43.086Z"
+    },
+    {
+      "kind": "say",
+      "text": "I'm going to check the matchingCustomer function in lib/invoices.ts and skim the dashboard test, though those probably don't need changes. The real question is what to do with customers who have no invoices: the Invoices page only lists customers through their invoices, and no o…",
+      "at": "2026-12-08T11:18:43.086Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading the request",
+      "at": "2026-12-08T11:19:09.435Z"
+    },
+    {
+      "kind": "say",
+      "text": "I'm proposing the promises and checking whether anything else could show this: only the dashboard page does. Customers only come in through invoices, so I'm counting distinct customer records per org, void invoices included, and the dashboard line should match the unfiltered Inv…",
+      "at": "2026-12-08T11:19:09.435Z"
+    }
+  ]
+}
