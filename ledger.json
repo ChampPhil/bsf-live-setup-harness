@@ -1,12 +1,12 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-08T13:54:32.119Z",
+  "updated_at": "2026-12-08T13:54:51.882Z",
   "open": [
     {
       "work_item": "wi_01M9AYV4112ZBP9XAK31N9RXS9",
       "pipeline": "product_work",
       "request_kind": "feature",
-      "status": "in_conversation",
+      "status": "queued",
       "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
       "priority": "normal",
       "created_at": "2026-12-08T13:52:42.017Z",

@@ -15,10 +15,18 @@
   "body": "### What do you want?\n\nOn the dashboard, next to Drafts, I want a line called \"Customers\" with the number of customers in my organisation. It must match the number of different customers on the Invoices page.\n",
   "priority": "normal",
   "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
-  "status": "in_conversation",
+  "status": "queued",
   "runs": [],
   "pr": null,
   "parent": null,
   "related": [],
-  "spec": null
+  "spec": null,
+  "promises": [
+    "The dashboard shows a line labelled exactly \"Customers\" directly after the \"Drafts\" line.",
+    "The number on the Customers line equals the count of different customers across all invoices shown on the Invoices page, including draft, sent, paid and void invoices.",
+    "Two invoices for the same customer count as one on the Customers line.",
+    "A customer record with no invoices is not counted on the Customers line.",
+    "The Customers line is a plain number with no link and no chart.",
+    "The count only includes customers of the signed-in user's organisation; another organisation's customers never change the number."
+  ]
 }
