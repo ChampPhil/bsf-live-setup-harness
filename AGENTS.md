@@ -6,3 +6,4 @@
 - Do not call Stripe or Resend from a page component; go through `lib/`.
 - Server actions re-check the session; never trust a hidden form field for the org.
 - Do not commit `.env`. New settings go in `.env.example` with a placeholder.
+- A change under `app/invoices` ships with evidence: a screenshot or recording of the changed screen, and the saved row or query result for any status change. Attach it to the PR report.
