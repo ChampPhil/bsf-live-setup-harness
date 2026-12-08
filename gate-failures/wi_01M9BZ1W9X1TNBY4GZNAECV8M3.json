@@ -1,0 +1,25 @@
+{
+  "head_sha": "623a9ad3baeebdb144cca2fee028a49a3e7b4af6",
+  "attempt": 1,
+  "recorded_at": "2026-12-08T23:41:48.607Z",
+  "items": [
+    {
+      "check": "factory/gates",
+      "conclusion": "failure",
+      "title": "A planned gate did not pass",
+      "summary": "static: planned, success\nverification: planned, failure — FAILED\nagent: planned, skipped — FAILED"
+    },
+    {
+      "check": "factory/gate-coverage",
+      "conclusion": "failure",
+      "title": "Coverage failed",
+      "summary": "| | measured | required |\n| --- | --- | --- |\n| diff coverage | 50% | 80% |\n| total coverage | 53.9% | 28.8% floor |\n| skipped tests | 0 | 10 cap |\n\n- diff coverage 50% is below the minimum 80%. No test runs these changed lines: app/dashboard/page.tsx lines 3, 24-25"
+    },
+    {
+      "check": "factory/pr-report",
+      "conclusion": null,
+      "title": "Waiting for the gates and the verifier",
+      "summary": "Nothing is wrong yet: the gates and the verifier has not finished on this commit, and the proof it produces is part of this PR. This check is judged again as soon as factory/gates reports."
+    }
+  ]
+}

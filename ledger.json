@@ -1,16 +1,18 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-08T23:33:57.490Z",
+  "updated_at": "2026-12-08T23:41:49.004Z",
   "open": [
     {
       "work_item": "wi_01M9BZ1W9X1TNBY4GZNAECV8M3",
       "pipeline": "product_work",
-      "status": "in_review",
+      "status": "running",
       "priority": "normal",
       "created_at": "2026-12-08T23:15:37.917Z",
       "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
       "pr": 244,
-      "source_ref": "#243"
+      "source_ref": "#243",
+      "request_kind": "feature",
+      "last_error": null
     }
   ],
   "recent": [

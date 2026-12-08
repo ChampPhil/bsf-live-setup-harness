@@ -1,0 +1,28 @@
+{
+  "schema": "request-history/1",
+  "request": "_243",
+  "entries": [
+    {
+      "at": "2026-12-08T23:41:48.606Z",
+      "work_item": "wi_01M9BZ1W9X1TNBY4GZNAECV8M3",
+      "kind": "attempt_failed",
+      "attempt": 1,
+      "head_sha": "623a9ad3baeebdb144cca2fee028a49a3e7b4af6",
+      "gates": [
+        {
+          "check": "factory/gates",
+          "title": "A planned gate did not pass"
+        },
+        {
+          "check": "factory/gate-coverage",
+          "title": "Coverage failed"
+        },
+        {
+          "check": "factory/pr-report",
+          "title": "Waiting for the gates and the verifier"
+        }
+      ],
+      "findings": []
+    }
+  ]
+}
