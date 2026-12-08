@@ -1,0 +1,54 @@
+{
+  "role": "builder",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "The dashboard shows a Customers line after Drafts.",
+      "Why: see how many customers the organisation has, matching the Invoices page.",
+      "Shows 3 for the demo org on /dashboard."
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "files/after.png",
+        "caption": "Dashboard signed in as the demo user"
+      }
+    ],
+    "focus": [
+      {
+        "title": "Invoice gains customerId",
+        "detail": "Customers are counted by id, so same-named customers count separately.",
+        "files": [
+          "lib/invoices.ts",
+          "lib/invoice-repo.ts"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "43c51e33fbbaf685f522141b8766fe3b17c242d1",
+  "media_prefix": "reports/2026-12-08/wi_01M9BVFQZ0MHGJ6PWP79WWP331/builder-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "files/after.png",
+        "kind": "screenshot",
+        "file": "files/after.png",
+        "commit": "",
+        "check": "Customers shows 3 after Drafts",
+        "observed": "holds",
+        "route": "/dashboard",
+        "viewport": "1280x720",
+        "line": "Dashboard list reads Outstanding, Overdue invoices, Drafts, Customers with Customers 3 (text read from the page; screenshot not visually inspected).",
+        "role": "builder",
+        "surface": "Dashboard"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-08T22:27:54.183Z"
+}

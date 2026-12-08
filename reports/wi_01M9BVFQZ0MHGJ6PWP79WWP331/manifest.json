@@ -1,0 +1,19 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-08/wi_01M9BVFQZ0MHGJ6PWP79WWP331/builder-1",
+  "artifacts": [
+    {
+      "id": "files/after.png",
+      "kind": "screenshot",
+      "file": "files/after.png",
+      "commit": "",
+      "check": "Customers shows 3 after Drafts",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Dashboard list reads Outstanding, Overdue invoices, Drafts, Customers with Customers 3 (text read from the page; screenshot not visually inspected).",
+      "role": "builder",
+      "surface": "Dashboard"
+    }
+  ]
+}
