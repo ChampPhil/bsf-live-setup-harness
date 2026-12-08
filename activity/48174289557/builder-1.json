@@ -1,0 +1,155 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48174289557,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
+  "check_id": 147866043098,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48174289557",
+  "started_at": "2026-12-08T22:24:19.952Z",
+  "ended_at": "2026-12-08T22:27:47.904Z",
+  "finished": "success",
+  "spent_usd": 0.2672283,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T22:24:26.351Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T22:24:35.957Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T22:24:38.194Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T22:24:38.700Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; ls /tmp/gh-aw/agent/bsf",
+      "at": "2026-12-08T22:25:49.906Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/dashboard/page.tsx lib/invoices.ts lib/invoice-repo.ts; cat app…",
+      "at": "2026-12-08T22:25:49.906Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness;",
+      "at": "2026-12-08T22:25:55.489Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness;",
+      "at": "2026-12-08T22:26:05.497Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 12 passed",
+      "at": "2026-12-08T22:26:28.765Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now view it on the running app.",
+      "at": "2026-12-08T22:26:28.765Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; mkdir -p /tmp/gh-aw/agent/bsf/report/files; for i in …",
+      "at": "2026-12-08T22:26:28.765Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report/files; playwright-cli eval \"location.href+' '+document.body.innerText.slice(0,300)\" 2>&1 | …",
+      "at": "2026-12-08T22:26:43.778Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report/files; playwright-cli state-load /tmp/gh-aw/agent/bsf/session.json 2>&1 | tail …",
+      "at": "2026-12-08T22:26:48.782Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report/files; playwright-cli goto http://host.docker.internal:8787/invoices >/dev/null 2>&1; playwright-cli …",
+      "at": "2026-12-08T22:26:48.782Z"
+    },
+    {
+      "kind": "say",
+      "text": "Take the dashboard screenshot view, record evidence, write the report.",
+      "at": "2026-12-08T22:26:53.783Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report/files; playwright-cli goto http://host.docker.internal:8787/dashboard >/dev/null 2>&1; playwright-cli …",
+      "at": "2026-12-08T22:26:59.274Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; /tmp/gh-aw/agent/bsf/bin/bsf check --role builder 2>&1 | …",
+      "at": "2026-12-08T22:27:04.279Z"
+    },
+    {
+      "kind": "say",
+      "text": "Need longer docs.",
+      "at": "2026-12-08T22:27:04.279Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-08T22:27:19.292Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-08T22:27:24.298Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git checkout -q -b factory/customers-count; git …",
+      "at": "2026-12-08T22:27:29.797Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-08T22:27:29.797Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__create_pull_request",
+      "text": "Opening the pull request",
+      "at": "2026-12-08T22:27:29.797Z"
+    },
+    {
+      "kind": "say",
+      "text": "I've added a \"Customers\" line after Drafts on `/dashboard`.",
+      "at": "2026-12-08T22:27:34.799Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T22:27:34.799Z"
+    }
+  ]
+}
