@@ -1,0 +1,144 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48177026637,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
+  "check_id": 147872382339,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48177026637",
+  "started_at": "2026-12-08T22:34:22.907Z",
+  "ended_at": "2026-12-08T22:37:45.032Z",
+  "finished": "success",
+  "spent_usd": 0.1949384,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T22:34:31.580Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T22:34:41.828Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T22:34:44.157Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T22:34:45.178Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat spec.json | head -c …",
+      "at": "2026-12-08T22:36:41.979Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat app.json | sed 's/\"session_file.*//' …",
+      "at": "2026-12-08T22:36:41.979Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git log --oneline | head; grep …",
+      "at": "2026-12-08T22:36:47.489Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git show HEAD -- lib app/dashboard/page.tsx …",
+      "at": "2026-12-08T22:36:47.489Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; playwright-cli state-load /tmp/gh-aw/agent/bsf/session.json; playwright-cli open http://host.docker.internal…",
+      "at": "2026-12-08T22:36:47.489Z"
+    },
+    {
+      "kind": "say",
+      "text": "State load happened before open; redo.",
+      "at": "2026-12-08T22:36:52.496Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; playwright-cli state-load /tmp/gh-aw/agent/bsf/session.json | tail -2; …",
+      "at": "2026-12-08T22:36:52.496Z"
+    },
+    {
+      "kind": "say",
+      "text": "Rendered (only favicon 404).",
+      "at": "2026-12-08T22:36:57.502Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; playwright-cli screenshot --filename check1.png | tail …",
+      "at": "2026-12-08T22:36:57.502Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; ls db; grep -o '^[A-Z_]*' .factory/sandbox/.agent.env …",
+      "at": "2026-12-08T22:37:02.508Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; ls -a .factory/sandbox/ ; grep -c …",
+      "at": "2026-12-08T22:37:02.508Z"
+    },
+    {
+      "kind": "say",
+      "text": "Create edge data: a no-invoice customer, a same-name different-email customer with an invoice, and another org's customer.",
+      "at": "2026-12-08T22:37:02.508Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env >/dev/null; set …",
+      "at": "2026-12-08T22:37:07.511Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env >/dev/null; set …",
+      "at": "2026-12-08T22:37:07.511Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env >/dev/null; set …",
+      "at": "2026-12-08T22:37:18.021Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; cat > report.json <<'E'",
+      "at": "2026-12-08T22:37:28.029Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T22:37:33.033Z"
+    },
+    {
+      "kind": "say",
+      "text": "All seven promises hold.",
+      "at": "2026-12-08T22:37:38.040Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T22:37:38.040Z"
+    }
+  ]
+}
