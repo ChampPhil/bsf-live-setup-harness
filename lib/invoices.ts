@@ -5,6 +5,7 @@ export type InvoiceStatus = "draft" | "sent" | "paid" | "void";
 export interface Invoice {
   id: number;
   number: string;
+  customerId: number;
   customerName: string;
   customerEmail: string;
   status: InvoiceStatus;
@@ -14,6 +15,15 @@ export interface Invoice {
   sentAt: string | null;
   disputedAt: string | null;
   disputeReason: string | null;
+}
+
+/**
+ * How many different customer records the invoices belong to. Two customers with the same name count twice.
+ *
+ * invoices: the invoices to look at, in any status.
+ */
+export function customerCount(invoices: readonly Invoice[]): number {
+  return new Set(invoices.map((inv) => inv.customerId)).size;
 }
 
 /** Invoices a customer actually received: sent or paid. Drafts and voids never left the building. */

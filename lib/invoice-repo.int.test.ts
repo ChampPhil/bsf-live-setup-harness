@@ -3,6 +3,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "./db";
 import { findUserByEmail, clearDispute, getInvoice, listInvoices, markSent, setDispute } from "./invoice-repo";
+import { customerCount } from "./invoices";
 import { verifyPassword } from "./password";
 
 const hasDb = Boolean(process.env.DATABASE_URL);
@@ -28,6 +29,15 @@ describe.skipIf(!hasDb)("invoice repository against Postgres", () => {
     expect(await markSent(user.orgId, draft.id)).toBe(true);
     expect(await markSent(user.orgId, draft.id)).toBe(false);
     expect((await getInvoice(user.orgId, draft.id))?.status).toBe("sent");
+  });
+
+  it("counts the seeded org's customers and no other org's", async () => {
+    const user = await findUserByEmail("alice@acme.test");
+    if (!user) throw new Error("seeded user missing");
+    const list = await listInvoices(user.orgId);
+    for (const inv of list) expect(typeof inv.customerId).toBe("number");
+    expect(customerCount(list)).toBe(3);
+    expect(customerCount(await listInvoices(user.orgId + 1000))).toBe(0);
   });
 
   it("disputes a sent invoice once, scoped by org, and clears it", async () => {

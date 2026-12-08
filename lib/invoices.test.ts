@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { canDispute, canPay, canSend, disputeReason, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canDispute, customerCount, canPay, canSend, disputeReason, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
     id: 1,
     number: "INV-1",
+    customerId: 1,
     customerName: "Northwind Traders",
     customerEmail: "ap@northwind.test",
     status: "sent",
@@ -106,5 +107,28 @@ describe("customer search", () => {
   it("returns everything for an empty term and nothing when no one matches", () => {
     expect(matchingCustomer(people, "")).toHaveLength(2);
     expect(matchingCustomer(people, "zzz")).toEqual([]);
+  });
+});
+
+describe("customerCount", () => {
+  it("counts each customer once across several invoices", () => {
+    expect(customerCount([invoice({ id: 1 }), invoice({ id: 2 }), invoice({ id: 3 })])).toBe(1);
+  });
+
+  it("counts a customer whose only invoices are draft or void", () => {
+    const list = [
+      invoice({ id: 1, customerId: 1, status: "sent" }),
+      invoice({ id: 2, customerId: 2, status: "draft" }),
+      invoice({ id: 3, customerId: 2, status: "void" }),
+    ];
+    expect(customerCount(list)).toBe(2);
+  });
+
+  it("counts two customers that share a name as two", () => {
+    expect(customerCount([invoice({ id: 1, customerId: 1 }), invoice({ id: 2, customerId: 2 })])).toBe(2);
+  });
+
+  it("is 0 for an empty list", () => {
+    expect(customerCount([])).toBe(0);
   });
 });
