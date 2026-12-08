@@ -49,14 +49,21 @@
           "text": "I'm noticing the two definitions of \"customers\" don't match: one counts every row in the customers table, the other counts only customers with at least one invoice, and they could also diverge if two records share a name. Since the app has no way to add customers, the ones witho…"
         }
       ]
+    },
+    {
+      "at": "2026-12-08T21:08:32Z",
+      "who": "person",
+      "text": "Just a count on the dashboard, no link and no chart. The label is exactly: Customers. Go with your recommendation for the rest.",
+      "comment": 7531310360,
+      "login": "ChampPhil"
     }
   ],
   "understood": null,
   "open": [],
   "issue": 236,
-  "state": "waiting",
+  "state": "writing",
   "holder": "48161621136",
-  "heartbeat_at": "2026-12-08T21:08:22.648Z",
-  "last_comment_id": 0,
+  "heartbeat_at": "2026-12-08T21:08:34.156Z",
+  "last_comment_id": 7531310360,
   "spent_usd": 0.1132
 }
