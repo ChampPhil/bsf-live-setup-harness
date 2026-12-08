@@ -1,3 +1,3 @@
 # History
 
-Only one commit is visible in this checkout: `3aae082 Upgrade the software factory (#225)`. No further history was available, so no shape of change is recorded. Migrations show growth: init, then payments/email log, then disputes.
+Only one commit is visible in this checkout: `6001999 Upgrade the software factory (#235)`. It adds the `.factory/` definition and the factory workflows. The earlier history is not available here, so no shape of change is recorded. Migrations show growth: init, then payments and email log, then disputes.

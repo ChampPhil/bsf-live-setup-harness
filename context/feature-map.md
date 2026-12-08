@@ -34,3 +34,5 @@ Ledgerly is a Next.js (App Router) app for invoices and card payments for small 
 
 ## Factory
 `.github/workflows/factory-*` and `.github/ISSUE_TEMPLATE/` are the software-factory automation, not product code.
+
+`.factory/` holds the factory definition (roles, rubrics, policy, bin runner); it is also not product code.

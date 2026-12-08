@@ -22,4 +22,4 @@
 
 ## Billing settings
 `/settings/billing` shows connected mode of Stripe.
-(Only sign in, dashboard, export and billing were exercised by me; the rest read from code.)
+(Journeys are read from code in this run; none was exercised.)

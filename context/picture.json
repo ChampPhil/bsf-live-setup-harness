@@ -1,7 +1,7 @@
 {
   "schema": "picture/1",
-  "built_at": "2026-12-08T13:49:21.889Z",
-  "commit": "9a56be51f76de7868dbfabe91aeb295a74499660",
+  "built_at": "2026-12-08T21:04:28.765Z",
+  "commit": "60019993e3682efdcf44eee1a4253a2b9133ce6d",
   "top_dirs": [
     ".github",
     "app",
@@ -10,61 +10,27 @@
     "lib",
     "scripts"
   ],
-  "surfaces": [
+  "surfaces": [],
+  "unproven": [
     {
-      "kind": "web_page",
-      "name": "ledgerly-web",
-      "paths": [
-        "app/layout.tsx",
-        "app/page.tsx",
-        "app/login/page.tsx",
-        "app/dashboard/page.tsx",
-        "app/invoices/page.tsx",
-        "app/invoices/[id]/page.tsx",
-        "app/settings/billing/page.tsx",
-        "app/settings/billing/PublishableKey.tsx",
-        "components/SignOutButton.tsx"
-      ],
-      "start": "npm run dev",
-      "sizes": null,
-      "evidence": "Next.js App Router pages: landing (app/page.tsx), /login, /dashboard, /invoices, /invoices/[id], /settings/billing. Server-rendered, auth via requireUser() in lib/auth.ts. No breakpoints or device sizes in the repo.",
-      "proof": {
-        "started": true,
-        "command": "npx next dev -H 127.0.0.1 -p 3000 (against local Postgres, after db:reset)",
-        "note": "/ returned HTML; after credentials login /dashboard contained 'Welcome back, Alice Moreno' Re-run this build: /api/health returned {ok:true,db:up,invoices:6}, / returned 200, /invoices/export returned 401 unauthenticated."
-      }
+      "name": "ledgerly web app",
+      "evidence": "app/page.tsx, app/login/page.tsx, app/dashboard/page.tsx, app/invoices/page.tsx, app/invoices/[id]/page.tsx, app/settings/billing/page.tsx are Next.js App Router pages; package.json script dev is `next dev`",
+      "why": "starting it needs a .env with NEXTAUTH_SECRET and a Postgres database; I may not create credentials, and node_modules is not installed"
     },
     {
-      "kind": "api_only",
-      "name": "ledgerly-api",
-      "paths": [
-        "app/api/health/route.ts",
-        "app/api/webhooks/stripe/route.ts",
-        "app/api/auth/[...nextauth]/route.ts",
-        "app/invoices/export/route.ts"
-      ],
-      "start": "npm run dev",
-      "sizes": null,
-      "evidence": "Route handlers: GET /api/health (db count), POST /api/webhooks/stripe (signature-checked, records payment), next-auth at /api/auth/*, GET /invoices/export (CSV, 401 without session).",
-      "proof": {
-        "started": true,
-        "command": "npx next dev -H 127.0.0.1 -p 3000",
-        "note": "/api/health returned {ok:true,db:up,invoices:6}; /invoices/export gave 401 unauthenticated and CSV when signed in. Stripe webhook not exercised (needs Stripe secret). Re-run this build: /api/health returned {ok:true,db:up,invoices:6}, / returned 200, /invoices/export returned 401 unauthenticated."
-      }
+      "name": "ledgerly API routes",
+      "evidence": "app/api/health/route.ts, app/api/webhooks/stripe/route.ts, app/api/auth/[...nextauth]/route.ts, app/invoices/export/route.ts",
+      "why": "same Next.js server; not started in this run"
     }
   ],
   "not_mapped": [
     {
-      "what": "Stripe Checkout payment and webhook completion",
-      "why": "needs real Stripe test keys; not credentials I may use"
+      "what": "factory workflows under .github/workflows and .factory/",
+      "why": "automation, not product surfaces; not read in detail"
     },
     {
-      "what": "Resend email delivery",
-      "why": "needs an API key; only EMAIL_TRANSPORT=log path read"
-    },
-    {
-      "what": ".github/workflows factory-* files",
-      "why": "factory automation, not product surfaces; not read in detail"
+      "what": "git history before 6001999",
+      "why": "checkout has one commit; the previous picture's `since` commit is absent"
     }
   ],
   "parts": [
