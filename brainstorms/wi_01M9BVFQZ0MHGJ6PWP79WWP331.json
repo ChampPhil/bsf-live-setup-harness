@@ -53,14 +53,21 @@
           "text": "The app doesn't have a way to add customers, so they can only come in through the database or the seed data. I need to ask about both."
         }
       ]
+    },
+    {
+      "at": "2026-12-08T22:14:05Z",
+      "who": "person",
+      "text": "Just a count on the dashboard, no link and no chart. The label is exactly: Customers. Go with your recommendation for the rest.",
+      "comment": 7532939147,
+      "login": "ChampPhil"
     }
   ],
   "understood": null,
   "open": [],
   "issue": 240,
-  "state": "waiting",
+  "state": "writing",
   "holder": "48173949891",
-  "heartbeat_at": "2026-12-08T22:13:56.595Z",
-  "last_comment_id": 0,
+  "heartbeat_at": "2026-12-08T22:14:08.373Z",
+  "last_comment_id": 7532939147,
   "spent_usd": 0.1147
 }
