@@ -1,0 +1,105 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48164734821,
+  "role": "briefer",
+  "attempt": 1,
+  "work_item": "wi_01M9BQQW8HH2W8FMEKE1Y2DQGP",
+  "check_id": 147835018778,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48164734821",
+  "started_at": "2026-12-08T21:36:44.379Z",
+  "ended_at": "2026-12-08T21:38:58.001Z",
+  "finished": "success",
+  "spent_usd": 0.1905614,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/brief-context; ls; cat spec.md facts.json files.json; cat …",
+      "at": "2026-12-08T21:38:03.719Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/brief-context/evidence; find . -type f",
+      "at": "2026-12-08T21:38:03.719Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: brief-context/evidence/verifier/dash.png",
+      "at": "2026-12-08T21:38:03.719Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: brief-context/evidence/verifier/dash2.png",
+      "at": "2026-12-08T21:38:09.281Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: brief-context/evidence/verifier/inv.png",
+      "at": "2026-12-08T21:38:09.281Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running mkdir -p /tmp/gh-aw/agent/bsf/brief; cd /tmp/gh-aw/agent/bsf/brief",
+      "at": "2026-12-08T21:38:29.292Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-08T21:38:29.292Z"
+    },
+    {
+      "kind": "say",
+      "text": "Need more depth in technical.md.",
+      "at": "2026-12-08T21:38:29.292Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/brief",
+      "at": "2026-12-08T21:38:39.745Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-08T21:38:39.745Z"
+    },
+    {
+      "kind": "say",
+      "text": "Move the \"What was not tested\" section to the end.",
+      "at": "2026-12-08T21:38:39.745Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/brief",
+      "at": "2026-12-08T21:38:39.745Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T21:38:44.752Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-08T21:38:44.752Z"
+    },
+    {
+      "kind": "say",
+      "text": "The briefing is written and passes `bsf check --role briefer`.",
+      "at": "2026-12-08T21:38:49.756Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T21:38:49.756Z"
+    }
+  ]
+}
