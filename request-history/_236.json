@@ -1,0 +1,13 @@
+{
+  "schema": "request-history/1",
+  "request": "_236",
+  "entries": [
+    {
+      "at": "2026-12-08T21:52:23.436Z",
+      "work_item": "wi_01M9BQQW8HH2W8FMEKE1Y2DQGP",
+      "kind": "pr_closed",
+      "pr": 237,
+      "note": "closed by ChampPhil, who wrote: Closed for the next v1.0.3 live proof."
+    }
+  ]
+}
