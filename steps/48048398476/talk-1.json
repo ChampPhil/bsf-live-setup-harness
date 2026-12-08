@@ -1,0 +1,14 @@
+{
+  "role": "talk",
+  "run_id": "48048398476",
+  "attempt": 1,
+  "at": "2026-12-08T11:19:43.558Z",
+  "cost_usd": 0.0038,
+  "duration_sec": 81,
+  "model": "claude-haiku-5-5",
+  "tokens": {
+    "in": 15079,
+    "out": 2862,
+    "cached": 45079
+  }
+}
