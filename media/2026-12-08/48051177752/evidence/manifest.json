@@ -1,0 +1,65 @@
+{
+  "schema": "evidence-manifest/1",
+  "artifacts": [
+    {
+      "id": "dashboard-4-customers-390.png",
+      "kind": "screenshot",
+      "file": "dashboard-4-customers-390.png",
+      "commit": "",
+      "check": "Customers line appears after Drafts and counts void-only customer (4), excludes invoice-less and other-org customers",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "390x844",
+      "line": "Dashboard at 390px shows Outstanding, Overdue invoices, Drafts, Customers in order with Customers at 4 as plain text, no link; the Outstanding, Overdue and Drafts values are unchanged.",
+      "role": "verifier"
+    },
+    {
+      "id": "dashboard-4-customers-desktop.png",
+      "kind": "screenshot",
+      "file": "dashboard-4-customers-desktop.png",
+      "commit": "",
+      "check": "Customers line counts void-only customer (4); no link, no chart",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x800",
+      "line": "Desktop dashboard shows the Customers line directly under Drafts with the number 4 beneath it; styling matches the other lines, nothing cut off.",
+      "role": "verifier"
+    },
+    {
+      "id": "dashboard-3-restored.png",
+      "kind": "screenshot",
+      "file": "dashboard-3-restored.png",
+      "commit": "",
+      "check": "Customers equals 3 after test rows removed (matches Invoices page's 3 distinct customers)",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x800",
+      "line": "Dashboard after cleanup: Customers 3, Drafts 2, Overdue 2, Outstanding $1,349.00; same as before the check.",
+      "role": "verifier"
+    },
+    {
+      "id": "dashboard-zero-invoices.png",
+      "kind": "screenshot",
+      "file": "dashboard-zero-invoices.png",
+      "commit": "",
+      "check": "Customers shows 0 when the organisation has no invoices",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x800",
+      "line": "Dashboard for an org with no invoices: Outstanding $0.00, Overdue 0, Drafts 0, Customers 0; the Customers value is a plain 0.",
+      "role": "verifier"
+    },
+    {
+      "id": "recordings/verification.webm",
+      "kind": "recording",
+      "file": "recordings/verification.webm",
+      "commit": "",
+      "check": "Journeys: signed-in dashboard and invoices list, Customers line",
+      "observed": "informational",
+      "route": "/dashboard, /invoices",
+      "viewport": null,
+      "line": "Recording of the signed-in dashboard and invoices-page checks at the start of the run; the test-data changes came after and are not in it.",
+      "role": "verifier"
+    }
+  ]
+}
