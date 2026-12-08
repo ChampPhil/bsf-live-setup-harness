@@ -2,19 +2,6 @@
   "schema": "evidence-manifest/1",
   "artifacts": [
     {
-      "id": "files/after.png",
-      "kind": "screenshot",
-      "file": "files/after.png",
-      "commit": "",
-      "check": "Customers shows 3 after Drafts",
-      "observed": "holds",
-      "route": "/dashboard",
-      "viewport": "1280x720",
-      "line": "Dashboard list reads Outstanding, Overdue invoices, Drafts, Customers with Customers 3 (text read from the page; screenshot not visually inspected).",
-      "role": "builder",
-      "surface": "Dashboard"
-    },
-    {
       "id": "check1.png",
       "kind": "screenshot",
       "file": "check1.png",
@@ -52,6 +39,58 @@
       "line": "Six invoices across three customer names.",
       "role": "verifier",
       "surface": "invoices"
+    },
+    {
+      "id": "@builder/recordings/files-change.pr.mp4",
+      "kind": "recording",
+      "file": "recordings/files-change.pr.mp4",
+      "commit": "",
+      "check": null,
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Dashboard then invoices",
+      "role": "builder",
+      "poster": "recordings/files-change.pr.gif"
+    },
+    {
+      "id": "files/dashboard.png",
+      "kind": "screenshot",
+      "file": "files/dashboard.png",
+      "commit": "",
+      "check": "Dashboard Customers line shows 3",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Dashboard lists Outstanding, Overdue invoices, Drafts, Customers with Customers = 3, signed in as the test user.",
+      "role": "builder",
+      "surface": "ledgerly web app"
+    },
+    {
+      "id": "files/invoices.png",
+      "kind": "screenshot",
+      "file": "files/invoices.png",
+      "commit": "",
+      "check": "Invoices page has 3 distinct customers",
+      "observed": "holds",
+      "route": "/invoices",
+      "viewport": "1280x720",
+      "line": "Invoices table has 6 rows naming Initech, Globex Corporation and Northwind Traders only.",
+      "role": "builder",
+      "surface": "ledgerly web app"
+    },
+    {
+      "id": "files/change.webm",
+      "kind": "recording",
+      "file": "files/change.webm",
+      "commit": "",
+      "check": "Dashboard then invoices",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Opens the dashboard then the invoices page.",
+      "role": "builder",
+      "surface": "ledgerly web app"
     }
   ]
 }
