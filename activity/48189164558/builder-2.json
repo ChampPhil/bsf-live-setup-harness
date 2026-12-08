@@ -1,0 +1,160 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48189164558,
+  "role": "builder",
+  "attempt": 2,
+  "work_item": "wi_01M9BZ1W9X1TNBY4GZNAECV8M3",
+  "check_id": 147913232275,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48189164558",
+  "started_at": "2026-12-08T23:44:00.884Z",
+  "ended_at": "2026-12-08T23:47:11.025Z",
+  "finished": "success",
+  "spent_usd": 0.2499596,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T23:44:07.676Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T23:44:24.030Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T23:44:25.864Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T23:44:26.371Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; cat /tmp/gh-aw/agent/bsf/repo-prose.md; git log --stat -3 …",
+      "at": "2026-12-08T23:45:54.770Z"
+    },
+    {
+      "kind": "say",
+      "text": "A prior commit exists on this branch.",
+      "at": "2026-12-08T23:45:54.770Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/gate-failures.json | head -c 5000; git show …",
+      "at": "2026-12-08T23:45:54.770Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat app/dashboard/page.tsx; find . -name \"*.test.*\" -not -path …",
+      "at": "2026-12-08T23:45:54.770Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat app/invoices/page.test.ts; sed -n 1,30p app/invoices/page.tsx",
+      "at": "2026-12-08T23:46:00.352Z"
+    },
+    {
+      "kind": "say",
+      "text": "Add a page test following the same pattern.",
+      "at": "2026-12-08T23:46:00.352Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat > app/dashboard/page.test.ts <<'EOF'",
+      "at": "2026-12-08T23:46:05.355Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 12 passed",
+      "at": "2026-12-08T23:46:05.355Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now check it live and capture evidence.",
+      "at": "2026-12-08T23:46:11.278Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && mkdir -p report/files && playwright-cli …",
+      "at": "2026-12-08T23:46:11.278Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && playwright-cli open 2>&1 | tail …",
+      "at": "2026-12-08T23:46:16.284Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat .playwright-cli/console-*.log | head -5; …",
+      "at": "2026-12-08T23:46:21.286Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && bin/bsf report guide | sed …",
+      "at": "2026-12-08T23:46:21.286Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report && cat > conceptual.md <<'EOF'",
+      "at": "2026-12-08T23:46:36.745Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report && cat >> conceptual.md <<'EOF'",
+      "at": "2026-12-08T23:46:46.758Z"
+    },
+    {
+      "kind": "say",
+      "text": "Move the \"What was not tested\" section to the end, and see what check complains about.",
+      "at": "2026-12-08T23:46:46.758Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report && python3 - <<'EOF'",
+      "at": "2026-12-08T23:46:51.760Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git add app/dashboard/page.test.ts && git commit …",
+      "at": "2026-12-08T23:46:51.760Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-08T23:46:51.760Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__push_to_pull_request_branch",
+      "text": "Pushing to the pull request",
+      "at": "2026-12-08T23:46:56.763Z"
+    },
+    {
+      "kind": "say",
+      "text": "I added `app/dashboard/page.test.ts` and pushed it to the pull request branch.",
+      "at": "2026-12-08T23:47:02.214Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T23:47:02.214Z"
+    }
+  ]
+}
