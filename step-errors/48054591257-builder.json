@@ -1,0 +1,6 @@
+{
+  "step": "builder",
+  "detail": "Code from the earlier commit is unchanged and correct (42 tests pass, incl. the 2 new files); I only added the PR report (with focus, evidence, video) that the gates flagged as missing. Note: sandbox DB has INV-1006 as sent, so Drafts shows 1, not seeded 2 — not caused by this change.",
+  "kind": "nothing",
+  "at": "2026-12-08T12:02:42.514Z"
+}
