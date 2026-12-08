@@ -1,0 +1,66 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48170504295,
+  "role": "picture",
+  "attempt": 1,
+  "work_item": "picture",
+  "check_id": 147847676922,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48170504295",
+  "started_at": "2026-12-08T21:56:04.227Z",
+  "ended_at": "2026-12-08T21:57:49.414Z",
+  "finished": "success",
+  "spent_usd": 0.1319236,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat repo-prose.md | head -50; python3 …",
+      "at": "2026-12-08T21:57:17.046Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; cat commits-since.txt | head -40; ls …",
+      "at": "2026-12-08T21:57:22.575Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture/previous; for f in *; do echo …",
+      "at": "2026-12-08T21:57:22.575Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; ls -a | head -30; grep …",
+      "at": "2026-12-08T21:57:27.578Z"
+    },
+    {
+      "kind": "say",
+      "text": "Notes hold up.",
+      "at": "2026-12-08T21:57:27.578Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; cp previous/*.md .",
+      "at": "2026-12-08T21:57:32.585Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T21:57:32.585Z"
+    },
+    {
+      "kind": "say",
+      "text": "I rebuilt the picture of `ChampPhil/bsf-live-setup-harness`.",
+      "at": "2026-12-08T21:57:37.590Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T21:57:37.590Z"
+    }
+  ]
+}
