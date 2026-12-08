@@ -1,0 +1,103 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48190395535,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9BZ1W9X1TNBY4GZNAECV8M3",
+  "check_id": 147918632315,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48190395535",
+  "started_at": "2026-12-08T23:54:02.231Z",
+  "ended_at": "2026-12-08T23:56:58.493Z",
+  "finished": "success",
+  "spent_usd": 0.1635438,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T23:54:08.366Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T23:54:16.783Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T23:54:19.026Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T23:54:19.540Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat spec.json | head -c 3000; …",
+      "at": "2026-12-08T23:56:01.181Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; python3 -c \"",
+      "at": "2026-12-08T23:56:01.181Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 128",
+      "at": "2026-12-08T23:56:01.181Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git log --oneline -5; git diff …",
+      "at": "2026-12-08T23:56:06.732Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p media; cd media; playwright-cli …",
+      "at": "2026-12-08T23:56:06.732Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now search, and the DB cases.",
+      "at": "2026-12-08T23:56:16.744Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; cat .playwright-cli/console-*.log | head -3; cd …",
+      "at": "2026-12-08T23:56:16.744Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a",
+      "at": "2026-12-08T23:56:21.746Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; playwright-cli close >/dev/null 2>&1; B=/tmp/gh-aw/agent/bsf/bin/bsf",
+      "at": "2026-12-08T23:56:42.297Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T23:56:42.297Z"
+    },
+    {
+      "kind": "say",
+      "text": "All nine promises hold.",
+      "at": "2026-12-08T23:56:47.301Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T23:56:47.301Z"
+    }
+  ]
+}
