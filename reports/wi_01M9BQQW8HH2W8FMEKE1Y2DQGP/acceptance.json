@@ -1,0 +1,21 @@
+{
+  "role": "acceptance",
+  "attempt": 1,
+  "commit": "b255d51d0fdee2668a9acf05cb24f0af4eece1e5",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [],
+    "blocks": []
+  },
+  "media_commit": null,
+  "media_prefix": "",
+  "inline": {},
+  "problems": [],
+  "acceptance": {
+    "status": "skipped",
+    "commit": "b255d51d0fdee2668a9acf05cb24f0af4eece1e5",
+    "attempt": 1,
+    "note": "Nothing here was looked at: the picture of this repo lists no surface that a person sees or reads."
+  },
+  "stored_at": "2026-12-08T21:35:14.365Z"
+}
