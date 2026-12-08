@@ -1,0 +1,140 @@
+{
+  "role": "verifier",
+  "attempt": 1,
+  "commit": "9d80c805b64afe5b36d2e5ea33476ae55f8d9b38",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Checked dashboard in the running app as the demo user, plus edge data in the test DB (since removed); all promises hold."
+    ],
+    "answers": [
+      {
+        "promise": "The dashboard shows a line labelled exactly \"Customers\", placed right after Drafts, showing a plain number with no link and no chart.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Dashboard dl reads Outstanding, Overdue invoices, Drafts, Customers; dd data-testid=customers has no a/svg/canvas/img.",
+        "files": [
+          "check1.png"
+        ]
+      },
+      {
+        "promise": "The Customers number counts each customer with at least one invoice of any status, matching the customers on the unfiltered Invoices page.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Invoices page lists 6 invoices of draft/sent/paid/void across 3 customers; dashboard shows 3, and still 3 after visiting /invoices?q=north.",
+        "files": [
+          "check2.png"
+        ]
+      },
+      {
+        "promise": "Two customer records with the same name but different emails count as 2.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Added a second Initech with another email and a void invoice; count went 3 to 4.",
+        "files": [
+          "check3.png"
+        ]
+      },
+      {
+        "promise": "A customer on file with no invoices is not counted.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Added a customer with no invoices; count stayed unchanged (4 including the other additions).",
+        "files": [
+          "check3.png"
+        ]
+      },
+      {
+        "promise": "Only the signed-in person's own organisation's customers are counted; another organisation's customers never change the number.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Added a second org with a customer and invoice; dashboard did not count it.",
+        "files": [
+          "check3.png"
+        ]
+      },
+      {
+        "promise": "With the demo data, the signed-in demo user sees Customers: 3 on the dashboard.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Dashboard showed Customers 3 before edge data was added.",
+        "files": [
+          "check1.png"
+        ]
+      },
+      {
+        "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
+        "answer": "holds",
+        "seen": "tests",
+        "evidence": "Commit only adds tests and a customerId field to a fixture; no skip/only matches, no config or package script changes."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "check1.png",
+        "caption": "PASS: dashboard shows Customers: 3 after Drafts"
+      },
+      {
+        "type": "file",
+        "file": "check2.png",
+        "caption": "PASS: Invoices page has 3 distinct customers"
+      },
+      {
+        "type": "file",
+        "file": "check3.png",
+        "caption": "PASS: edge data (same-name, no-invoice, other org) counted correctly"
+      }
+    ],
+    "problems": []
+  },
+  "media_commit": "fcb0be0156e4fc3fa6eab171b511a9d9a1d68c86",
+  "media_prefix": "reports/2026-12-08/wi_01M9BVFQZ0MHGJ6PWP79WWP331/verifier-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "check1.png",
+        "kind": "screenshot",
+        "file": "check1.png",
+        "commit": "",
+        "check": "Customers line shows 3 after Drafts",
+        "observed": "holds",
+        "route": "/dashboard",
+        "viewport": "1280x720",
+        "line": "Dashboard lists Outstanding, Overdue, Drafts, Customers: 3; legible, nothing cut off.",
+        "role": "verifier",
+        "surface": "dashboard"
+      },
+      {
+        "id": "check3.png",
+        "kind": "screenshot",
+        "file": "check3.png",
+        "commit": "",
+        "check": "Edge data: same-name different-email, no-invoice, other org",
+        "observed": "holds",
+        "route": "/dashboard",
+        "viewport": "1280x720",
+        "line": "Customers shows 4 with a second Initech, a no-invoice customer and another org's customer added.",
+        "role": "verifier",
+        "surface": "dashboard"
+      },
+      {
+        "id": "check2.png",
+        "kind": "screenshot",
+        "file": "check2.png",
+        "commit": "",
+        "check": "Invoices page distinct customers",
+        "observed": "holds",
+        "route": "/invoices",
+        "viewport": "1280x720",
+        "line": "Six invoices across three customer names.",
+        "role": "verifier",
+        "surface": "invoices"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-08T22:37:52.261Z"
+}
