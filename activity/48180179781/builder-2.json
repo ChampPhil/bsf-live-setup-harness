@@ -1,0 +1,142 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48180179781,
+  "role": "builder",
+  "attempt": 2,
+  "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
+  "check_id": 147882069425,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48180179781",
+  "started_at": "2026-12-08T22:50:07.433Z",
+  "ended_at": "2026-12-08T22:53:07.869Z",
+  "finished": "success",
+  "spent_usd": 0.2078757,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T22:50:12.338Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T22:50:29.934Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T22:50:31.763Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T22:50:32.309Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; cat /tmp/gh-aw/agent/bsf/repo-prose.md | head -30; ls …",
+      "at": "2026-12-08T22:51:56.455Z"
+    },
+    {
+      "kind": "say",
+      "text": "The change is already committed; the failure was missing captures.",
+      "at": "2026-12-08T22:52:02.080Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat gate-failures.json | head -50; cat …",
+      "at": "2026-12-08T22:52:02.080Z"
+    },
+    {
+      "kind": "say",
+      "text": "Code is fine; I need to capture it.",
+      "at": "2026-12-08T22:52:02.080Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; B=/tmp/gh-aw/agent/bsf/bin/bsf; $B picture show --guidance | …",
+      "at": "2026-12-08T22:52:02.080Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 12 passed",
+      "at": "2026-12-08T22:52:07.087Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p report/files; U=http://host.docker.internal:8787",
+      "at": "2026-12-08T22:52:12.091Z"
+    },
+    {
+      "kind": "say",
+      "text": "Works: dashboard shows 3, invoices lists 3 distinct customers.",
+      "at": "2026-12-08T22:52:18.302Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat .playwright-cli/console-*.log 2>/dev/null | head -5; …",
+      "at": "2026-12-08T22:52:18.302Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: report/files/dashboard.png",
+      "at": "2026-12-08T22:52:18.302Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; B=bin/bsf; R=report",
+      "at": "2026-12-08T22:52:28.312Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; bin/bsf check --role builder 2>&1|head -15",
+      "at": "2026-12-08T22:52:33.896Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; cat > conceptual.md <<'E'",
+      "at": "2026-12-08T22:52:43.905Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report;",
+      "at": "2026-12-08T22:52:48.910Z"
+    },
+    {
+      "kind": "say",
+      "text": "Move the appended section before the final one.",
+      "at": "2026-12-08T22:52:53.915Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; python3 -I - <<'E'",
+      "at": "2026-12-08T22:52:53.915Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T22:52:53.915Z"
+    },
+    {
+      "kind": "say",
+      "text": "I made no new code changes.",
+      "at": "2026-12-08T22:52:58.917Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T22:52:58.917Z"
+    }
+  ]
+}
