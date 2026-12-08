@@ -1,6 +1,5 @@
 {
   "schema": "evidence-manifest/1",
-  "media_prefix": "reports/2026-12-08/wi_01M9BZ1W9X1TNBY4GZNAECV8M3/builder-2",
   "artifacts": [
     {
       "id": "@builder/recordings/files-change.pr.mp4",
@@ -39,6 +38,32 @@
       "viewport": null,
       "line": "Short recording of the dashboard loading signed in.",
       "role": "builder",
+      "surface": "Dashboard"
+    },
+    {
+      "id": "dash.png",
+      "kind": "screenshot",
+      "file": "dash.png",
+      "commit": "",
+      "check": "Customers after Drafts shows 3",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Dashboard lists Outstanding, Overdue, Drafts, Customers 3 as plain text; nothing cut off.",
+      "role": "verifier",
+      "surface": "Dashboard"
+    },
+    {
+      "id": "dash2.png",
+      "kind": "screenshot",
+      "file": "dash2.png",
+      "commit": "",
+      "check": "Customers 4 after adding a customer with a draft invoice; duplicate-name Initech not counted",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Customers shows 4 after the draft invoice case and stays 4 after a second Initech with a void invoice.",
+      "role": "verifier",
       "surface": "Dashboard"
     }
   ]
