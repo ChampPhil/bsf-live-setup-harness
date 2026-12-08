@@ -3,7 +3,7 @@
   "run_id": "48020368952",
   "attempt": 1,
   "at": "2026-12-08T11:37:13.379Z",
-  "cost_usd": 0.5163,
+  "cost_usd": 0.0163,
   "duration_sec": 10883,
   "model": "claude-haiku-5-5",
   "tokens": {

@@ -3,7 +3,7 @@
   "month": "2026-12",
   "spent_usd": {
     "setup": 2.094,
-    "product_work": 45.0253,
+    "product_work": 44.5253,
     "gardening": 4.6962,
     "hardening": 11.7252,
     "review": 2.2472,
@@ -467,7 +467,7 @@
     "48048645760-1-build-host",
     "48020368952-1-agent-verification-host"
   ],
-  "updated_at": "2026-12-08T11:37:13.379Z",
+  "updated_at": "2026-12-08T11:37:56.289Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
