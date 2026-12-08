@@ -1,0 +1,66 @@
+{
+  "role": "briefer",
+  "attempt": 1,
+  "commit": "b255d51d0fdee2668a9acf05cb24f0af4eece1e5",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Not shown: the verifier never ran the vitest command from the spec; the two new test files were only seen being added.",
+      "The dashboard now shows a plain Customers number after Drafts: the count of distinct customer names on the org's invoices.",
+      "With demo data it shows 3, matching the Invoices page, and it stayed 3 with extra orgs and customers."
+    ],
+    "blocks": [
+      {
+        "type": "diagram",
+        "title": "Where the Customers number comes from",
+        "mermaid": "flowchart LR\n  A[requireUser session] --> B[listInvoices orgId]\n  B --> C[invoices list]\n  C --> D[customerCount]\n  D --> E[dd data-testid customers]\n  C --> F[Invoices page rows]"
+      },
+      {
+        "type": "file",
+        "file": "@verifier/dash.png",
+        "caption": "The dashboard as Alice with demo data. The list reads Outstanding, Overdue invoices, Drafts, Customers, and Customers is 3 as plain text. Look at the last row; there is no link or chart."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/inv.png",
+        "caption": "The Invoices page with no search term. Six rows, but only three different names: Initech, Globex Corporation and Northwind Traders. This is the number the dashboard must match, including Globex's void invoice."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/dash2.png",
+        "caption": "The dashboard after the verifier added another org, a second Initech record with a draft, and a customer with no invoices. Drafts rose to 3 but Customers stayed 3, which shows the three edge cases do not change the count."
+      }
+    ],
+    "focus": [
+      {
+        "title": "Spec test command not run by the verifier",
+        "detail": "Acceptance check 6 (`npx vitest run ...`) has no verifier answer. The verifier only confirmed the diff adds two test files and changes no test setup. Run the command before merging.",
+        "files": [
+          "lib/customer-count.test.ts",
+          "app/dashboard/page.test.ts"
+        ]
+      },
+      {
+        "title": "Customers are counted by name",
+        "detail": "Two different customers who share a name count once. This matches the Invoices page by design, but a real second customer with the same name would be undercounted.",
+        "files": [
+          "lib/invoices.ts"
+        ]
+      },
+      {
+        "title": "Customers with no invoices are not counted",
+        "detail": "The count comes from the invoice list, which only holds customers that have an invoice. A new customer shows up only after their first invoice.",
+        "files": [
+          "app/dashboard/page.tsx"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "1ceb2c531921242a72d982df7880ac72da635f7c",
+  "media_prefix": "reports/2026-12-08/wi_01M9BQQW8HH2W8FMEKE1Y2DQGP/briefer-1",
+  "inline": {},
+  "problems": [],
+  "stored_at": "2026-12-08T21:39:04.586Z"
+}
