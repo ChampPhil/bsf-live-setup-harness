@@ -1,0 +1,19 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-08/wi_01M9BZ1W9X1TNBY4GZNAECV8M3/builder-1",
+  "artifacts": [
+    {
+      "id": "files/after.png",
+      "kind": "screenshot",
+      "file": "files/after.png",
+      "commit": "",
+      "check": "Customers shows 3",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Dashboard list ends with Customers 3 after Drafts.",
+      "role": "builder",
+      "surface": "Dashboard"
+    }
+  ]
+}

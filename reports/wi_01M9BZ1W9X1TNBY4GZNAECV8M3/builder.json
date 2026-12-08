@@ -1,0 +1,53 @@
+{
+  "role": "builder",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "The dashboard now shows a Customers line after Drafts.",
+      "Why: owners could not see how many customers they bill without counting on the invoices page.",
+      "It is on /dashboard and counts distinct customer names across the organisation's invoices."
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "files/after.png",
+        "caption": "Dashboard signed in as the test user, Customers reads 3"
+      }
+    ],
+    "focus": [
+      {
+        "title": "Counts names on invoices, not customer records",
+        "detail": "Customers without invoices are not counted; this matches the invoices page.",
+        "files": [
+          "lib/invoices.ts"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "2b7ec0c515b27938e747f848bf42a00941612986",
+  "media_prefix": "reports/2026-12-08/wi_01M9BZ1W9X1TNBY4GZNAECV8M3/builder-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "files/after.png",
+        "kind": "screenshot",
+        "file": "files/after.png",
+        "commit": "",
+        "check": "Customers shows 3",
+        "observed": "holds",
+        "route": "/dashboard",
+        "viewport": "1280x720",
+        "line": "Dashboard list ends with Customers 3 after Drafts.",
+        "role": "builder",
+        "surface": "Dashboard"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-08T23:29:47.287Z"
+}
