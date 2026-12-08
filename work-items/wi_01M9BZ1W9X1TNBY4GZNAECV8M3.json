@@ -15,10 +15,35 @@
   "body": "### What do you want?\n\nOn the dashboard, next to Drafts, I want a line called \"Customers\" with the number of customers in my organisation. It must match the number of different customers on the Invoices page.\n",
   "priority": "normal",
   "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
-  "status": "in_conversation",
+  "status": "queued",
   "runs": [],
   "pr": null,
   "parent": null,
   "related": [],
-  "spec": null
+  "spec": null,
+  "promises": [
+    "The dashboard shows a line labelled exactly \"Customers\" straight after Drafts, with a plain number and no link or chart.",
+    "The Customers number equals the count of different customer names in the unsearched Invoices list (3 for the demo organisation).",
+    "A customer is counted whatever the status of their invoices, including draft, sent, paid and void.",
+    "A customer with no invoices is not counted.",
+    "Two customer records with the same name count as one customer.",
+    "Only customers from the signed-in person's own organisation are counted; other organisations' customers never affect the number.",
+    "Searching on the Invoices page does not change the dashboard's Customers number.",
+    "The existing Outstanding, Overdue invoices and Drafts lines on the dashboard are unchanged."
+  ],
+  "agreed": {
+    "version": 1,
+    "build": "The dashboard gets a new line, \"Customers\", straight after Drafts, showing how many different customer names appear on your Invoices page. It's only a number: no link and no chart.",
+    "decisions": [
+      "Label is exactly \"Customers\", placed after Drafts; just a number, no link, no chart.",
+      "Customers with no invoices are not counted, so the number matches the Invoices page.",
+      "Customer records with the same name count once, because the Invoices page only shows names.",
+      "Customers whose invoices are all void or draft still count; searching the Invoices page doesn't change the number."
+    ],
+    "left_out": [
+      "Any way to add or manage customers in the app (there is none today).",
+      "A customers page, a link from the count, or a chart."
+    ],
+    "details": "Where it happens: the dashboard (app/dashboard/page.tsx) is the only place the count appears. The Invoices page (app/invoices/page.tsx) is the reference. It lists every invoice from listInvoices(orgId) with the customer's name, before any search filter is applied. Customers are only created by scripts/seed.mjs; the app has no other way to create one.\n\nImplementation: add a pure function to lib/invoices.ts, e.g. customerCount(invoices), that returns the number of distinct customerName values, matched exactly (case-sensitive), which is the same text the Invoices page shows. It gets a doc comment and a colocated unit test in lib/invoices.test.ts covering: names repeated across invoices, all statuses counted, two records with the same name counting once, and an empty list giving 0. The dashboard calls it on the invoices it already loads with listInvoices(user.orgId), so there's no new SQL, and the existing org-scoped query keeps the count to your organisation (AGENTS.md rule). Render it as <dt>Customers</dt><dd data-testid=\"customers\">N</dd> after the Drafts line.\n\nChecking: every promise can be checked on the running app signed in as the seeded user (the demo org shows 3), plus the vitest suite."
+  }
 }
