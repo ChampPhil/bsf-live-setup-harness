@@ -13,13 +13,17 @@ models:
   triage: claude-haiku-5-5
   spec: claude-opus-5-5
   builder: claude-sonnet-5-5
-  verifier: claude-haiku-5-5
+  verifier: claude-sonnet-5-5
   # Writes the briefing a person reads before the diff. Long, exact prose is
   # the work, so it is a writing model, not the cheapest one.
   briefer: claude-sonnet-5-5
   gardener: claude-sonnet-5-5
   hardener: claude-sonnet-5-5
   scorer: claude-haiku-5-5
+  judge: claude-haiku-5-5
+  brainstorm: claude-opus-5-5
+  picture: claude-sonnet-5-5
+  acceptance: claude-sonnet-5-5
 
 # Product work, gardening, hardening, definition changes, and conflict
 # rebuilds start with auto-merge off. Setup pull requests are not these pipelines.
@@ -51,6 +55,7 @@ review:
 # Short for the live proof of parking; the default is 20.
 brainstorm:
   idle_minutes: 3
+  effort: medium
 
 limits:
   retry_cap: 3
@@ -59,6 +64,22 @@ limits:
   step_time_budget_sec: 4500
   concurrency:
     max_runs: 5
+  brainstorm_usd: 3
+  request_attempts: 3
+  revisions: 3
+  reverifies: 2
+  sandbox_repair_attempts: 2
+  min_step_allowance_usd: 0.5
+  least_step_allowance_usd: 0.05
+  files_per_tidy_pr: 20
+  conflict_retry_minutes: 60
+  progress_publish_seconds: 30
+  progress_heartbeat_seconds: 120
+  progress_comment_seconds: 120
+  amendment_give_up_minutes: 180
+  amendment_ended_minutes: 30
+  mining_correction_threshold: 0.4
+  mining_strong_confidence: 0.7
 
 budget:
   # The most the factory spends on models in a month: a ceiling, not an
@@ -101,6 +122,9 @@ enforcement:
 # user which posture their repo gets.
 sandbox:
   agent_runtime: docker
+  open_network: true
+  amendments_auto_merge: true
+  secrets_guard: true
 
 human_prs:
   gates: deterministic
@@ -114,3 +138,5 @@ existing_ci:
 # it, the skill's repair mode is the upgrade path.
 recompiler:
   enabled: false
+context:
+  refresh_days: 4
