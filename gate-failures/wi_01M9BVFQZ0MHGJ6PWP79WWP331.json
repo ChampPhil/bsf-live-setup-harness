@@ -1,7 +1,7 @@
 {
   "head_sha": "9d80c805b64afe5b36d2e5ea33476ae55f8d9b38",
-  "attempt": 1,
-  "recorded_at": "2026-12-08T22:47:41.218Z",
+  "attempt": 2,
+  "recorded_at": "2026-12-08T22:57:53.058Z",
   "verifier": {
     "verdict": "fail",
     "findings": []
@@ -18,18 +18,22 @@
       }
     ]
   },
+  "repeated_failures": [
+    {
+      "check": "ledgerly web app: Nothing was captured of this web page, so nobody has looked at what the change made.",
+      "route": "ledgerly web app",
+      "observed": "Nothing was captured of this web page, so nobody has looked at what the change made."
+    }
+  ],
+  "repeated_note": "These already failed in an earlier attempt, for the same reason. The same change will fail the same way: change the approach.",
+  "final_attempt": true,
+  "note": "This is the last attempt before a person takes over. Patching the same approach again has not worked: read `history`, and if the same check failed before, change the approach rather than the details.",
   "items": [
     {
       "check": "factory/gates",
       "conclusion": "failure",
       "title": "A planned gate did not pass",
       "summary": "static: planned, success\nverification: planned, success\nagent: planned, failure — FAILED\nagent: the verifier judged this commit and rejected it"
-    },
-    {
-      "check": "factory/pr-report",
-      "conclusion": null,
-      "title": "Waiting for the gates and the verifier",
-      "summary": "Nothing is wrong yet: the gates and the verifier has not finished on this commit, and the proof it produces is part of this PR. This check is judged again as soon as factory/gates reports."
     }
   ]
 }
