@@ -1,0 +1,44 @@
+{
+  "role": "builder",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/1",
+    "summary": [
+      "The dashboard shows a Customers line after Drafts.",
+      "Why: users wanted the customer count where they see their totals.",
+      "It appears on /dashboard, and the seeded org shows 3."
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "files/after.png",
+        "caption": "Dashboard signed in as the test user, Customers 3"
+      }
+    ],
+    "focus": [],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "70f17f2f80f2545bc70c392f591b373df26e1edb",
+  "media_prefix": "reports/2026-12-08/wi_01M9AP0C4NXQQB18EJ3M390QB8/builder-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "@builder/files/after.png",
+        "kind": "screenshot",
+        "file": "files/after.png",
+        "commit": "",
+        "check": null,
+        "observed": "informational",
+        "route": null,
+        "viewport": null,
+        "line": "Dashboard signed in as the test user, Customers 3",
+        "role": "builder"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-08T11:33:04.030Z"
+}
