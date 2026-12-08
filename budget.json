@@ -9,7 +9,17 @@
     "review": 2.3941,
     "conflict": 4.7347
   },
-  "inflight": [],
+  "inflight": [
+    {
+      "key": "48160326068-1-picture",
+      "pipeline": "review",
+      "role": "picture",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 6.92,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-08T21:02:28.037Z"
+    }
+  ],
   "settled": [
     "46172265106-1-writer",
     "46172270387-1-writer",
@@ -478,7 +488,7 @@
     "48078289230-1-briefer",
     "48123012563-1-gardener"
   ],
-  "updated_at": "2026-12-08T17:56:36.463Z",
+  "updated_at": "2026-12-08T21:02:28.037Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
