@@ -8,8 +8,8 @@
   "started_at": "2026-12-08T23:17:39.808Z",
   "actions_run": 48185186317,
   "phase": {
-    "name": "handing_over",
-    "since": "2026-12-08T23:24:37.354Z"
+    "name": "working",
+    "since": "2026-12-08T23:26:45.242Z"
   },
   "phases": [
     {
@@ -25,15 +25,20 @@
     {
       "name": "handing_over",
       "at": "2026-12-08T23:24:37.354Z",
+      "ended_at": "2026-12-08T23:26:45.242Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-08T23:26:45.242Z",
       "ended_at": null
     }
   ],
   "progress": {
-    "check_id": 147899160237,
+    "check_id": 147903659487,
     "sha": "5c0bd2f04517eba04bd4b60b4e3e914ec51e2401",
-    "role": "spec"
+    "role": "builder"
   },
   "detail": null,
-  "updated_at": "2026-12-08T23:24:37.354Z",
+  "updated_at": "2026-12-08T23:26:45.242Z",
   "cost_usd_so_far": 0.576
 }
