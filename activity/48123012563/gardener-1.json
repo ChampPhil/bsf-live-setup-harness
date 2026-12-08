@@ -1,0 +1,66 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48123012563,
+  "role": "gardener",
+  "attempt": 1,
+  "work_item": "nightly-scan",
+  "check_id": 147679360582,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48123012563",
+  "started_at": "2026-12-08T17:51:29.021Z",
+  "ended_at": "2026-12-08T17:53:04.876Z",
+  "finished": "success",
+  "spent_usd": 0.098336,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat drift.json garden-budget.json && cat …",
+      "at": "2026-12-08T17:52:47.096Z"
+    },
+    {
+      "kind": "say",
+      "text": "Nothing measured.",
+      "at": "2026-12-08T17:52:47.096Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running git ls-files | grep -v '^.factory\\|^.github' | head …",
+      "at": "2026-12-08T17:52:47.096Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; grep -rnE '\\bany\\b|toFixed|parseFloat|from \"stripe\"|from \"resend\"|proce…",
+      "at": "2026-12-08T17:52:47.096Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/api/webhooks/stripe/route.ts; cat .env.example; grep -n …",
+      "at": "2026-12-08T17:52:52.747Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat > /tmp/gh-aw/agent/bsf/picks.json <<'EOF'",
+      "at": "2026-12-08T17:52:52.747Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T17:52:52.747Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote `/tmp/gh-aw/agent/bsf/picks.json` with one pick (the budget allows one): add tests for the Stripe webhook route.",
+      "at": "2026-12-08T17:52:57.785Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T17:52:57.785Z"
+    }
+  ]
+}
