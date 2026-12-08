@@ -1,35 +1,35 @@
 {
   "role": "builder",
-  "attempt": 2,
+  "attempt": 3,
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "The dashboard shows a Customers count right after Drafts.",
-      "Why: so the number of customers is visible without counting rows on the Invoices page.",
-      "Seen on /dashboard: Customers 3 for the demo organisation."
+      "The dashboard now has a Customers line after Drafts.",
+      "Why: owners could not see how many customers they bill without counting names on the invoices page.",
+      "Seen at /dashboard; demo data shows 3, matching the invoices page."
     ],
     "blocks": [
       {
         "type": "file",
         "file": "files/dashboard.png",
-        "caption": "Dashboard signed in as the test user: Customers 3"
+        "caption": "Dashboard as the test user: Customers 3 after Drafts"
       },
       {
         "type": "file",
         "file": "files/invoices.png",
-        "caption": "Invoices page: three distinct customers"
+        "caption": "Invoices page: 6 invoices, 3 distinct customers"
       },
       {
         "type": "file",
         "file": "recordings/files-change.pr.mp4",
-        "caption": "Dashboard then invoices",
+        "caption": "Dashboard then invoices page",
         "poster": "recordings/files-change.pr.gif"
       }
     ],
     "focus": [
       {
-        "title": "Invoice now carries customerId",
-        "detail": "Needed to count distinct customers; names are not unique.",
+        "title": "Invoice gains customerId",
+        "detail": "The org-scoped query now also selects customer_id; no migration.",
         "files": [
           "lib/invoice-repo.ts",
           "lib/invoices.ts"
@@ -39,8 +39,8 @@
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "ab91980cb857034259ad575f0ae8c10242cb5b60",
-  "media_prefix": "reports/2026-12-08/wi_01M9BVFQZ0MHGJ6PWP79WWP331/builder-2",
+  "media_commit": "aaa68b213bda27d5d0691bfbeee00c6f9fc84f68",
+  "media_prefix": "reports/2026-12-08/wi_01M9BVFQZ0MHGJ6PWP79WWP331/builder-3",
   "inline": {},
   "manifest": {
     "schema": "evidence-manifest/1",
@@ -54,7 +54,7 @@
         "observed": "informational",
         "route": null,
         "viewport": null,
-        "line": "Dashboard then invoices",
+        "line": "Dashboard then invoices page",
         "role": "builder",
         "poster": "recordings/files-change.pr.gif"
       },
@@ -62,12 +62,12 @@
         "id": "files/dashboard.png",
         "kind": "screenshot",
         "file": "files/dashboard.png",
-        "commit": "",
-        "check": "Dashboard Customers line shows 3",
+        "commit": "9d80c805b64afe5b36d2e5ea33476ae55f8d9b38",
+        "check": "Dashboard shows Customers 3 after Drafts",
         "observed": "holds",
         "route": "/dashboard",
         "viewport": "1280x720",
-        "line": "Dashboard lists Outstanding, Overdue invoices, Drafts, Customers with Customers = 3, signed in as the test user.",
+        "line": "Dashboard lists Outstanding, Overdue invoices, Drafts, then Customers with 3, as plain text.",
         "role": "builder",
         "surface": "ledgerly web app"
       },
@@ -75,12 +75,12 @@
         "id": "files/invoices.png",
         "kind": "screenshot",
         "file": "files/invoices.png",
-        "commit": "",
-        "check": "Invoices page has 3 distinct customers",
+        "commit": "9d80c805b64afe5b36d2e5ea33476ae55f8d9b38",
+        "check": "Invoices page distinct customers match",
         "observed": "holds",
         "route": "/invoices",
         "viewport": "1280x720",
-        "line": "Invoices table has 6 rows naming Initech, Globex Corporation and Northwind Traders only.",
+        "line": "Invoices list 6 rows across 3 distinct customers (Northwind, Globex, Initech).",
         "role": "builder",
         "surface": "ledgerly web app"
       },
@@ -88,12 +88,12 @@
         "id": "files/change.webm",
         "kind": "recording",
         "file": "files/change.webm",
-        "commit": "",
+        "commit": "9d80c805b64afe5b36d2e5ea33476ae55f8d9b38",
         "check": "Dashboard then invoices",
-        "observed": "holds",
+        "observed": "informational",
         "route": "/dashboard",
         "viewport": "1280x720",
-        "line": "Opens the dashboard then the invoices page.",
+        "line": "Walk from dashboard to invoices as the test user.",
         "role": "builder",
         "surface": "ledgerly web app"
       }
@@ -102,19 +102,10 @@
   "videos": [
     {
       "file": "recordings/files-change.pr.mp4",
-      "seconds": 4.44,
-      "bytes": 20273
+      "seconds": 3.16,
+      "bytes": 20572
     }
   ],
   "problems": [],
-  "degraded": [
-    "files/change.webm: the recording is mostly one still frame (100% frozen, longest 2.2 s); re-record the journey only, or trim the dead time"
-  ],
-  "weak": [
-    {
-      "file": "files/change.webm",
-      "why": "files/change.webm: the recording is mostly one still frame (100% frozen, longest 2.2 s); re-record the journey only, or trim the dead time"
-    }
-  ],
-  "stored_at": "2026-12-08T22:54:08.218Z"
+  "stored_at": "2026-12-08T23:03:54.511Z"
 }
