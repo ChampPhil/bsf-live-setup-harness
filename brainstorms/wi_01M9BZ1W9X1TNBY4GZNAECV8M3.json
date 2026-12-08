@@ -1,11 +1,66 @@
 {
   "schema": "brainstorm/1",
   "work_item": "wi_01M9BZ1W9X1TNBY4GZNAECV8M3",
-  "turns": [],
+  "turns": [
+    {
+      "at": "2026-12-08T23:16:06.452Z",
+      "who": "factory",
+      "text": "You're asking for a count of the customers you bill, shown on the dashboard after Drafts. Today the dashboard shows Outstanding, Overdue invoices and Drafts, all worked out from your organisation's invoices. There's nowhere in the app to add a customer: customers only come from the database (the demo data has 3: Northwind Traders, Globex Corporation and Initech). The demo would show **Customers: 3**.\n\nYour two rules (\"customers in my organisation\" and \"matches the Invoices page\") give the same number in the demo, but they can differ in two cases. I need to know which one wins:\n\n1. **A customer who has no invoices yet.** Should they be counted? They never show up on the Invoices page. I recommend **not counting them**, so the number always matches what you see on the Invoices page, which is the rule you gave.\n2. **Two customer records with the same name** (for example, two \"Initech\" entries with different billing emails). Count them as 1 or 2? The Invoices page only shows the name, so they'd look like one customer. I recommend **counting by name (1)**, so the dashboard matches what you can see on the Invoices page.\n\nUnless you say otherwise, I'll also assume these:\n- Customers with only void or draft invoices are still counted, because the Invoices page lists every status.\n- Searching on the Invoices page doesn't change the dashboard number. The number matches the unsearched list.",
+      "comment": 7534354956,
+      "activity": [
+        {
+          "kind": "thought",
+          "text": "I'm going to check the dashboard page, the invoice repository, and the invoices page. The question is whether \"customers in my organisation\" means everyone in the customers table, which could include people with no invoices, or only the distinct customers that actually appear on…"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `app/dashboard/page.tsx`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `app/invoices/page.tsx`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `lib/invoice-repo.ts`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `AGENTS.md`"
+        },
+        {
+          "kind": "thought",
+          "text": "I'm checking the customers table schema and seed data to see whether any customers have no invoices, and whether two customers could share the same name. Next I'll look through the migrations and seed files."
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `db/migrations/001_init.sql`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `scripts/seed.mjs`"
+        },
+        {
+          "kind": "thought",
+          "text": "I need to settle what \"different customers\" means here. The customers table can hold people with no invoices, and two separate customers might share a name, so counting distinct names could give a different number than counting customer records. I'll ask the user which they want…"
+        },
+        {
+          "kind": "tool",
+          "text": "Searching for `customers`"
+        },
+        {
+          "kind": "thought",
+          "text": "I'm noting that there's no way to add customers in the app, so they only come from seeding or the database, and a customer with no invoices could only exist that way. Two customers could share a name, so counting by customer record is the cleanest way to match the Invoices page,…"
+        }
+      ]
+    }
+  ],
   "understood": null,
   "open": [],
   "issue": 243,
-  "state": "writing",
+  "state": "waiting",
   "holder": "48184860985",
-  "heartbeat_at": "2026-12-08T23:15:58.305Z"
+  "heartbeat_at": "2026-12-08T23:16:07.021Z",
+  "last_comment_id": 0,
+  "spent_usd": 0.1153
 }
