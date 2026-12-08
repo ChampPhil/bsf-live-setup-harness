@@ -1,0 +1,133 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48075376229,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9AYV4112ZBP9XAK31N9RXS9",
+  "check_id": 147515018476,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48075376229",
+  "started_at": "2026-12-08T14:04:29.232Z",
+  "ended_at": "2026-12-08T14:08:09.774Z",
+  "finished": "success",
+  "spent_usd": 0.2456344,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T14:04:37.259Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T14:04:47.563Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T14:04:49.836Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T14:04:51.054Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; cat /tmp/gh-aw/agent/bsf/repo-prose.md | head -30; ls …",
+      "at": "2026-12-08T14:06:12.309Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat app/dashboard/page.tsx lib/invoice-repo.ts app/invoices/page.test.ts; sed -n 1,30p lib/invoices.ts; …",
+      "at": "2026-12-08T14:06:12.309Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running python3 - <<'E'",
+      "at": "2026-12-08T14:06:22.917Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 12 passed",
+      "at": "2026-12-08T14:06:39.652Z"
+    },
+    {
+      "kind": "say",
+      "text": "Another typed fixture in lib/email.test.ts needs the field (the spec missed it).",
+      "at": "2026-12-08T14:06:39.652Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running sed -n 1,10p lib/email.test.ts",
+      "at": "2026-12-08T14:06:39.652Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running sed -i '7s/$/\\n customerId: 1,/' lib/email.test.ts && npm …",
+      "at": "2026-12-08T14:06:44.663Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; for i in $(seq 60); do …",
+      "at": "2026-12-08T14:06:50.569Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; playwright-cli open >/dev/null 2>&1; playwright-cli state-load …",
+      "at": "2026-12-08T14:07:10.589Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls report/files; B=bin/bsf",
+      "at": "2026-12-08T14:07:26.076Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p media/files; cp report/files/dashboard.png media/files/; …",
+      "at": "2026-12-08T14:07:26.076Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; cat > conceptual.md <<'E'",
+      "at": "2026-12-08T14:07:46.090Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running git checkout -b factory/customers-count -q && git add …",
+      "at": "2026-12-08T14:07:51.639Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-08T14:07:51.639Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__create_pull_request",
+      "text": "Opening the pull request",
+      "at": "2026-12-08T14:07:51.639Z"
+    },
+    {
+      "kind": "say",
+      "text": "I've added a Customers line after Drafts on `/dashboard` and submitted it as a pull request.",
+      "at": "2026-12-08T14:07:56.644Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T14:07:56.644Z"
+    }
+  ]
+}
