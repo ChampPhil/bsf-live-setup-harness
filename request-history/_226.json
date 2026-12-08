@@ -28,6 +28,13 @@
           "observed": "Did not re-run `npx vitest run app/dashboard/page.test.ts lib/customer-count.int.test.ts`; the gates already ran the tests and the brief says not to run them again. The zero, void, invoice-less and other-org cases were checked in the running app against the sandbox database instead."
         }
       ]
+    },
+    {
+      "at": "2026-12-08T12:06:35.922Z",
+      "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",
+      "kind": "stopped",
+      "attempt": 3,
+      "note": "the verification gate failed on attempt 3 of 3: a human takes it from here"
     }
   ]
 }

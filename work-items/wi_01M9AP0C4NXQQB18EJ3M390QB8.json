@@ -15,7 +15,7 @@
   "body": "### What do you want?\n\nOn the dashboard, next to Drafts, I want a line called \"Customers\" with the number of customers in my organisation. It must match the number of different customers on the Invoices page.\n",
   "priority": "normal",
   "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
-  "status": "running",
+  "status": "escalated",
   "runs": [
     "run_01M9AP3P7D8V0GN4XFK7WXEBMC",
     "run_01M9AQPQKR4Q4KPJBZNHD9BACW",
@@ -122,7 +122,7 @@
     "The \"Customers\" line is a plain number with no link and no chart.",
     "The Outstanding, Overdue invoices and Drafts lines and the Invoices page look and behave as they do today."
   ],
-  "last_error": null,
+  "last_error": "the verification gate failed on attempt 3 of 3: a human takes it from here",
   "reverifies": 0,
   "gate_reruns": 0
 }
