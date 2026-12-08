@@ -41,14 +41,21 @@
           "text": "I'm going to check the matchingCustomer function in lib/invoices.ts and skim the dashboard test, though those probably don't need changes. The real question is what to do with customers who have no invoices: the Invoices page only lists customers through their invoices, and no o…"
         }
       ]
+    },
+    {
+      "at": "2026-12-08T11:18:53Z",
+      "who": "person",
+      "text": "Just a count on the dashboard, no link and no chart. The label is exactly: Customers. Go with your recommendation for the rest.",
+      "comment": 7515235197,
+      "login": "ChampPhil"
     }
   ],
   "understood": null,
   "open": [],
   "issue": 226,
-  "state": "waiting",
+  "state": "writing",
   "holder": "48048398476",
-  "heartbeat_at": "2026-12-08T11:18:43.440Z",
-  "last_comment_id": 0,
+  "heartbeat_at": "2026-12-08T11:18:55.203Z",
+  "last_comment_id": 7515235197,
   "spent_usd": 0.0026
 }
