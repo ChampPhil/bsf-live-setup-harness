@@ -1,0 +1,16 @@
+{
+  "schema": "audit/1",
+  "commit": "6a653ca77daa4869f57fded83d8364e057880801",
+  "verdict": "needs_attention",
+  "headline": "6a653ca7 reached the default branch without a pull request.",
+  "action": "Revert it, or open a pull request that puts it through the gates.",
+  "prs": [],
+  "findings": [
+    {
+      "kind": "direct_push",
+      "detail": "6a653ca7 is on main with no pull request: the gates never saw it"
+    }
+  ],
+  "at": "2026-12-08T11:04:29.254Z",
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48046012808"
+}
