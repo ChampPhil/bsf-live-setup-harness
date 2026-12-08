@@ -1,11 +1,58 @@
 {
   "schema": "brainstorm/1",
   "work_item": "wi_01M9AYV4112ZBP9XAK31N9RXS9",
-  "turns": [],
+  "turns": [
+    {
+      "at": "2026-12-08T13:53:12.195Z",
+      "who": "factory",
+      "text": "This is a count of distinct customers on the dashboard. The Invoices page has no customer count, so I'd derive the number from the same invoice list it shows. Each invoice row there carries a customer, so \"different customers on the Invoices page\" means the distinct customers across all its rows, whatever their status. Drafts and voided invoices count too, because the page lists them.\n\nOne question, because your two requirements disagree for customers who have no invoices yet. Customer records with no invoices never appear on the Invoices page.\n\n1. Should the Customers line count only customers who have at least one invoice? I recommend yes. That is the only way it matches the Invoices page exactly, which is what you asked for. The alternative is every customer record in your organisation, which would usually be higher than the Invoices page shows.",
+      "comment": 7519116634,
+      "activity": [
+        {
+          "kind": "thought",
+          "text": "I'm going to check the dashboard page and the code connected to it."
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `app/dashboard/page.tsx`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `app/invoices/page.tsx`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `lib/invoice-repo.ts`"
+        },
+        {
+          "kind": "thought",
+          "text": "I'm checking what the Invoices page actually shows, since it lists invoices with customer names but no customer count. I need to decide whether the number should be distinct customers who have invoices or all customers in the customers table, including those with none. I'm now c…"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `db/migrations/001_init.sql`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `lib/invoices.ts`"
+        },
+        {
+          "kind": "tool",
+          "text": "Searching for `customer` in `\"\"`"
+        },
+        {
+          "kind": "thought",
+          "text": "The search came back empty, so I'll assume the path is wrong and move on. The sticking point is what \"different customers on the Invoices page\" means: that page lists one row per invoice with no distinct customer count, so I'm reading it as the number of distinct customers who h…"
+        }
+      ]
+    }
+  ],
   "understood": null,
   "open": [],
   "issue": 230,
-  "state": "writing",
+  "state": "waiting",
   "holder": "48074924225",
-  "heartbeat_at": "2026-12-08T13:53:02.843Z"
+  "heartbeat_at": "2026-12-08T13:53:12.695Z",
+  "last_comment_id": 0,
+  "spent_usd": 0.0028
 }
