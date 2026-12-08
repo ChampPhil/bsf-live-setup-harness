@@ -1,0 +1,11 @@
+{
+  "fake": [
+    "RESEND_API_KEY",
+    "STRIPE_WEBHOOK_SECRET"
+  ],
+  "ignore": [
+    "SENTRY_DSN"
+  ],
+  "replace": [],
+  "skipped_sign_in": []
+}

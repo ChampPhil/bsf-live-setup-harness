@@ -1,0 +1,10 @@
+{
+  "stage": "done",
+  "waiting_on": "you: review and merge pull request #209",
+  "failures": {},
+  "last_failure": null,
+  "retry": null,
+  "request": "{\"reports\":[{\"role\":\"picture\",\"needs\":\"The sandbox starts \\\"npx next start -H 127.0.0.1 -p 3000\\\" (the ledgerly-api surface)\",\"paths\":[\".factory/sandbox/manifest.json\"],\"why\":\"The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Route handlers in app/api and app/invoices/export/route.ts: health, Stripe webhook, next-auth, CSV export\",\"key\":\"1a0ba50c3c7a3dc8\"},{\"role\":\"picture\",\"needs\":\"The sandbox starts \\\"npx next start -H 127.0.0.1 -p 3000 (after npm ci and next build)\\\" (the ledgerly-web surface)\",\"paths\":[\".factory/sandbox/manifest.json\"],\"why\":\"The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Next.js App Router pages under app/ render landing, login, dashboard, invoice list/detail and billing settings; next.config.ts and package.json scripts run them\",\"key\":\"5ecdd7887f388638\"}]}",
+  "pull": 209,
+  "updated_at": "2026-12-08T04:51:41.227Z"
+}
