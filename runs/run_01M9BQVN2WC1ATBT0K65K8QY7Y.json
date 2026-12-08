@@ -69,6 +69,11 @@
     {
       "name": "handing_over",
       "at": "2026-12-08T21:24:32.824Z",
+      "ended_at": "2026-12-08T21:25:16.665Z"
+    },
+    {
+      "name": "waiting_on_checks",
+      "at": "2026-12-08T21:25:16.665Z",
       "ended_at": null
     }
   ]
