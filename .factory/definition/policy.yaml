@@ -2,7 +2,7 @@
 schema: policy/1
 
 trust:
-  associations: [OWNER, MEMBER, COLLABORATOR]
+  associations: [ OWNER, MEMBER, COLLABORATOR ]
   accept_label: "factory:accept"
   harden_label: "factory:harden"
   require_write_access: true
@@ -42,6 +42,7 @@ paths:
     # reach. Changing either is a change to the factory's own boundary.
     - ".factory/definition/policy.yaml"
     - ".factory/sandbox/**"
+    - .github/bsf/**
   # One-way for everyone: any pipeline may lower a count or raise the floor.
   baselines:
     - ".factory/guardrails/baselines.json"
@@ -50,19 +51,19 @@ paths:
 
 pipelines:
   product_work:
-    may_change: [code, tests]
+    may_change: [ code, tests ]
   gardening:
-    may_change: [code, tests]
+    may_change: [ code, tests ]
   hardening:
     # `prose` is this repository's own conventions — AGENTS.md, CLAUDE.md and
     # the rest. Remove it and hardening can still add rules, tests and
     # refactors; it just cannot write a practice down in your own words.
-    may_change: [code, tests, "guardrails:tighten", prose]
+    may_change: [ code, tests, "guardrails:tighten", prose ]
   definition:
-    may_change: [definition]
+    may_change: [ definition ]
     requires: trusted_human_approval
   conflict:
-    may_change: [code, tests]
+    may_change: [ code, tests ]
 
 tests:
   # Edits to existing test files must be listed in the spec's tests_changed.
