@@ -1,0 +1,136 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48053182383,
+  "role": "builder",
+  "attempt": 2,
+  "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",
+  "check_id": 147432934041,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48053182383",
+  "started_at": "2026-12-08T11:49:34.255Z",
+  "ended_at": "2026-12-08T11:52:14.033Z",
+  "finished": "success",
+  "spent_usd": 0.2082028,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T11:49:38.385Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T11:49:54.199Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T11:49:55.700Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T11:49:56.132Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; cat /tmp/gh-aw/agent/bsf/repo-prose.md | head -30; ls …",
+      "at": "2026-12-08T11:51:12.791Z"
+    },
+    {
+      "kind": "say",
+      "text": "The change already exists from a prior attempt.",
+      "at": "2026-12-08T11:51:12.791Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/gate-failures.json; ls /tmp/gh-aw/agent/bsf/report 2>&1; git status --short; …",
+      "at": "2026-12-08T11:51:12.791Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; source .factory/sandbox/.agent.env; npx vitest run app/dashboard/page.t…",
+      "at": "2026-12-08T11:51:18.433Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 2 passed",
+      "at": "2026-12-08T11:51:18.433Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ./bin/bsf report guide | sed -n …",
+      "at": "2026-12-08T11:51:18.433Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now capture a screenshot and short video.",
+      "at": "2026-12-08T11:51:23.439Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p report/files; for i in …",
+      "at": "2026-12-08T11:51:23.439Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: report/files/dashboard.png",
+      "at": "2026-12-08T11:51:33.447Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: report/files/invoices.png",
+      "at": "2026-12-08T11:51:33.447Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-08T11:51:44.647Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-08T11:51:44.647Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p media/files; cp report/files/* media/files/",
+      "at": "2026-12-08T11:51:55.210Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-08T11:51:55.210Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-08T11:52:00.211Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T11:52:00.211Z"
+    },
+    {
+      "kind": "say",
+      "text": "The code on the branch already did what the spec asks, so I made no code changes.",
+      "at": "2026-12-08T11:52:05.217Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T11:52:05.217Z"
+    }
+  ]
+}
