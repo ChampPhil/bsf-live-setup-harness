@@ -1,19 +1,38 @@
 {
   "schema": "index/1",
-  "updated_at": "2026-12-08T08:50:06.033Z",
+  "updated_at": "2026-12-08T11:37:13.373Z",
   "factory": {
     "runner": "1.0.0 source",
     "harness": "claude-code"
   },
   "metrics": {
     "window_days": 30,
-    "runs": 0,
+    "runs": 2,
     "merged": 0,
     "escalated": 0,
-    "by_pipeline": {}
+    "human_interactions_per_pr": null,
+    "revert_rate": 0,
+    "spend_usd": 0.96,
+    "cycle_time_p50_sec": 0,
+    "cycle_time_p90_sec": 0,
+    "by_pipeline": {
+      "product_work": {
+        "runs": 2,
+        "merged": 0,
+        "spend_usd": 0.96,
+        "revert_rate": 0
+      }
+    },
+    "hardening_breaker": {
+      "tripped": false,
+      "streak": 0,
+      "limit": 3
+    }
   },
-  "daily": [],
-  "recent_runs": [],
+  "recent_runs": [
+    "run_01M9AP3P7D8V0GN4XFK7WXEBMC",
+    "run_01M9AP0BS8F53MJ3F8PT21XDRW"
+  ],
   "guardrails": {
     "rules": 0,
     "baselined": 0,
@@ -21,8 +40,8 @@
     "candidates_pending": 0
   },
   "health": {
-    "gardening_schedule_active": true,
-    "lock_files_current": true
-  },
-  "_repo": "ChampPhil/bsf-live-setup-harness"
+    "sandbox_profile": "docker",
+    "enforcement": "audit",
+    "gardening_schedule_active": true
+  }
 }
