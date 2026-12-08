@@ -1,0 +1,113 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48075376229,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9AYV4112ZBP9XAK31N9RXS9",
+  "check_id": 147509854215,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48075376229",
+  "started_at": "2026-12-08T13:56:38.001Z",
+  "ended_at": "2026-12-08T13:59:04.771Z",
+  "finished": "success",
+  "spent_usd": 0.5737124,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read factory inputs",
+      "at": "2026-12-08T13:57:49.636Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read work item and picture",
+      "at": "2026-12-08T13:57:49.636Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "List repo files",
+      "at": "2026-12-08T13:57:55.140Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read context and policy files",
+      "at": "2026-12-08T13:57:55.140Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 1 failed",
+      "at": "2026-12-08T13:57:55.140Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read dashboard, invoices, repo, seeds",
+      "at": "2026-12-08T13:57:55.140Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Find Invoice constructions and spec role",
+      "at": "2026-12-08T13:58:00.142Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Inspect spec check help and schema",
+      "at": "2026-12-08T13:58:10.150Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check tsconfig and CI steps",
+      "at": "2026-12-08T13:58:15.156Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-08T13:58:40.623Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Validate spec",
+      "at": "2026-12-08T13:58:40.623Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-08T13:58:40.623Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Fix schema fields and recheck",
+      "at": "2026-12-08T13:58:40.623Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-08T13:58:46.663Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__add_comment",
+      "text": "Posting a comment",
+      "at": "2026-12-08T13:58:51.666Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote the spec for issue #230 (a \"Customers\" count on the dashboard).",
+      "at": "2026-12-08T13:58:57.166Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T13:58:57.166Z"
+    }
+  ]
+}
