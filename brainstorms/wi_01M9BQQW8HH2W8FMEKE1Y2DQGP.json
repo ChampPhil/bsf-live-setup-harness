@@ -56,14 +56,54 @@
       "text": "Just a count on the dashboard, no link and no chart. The label is exactly: Customers. Go with your recommendation for the rest.",
       "comment": 7531310360,
       "login": "ChampPhil"
+    },
+    {
+      "at": "2026-12-08T21:09:03.276Z",
+      "who": "factory",
+      "text": "I've posted the promises above for you to agree to; each one can be checked on the running app or in the tests, so none rely on tests alone.",
+      "comment": 7531311369
+    },
+    {
+      "at": "2026-12-08T21:09:03.276Z",
+      "who": "factory",
+      "text": "Proposed summary v1:\nA new line on the dashboard, right after Drafts, labelled \"Customers\", showing a plain number with no link and no chart. The number is how many different customer names appear on the full Invoices page for your organisation, so it always matches what you would count there yourself.\nPromises (each must be true when it is done):\n1. The dashboard shows a line labelled exactly \"Customers\" directly after Drafts, with a plain number beside it: no link, no chart.\n2. Customers equals the count of different customer names on the unsearched Invoices page, including customers whose invoices are only drafts or void.\n3. Two customer records with the same name count as one, and customers with no invoices are not counted.\n4. The Customers number counts only the signed-in user's organisation; another organisation's customers never change it.\n5. With the demo data, signing in as the demo user shows Customers: 3 on the dashboard.\nDecided: Label is exactly \"Customers\", placed next to (after) Drafts.; Just a number: no link, no chart.; Count different customer names as shown on the Invoices page, so same-named customers count once.; Customers with no invoices are not counted, so the number matches the Invoices page.; Match the full Invoices page, not a searched one; draft and void invoices' customers count.\nLeft out: No customers page or customer list.; No link from the number to anywhere.; No change to the Invoices page itself.\nDetails: Dashboard (app/dashboard/page.tsx) already loads listInvoices(user.orgId), which is org-scoped and is the same list the Invoices page renders unfiltered (app/invoices/page.tsx uses listInvoices then matchingCustomer for search). Plan: add a pure helper in lib/invoices.ts, e.g. customerCount(invoices): number = new Set(invoices.map(i => i.customerName)).size, with a doc comment describing the parameter, and a colocated unit test in lib/invoices.test.ts covering: distinct names, duplicate names counted once, draft/void included, empty list = 0. Render <dt>Customers</dt><dd data-testid=\"customers\">{customerCount(invoices)}</dd> after the Drafts entry. No new SQL, so no new query and the org_id scoping rule is met by reusing listInvoices. Org-scoping can be covered by the existing Postgres repository tests and/or an int test that seeds a second org. The only places that count or list customers are the Invoices page and, after this change, the dashboard; there are no other paths (no API, export or job shows a customer count). Seed data has 3 customers, all with invoices → 3. All promises can be checked on the running app in the sandbox (dashboard against the seeded Postgres) plus vitest.",
+      "comment": 7531324094
     }
   ],
-  "understood": null,
+  "understood": "A new line on the dashboard, right after Drafts, labelled \"Customers\", showing a plain number with no link and no chart. The number is how many different customer names appear on the full Invoices page for your organisation, so it always matches what you would count there yourself.\nPromises (each must be true when it is done):\n1. The dashboard shows a line labelled exactly \"Customers\" directly after Drafts, with a plain number beside it: no link, no chart.\n2. Customers equals the count of different customer names on the unsearched Invoices page, including customers whose invoices are only drafts or void.\n3. Two customer records with the same name count as one, and customers with no invoices are not counted.\n4. The Customers number counts only the signed-in user's organisation; another organisation's customers never change it.\n5. With the demo data, signing in as the demo user shows Customers: 3 on the dashboard.\nDecided: Label is exactly \"Customers\", placed next to (after) Drafts.; Just a number: no link, no chart.; Count different customer names as shown on the Invoices page, so same-named customers count once.; Customers with no invoices are not counted, so the number matches the Invoices page.; Match the full Invoices page, not a searched one; draft and void invoices' customers count.\nLeft out: No customers page or customer list.; No link from the number to anywhere.; No change to the Invoices page itself.\nDetails: Dashboard (app/dashboard/page.tsx) already loads listInvoices(user.orgId), which is org-scoped and is the same list the Invoices page renders unfiltered (app/invoices/page.tsx uses listInvoices then matchingCustomer for search). Plan: add a pure helper in lib/invoices.ts, e.g. customerCount(invoices): number = new Set(invoices.map(i => i.customerName)).size, with a doc comment describing the parameter, and a colocated unit test in lib/invoices.test.ts covering: distinct names, duplicate names counted once, draft/void included, empty list = 0. Render <dt>Customers</dt><dd data-testid=\"customers\">{customerCount(invoices)}</dd> after the Drafts entry. No new SQL, so no new query and the org_id scoping rule is met by reusing listInvoices. Org-scoping can be covered by the existing Postgres repository tests and/or an int test that seeds a second org. The only places that count or list customers are the Invoices page and, after this change, the dashboard; there are no other paths (no API, export or job shows a customer count). Seed data has 3 customers, all with invoices → 3. All promises can be checked on the running app in the sandbox (dashboard against the seeded Postgres) plus vitest.",
   "open": [],
   "issue": 236,
-  "state": "writing",
+  "state": "waiting",
   "holder": "48161621136",
-  "heartbeat_at": "2026-12-08T21:08:37.491Z",
+  "heartbeat_at": "2026-12-08T21:09:04.675Z",
   "last_comment_id": 7531310360,
-  "spent_usd": 0.1132
+  "spent_usd": 0.1786,
+  "summaries": [
+    {
+      "build": "A new line on the dashboard, right after Drafts, labelled \"Customers\", showing a plain number with no link and no chart. The number is how many different customer names appear on the full Invoices page for your organisation, so it always matches what you would count there yourself.",
+      "promises": [
+        "The dashboard shows a line labelled exactly \"Customers\" directly after Drafts, with a plain number beside it: no link, no chart.",
+        "Customers equals the count of different customer names on the unsearched Invoices page, including customers whose invoices are only drafts or void.",
+        "Two customer records with the same name count as one, and customers with no invoices are not counted.",
+        "The Customers number counts only the signed-in user's organisation; another organisation's customers never change it.",
+        "With the demo data, signing in as the demo user shows Customers: 3 on the dashboard."
+      ],
+      "decisions": [
+        "Label is exactly \"Customers\", placed next to (after) Drafts.",
+        "Just a number: no link, no chart.",
+        "Count different customer names as shown on the Invoices page, so same-named customers count once.",
+        "Customers with no invoices are not counted, so the number matches the Invoices page.",
+        "Match the full Invoices page, not a searched one; draft and void invoices' customers count."
+      ],
+      "left_out": [
+        "No customers page or customer list.",
+        "No link from the number to anywhere.",
+        "No change to the Invoices page itself."
+      ],
+      "details": "Dashboard (app/dashboard/page.tsx) already loads listInvoices(user.orgId), which is org-scoped and is the same list the Invoices page renders unfiltered (app/invoices/page.tsx uses listInvoices then matchingCustomer for search). Plan: add a pure helper in lib/invoices.ts, e.g. customerCount(invoices): number = new Set(invoices.map(i => i.customerName)).size, with a doc comment describing the parameter, and a colocated unit test in lib/invoices.test.ts covering: distinct names, duplicate names counted once, draft/void included, empty list = 0. Render <dt>Customers</dt><dd data-testid=\"customers\">{customerCount(invoices)}</dd> after the Drafts entry. No new SQL, so no new query and the org_id scoping rule is met by reusing listInvoices. Org-scoping can be covered by the existing Postgres repository tests and/or an int test that seeds a second org. The only places that count or list customers are the Invoices page and, after this change, the dashboard; there are no other paths (no API, export or job shows a customer count). Seed data has 3 customers, all with invoices → 3. All promises can be checked on the running app in the sandbox (dashboard against the seeded Postgres) plus vitest.",
+      "version": 1,
+      "at": "2026-12-08T21:09:03.276Z",
+      "comment": 7531324094
+    }
+  ]
 }
