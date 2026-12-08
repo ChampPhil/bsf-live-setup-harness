@@ -1,0 +1,37 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9BVFZZGGJVBN9C07D65T42Z",
+  "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
+  "pipeline": "product_work",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-08T22:13:26.128Z",
+  "ended_at": "2026-12-08T22:15:02.827Z",
+  "duration_sec": 97,
+  "outcome": "talked",
+  "summary": "proposed v1: The dashboard gets one more line, \"Customers\", right after Drafts. It shows how many of your organisation's customers have at least one invoice, so it always matches the customers on the Invoices page. It's just the number: no link and no chart.",
+  "activity": [
+    "activity/48173949891/talk-1.json"
+  ],
+  "pr": null,
+  "steps": [
+    {
+      "role": "talk",
+      "model": "claude-opus-5-5",
+      "attempt": 1,
+      "duration_sec": 97,
+      "tokens": {
+        "in": 17858,
+        "out": 3408,
+        "cached": 83108
+      },
+      "cost_usd": 0.1741,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.1741,
+  "escalated": false
+}

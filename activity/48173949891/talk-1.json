@@ -1,0 +1,85 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48173949891,
+  "role": "talk",
+  "attempt": 1,
+  "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
+  "check_id": null,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48173949891",
+  "started_at": "2026-12-08T22:13:26.128Z",
+  "ended_at": "2026-12-08T22:15:02.827Z",
+  "finished": "success",
+  "spent_usd": 0.1741,
+  "lines": [
+    {
+      "kind": "tool",
+      "text": "Reading the request",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "say",
+      "text": "I'm going to check the dashboard and invoices pages, the invoice repo, and AGENTS.md. The key question is whether \"customers in my organisation\" means all customers or only those on the Invoices page, since the customers table may include customers with no invoices, and the invo…",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading `app/dashboard/page.tsx`",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading `app/invoices/page.tsx`",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading `lib/invoice-repo.ts`",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading `AGENTS.md`",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "say",
+      "text": "I'm checking the customers schema and seed data to see whether any customers have no invoices, and whether there are customers sharing a name but differing by id.",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading `db/migrations/001_init.sql`",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading `scripts/seed.mjs`",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "say",
+      "text": "I'm weighing two sources of truth here: the customers table and the customers that show up on invoices. They differ when a customer has no invoices, which the UI doesn't let you create yet but the data could still hold. Two different customers sharing a name would also look like…",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Searching for `customers`",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "say",
+      "text": "The app doesn't have a way to add customers, so they can only come in through the database or the seed data. I need to ask about both.",
+      "at": "2026-12-08T22:13:56.080Z"
+    },
+    {
+      "kind": "tool",
+      "text": "Reading the request",
+      "at": "2026-12-08T22:14:31.926Z"
+    },
+    {
+      "kind": "say",
+      "text": "I'm noting which cases are tests-only: the same-name customer, the one with no invoice, and the other-org case, since the seed data doesn't include them. On the running app, I only need to check the label, its placement, and that the demo count is 3.",
+      "at": "2026-12-08T22:14:31.926Z"
+    }
+  ]
+}
