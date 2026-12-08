@@ -1,11 +1,62 @@
 {
   "schema": "brainstorm/1",
   "work_item": "wi_01M9BQQW8HH2W8FMEKE1Y2DQGP",
-  "turns": [],
+  "turns": [
+    {
+      "at": "2026-12-08T21:08:22.328Z",
+      "who": "factory",
+      "text": "It's a single count added to the dashboard, but the two ways you described it can give different numbers, so I need to know which one you mean.\n\nThe dashboard currently shows Outstanding, Overdue invoices and Drafts, all worked out from your organisation's invoices. I'd add \"Customers\" right after Drafts. With the demo data it would show **3** (Northwind, Globex, Initech), which also matches the Invoices page. The two definitions only split in these edge cases:\n\n1. **Customers with no invoices.** The app has no way to add a customer except through an invoice, but a customer record can still exist with no invoice. That record counts as a customer in your organisation, but it never appears on the Invoices page. I'd suggest **not** counting it, so the number always matches the Invoices page, which is the part you said it must do.\n2. **Two customer records with the same name.** The Invoices page shows only names, so two separate customers both called \"Initech\" look like one. I'd suggest counting the **names** as they appear on the page, so what you count by eye always matches the dashboard. The other option is to count them as two separate customers, which is more accurate but sometimes won't match the page.\n\nSome smaller points I'd decide myself unless you object:\n- The number matches the full Invoices page, not a page narrowed by a search.\n- Customers count whatever state their invoices are in, including drafts and voided invoices, because the Invoices page lists those too.\n- Only your own organisation's customers are counted.\n\nShall I go with my suggestions for 1 and 2?",
+      "comment": 7531294946,
+      "activity": [
+        {
+          "kind": "thought",
+          "text": "I'm going to check the dashboard and invoice list code first. The question is whether \"customers in my organisation\" means every customer record or only those who appear on the Invoices page, since some customers may have no invoices and the page may filter what it shows."
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `app/dashboard/page.tsx`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `app/invoices/page.tsx`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `lib/invoice-repo.ts`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `AGENTS.md`"
+        },
+        {
+          "kind": "thought",
+          "text": "I'm checking the customers table and seed data for customers who have no invoices, and whether customer names are unique, since two customers could share one."
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `db/migrations/001_init.sql`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `scripts/seed.mjs`"
+        },
+        {
+          "kind": "tool",
+          "text": "Searching for `customers`"
+        },
+        {
+          "kind": "thought",
+          "text": "I'm noticing the two definitions of \"customers\" don't match: one counts every row in the customers table, the other counts only customers with at least one invoice, and they could also diverge if two records share a name. Since the app has no way to add customers, the ones witho…"
+        }
+      ]
+    }
+  ],
   "understood": null,
   "open": [],
   "issue": 236,
-  "state": "writing",
+  "state": "waiting",
   "holder": "48161621136",
-  "heartbeat_at": "2026-12-08T21:08:07.993Z"
+  "heartbeat_at": "2026-12-08T21:08:22.648Z",
+  "last_comment_id": 0,
+  "spent_usd": 0.1132
 }
