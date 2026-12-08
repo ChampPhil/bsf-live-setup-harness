@@ -115,5 +115,7 @@
     "The Customers line is a plain number with no link and no chart.",
     "The count only includes customers of the signed-in user's organisation; another organisation's customers never change the number."
   ],
-  "last_error": null
+  "last_error": null,
+  "reverifies": 0,
+  "gate_reruns": 0
 }
