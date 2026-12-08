@@ -20,7 +20,7 @@ on:
       - ".github/workflows/factory-runner-pin.yml"
       - ".factory/bin/**"
   push:
-    branches: [main, master]
+    branches: [main]
     paths:
       - ".github/workflows/factory-runner-pin.yml"
       - ".factory/bin/**"
@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
       - name: The pinned runner release
         id: pinned
-        uses: ChampPhil/build-software-factory/runner@435aed68c34a40d4fdf852bce727718178322426 # v0.9.0-rc.3
+        uses: ChampPhil/build-software-factory/runner@767f0a71961cc9c5610e1d99cbf2984608d38deb # v0.9.0
       - name: Compare with the vendored runner
         id: compare
         shell: bash

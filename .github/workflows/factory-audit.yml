@@ -29,7 +29,7 @@ name: factory-audit
 # dashboard. Only an audit that could not run is red.
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   workflow_run:
     workflows: [factory-gates]
     types: [completed]
