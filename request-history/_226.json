@@ -35,6 +35,13 @@
       "kind": "stopped",
       "attempt": 3,
       "note": "the verification gate failed on attempt 3 of 3: a human takes it from here"
+    },
+    {
+      "at": "2026-12-08T13:42:40.831Z",
+      "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",
+      "kind": "pr_closed",
+      "pr": 227,
+      "note": "closed by ChampPhil, who wrote: Closed: built on 1.0.0, which had the bug fixed in 1.0.2. The live check is rerunning on 1.0.2."
     }
   ]
 }
