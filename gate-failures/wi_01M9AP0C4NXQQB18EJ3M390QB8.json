@@ -1,0 +1,35 @@
+{
+  "head_sha": "2bdf98246e61c4aba5058dad6d19e6f5ba2e0498",
+  "attempt": 1,
+  "recorded_at": "2026-12-08T11:47:24.516Z",
+  "verifier": {
+    "verdict": "fail",
+    "findings": [
+      {
+        "check": "The verifier said it did not do this",
+        "expected": "The verifier said it did not do this",
+        "observed": "Did not re-run `npx vitest run app/dashboard/page.test.ts lib/customer-count.int.test.ts`; the gates already ran the tests and the brief says not to run them again. The zero, void, invoice-less and other-org cases were checked in the running app against the sandbox database instead."
+      }
+    ]
+  },
+  "items": [
+    {
+      "check": "factory/pr-report",
+      "conclusion": "failure",
+      "title": "The PR does not show its proof",
+      "summary": "What is missing:\n\n- there are no key things to focus on\n\nWorth knowing, and not a reason to hold the PR:\n\n- Summary line 1 is 575 characters, over the 200 the PR shows in its first view. It is kept whole.\n- recordings/verification.webm: the recording is mostly one still frame (96% frozen, longest 27.6 s); re-record the journey only, or trim the dead time"
+    },
+    {
+      "check": "factory/gates",
+      "conclusion": "failure",
+      "title": "A planned gate did not pass",
+      "summary": "static: planned, success\nverification: planned, success\nagent: planned, failure — FAILED\nagent: the verifier judged this commit and rejected it (1 finding)"
+    },
+    {
+      "check": "factory/pr-report",
+      "conclusion": null,
+      "title": "Waiting for the gates and the verifier",
+      "summary": "Nothing is wrong yet: the gates and the verifier has not finished on this commit, and the proof it produces is part of this PR. This check is judged again as soon as factory/gates reports."
+    }
+  ]
+}

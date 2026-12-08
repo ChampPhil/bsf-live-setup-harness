@@ -1,0 +1,33 @@
+{
+  "schema": "request-history/1",
+  "request": "_226",
+  "entries": [
+    {
+      "at": "2026-12-08T11:47:24.515Z",
+      "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",
+      "kind": "attempt_failed",
+      "attempt": 1,
+      "head_sha": "2bdf98246e61c4aba5058dad6d19e6f5ba2e0498",
+      "gates": [
+        {
+          "check": "factory/pr-report",
+          "title": "The PR does not show its proof"
+        },
+        {
+          "check": "factory/gates",
+          "title": "A planned gate did not pass"
+        },
+        {
+          "check": "factory/pr-report",
+          "title": "Waiting for the gates and the verifier"
+        }
+      ],
+      "findings": [
+        {
+          "check": "The verifier said it did not do this",
+          "observed": "Did not re-run `npx vitest run app/dashboard/page.test.ts lib/customer-count.int.test.ts`; the gates already ran the tests and the brief says not to run them again. The zero, void, invoice-less and other-org cases were checked in the running app against the sandbox database instead."
+        }
+      ]
+    }
+  ]
+}
