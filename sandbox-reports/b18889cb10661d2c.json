@@ -1,0 +1,11 @@
+{
+  "role": "picture",
+  "needs": "The sandbox starts \"npx next dev -H 127.0.0.1 -p 3000\" (the ledgerly-api surface)",
+  "paths": [
+    ".factory/sandbox/manifest.json"
+  ],
+  "why": "The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Route handlers: GET /api/health (db count), POST /api/webhooks/stripe (signature-checked, records payment), next-auth at /api/auth/*, GET /invoices/export (CSV, 401 without session).",
+  "reported_at": "2026-12-08T11:14:49.558Z",
+  "last_reported_at": "2026-12-08T11:14:49.558Z",
+  "reports": 1
+}
