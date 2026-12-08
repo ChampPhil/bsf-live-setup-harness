@@ -15,8 +15,10 @@
   "body": "### What do you want?\n\nOn the dashboard, next to Drafts, I want a line called \"Customers\" with the number of customers in my organisation. It must match the number of different customers on the Invoices page.\n",
   "priority": "normal",
   "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
-  "status": "queued",
-  "runs": [],
+  "status": "running",
+  "runs": [
+    "run_01M9BZ5KB0ACV6NFVX5NZ30MNS"
+  ],
   "pr": null,
   "parent": null,
   "related": [],
@@ -45,5 +47,6 @@
       "A customers page, a link from the count, or a chart."
     ],
     "details": "Where it happens: the dashboard (app/dashboard/page.tsx) is the only place the count appears. The Invoices page (app/invoices/page.tsx) is the reference. It lists every invoice from listInvoices(orgId) with the customer's name, before any search filter is applied. Customers are only created by scripts/seed.mjs; the app has no other way to create one.\n\nImplementation: add a pure function to lib/invoices.ts, e.g. customerCount(invoices), that returns the number of distinct customerName values, matched exactly (case-sensitive), which is the same text the Invoices page shows. It gets a doc comment and a colocated unit test in lib/invoices.test.ts covering: names repeated across invoices, all statuses counted, two records with the same name counting once, and an empty list giving 0. The dashboard calls it on the invoices it already loads with listInvoices(user.orgId), so there's no new SQL, and the existing org-scoped query keeps the count to your organisation (AGENTS.md rule). Render it as <dt>Customers</dt><dd data-testid=\"customers\">N</dd> after the Drafts line.\n\nChecking: every promise can be checked on the running app signed in as the seeded user (the demo org shows 3), plus the vitest suite."
-  }
+  },
+  "last_error": null
 }
