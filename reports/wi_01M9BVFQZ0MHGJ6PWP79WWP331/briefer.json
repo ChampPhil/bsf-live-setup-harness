@@ -1,0 +1,67 @@
+{
+  "role": "briefer",
+  "attempt": 1,
+  "commit": "9d80c805b64afe5b36d2e5ea33476ae55f8d9b38",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Dashboard gains a Customers line after Drafts: the count of different customers with an invoice, any status.",
+      "Customers are counted by id, so two customers with the same name count twice.",
+      "Not shown by the verifier: the /invoices?q=north check and the npm test run."
+    ],
+    "blocks": [
+      {
+        "type": "diagram",
+        "title": "Where the Customers number comes from",
+        "mermaid": "flowchart LR\n  A[Dashboard page] --> B[listInvoices orgId]\n  B --> C[SQL SELECT with i.customer_id]\n  C --> D[toInvoice sets customerId]\n  D --> E[customerCount]\n  E --> F[dd data-testid=customers]"
+      },
+      {
+        "type": "file",
+        "file": "@verifier/check1.png",
+        "caption": "The dashboard as the demo user: Outstanding, Overdue invoices, Drafts, then Customers with 3. Look at the last pair: it is plain text with no link."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/check2.png",
+        "caption": "The Invoices page with no search: six invoices across Initech, Globex Corporation and Northwind Traders. Three names match the dashboard's 3. The CSV link reads 'Export 3 invoices', which is an existing line, not part of this change."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/check3.png",
+        "caption": "The dashboard after the verifier added test data: a second Initech with another email, a customer with no invoices, and another organisation's customer. It shows 4: only the second Initech counted."
+      }
+    ],
+    "focus": [
+      {
+        "title": "Two acceptance checks not shown",
+        "detail": "The verifier's report has no answer for /invoices?q=north followed by the dashboard, and none for the npm test run. The code makes the first likely to hold, because the dashboard ignores search, but nobody recorded it.",
+        "files": [
+          "app/dashboard/page.tsx"
+        ]
+      },
+      {
+        "title": "Counted by id, not name",
+        "detail": "Invoice gains customerId and the query now selects i.customer_id. Same-named customers count separately, which could differ from what a person sees as distinct names on the Invoices page.",
+        "files": [
+          "lib/invoices.ts",
+          "lib/invoice-repo.ts"
+        ]
+      },
+      {
+        "title": "Existing test fixtures edited",
+        "detail": "Two fixtures gained customerId so they still type-check. No assertions changed.",
+        "files": [
+          "lib/email.test.ts",
+          "lib/invoices.test.ts"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "f6a4dc0187b1b9b2b68e5894c35a5aaec2f4ab75",
+  "media_prefix": "reports/2026-12-08/wi_01M9BVFQZ0MHGJ6PWP79WWP331/briefer-1",
+  "inline": {},
+  "problems": [],
+  "stored_at": "2026-12-08T22:44:31.408Z"
+}
