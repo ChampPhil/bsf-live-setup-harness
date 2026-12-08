@@ -1,0 +1,194 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48078289230,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9AYV4112ZBP9XAK31N9RXS9",
+  "check_id": 147523582854,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48078289230",
+  "started_at": "2026-12-08T14:16:58.079Z",
+  "ended_at": "2026-12-08T14:21:07.919Z",
+  "finished": "success",
+  "spent_usd": 0.02765696,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T14:17:09.720Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T14:17:27.748Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T14:17:29.716Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T14:17:31.108Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read spec, repo prose, and app.json",
+      "at": "2026-12-08T14:19:23.108Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read AGENTS.md, session, picture, manifest, git state",
+      "at": "2026-12-08T14:19:23.108Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 128",
+      "at": "2026-12-08T14:19:23.108Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Show the change diff and check app reachability",
+      "at": "2026-12-08T14:19:23.108Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Inspect gitignore diff, dashboard, invoices page, seed script",
+      "at": "2026-12-08T14:19:28.916Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Show playwright-cli help",
+      "at": "2026-12-08T14:19:28.916Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Open browser, load session, view dashboard snapshot",
+      "at": "2026-12-08T14:19:28.916Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check console log for errors",
+      "at": "2026-12-08T14:19:33.919Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Snapshot the Invoices page",
+      "at": "2026-12-08T14:19:38.925Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read migration schema and check pg module",
+      "at": "2026-12-08T14:19:43.929Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Write DB helper script and read current state",
+      "at": "2026-12-08T14:19:48.930Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Insert Northwind invoice and reload dashboard",
+      "at": "2026-12-08T14:19:48.930Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Insert customer with no invoice and reload dashboard",
+      "at": "2026-12-08T14:19:53.936Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Add new customer with void invoice; check dashboard and invoices",
+      "at": "2026-12-08T14:19:59.528Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Create second org; verify alice's dashboard unchanged",
+      "at": "2026-12-08T14:20:04.534Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check distinct invoice customers and Customers markup",
+      "at": "2026-12-08T14:20:09.538Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Get full Customers markup and distinct invoice customer names",
+      "at": "2026-12-08T14:20:14.540Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Count distinct customers on invoices and save screenshots",
+      "at": "2026-12-08T14:20:19.546Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check diff for skipped tests and config changes",
+      "at": "2026-12-08T14:20:30.170Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: media/dashboard-final.png",
+      "at": "2026-12-08T14:20:30.170Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: media/invoices-final.png",
+      "at": "2026-12-08T14:20:30.170Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Record short journey video and close browser",
+      "at": "2026-12-08T14:20:35.172Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Record evidence artifacts for each capture",
+      "at": "2026-12-08T14:20:40.177Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: media/report.json",
+      "at": "2026-12-08T14:20:55.194Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Send terminal noop with verification summary",
+      "at": "2026-12-08T14:20:55.194Z"
+    },
+    {
+      "kind": "say",
+      "text": "All seven promises hold in the running app.",
+      "at": "2026-12-08T14:21:00.835Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T14:21:00.835Z"
+    }
+  ]
+}
