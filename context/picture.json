@@ -1,7 +1,7 @@
 {
   "schema": "picture/1",
-  "built_at": "2026-12-08T22:09:57.423Z",
-  "commit": "68234156e1b20bed2c89fc5feb6be941250bc52c",
+  "built_at": "2026-12-08T23:12:16.542Z",
+  "commit": "5c0bd2f04517eba04bd4b60b4e3e914ec51e2401",
   "top_dirs": [
     ".github",
     "app",
@@ -13,9 +13,9 @@
   "surfaces": [],
   "unproven": [
     {
-      "name": "ledgerly web app",
-      "why": "starting needs a .env with NEXTAUTH_SECRET and a Postgres database; credentials may not be created and node_modules is not installed",
-      "evidence": "These are Next.js App Router pages; package.json script dev is `next dev`",
+      "name": "ledgerly-web",
+      "why": "needs Postgres and a .env (DATABASE_URL, NEXTAUTH_SECRET); this sandbox has no database server and no node_modules",
+      "evidence": "Next.js App Router pages under app/ render landing, login, dashboard, invoice list/detail and billing settings; package.json 'dev' is next dev",
       "kind": "web_page",
       "paths": [
         "app/page.tsx",
@@ -24,13 +24,15 @@
         "app/invoices/page.tsx",
         "app/invoices/[id]/page.tsx",
         "app/settings/billing/page.tsx",
-        "app/layout.tsx"
+        "app/settings/billing/PublishableKey.tsx",
+        "app/layout.tsx",
+        "components/SignOutButton.tsx"
       ]
     },
     {
-      "name": "ledgerly API routes",
-      "why": "same Next.js server; needs database and secrets",
-      "evidence": "Next.js route handlers: health check, Stripe webhook, next-auth, CSV export",
+      "name": "ledgerly-api",
+      "why": "same server as the web pages; needs Postgres and .env, unavailable here",
+      "evidence": "route.ts files export GET/POST handlers: health (200/503), Stripe webhook (signature check), next-auth, CSV export (401 when signed out)",
       "kind": "api_only",
       "paths": [
         "app/api/health/route.ts",
@@ -42,12 +44,12 @@
   ],
   "not_mapped": [
     {
-      "what": "factory workflows under .github/workflows and .factory/",
-      "why": "automation, not product surfaces; not read in detail"
+      "what": "the factory workflows under .github/workflows and .factory/",
+      "why": "software-factory automation, not product surfaces; not read in detail"
     },
     {
-      "what": "commits since the previous picture",
-      "why": "commits-since.txt was not provided and the previous commit is absent from the checkout; notes were re-checked against the file list only"
+      "what": "screen sizes",
+      "why": "no breakpoints or device targets read; sizes left null"
     }
   ],
   "parts": [

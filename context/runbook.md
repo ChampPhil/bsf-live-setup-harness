@@ -8,4 +8,4 @@ Prereqs: Node 22, Postgres 16 (README uses `docker compose up -d db`; compose.ya
 - Run: `npm run dev`. Build: `npm run build`, then `npm start`.
 - Test: `npm test` (DB tests need DATABASE_URL), `npm run typecheck`, `npm run lint`. I did not run these.
 
-- Not run in this pass: nothing was installed or started; it needs a `.env` and Postgres that this run may not create. Commands come from package.json and README.md.
+- Not run in this pass: this sandbox has no `node_modules` and no Postgres server (psql and docker clients exist, but Docker in Docker is not supported), and running needs a `.env`, which I may not load. Commands come from package.json, README.md and ci.yml.

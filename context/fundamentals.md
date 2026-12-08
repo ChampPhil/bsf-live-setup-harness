@@ -14,4 +14,4 @@ Seen in code:
 - Pages that read data use `export const dynamic = "force-dynamic"` and `requireUser()`.
 - Tests sit beside the code as `*.test.ts`; DB tests are `*.int.test.ts`. Import alias `@/` is the repo root.
 - Functions carry doc comments describing params; failures in handlers return explicit status codes.
-- Note: `lib/auth.ts` `findUserByEmail` and `recordPayment` (webhook, by invoice id) have no org filter; the first is sign-in lookup, the second is signature-protected. Treat any new such query with care.
+- Note: `findUserByEmail` (lib/invoice-repo.ts, used by lib/auth.ts) and `recordPayment` (webhook, by invoice id) have no org filter; the first is sign-in lookup, the second is signature-protected. Treat any new such query with care.
