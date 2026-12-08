@@ -1,0 +1,182 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48048645760,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",
+  "check_id": 147421676902,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48048645760",
+  "started_at": "2026-12-08T11:29:10.216Z",
+  "ended_at": "2026-12-08T11:32:58.158Z",
+  "finished": "success",
+  "spent_usd": 0.287995,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T11:29:16.637Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T11:29:34.883Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T11:29:37.145Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T11:29:38.854Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; cat /tmp/gh-aw/agent/bsf/repo-prose.md | head -50",
+      "at": "2026-12-08T11:31:02.400Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat app/dashboard/page.tsx; sed -n 1,80p lib/invoice-repo.ts; cat app/invoices/page.test.ts …",
+      "at": "2026-12-08T11:31:07.868Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat db/migrations/001_init.sql | head -60; sed -n 1,30p …",
+      "at": "2026-12-08T11:31:07.868Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now the edits.",
+      "at": "2026-12-08T11:31:07.868Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running python3 - <<'E'",
+      "at": "2026-12-08T11:31:23.900Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 1 failed, 1 passed",
+      "at": "2026-12-08T11:31:33.911Z"
+    },
+    {
+      "kind": "say",
+      "text": "Typecheck is clean.",
+      "at": "2026-12-08T11:31:33.911Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/app.json | head -30; ls .factory/sandbox/",
+      "at": "2026-12-08T11:31:33.911Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running source .factory/sandbox/.agent.env; npx vitest run app/dashboard/page.test.ts lib/customer-count.int.test.ts 2>&1 …",
+      "at": "2026-12-08T11:31:39.525Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 2 passed",
+      "at": "2026-12-08T11:31:59.541Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now check in the browser with a screenshot.",
+      "at": "2026-12-08T11:31:59.541Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running mkdir -p /tmp/gh-aw/agent/bsf/report/files; cd /tmp/gh-aw/agent/bsf/report; playwright-cli open >/dev/null …",
+      "at": "2026-12-08T11:31:59.541Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; cat .playwright-cli/console*.log 2>/dev/null | head -3; …",
+      "at": "2026-12-08T11:32:10.048Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running B=/tmp/gh-aw/agent/bsf/bin/bsf; $B report guide 2>&1 | head -40; …",
+      "at": "2026-12-08T11:32:15.056Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-08T11:32:15.056Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running B=/tmp/gh-aw/agent/bsf/bin/bsf; $B report guide 2>&1 | sed -n …",
+      "at": "2026-12-08T11:32:15.056Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; B=/tmp/gh-aw/agent/bsf/bin/bsf",
+      "at": "2026-12-08T11:32:25.061Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running B=/tmp/gh-aw/agent/bsf/bin/bsf; $B report breakdown-check --dir /tmp/gh-aw/agent/bsf/report 2>&1|tail -8; …",
+      "at": "2026-12-08T11:32:25.061Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; B=/tmp/gh-aw/agent/bsf/bin/bsf",
+      "at": "2026-12-08T11:32:35.069Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running /tmp/gh-aw/agent/bsf/bin/bsf report breakdown-check --dir /tmp/gh-aw/agent/bsf/report 2>&1|tail -4; git …",
+      "at": "2026-12-08T11:32:35.069Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; python3 - <<'E'",
+      "at": "2026-12-08T11:32:40.457Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__create_pull_request",
+      "text": "Opening the pull request",
+      "at": "2026-12-08T11:32:40.457Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: calling \"tools/call\": Empty arguments are not allowed — this tool is write-once, not a discovery probe. To inspect the schema, use …",
+      "at": "2026-12-08T11:32:40.457Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__create_pull_request",
+      "text": "Opening the pull request",
+      "at": "2026-12-08T11:32:45.461Z"
+    },
+    {
+      "kind": "say",
+      "text": "The dashboard now has a \"Customers\" line right after Drafts, and I've submitted it as a pull request.",
+      "at": "2026-12-08T11:32:45.461Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T11:32:45.461Z"
+    }
+  ]
+}
