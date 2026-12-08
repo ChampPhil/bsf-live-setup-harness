@@ -1,0 +1,149 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48161966854,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9BQQW8HH2W8FMEKE1Y2DQGP",
+  "check_id": 147822583073,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48161966854",
+  "started_at": "2026-12-08T21:18:22.921Z",
+  "ended_at": "2026-12-08T21:21:45.272Z",
+  "finished": "success",
+  "spent_usd": 0.2489009,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T21:18:28.602Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T21:18:38.457Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T21:18:40.774Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T21:18:41.292Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json | head -c 3000",
+      "at": "2026-12-08T21:19:52.647Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/dashboard/page.tsx lib/invoices.ts; cat app/invoices/page.test.…",
+      "at": "2026-12-08T21:19:52.647Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-08T21:20:03.232Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 2 passed",
+      "at": "2026-12-08T21:20:13.247Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now check on the running app.",
+      "at": "2026-12-08T21:20:13.247Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-08T21:20:13.247Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; playwright-cli snapshot 2>&1 | head -30; …",
+      "at": "2026-12-08T21:20:45.620Z"
+    },
+    {
+      "kind": "say",
+      "text": "State load didn't take effect (loaded before open).",
+      "at": "2026-12-08T21:20:45.620Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; playwright-cli state-load /tmp/gh-aw/agent/bsf/session.json 2>&1|tail -2",
+      "at": "2026-12-08T21:20:45.620Z"
+    },
+    {
+      "kind": "say",
+      "text": "Works: Customers 3.",
+      "at": "2026-12-08T21:20:50.623Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; playwright-cli close >/dev/null 2>&1",
+      "at": "2026-12-08T21:20:55.629Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; /tmp/gh-aw/agent/bsf/bin/bsf check --role builder 2>&1 | …",
+      "at": "2026-12-08T21:20:55.629Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-08T21:21:11.202Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-08T21:21:21.206Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-08T21:21:26.211Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-08T21:21:26.211Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__create_pull_request",
+      "text": "Opening the pull request",
+      "at": "2026-12-08T21:21:31.776Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-08T21:21:31.776Z"
+    },
+    {
+      "kind": "say",
+      "text": "I've added a \"Customers\" line after Drafts on the dashboard, and the pull request is submitted.",
+      "at": "2026-12-08T21:21:36.782Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T21:21:36.782Z"
+    }
+  ]
+}
