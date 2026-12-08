@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { canDispute, canPay, canSend, disputeReason, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canDispute, canPay, canSend, disputeReason, customerCount, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
     id: 1,
     number: "INV-1",
+    customerId: 1,
     customerName: "Northwind Traders",
     customerEmail: "ap@northwind.test",
     status: "sent",
@@ -26,6 +27,27 @@ const all = [
 ];
 
 describe("invoices", () => {
+  it("counts each customer once across their invoices", () => {
+    expect(customerCount([invoice({ id: 1 }), invoice({ id: 2 }), invoice({ id: 3 })])).toBe(1);
+  });
+
+  it("counts a customer whose only invoices are draft or void", () => {
+    const list = [
+      invoice({ id: 1, customerId: 1 }),
+      invoice({ id: 2, customerId: 2, status: "draft" }),
+      invoice({ id: 3, customerId: 2, status: "void" }),
+    ];
+    expect(customerCount(list)).toBe(2);
+  });
+
+  it("counts different customers that share a name as separate", () => {
+    expect(customerCount([invoice({ id: 1, customerId: 1 }), invoice({ id: 2, customerId: 2 })])).toBe(2);
+  });
+
+  it("counts no customers in an empty list", () => {
+    expect(customerCount([])).toBe(0);
+  });
+
   it("exports only what a customer received", () => {
     expect(exportable(all).map((inv) => inv.number)).toEqual(["INV-1001", "INV-1002"]);
   });

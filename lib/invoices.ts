@@ -5,6 +5,7 @@ export type InvoiceStatus = "draft" | "sent" | "paid" | "void";
 export interface Invoice {
   id: number;
   number: string;
+  customerId: number;
   customerName: string;
   customerEmail: string;
   status: InvoiceStatus;
@@ -87,6 +88,15 @@ export function toCsv(invoices: readonly Invoice[]): string {
 export function searchTerm(raw: string | string[] | undefined): string {
   const first = Array.isArray(raw) ? raw[0] : raw;
   return (first ?? "").trim();
+}
+
+/**
+ * How many different customers the invoices belong to; two customers with the same name count twice.
+ *
+ * invoices: the list to count over; it is not changed.
+ */
+export function customerCount(invoices: readonly Invoice[]): number {
+  return new Set(invoices.map((inv) => inv.customerId)).size;
 }
 
 /**

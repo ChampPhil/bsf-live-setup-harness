@@ -3,6 +3,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "./db";
 import { findUserByEmail, clearDispute, getInvoice, listInvoices, markSent, setDispute } from "./invoice-repo";
+import { customerCount } from "./invoices";
 import { verifyPassword } from "./password";
 
 const hasDb = Boolean(process.env.DATABASE_URL);
@@ -16,6 +17,15 @@ describe.skipIf(!hasDb)("invoice repository against Postgres", () => {
     const user = await findUserByEmail("Alice@Acme.test");
     expect(user?.name).toBe("Alice Moreno");
     expect(verifyPassword("ledgerly-demo-pass", user?.passwordHash ?? "")).toBe(true);
+  });
+
+  it("counts the seeded org's customers and no other org's", async () => {
+    const user = await findUserByEmail("alice@acme.test");
+    if (!user) throw new Error("seeded user missing");
+    const invoices = await listInvoices(user.orgId);
+    expect(invoices.every((inv) => typeof inv.customerId === "number")).toBe(true);
+    expect(customerCount(invoices)).toBe(3);
+    expect(customerCount(await listInvoices(user.orgId + 1000))).toBe(0);
   });
 
   it("lists the seeded invoices and sends a draft exactly once", async () => {

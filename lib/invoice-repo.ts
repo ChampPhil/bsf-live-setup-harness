@@ -4,6 +4,7 @@ import type { Invoice, InvoiceStatus } from "./invoices";
 interface InvoiceRow {
   id: number;
   number: string;
+  customer_id: number;
   customer_name: string;
   customer_email: string;
   status: InvoiceStatus;
@@ -16,7 +17,7 @@ interface InvoiceRow {
 }
 
 const SELECT = `
-  SELECT i.id, i.number, c.name AS customer_name, c.email AS customer_email, i.status,
+  SELECT i.id, i.number, c.id AS customer_id, c.name AS customer_name, c.email AS customer_email, i.status,
          i.amount_cents, i.currency, to_char(i.due_on, 'YYYY-MM-DD') AS due_on, i.sent_at,
          i.disputed_at, i.dispute_reason
     FROM invoices i JOIN customers c ON c.id = i.customer_id`;
@@ -25,6 +26,7 @@ function toInvoice(row: InvoiceRow): Invoice {
   return {
     id: row.id,
     number: row.number,
+    customerId: row.customer_id,
     customerName: row.customer_name,
     customerEmail: row.customer_email,
     status: row.status,

@@ -5,6 +5,7 @@ import type { Invoice } from "./invoices";
 const invoice: Invoice = {
   id: 4,
   number: "INV-1004",
+  customerId: 1,
   customerName: "Northwind Traders",
   customerEmail: "ap@northwind.test",
   status: "draft",
