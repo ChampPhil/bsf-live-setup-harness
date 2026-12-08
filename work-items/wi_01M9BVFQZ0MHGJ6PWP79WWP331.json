@@ -15,10 +15,32 @@
   "body": "### What do you want?\n\nOn the dashboard, next to Drafts, I want a line called \"Customers\" with the number of customers in my organisation. It must match the number of different customers on the Invoices page.\n",
   "priority": "normal",
   "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
-  "status": "in_conversation",
+  "status": "queued",
   "runs": [],
   "pr": null,
   "parent": null,
   "related": [],
-  "spec": null
+  "spec": null,
+  "promises": [
+    "The dashboard shows a line labelled exactly \"Customers\", placed right after Drafts, showing a plain number with no link and no chart.",
+    "The Customers number counts each customer with at least one invoice of any status, matching the customers on the unfiltered Invoices page.",
+    "Two customer records with the same name but different emails count as 2.",
+    "A customer on file with no invoices is not counted.",
+    "Only the signed-in person's own organisation's customers are counted; another organisation's customers never change the number.",
+    "With the demo data, the signed-in demo user sees Customers: 3 on the dashboard."
+  ],
+  "agreed": {
+    "version": 1,
+    "build": "The dashboard gets one more line, \"Customers\", right after Drafts. It shows how many of your organisation's customers have at least one invoice, so it always matches the customers on the Invoices page. It's just the number: no link and no chart.",
+    "decisions": [
+      "Count only customers who have at least one invoice, so the number always matches the Invoices page.",
+      "Customers with the same name but different records count separately.",
+      "The label is exactly \"Customers\": just a number, no link and no chart."
+    ],
+    "left_out": [
+      "Any way to add or manage customers.",
+      "Making the count follow the Invoices page search box; it always covers all invoices."
+    ],
+    "details": "Implementation: count distinct customer ids over the invoices the dashboard already loads via listInvoices(user.orgId). That needs the customer id on Invoice (add customerId to the row/mapper in lib/invoice-repo.ts and the Invoice type in lib/invoices.ts), plus a pure helper in lib/invoices.ts, e.g. customerCount(invoices) = new Set(invoices.map(i => i.customerId)).size, with a colocated unit test covering same-name-different-id, repeat invoices for one customer and an empty list. 'Any status' means draft, sent, paid and void, all of which appear on the Invoices page. Reusing listInvoices keeps the count org-scoped (AGENTS.md: every query is scoped by org_id) and means it cannot drift from the Invoices page, because both pages read the same list. Add <dt>Customers</dt><dd data-testid=\"customers\">…</dd> after the Drafts entry in app/dashboard/page.tsx. No migration and no new env settings. All of this can be checked on the running app with seeded data (3 customers), plus unit tests for the edge cases."
+  }
 }

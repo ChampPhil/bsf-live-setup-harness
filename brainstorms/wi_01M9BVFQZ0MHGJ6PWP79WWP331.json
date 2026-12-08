@@ -90,9 +90,7 @@
   "understood": "The dashboard gets one more line, \"Customers\", right after Drafts. It shows how many of your organisation's customers have at least one invoice, so it always matches the customers on the Invoices page. It's just the number: no link and no chart.\nPromises (each must be true when it is done):\n1. The dashboard shows a line labelled exactly \"Customers\", placed right after Drafts, showing a plain number with no link and no chart.\n2. The Customers number counts each customer with at least one invoice of any status, matching the customers on the unfiltered Invoices page.\n3. Two customer records with the same name but different emails count as 2.\n4. A customer on file with no invoices is not counted.\n5. Only the signed-in person's own organisation's customers are counted; another organisation's customers never change the number.\n6. With the demo data, the signed-in demo user sees Customers: 3 on the dashboard.\nDecided: Count only customers who have at least one invoice, so the number always matches the Invoices page.; Customers with the same name but different records count separately.; The label is exactly \"Customers\": just a number, no link and no chart.\nLeft out: Any way to add or manage customers.; Making the count follow the Invoices page search box; it always covers all invoices.\nDetails: Implementation: count distinct customer ids over the invoices the dashboard already loads via listInvoices(user.orgId). That needs the customer id on Invoice (add customerId to the row/mapper in lib/invoice-repo.ts and the Invoice type in lib/invoices.ts), plus a pure helper in lib/invoices.ts, e.g. customerCount(invoices) = new Set(invoices.map(i => i.customerId)).size, with a colocated unit test covering same-name-different-id, repeat invoices for one customer and an empty list. 'Any status' means draft, sent, paid and void, all of which appear on the Invoices page. Reusing listInvoices keeps the count org-scoped (AGENTS.md: every query is scoped by org_id) and means it cannot drift from the Invoices page, because both pages read the same list. Add <dt>Customers</dt><dd data-testid=\"customers\">…</dd> after the Drafts entry in app/dashboard/page.tsx. No migration and no new env settings. All of this can be checked on the running app with seeded data (3 customers), plus unit tests for the edge cases.",
   "open": [],
   "issue": 240,
-  "state": "waiting",
-  "holder": "48173949891",
-  "heartbeat_at": "2026-12-08T22:14:33.631Z",
+  "state": "agreed",
   "last_comment_id": 7532954250,
   "spent_usd": 0.1741,
   "summaries": [
@@ -120,5 +118,11 @@
       "at": "2026-12-08T22:14:31.926Z",
       "comment": 7532950098
     }
-  ]
+  ],
+  "agreed": {
+    "version": 1,
+    "by": "ChampPhil",
+    "at": "2026-12-08T22:14:47.831Z"
+  },
+  "closed_at": "2026-12-08T22:14:47.831Z"
 }
