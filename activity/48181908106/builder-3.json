@@ -1,0 +1,152 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48181908106,
+  "role": "builder",
+  "attempt": 3,
+  "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
+  "check_id": 147888248032,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48181908106",
+  "started_at": "2026-12-08T23:00:33.375Z",
+  "ended_at": "2026-12-08T23:03:32.844Z",
+  "finished": "success",
+  "spent_usd": 0.2016819,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T23:00:39.879Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T23:00:59.288Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T23:01:01.152Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T23:01:01.658Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; cat /tmp/gh-aw/agent/bsf/repo-prose.md | head -30; ls …",
+      "at": "2026-12-08T23:02:36.840Z"
+    },
+    {
+      "kind": "say",
+      "text": "The change is already committed; the failure was missing captures.",
+      "at": "2026-12-08T23:02:36.840Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat gate-failures.json | head -50; cat …",
+      "at": "2026-12-08T23:02:36.840Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; ls .factory .factory/definition 2>&1 | head; …",
+      "at": "2026-12-08T23:02:36.840Z"
+    },
+    {
+      "kind": "say",
+      "text": "Surface name is \"ledgerly web app\".",
+      "at": "2026-12-08T23:02:36.840Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; mkdir -p /tmp/gh-aw/agent/bsf/report/files; R=/tmp/gh-aw/agent/bsf/repo…",
+      "at": "2026-12-08T23:02:43.281Z"
+    },
+    {
+      "kind": "say",
+      "text": "The dashboard had a console error; look at the screenshot and log.",
+      "at": "2026-12-08T23:02:48.286Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: report/files/dashboard.png",
+      "at": "2026-12-08T23:02:48.286Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat .playwright-cli/console-2026-12-08T23-02-40-390Z.log | head",
+      "at": "2026-12-08T23:02:48.286Z"
+    },
+    {
+      "kind": "say",
+      "text": "Works; the error is just a favicon 404.",
+      "at": "2026-12-08T23:02:48.286Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; playwright-cli close >/dev/null 2>&1",
+      "at": "2026-12-08T23:02:48.286Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; /tmp/gh-aw/agent/bsf/bin/bsf report guide | sed -n …",
+      "at": "2026-12-08T23:02:53.290Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-08T23:03:03.298Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-08T23:03:03.298Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-08T23:03:13.753Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-08T23:03:13.753Z"
+    },
+    {
+      "kind": "say",
+      "text": "Move the \"not tested\" section to the end.",
+      "at": "2026-12-08T23:03:13.753Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-08T23:03:18.755Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T23:03:18.755Z"
+    },
+    {
+      "kind": "say",
+      "text": "I made no code changes this time.",
+      "at": "2026-12-08T23:03:23.756Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T23:03:23.756Z"
+    }
+  ]
+}
