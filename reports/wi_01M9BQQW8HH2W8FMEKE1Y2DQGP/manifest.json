@@ -1,0 +1,19 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-08/wi_01M9BQQW8HH2W8FMEKE1Y2DQGP/builder-1",
+  "artifacts": [
+    {
+      "id": "files/after.png",
+      "kind": "screenshot",
+      "file": "files/after.png",
+      "commit": "60019993e3682efdcf44eee1a4253a2b9133ce6d",
+      "check": "Customers shows 3",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1440x900",
+      "line": "Dashboard lists Outstanding, Overdue invoices, Drafts, Customers 3.",
+      "role": "builder",
+      "surface": "Dashboard"
+    }
+  ]
+}

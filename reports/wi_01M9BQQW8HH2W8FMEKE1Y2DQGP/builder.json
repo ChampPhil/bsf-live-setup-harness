@@ -1,0 +1,45 @@
+{
+  "role": "builder",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "The dashboard now shows a Customers line after Drafts.",
+      "Why: owners wanted to see how many customers they have without opening Invoices.",
+      "It counts distinct customer names in the org's invoices, so it matches the Invoices page."
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "files/after.png",
+        "caption": "Dashboard as the test user: Customers 3"
+      }
+    ],
+    "focus": [],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "565b50597f7fb28e9f553c96a113c924242e2c62",
+  "media_prefix": "reports/2026-12-08/wi_01M9BQQW8HH2W8FMEKE1Y2DQGP/builder-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "files/after.png",
+        "kind": "screenshot",
+        "file": "files/after.png",
+        "commit": "60019993e3682efdcf44eee1a4253a2b9133ce6d",
+        "check": "Customers shows 3",
+        "observed": "holds",
+        "route": "/dashboard",
+        "viewport": "1440x900",
+        "line": "Dashboard lists Outstanding, Overdue invoices, Drafts, Customers 3.",
+        "role": "builder",
+        "surface": "Dashboard"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-08T21:21:54.709Z"
+}
