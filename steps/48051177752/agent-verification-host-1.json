@@ -1,0 +1,14 @@
+{
+  "role": "agent-verification-host",
+  "run_id": "48051177752",
+  "attempt": 1,
+  "at": "2026-12-08T11:46:27.232Z",
+  "cost_usd": 0.0362,
+  "duration_sec": 432,
+  "model": "claude-haiku-5-5",
+  "tokens": {
+    "in": 54,
+    "out": 18112,
+    "cached": 1354230
+  }
+}
