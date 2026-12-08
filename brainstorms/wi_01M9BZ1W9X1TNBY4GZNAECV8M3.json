@@ -53,14 +53,21 @@
           "text": "I'm noting that there's no way to add customers in the app, so they only come from seeding or the database, and a customer with no invoices could only exist that way. Two customers could share a name, so counting by customer record is the cleanest way to match the Invoices page,…"
         }
       ]
+    },
+    {
+      "at": "2026-12-08T23:16:15Z",
+      "who": "person",
+      "text": "Just a count on the dashboard, no link and no chart. The label is exactly: Customers. Go with your recommendation for the rest.",
+      "comment": 7534367405,
+      "login": "ChampPhil"
     }
   ],
   "understood": null,
   "open": [],
   "issue": 243,
-  "state": "waiting",
+  "state": "writing",
   "holder": "48184860985",
-  "heartbeat_at": "2026-12-08T23:16:07.021Z",
-  "last_comment_id": 0,
+  "heartbeat_at": "2026-12-08T23:16:17.810Z",
+  "last_comment_id": 7534367405,
   "spent_usd": 0.1153
 }
