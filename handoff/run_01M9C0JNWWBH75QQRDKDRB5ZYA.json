@@ -1,0 +1,26 @@
+{
+  "run": "run_01M9C0JNWWBH75QQRDKDRB5ZYA",
+  "work_item": "wi_01M9BZ1W9X1TNBY4GZNAECV8M3",
+  "pr": 244,
+  "attempt": 2,
+  "build_result": "success",
+  "steps": [
+    {
+      "role": "builder",
+      "attempt": 1,
+      "model": "claude-sonnet-5-5",
+      "exit": "ok",
+      "duration_sec": 399,
+      "tokens": {
+        "in": 31,
+        "out": 6962,
+        "cached": 563276
+      },
+      "cost_usd": 0.2565,
+      "transcript": null
+    }
+  ],
+  "parked_at": "2026-12-08T23:51:18.533Z",
+  "started_at": "2026-12-08T23:42:16.988Z",
+  "actions_run": 48189164558
+}
