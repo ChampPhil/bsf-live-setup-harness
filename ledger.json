@@ -1,7 +1,16 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-08T23:07:21.530Z",
-  "open": [],
+  "updated_at": "2026-12-08T23:07:27.275Z",
+  "open": [
+    {
+      "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
+      "pipeline": "product_work",
+      "status": "escalated",
+      "pr": 241,
+      "request_kind": "feature",
+      "last_error": "the verification gate failed on attempt 3 of 3: a human takes it from here"
+    }
+  ],
   "recent": [
     {
       "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",

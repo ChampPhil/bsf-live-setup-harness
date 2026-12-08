@@ -32,6 +32,13 @@
       "kind": "pr_closed",
       "pr": 241,
       "note": "closed by ChampPhil, who wrote: Closed for the next v1.0.3 live proof."
+    },
+    {
+      "at": "2026-12-08T23:07:27.275Z",
+      "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
+      "kind": "stopped",
+      "attempt": 3,
+      "note": "the verification gate failed on attempt 3 of 3: a human takes it from here"
     }
   ]
 }
