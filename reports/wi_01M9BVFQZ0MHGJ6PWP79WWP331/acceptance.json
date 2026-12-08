@@ -1,0 +1,52 @@
+{
+  "role": "acceptance",
+  "attempt": 1,
+  "commit": "9d80c805b64afe5b36d2e5ea33476ae55f8d9b38",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [],
+    "blocks": [],
+    "problems": [
+      {
+        "what": "ledgerly web app: Nothing was captured of this web page, so nobody has looked at what the change made.",
+        "where": "ledgerly web app",
+        "expected": "the person who asked would accept it as finished",
+        "observed": "Nothing was captured of this web page, so nobody has looked at what the change made.",
+        "blocks": true,
+        "next": "retry"
+      }
+    ]
+  },
+  "media_commit": null,
+  "media_prefix": "",
+  "inline": {},
+  "problems": [],
+  "acceptance": {
+    "status": "judged",
+    "commit": "9d80c805b64afe5b36d2e5ea33476ae55f8d9b38",
+    "attempt": 1,
+    "result": {
+      "schema": "acceptance/1",
+      "commit": "9d80c805b64afe5b36d2e5ea33476ae55f8d9b38",
+      "attempt": 1,
+      "surfaces": [
+        {
+          "surface": "ledgerly web app",
+          "kind": "web_page",
+          "accept": false,
+          "problems": [
+            {
+              "what": "Nothing was captured of this web page, so nobody has looked at what the change made.",
+              "where": "ledgerly web app"
+            }
+          ]
+        }
+      ],
+      "earlier": []
+    },
+    "earlier_asked": [],
+    "captures": [],
+    "cost_usd": null
+  },
+  "stored_at": "2026-12-08T22:40:50.068Z"
+}
