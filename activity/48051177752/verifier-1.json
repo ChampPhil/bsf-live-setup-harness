@@ -1,0 +1,207 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48051177752,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",
+  "check_id": 147427278716,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48051177752",
+  "started_at": "2026-12-08T11:39:20.184Z",
+  "ended_at": "2026-12-08T11:43:26.988Z",
+  "finished": "success",
+  "spent_usd": 0.03146063,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T11:39:25.494Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T11:39:42.867Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T11:39:44.760Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T11:39:47.582Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read spec, repo prose, and app state",
+      "at": "2026-12-08T11:41:33.620Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check repo state, diff, app reachability, picture",
+      "at": "2026-12-08T11:41:33.620Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Inspect the change diff and sandbox manifest",
+      "at": "2026-12-08T11:41:33.620Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check playwright-cli and the signed-in dashboard response",
+      "at": "2026-12-08T11:41:39.109Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Show remaining playwright-cli commands",
+      "at": "2026-12-08T11:41:39.109Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Open browser, load session, view dashboard",
+      "at": "2026-12-08T11:41:44.115Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Open invoices page and snapshot it",
+      "at": "2026-12-08T11:41:49.119Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Query test DB org and customer rows for setup",
+      "at": "2026-12-08T11:41:59.129Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Create test customers and an extra org in sandbox DB",
+      "at": "2026-12-08T11:42:04.131Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Insert void invoice and other-org invoice for check",
+      "at": "2026-12-08T11:42:04.131Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Recheck dashboard and invoices with extra data",
+      "at": "2026-12-08T11:42:04.131Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Capture dashboard screenshots with four customers",
+      "at": "2026-12-08T11:42:09.671Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: media/dashboard-4-customers-390.png",
+      "at": "2026-12-08T11:42:14.676Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: media/dashboard-4-customers-desktop.png",
+      "at": "2026-12-08T11:42:14.676Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Remove test rows and recheck dashboard DOM after reload",
+      "at": "2026-12-08T11:42:14.676Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read Customers DOM details after restore",
+      "at": "2026-12-08T11:42:19.677Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Temporarily move org invoices to check zero-invoice case",
+      "at": "2026-12-08T11:42:34.687Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check DB state after failed temp-org step",
+      "at": "2026-12-08T11:42:34.687Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Move invoices to temp org and check zero case in app",
+      "at": "2026-12-08T11:42:40.113Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Restore test invoices and remove temp org, recheck dashboard",
+      "at": "2026-12-08T11:42:40.113Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Stop video, close browser, inspect gitignore diff and evidence help",
+      "at": "2026-12-08T11:42:45.116Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Record evidence artifacts for the verifier run",
+      "at": "2026-12-08T11:42:55.128Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: media/dashboard-zero-invoices.png",
+      "at": "2026-12-08T11:42:55.128Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: media/dashboard-3-restored.png",
+      "at": "2026-12-08T11:42:55.128Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: media/report.json",
+      "at": "2026-12-08T11:43:10.590Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check noop tool schema",
+      "at": "2026-12-08T11:43:15.596Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Record terminal noop with verifier outcome",
+      "at": "2026-12-08T11:43:15.596Z"
+    },
+    {
+      "kind": "say",
+      "text": "All ten promises are fulfilled.",
+      "at": "2026-12-08T11:43:20.602Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T11:43:20.602Z"
+    }
+  ]
+}
