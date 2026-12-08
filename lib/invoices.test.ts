@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canDispute, canPay, canSend, disputeReason, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canDispute, customerCount, canPay, canSend, disputeReason, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
@@ -106,5 +106,24 @@ describe("customer search", () => {
   it("returns everything for an empty term and nothing when no one matches", () => {
     expect(matchingCustomer(people, "")).toHaveLength(2);
     expect(matchingCustomer(people, "zzz")).toEqual([]);
+  });
+});
+
+describe("customerCount", () => {
+  it("counts a name repeated across several invoices once", () => {
+    expect(customerCount([invoice({ id: 1 }), invoice({ id: 2 })])).toBe(1);
+  });
+
+  it("counts customers whose invoices are draft, sent, paid or void", () => {
+    const list = (["draft", "sent", "paid", "void"] as const).map((status, i) => invoice({ id: i, status, customerName: `C${i}` }));
+    expect(customerCount(list)).toBe(4);
+  });
+
+  it("counts two customer records with the same name once", () => {
+    expect(customerCount([invoice({ id: 1 }), invoice({ id: 2, customerEmail: "other@northwind.test" })])).toBe(1);
+  });
+
+  it("is 0 for an empty list", () => {
+    expect(customerCount([])).toBe(0);
   });
 });
