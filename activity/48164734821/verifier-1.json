@@ -1,0 +1,132 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48164734821,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9BQQW8HH2W8FMEKE1Y2DQGP",
+  "check_id": 147829691587,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48164734821",
+  "started_at": "2026-12-08T21:28:49.426Z",
+  "ended_at": "2026-12-08T21:31:46.243Z",
+  "finished": "success",
+  "spent_usd": 0.1744994,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-08T21:28:55.883Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-08T21:29:04.503Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-08T21:29:06.745Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-08T21:29:07.240Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat spec.json | head -c …",
+      "at": "2026-12-08T21:30:48.433Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat app.json | sed 's/\\(KEY\\|SECRET\\)[^,]*//g'; …",
+      "at": "2026-12-08T21:30:54.090Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git log --oneline | head -3; …",
+      "at": "2026-12-08T21:30:54.090Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git diff HEAD~1 -- lib/invoices.ts .gitignore; …",
+      "at": "2026-12-08T21:30:54.090Z"
+    },
+    {
+      "kind": "say",
+      "text": "Inner join means customers without invoices are excluded.",
+      "at": "2026-12-08T21:30:59.098Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; cat .playwright-cli/console-*.log | head; playwright-cli state-load …",
+      "at": "2026-12-08T21:30:59.098Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; . .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-08T21:31:09.106Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; . .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-08T21:31:09.106Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; . .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-08T21:31:09.106Z"
+    },
+    {
+      "kind": "say",
+      "text": "Insert test data: other org, duplicate Initech with a draft, and a customer with no invoices.",
+      "at": "2026-12-08T21:31:09.106Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; . .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-08T21:31:14.112Z"
+    },
+    {
+      "kind": "say",
+      "text": "Still 3.",
+      "at": "2026-12-08T21:31:19.115Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; . .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-08T21:31:19.115Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; cat > report.json <<'E'",
+      "at": "2026-12-08T21:31:29.698Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T21:31:29.698Z"
+    },
+    {
+      "kind": "say",
+      "text": "All six promises hold, checked as the demo user (alice@acme.test) in the running app.",
+      "at": "2026-12-08T21:31:34.701Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T21:31:34.701Z"
+    }
+  ]
+}
