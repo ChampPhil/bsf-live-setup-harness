@@ -1,0 +1,145 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48174289557,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
+  "check_id": 147861175834,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48174289557",
+  "started_at": "2026-12-08T22:16:42.033Z",
+  "ended_at": "2026-12-08T22:19:30.719Z",
+  "finished": "success",
+  "spent_usd": 0.636819,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls -la; cat repo-prose.md; cat brainstorm.txt …",
+      "at": "2026-12-08T22:17:54.257Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat work-item.json; bin/bsf picture show 2>&1 …",
+      "at": "2026-12-08T22:17:54.257Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | grep -v node_modules …",
+      "at": "2026-12-08T22:17:54.257Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | grep -v -e …",
+      "at": "2026-12-08T22:17:59.833Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/dashboard/page.tsx lib/invoices.ts lib/invoice-repo.ts lib/invo…",
+      "at": "2026-12-08T22:17:59.833Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 1 failed",
+      "at": "2026-12-08T22:17:59.833Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat scripts/seed.mjs; cat db/migrations/001_init.sql; grep -rn …",
+      "at": "2026-12-08T22:18:04.836Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; sed -n 1,30p lib/email.test.ts; sed -n …",
+      "at": "2026-12-08T22:18:09.842Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat .factory/definition/roles/spec.yaml; /tmp/gh-aw/agent/bsf/bin/bsf c…",
+      "at": "2026-12-08T22:18:19.848Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running mkdir -p /tmp/gh-aw/agent/bsf && cat > /tmp/gh-aw/agent/bsf/spec.json <<'EOF'",
+      "at": "2026-12-08T22:18:40.487Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && sed -i 's/\"finding\":/\"claim\":/' spec.json && …",
+      "at": "2026-12-08T22:18:45.491Z"
+    },
+    {
+      "kind": "say",
+      "text": "The spec check passes.",
+      "at": "2026-12-08T22:18:51.805Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs add_comment '{\"item_number\":240,\"body\":\"### Spec: Customers count on the …",
+      "at": "2026-12-08T22:18:56.814Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-08T22:18:56.814Z"
+    },
+    {
+      "kind": "say",
+      "text": "The apostrophes broke the shell quoting, so nothing was sent.",
+      "at": "2026-12-08T22:18:56.814Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs add_comment '{\"item_number\":240,\"body\":\"### Spec: Customers count on the …",
+      "at": "2026-12-08T22:19:02.301Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-08T22:19:02.301Z"
+    },
+    {
+      "kind": "say",
+      "text": "The resend still had raw apostrophes (I hadn't actually escaped them), so it failed the same way and nothing was sent.",
+      "at": "2026-12-08T22:19:02.301Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-08T22:19:02.301Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__add_comment",
+      "text": "Posting a comment",
+      "at": "2026-12-08T22:19:12.311Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T22:19:12.311Z"
+    },
+    {
+      "kind": "say",
+      "text": "The spec for issue #240 (the Customers line on the dashboard) is written to `/tmp/gh-aw/agent/bsf/spec.json`, passes `bsf check --role spec…",
+      "at": "2026-12-08T22:19:17.313Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T22:19:22.318Z"
+    }
+  ]
+}
