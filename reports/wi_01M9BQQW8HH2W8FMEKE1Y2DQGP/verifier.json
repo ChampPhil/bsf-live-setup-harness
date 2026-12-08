@@ -1,0 +1,173 @@
+{
+  "role": "verifier",
+  "attempt": 1,
+  "commit": "b255d51d0fdee2668a9acf05cb24f0af4eece1e5",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Drove /dashboard and /invoices as alice; Customers shows 3, matches Invoices, and stays 3 with a second org, a duplicate-name customer and an invoice-less customer. Tests untouched (only added)."
+    ],
+    "answers": [
+      {
+        "promise": "The dashboard shows a line labelled exactly \"Customers\" directly after Drafts, with a plain number beside it: no link, no chart.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "dl reads Outstanding, Overdue invoices, Drafts, Customers; the customers dd has 0 a/svg elements",
+        "files": [
+          "dash.png"
+        ]
+      },
+      {
+        "promise": "Customers equals the count of different customer names on the unsearched Invoices page, including customers whose invoices are only drafts or void.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Invoices lists Northwind, Globex (void/paid), Initech = 3; dashboard 3",
+        "files": [
+          "inv.png",
+          "dash.png"
+        ]
+      },
+      {
+        "promise": "Two customer records with the same name count as one, and customers with no invoices are not counted.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Inserted a second Initech record with a draft invoice and a customer with no invoices in the test DB; dashboard stayed 3",
+        "files": [
+          "dash2.png"
+        ]
+      },
+      {
+        "promise": "The Customers number counts only the signed-in user's organisation; another organisation's customers never change it.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Inserted a second org with two customers and invoices; dashboard stayed 3",
+        "files": [
+          "dash2.png"
+        ]
+      },
+      {
+        "promise": "With the demo data, signing in as the demo user shows Customers: 3 on the dashboard.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Dashboard showed Customers 3 with seed data",
+        "files": [
+          "dash.png"
+        ]
+      },
+      {
+        "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
+        "answer": "holds",
+        "seen": "tests",
+        "evidence": "Diff vs previous commit only adds two test files; no config, script or skip changes (.gitignore only adds .playwright-cli/)",
+        "files": []
+      }
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "recordings/recordings-verification.pr.mp4",
+        "caption": "Recording of the dashboard and invoices journeys",
+        "poster": "recordings/recordings-verification.pr.gif"
+      },
+      {
+        "type": "file",
+        "file": "dash.png",
+        "caption": "PASS: Customers 3 after Drafts, plain text"
+      },
+      {
+        "type": "file",
+        "file": "inv.png",
+        "caption": "PASS: Invoices page shows 3 distinct customers"
+      },
+      {
+        "type": "file",
+        "file": "dash2.png",
+        "caption": "PASS: still 3 after other org, duplicate name, invoice-less customer"
+      },
+      {
+        "type": "diagram",
+        "title": "Checks",
+        "mermaid": "flowchart LR\n  A[Seed data] --> B[/dashboard = 3/]\n  A --> C[/invoices = 3/]\n  D[Extra rows] --> B"
+      }
+    ],
+    "problems": []
+  },
+  "media_commit": "f22f14a177795ca5f98e9ebe59670b8b9207cadc",
+  "media_prefix": "reports/2026-12-08/wi_01M9BQQW8HH2W8FMEKE1Y2DQGP/verifier-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "@verifier/recordings/recordings-verification.pr.mp4",
+        "kind": "recording",
+        "file": "recordings/recordings-verification.pr.mp4",
+        "commit": "b255d51d0fdee2668a9acf05cb24f0af4eece1e5",
+        "check": null,
+        "observed": "informational",
+        "route": null,
+        "viewport": null,
+        "line": "Recording of the dashboard and invoices journeys",
+        "role": "verifier",
+        "poster": "recordings/recordings-verification.pr.gif"
+      },
+      {
+        "id": "dash.png",
+        "kind": "screenshot",
+        "file": "dash.png",
+        "commit": "",
+        "check": "Customers 3 after Drafts, plain text",
+        "observed": "holds",
+        "route": "/dashboard",
+        "viewport": "1280x720",
+        "line": "Dashboard definition list shows Outstanding, Overdue, Drafts, Customers 3; no link or chart.",
+        "role": "verifier",
+        "surface": "Dashboard"
+      },
+      {
+        "id": "dash2.png",
+        "kind": "screenshot",
+        "file": "dash2.png",
+        "commit": "",
+        "check": "Customers stays 3 with other org, duplicate name, no-invoice customer",
+        "observed": "holds",
+        "route": "/dashboard",
+        "viewport": "1280x720",
+        "line": "After inserting other org, duplicate Initech draft and invoice-less customer, Customers still 3 (Drafts 3).",
+        "role": "verifier",
+        "surface": "Dashboard"
+      },
+      {
+        "id": "inv.png",
+        "kind": "screenshot",
+        "file": "inv.png",
+        "commit": "",
+        "check": "Invoices page distinct names = 3",
+        "observed": "holds",
+        "route": "/invoices",
+        "viewport": "1280x720",
+        "line": "Invoices list shows three distinct customer names, matching dashboard.",
+        "role": "verifier",
+        "surface": "Invoices"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "file": "recordings/recordings-verification.pr.mp4",
+      "seconds": 21.32,
+      "bytes": 48030
+    }
+  ],
+  "problems": [],
+  "degraded": [
+    "recordings/verification.webm: the recording is mostly one still frame (97% frozen, longest 10.2 s); re-record the journey only, or trim the dead time"
+  ],
+  "weak": [
+    {
+      "file": "recordings/verification.webm",
+      "why": "recordings/verification.webm: the recording is mostly one still frame (97% frozen, longest 10.2 s); re-record the journey only, or trim the dead time"
+    }
+  ],
+  "stored_at": "2026-12-08T21:32:02.100Z"
+}

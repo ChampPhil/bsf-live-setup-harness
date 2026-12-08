@@ -1,6 +1,5 @@
 {
   "schema": "evidence-manifest/1",
-  "media_prefix": "reports/2026-12-08/wi_01M9BQQW8HH2W8FMEKE1Y2DQGP/builder-1",
   "artifacts": [
     {
       "id": "files/after.png",
@@ -14,6 +13,58 @@
       "line": "Dashboard lists Outstanding, Overdue invoices, Drafts, Customers 3.",
       "role": "builder",
       "surface": "Dashboard"
+    },
+    {
+      "id": "@verifier/recordings/recordings-verification.pr.mp4",
+      "kind": "recording",
+      "file": "recordings/recordings-verification.pr.mp4",
+      "commit": "b255d51d0fdee2668a9acf05cb24f0af4eece1e5",
+      "check": null,
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Recording of the dashboard and invoices journeys",
+      "role": "verifier",
+      "poster": "recordings/recordings-verification.pr.gif"
+    },
+    {
+      "id": "dash.png",
+      "kind": "screenshot",
+      "file": "dash.png",
+      "commit": "",
+      "check": "Customers 3 after Drafts, plain text",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Dashboard definition list shows Outstanding, Overdue, Drafts, Customers 3; no link or chart.",
+      "role": "verifier",
+      "surface": "Dashboard"
+    },
+    {
+      "id": "dash2.png",
+      "kind": "screenshot",
+      "file": "dash2.png",
+      "commit": "",
+      "check": "Customers stays 3 with other org, duplicate name, no-invoice customer",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "After inserting other org, duplicate Initech draft and invoice-less customer, Customers still 3 (Drafts 3).",
+      "role": "verifier",
+      "surface": "Dashboard"
+    },
+    {
+      "id": "inv.png",
+      "kind": "screenshot",
+      "file": "inv.png",
+      "commit": "",
+      "check": "Invoices page distinct names = 3",
+      "observed": "holds",
+      "route": "/invoices",
+      "viewport": "1280x720",
+      "line": "Invoices list shows three distinct customer names, matching dashboard.",
+      "role": "verifier",
+      "surface": "Invoices"
     }
   ]
 }
