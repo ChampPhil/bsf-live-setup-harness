@@ -1,11 +1,66 @@
 {
   "schema": "brainstorm/1",
   "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
-  "turns": [],
+  "turns": [
+    {
+      "at": "2026-12-08T22:13:56.080Z",
+      "who": "factory",
+      "text": "This adds one more count to the dashboard, a \"Customers\" figure under Drafts. With the demo data, both ways of counting give 3. But your two wishes (\"customers in my organisation\" and \"matches the Invoices page\") count different things, and the counts can split in two cases. Two quick questions:\n\n1. **A customer with no invoices yet.** Your organisation can have a customer on file who has never been billed. That customer counts toward \"customers in my organisation\" but never appears on the Invoices page, so the two numbers would differ. Which should win?\n   I'd recommend **counting only customers who have at least one invoice**, so it always matches the Invoices page, which is the check you described. (The app has no screen to add a customer yet, so today this only happens if someone adds a customer directly in the database.)\n\n2. **Two customers with the same name**, for example two \"Initech\" records with different emails. The Invoices page shows only the name, so they look like one customer there. Should they count as 1 or 2?\n   I'd recommend **2**: they are separate customers with separate emails, even if the list doesn't show that.\n\nI've also settled two things myself. The count ignores whatever you've typed into the Invoices search box and always covers all your invoices. Invoices of every status count, including drafts and voided ones, just as they all appear on the Invoices page. Only your own organisation's customers are counted.",
+      "comment": 7532926273,
+      "activity": [
+        {
+          "kind": "thought",
+          "text": "I'm going to check the dashboard and invoices pages, the invoice repo, and AGENTS.md. The key question is whether \"customers in my organisation\" means all customers or only those on the Invoices page, since the customers table may include customers with no invoices, and the invo…"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `app/dashboard/page.tsx`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `app/invoices/page.tsx`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `lib/invoice-repo.ts`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `AGENTS.md`"
+        },
+        {
+          "kind": "thought",
+          "text": "I'm checking the customers schema and seed data to see whether any customers have no invoices, and whether there are customers sharing a name but differing by id."
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `db/migrations/001_init.sql`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `scripts/seed.mjs`"
+        },
+        {
+          "kind": "thought",
+          "text": "I'm weighing two sources of truth here: the customers table and the customers that show up on invoices. They differ when a customer has no invoices, which the UI doesn't let you create yet but the data could still hold. Two different customers sharing a name would also look like…"
+        },
+        {
+          "kind": "tool",
+          "text": "Searching for `customers`"
+        },
+        {
+          "kind": "thought",
+          "text": "The app doesn't have a way to add customers, so they can only come in through the database or the seed data. I need to ask about both."
+        }
+      ]
+    }
+  ],
   "understood": null,
   "open": [],
   "issue": 240,
-  "state": "writing",
+  "state": "waiting",
   "holder": "48173949891",
-  "heartbeat_at": "2026-12-08T22:13:38.601Z"
+  "heartbeat_at": "2026-12-08T22:13:56.595Z",
+  "last_comment_id": 0,
+  "spent_usd": 0.1147
 }
