@@ -1,53 +1,115 @@
 {
   "role": "builder",
-  "attempt": 1,
+  "attempt": 2,
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "The dashboard now shows a Customers line after Drafts.",
-      "Why: owners could not see how many customers they bill without counting on the invoices page.",
-      "It is on /dashboard and counts distinct customer names across the organisation's invoices."
+      "The dashboard now shows a Customers line, right after Drafts, with the number of different customers.",
+      "Why: users had to count customer names on the Invoices page by hand.",
+      "Look at the dashboard's list: Customers shows 3 for the seeded data, matching the Invoices page."
     ],
     "blocks": [
       {
         "type": "file",
         "file": "files/after.png",
-        "caption": "Dashboard signed in as the test user, Customers reads 3"
+        "caption": "Dashboard signed in as the test user: Customers shows 3"
+      },
+      {
+        "type": "file",
+        "file": "recordings/files-change.pr.mp4",
+        "caption": "Dashboard loading signed in",
+        "poster": "recordings/files-change.pr.gif"
       }
     ],
     "focus": [
       {
-        "title": "Counts names on invoices, not customer records",
-        "detail": "Customers without invoices are not counted; this matches the invoices page.",
+        "title": "Added a dashboard test",
+        "detail": "The earlier attempt failed the coverage gate because no test ran the dashboard page. app/dashboard/page.test.ts now does.",
         "files": [
-          "lib/invoices.ts"
+          "app/dashboard/page.test.ts"
         ]
       }
     ],
     "technical": "technical.md",
-    "conceptual": "conceptual.md"
+    "conceptual": "conceptual.md",
+    "answers": [
+      {
+        "promise": "Signed in as the seeded alice@acme.test, open /dashboard: the definition list reads Outstanding, Overdue invoices, Drafts, Customers in that order, and the Customers value (data-testid=\"customers\") is the plain number 3 with no link or chart inside it.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Opened /dashboard as the test user; the list text read Outstanding, Overdue invoices, Drafts, Customers 3."
+      },
+      {
+        "promise": "npm test passes, including the new customerCount unit tests in lib/invoices.test.ts.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Ran the manifest test command: 12 files, 43 tests passed."
+      }
+    ]
   },
-  "media_commit": "2b7ec0c515b27938e747f848bf42a00941612986",
-  "media_prefix": "reports/2026-12-08/wi_01M9BZ1W9X1TNBY4GZNAECV8M3/builder-1",
+  "media_commit": "5a3eb9e32cbd698ab8f721e0d7cc6093cbc8b684",
+  "media_prefix": "reports/2026-12-08/wi_01M9BZ1W9X1TNBY4GZNAECV8M3/builder-2",
   "inline": {},
   "manifest": {
     "schema": "evidence-manifest/1",
     "artifacts": [
       {
+        "id": "@builder/recordings/files-change.pr.mp4",
+        "kind": "recording",
+        "file": "recordings/files-change.pr.mp4",
+        "commit": "",
+        "check": null,
+        "observed": "informational",
+        "route": null,
+        "viewport": null,
+        "line": "Dashboard loading signed in",
+        "role": "builder",
+        "poster": "recordings/files-change.pr.gif"
+      },
+      {
         "id": "files/after.png",
         "kind": "screenshot",
         "file": "files/after.png",
         "commit": "",
-        "check": "Customers shows 3",
+        "check": "Customers line after Drafts shows 3",
         "observed": "holds",
         "route": "/dashboard",
         "viewport": "1280x720",
-        "line": "Dashboard list ends with Customers 3 after Drafts.",
+        "line": "Dashboard list reads Outstanding, Overdue invoices, Drafts, Customers with Customers 3.",
+        "role": "builder",
+        "surface": "Dashboard"
+      },
+      {
+        "id": "files/change.webm",
+        "kind": "recording",
+        "file": "files/change.webm",
+        "commit": "",
+        "check": "Customers line",
+        "observed": "informational",
+        "route": "/dashboard",
+        "viewport": null,
+        "line": "Short recording of the dashboard loading signed in.",
         "role": "builder",
         "surface": "Dashboard"
       }
     ]
   },
+  "videos": [
+    {
+      "file": "recordings/files-change.pr.mp4",
+      "seconds": 3.88,
+      "bytes": 8850
+    }
+  ],
   "problems": [],
-  "stored_at": "2026-12-08T23:29:47.287Z"
+  "degraded": [
+    "files/change.webm: the recording is mostly one still frame (86% frozen, longest 3.3 s); re-record the journey only, or trim the dead time"
+  ],
+  "weak": [
+    {
+      "file": "files/change.webm",
+      "why": "files/change.webm: the recording is mostly one still frame (86% frozen, longest 3.3 s); re-record the journey only, or trim the dead time"
+    }
+  ],
+  "stored_at": "2026-12-08T23:47:34.468Z"
 }

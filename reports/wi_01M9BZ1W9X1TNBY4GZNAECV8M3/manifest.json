@@ -1,16 +1,43 @@
 {
   "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-08/wi_01M9BZ1W9X1TNBY4GZNAECV8M3/builder-2",
   "artifacts": [
+    {
+      "id": "@builder/recordings/files-change.pr.mp4",
+      "kind": "recording",
+      "file": "recordings/files-change.pr.mp4",
+      "commit": "",
+      "check": null,
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Dashboard loading signed in",
+      "role": "builder",
+      "poster": "recordings/files-change.pr.gif"
+    },
     {
       "id": "files/after.png",
       "kind": "screenshot",
       "file": "files/after.png",
       "commit": "",
-      "check": "Customers shows 3",
+      "check": "Customers line after Drafts shows 3",
       "observed": "holds",
       "route": "/dashboard",
       "viewport": "1280x720",
-      "line": "Dashboard list ends with Customers 3 after Drafts.",
+      "line": "Dashboard list reads Outstanding, Overdue invoices, Drafts, Customers with Customers 3.",
+      "role": "builder",
+      "surface": "Dashboard"
+    },
+    {
+      "id": "files/change.webm",
+      "kind": "recording",
+      "file": "files/change.webm",
+      "commit": "",
+      "check": "Customers line",
+      "observed": "informational",
+      "route": "/dashboard",
+      "viewport": null,
+      "line": "Short recording of the dashboard loading signed in.",
       "role": "builder",
       "surface": "Dashboard"
     }
