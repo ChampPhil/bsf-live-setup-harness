@@ -1,0 +1,44 @@
+{
+  "schema": "evidence-manifest/1",
+  "artifacts": [
+    {
+      "id": "dash.png",
+      "kind": "screenshot",
+      "file": "dash.png",
+      "commit": "",
+      "check": "Customers 3 after Drafts, plain text",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Dashboard definition list shows Outstanding, Overdue, Drafts, Customers 3; no link or chart.",
+      "role": "verifier",
+      "surface": "Dashboard"
+    },
+    {
+      "id": "dash2.png",
+      "kind": "screenshot",
+      "file": "dash2.png",
+      "commit": "",
+      "check": "Customers stays 3 with other org, duplicate name, no-invoice customer",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "After inserting other org, duplicate Initech draft and invoice-less customer, Customers still 3 (Drafts 3).",
+      "role": "verifier",
+      "surface": "Dashboard"
+    },
+    {
+      "id": "inv.png",
+      "kind": "screenshot",
+      "file": "inv.png",
+      "commit": "",
+      "check": "Invoices page distinct names = 3",
+      "observed": "holds",
+      "route": "/invoices",
+      "viewport": "1280x720",
+      "line": "Invoices list shows three distinct customer names, matching dashboard.",
+      "role": "verifier",
+      "surface": "Invoices"
+    }
+  ]
+}
