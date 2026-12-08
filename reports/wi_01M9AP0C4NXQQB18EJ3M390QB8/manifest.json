@@ -2,18 +2,6 @@
   "schema": "evidence-manifest/1",
   "artifacts": [
     {
-      "id": "@builder/files/after.png",
-      "kind": "screenshot",
-      "file": "files/after.png",
-      "commit": "",
-      "check": null,
-      "observed": "informational",
-      "route": null,
-      "viewport": null,
-      "line": "Dashboard signed in as the test user, Customers 3",
-      "role": "builder"
-    },
-    {
       "id": "@verifier/recordings/recordings-verification.pr.mp4",
       "kind": "recording",
       "file": "recordings/recordings-verification.pr.mp4",
@@ -85,6 +73,43 @@
       "viewport": null,
       "line": "Recording of the signed-in dashboard and invoices-page checks at the start of the run; the test-data changes came after and are not in it.",
       "role": "verifier"
+    },
+    {
+      "id": "@builder/recordings/files-change.pr.mp4",
+      "kind": "recording",
+      "file": "recordings/files-change.pr.mp4",
+      "commit": "",
+      "check": null,
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Signed in as the test user, opened the dashboard, then the Invoices page.",
+      "role": "builder",
+      "poster": "recordings/files-change.pr.gif"
+    },
+    {
+      "id": "@builder/files/dashboard.png",
+      "kind": "screenshot",
+      "file": "files/dashboard.png",
+      "commit": "",
+      "check": null,
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Dashboard: Outstanding, Overdue invoices, Drafts, Customers 3.",
+      "role": "builder"
+    },
+    {
+      "id": "@builder/files/invoices.png",
+      "kind": "screenshot",
+      "file": "files/invoices.png",
+      "commit": "",
+      "check": null,
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Invoices page: Initech, Globex Corporation, Northwind Traders, so 3 customers.",
+      "role": "builder"
     }
   ]
 }

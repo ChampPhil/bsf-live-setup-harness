@@ -1,44 +1,103 @@
 {
   "role": "builder",
-  "attempt": 1,
+  "attempt": 2,
   "report": {
     "schema": "pr-report/1",
     "summary": [
-      "The dashboard shows a Customers line after Drafts.",
-      "Why: users wanted the customer count where they see their totals.",
-      "It appears on /dashboard, and the seeded org shows 3."
+      "The dashboard now shows a Customers line after Drafts: how many customers have an invoice.",
+      "Why: the number must match the distinct customers on the Invoices page.",
+      "Seeded org shows 3 on /dashboard; /invoices lists the same 3 names."
     ],
     "blocks": [
       {
         "type": "file",
-        "file": "files/after.png",
-        "caption": "Dashboard signed in as the test user, Customers 3"
+        "file": "recordings/files-change.pr.mp4",
+        "caption": "Signed in as the test user, opened the dashboard, then the Invoices page.",
+        "poster": "recordings/files-change.pr.gif"
+      },
+      {
+        "type": "file",
+        "file": "files/dashboard.png",
+        "caption": "Dashboard: Outstanding, Overdue invoices, Drafts, Customers 3."
+      },
+      {
+        "type": "file",
+        "file": "files/invoices.png",
+        "caption": "Invoices page: Initech, Globex Corporation, Northwind Traders, so 3 customers."
       }
     ],
-    "focus": [],
+    "focus": [
+      {
+        "title": "One new org-scoped query",
+        "detail": "countInvoicedCustomers uses the same FROM/JOIN/WHERE as listInvoices, so the two cannot disagree. Void invoices count; customers with no invoices do not.",
+        "files": [
+          "lib/invoice-repo.ts"
+        ]
+      },
+      {
+        "title": "Gate finding was about not re-running tests",
+        "detail": "The verifier's only finding said it skipped re-running the vitest command. No behaviour was reported wrong. I ran both test files here: 5 tests pass. The report was missing focus items; added.",
+        "files": [
+          "app/dashboard/page.test.ts",
+          "lib/customer-count.int.test.ts"
+        ]
+      }
+    ],
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "70f17f2f80f2545bc70c392f591b373df26e1edb",
-  "media_prefix": "reports/2026-12-08/wi_01M9AP0C4NXQQB18EJ3M390QB8/builder-1",
+  "media_commit": "25bed2dcb8a329da6f4a132b18004f02a3338828",
+  "media_prefix": "reports/2026-12-08/wi_01M9AP0C4NXQQB18EJ3M390QB8/builder-2",
   "inline": {},
   "manifest": {
     "schema": "evidence-manifest/1",
     "artifacts": [
       {
-        "id": "@builder/files/after.png",
-        "kind": "screenshot",
-        "file": "files/after.png",
+        "id": "@builder/recordings/files-change.pr.mp4",
+        "kind": "recording",
+        "file": "recordings/files-change.pr.mp4",
         "commit": "",
         "check": null,
         "observed": "informational",
         "route": null,
         "viewport": null,
-        "line": "Dashboard signed in as the test user, Customers 3",
+        "line": "Signed in as the test user, opened the dashboard, then the Invoices page.",
+        "role": "builder",
+        "poster": "recordings/files-change.pr.gif"
+      },
+      {
+        "id": "@builder/files/dashboard.png",
+        "kind": "screenshot",
+        "file": "files/dashboard.png",
+        "commit": "",
+        "check": null,
+        "observed": "informational",
+        "route": null,
+        "viewport": null,
+        "line": "Dashboard: Outstanding, Overdue invoices, Drafts, Customers 3.",
+        "role": "builder"
+      },
+      {
+        "id": "@builder/files/invoices.png",
+        "kind": "screenshot",
+        "file": "files/invoices.png",
+        "commit": "",
+        "check": null,
+        "observed": "informational",
+        "route": null,
+        "viewport": null,
+        "line": "Invoices page: Initech, Globex Corporation, Northwind Traders, so 3 customers.",
         "role": "builder"
       }
     ]
   },
+  "videos": [
+    {
+      "file": "recordings/files-change.pr.mp4",
+      "seconds": 4.04,
+      "bytes": 30855
+    }
+  ],
   "problems": [],
-  "stored_at": "2026-12-08T11:33:04.030Z"
+  "stored_at": "2026-12-08T11:52:40.838Z"
 }
