@@ -1,0 +1,55 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48172731290,
+  "role": "picture",
+  "attempt": 1,
+  "work_item": "picture",
+  "check_id": 147855727305,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48172731290",
+  "started_at": "2026-12-08T22:08:21.775Z",
+  "ended_at": "2026-12-08T22:09:50.686Z",
+  "finished": "success",
+  "spent_usd": 0.1135035,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat repo-prose.md | head -50; head …",
+      "at": "2026-12-08T22:09:28.902Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; python3 -c \"",
+      "at": "2026-12-08T22:09:28.902Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git log --oneline | head; cd …",
+      "at": "2026-12-08T22:09:34.378Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; cp previous/*.md .; sed -i 's/^- …",
+      "at": "2026-12-08T22:09:34.378Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T22:09:39.383Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote the picture to `/tmp/gh-aw/agent/bsf/picture/`, but it is carried forward from the previous run rather than rebuilt, and I started …",
+      "at": "2026-12-08T22:09:39.383Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T22:09:39.383Z"
+    }
+  ]
+}
