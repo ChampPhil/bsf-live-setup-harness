@@ -1,0 +1,237 @@
+{
+  "role": "verifier",
+  "attempt": 1,
+  "commit": "2bdf98246e61c4aba5058dad6d19e6f5ba2e0498",
+  "report": {
+    "schema": "pr-report/1",
+    "summary": [
+      "Signed in as alice@acme.test in the running app: the dashboard shows Outstanding, Overdue invoices, Drafts, Customers in that order, with Customers as a plain number (no link, no chart). Customers matches the 3 distinct customers on /invoices with no search. Added temporary rows (a void-only customer, an invoice-less customer, a second org with an invoice) and saw Customers go to 4, then restored the data to 3. Checked the zero case by temporarily moving the org's invoices to a temp org: Customers showed 0. Restored all data afterwards (6 invoices, 3 customers, 1 org)."
+    ],
+    "answers": [
+      {
+        "promise": "On the dashboard, a line labelled exactly \"Customers\" appears directly after the \"Drafts\" line.",
+        "answer": "fulfilled",
+        "evidence": "Read the dt order in the live DOM: Outstanding, Overdue invoices, Drafts, Customers. The Customers term is the last one.",
+        "files": [
+          "dashboard-3-restored.png",
+          "dashboard-4-customers-desktop.png"
+        ]
+      },
+      {
+        "promise": "The number beside \"Customers\" equals the number of different customers shown on the Invoices page when that page has no search applied.",
+        "answer": "fulfilled",
+        "evidence": "Seeded org: dashboard Customers 3; /invoices with no search lists 6 invoices for Northwind Traders, Globex Corporation and Initech, which is 3 distinct names. With the temporary void-only customer in place, dashboard 4 and /invoices showed 4 distinct names (Verifier Void Co, Initech, Globex Corporation, Northwind Traders).",
+        "files": [
+          "dashboard-3-restored.png",
+          "dashboard-4-customers-390.png"
+        ]
+      },
+      {
+        "promise": "A customer who has several invoices is counted once.",
+        "answer": "fulfilled",
+        "evidence": "Northwind Traders has two invoices (INV-1001, INV-1004) and Globex has two (INV-1002, INV-1005); Customers is 3, not 6. In the restored data Customers is 3 for 6 invoices.",
+        "files": [
+          "dashboard-3-restored.png"
+        ]
+      },
+      {
+        "promise": "A customer whose only invoice is void is still counted, because the Invoices page shows that customer.",
+        "answer": "fulfilled",
+        "evidence": "Inserted customer Verifier Void Co with one void invoice (VER-VOID-1) in the seeded org. Dashboard Customers went 3 to 4; /invoices listed the Verifier Void Co row with status void.",
+        "files": [
+          "dashboard-4-customers-390.png",
+          "dashboard-4-customers-desktop.png"
+        ]
+      },
+      {
+        "promise": "A customer record with no invoices is not counted.",
+        "answer": "fulfilled",
+        "evidence": "Inserted customer Verifier Idle Co with no invoices in the seeded org. Customers went 3 to 4 (the void-only customer added one), not 5, and Idle Co did not appear on /invoices.",
+        "files": [
+          "dashboard-4-customers-desktop.png"
+        ]
+      },
+      {
+        "promise": "Customers belonging to other organisations are not counted.",
+        "answer": "fulfilled",
+        "evidence": "Inserted a second org (Verifier Other Org) with one customer and one sent invoice. The seeded org's Customers stayed at 4 (not 5). Signed-in Alice saw no row from the other org on /invoices.",
+        "files": [
+          "dashboard-4-customers-390.png"
+        ]
+      },
+      {
+        "promise": "When the organisation has no invoices, the Customers line shows 0.",
+        "answer": "fulfilled",
+        "evidence": "Moved the seeded org's 6 invoices to a temporary org. Alice's dashboard showed Outstanding $0.00, Overdue 0, Drafts 0, Customers 0, and /invoices had no rows. Invoices were moved back to org 1 and the temp org deleted; counts restored to 6 invoices, 3 customers, 1 org.",
+        "files": [
+          "dashboard-zero-invoices.png"
+        ]
+      },
+      {
+        "promise": "The \"Customers\" line is a plain number with no link and no chart.",
+        "answer": "fulfilled",
+        "evidence": "In the live DOM, the data-testid=customers dd has text \"3\" and 0 child elements. The only links in the page content are the nav links and \"See all invoices\" (to /invoices). No svg, canvas, img or anchor inside the dd. Screenshots show a plain number under the label.",
+        "files": [
+          "dashboard-3-restored.png",
+          "dashboard-4-customers-390.png"
+        ]
+      },
+      {
+        "promise": "The Outstanding, Overdue invoices and Drafts lines and the Invoices page look and behave as they do today.",
+        "answer": "fulfilled",
+        "evidence": "Seeded data: Outstanding $1,349.00 (INV-1001 + INV-1003, sent), Overdue 2, Drafts 2 — unchanged before, during and after the added rows (the temp void invoice was due 2027 and the other-org invoice was in another org). /invoices lists the same six invoices INV-1001 to INV-1006 with the same statuses and amounts. The diff leaves the Invoices page and the Outstanding/Overdue/Drafts code unchanged.",
+        "files": [
+          "dashboard-3-restored.png",
+          "dashboard-4-customers-desktop.png"
+        ]
+      },
+      {
+        "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
+        "answer": "fulfilled",
+        "evidence": "Diff against the parent commit 3aae082 touches 4 files: app/dashboard/page.tsx, lib/invoice-repo.ts (source), and two new test files, app/dashboard/page.test.ts and lib/customer-count.int.test.ts. No existing test is skipped, deleted or commented out; no vitest, package, CI or runner config changed. The only working-tree change outside the commit is a .gitignore line for .playwright-cli/, which does not affect how tests run. The gates' test results were not re-run by me, per the verifier brief.",
+        "files": []
+      }
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "recordings/recordings-verification.pr.mp4",
+        "caption": "PASS: signed-in dashboard and invoices list at the start of the run (before temporary rows were added). Shows the Customers line after Drafts with value 3.",
+        "poster": "recordings/recordings-verification.pr.gif"
+      },
+      {
+        "type": "file",
+        "file": "dashboard-3-restored.png",
+        "caption": "PASS: Customers line after Drafts shows 3 on the seeded data, matching the 3 distinct customers on /invoices; other lines unchanged (Outstanding $1,349.00, Overdue 2, Drafts 2)."
+      },
+      {
+        "type": "file",
+        "file": "dashboard-4-customers-desktop.png",
+        "caption": "PASS: with a void-only customer added, Customers shows 4, while an invoice-less customer and another org's customer are not counted."
+      },
+      {
+        "type": "file",
+        "file": "dashboard-4-customers-390.png",
+        "caption": "PASS: at 390px wide, the Customers line stacks under Drafts as a plain number with no link; nothing cut off."
+      },
+      {
+        "type": "file",
+        "file": "dashboard-zero-invoices.png",
+        "caption": "PASS: org with no invoices shows Customers 0 (with Outstanding $0.00, Overdue 0, Drafts 0)."
+      },
+      {
+        "type": "diagram",
+        "title": "What each check exercised",
+        "mermaid": "flowchart LR\n  A[Seeded org: 3 customers, 6 invoices] --> B[Dashboard Customers = 3]\n  A --> C[Invoices page: 3 distinct names]\n  D[Add void-only customer] --> E[Customers = 4]\n  F[Add invoice-less customer] --> E\n  G[Other org customer] --> E\n  H[Move invoices to temp org] --> I[Customers = 0]"
+      }
+    ],
+    "obvious_errors": [],
+    "findings": [],
+    "not_done": [
+      {
+        "what": "Did not re-run `npx vitest run app/dashboard/page.test.ts lib/customer-count.int.test.ts`; the gates already ran the tests and the brief says not to run them again. The zero, void, invoice-less and other-org cases were checked in the running app against the sandbox database instead.",
+        "next": "retry"
+      }
+    ]
+  },
+  "media_commit": "87fc532db6e631078355f9a1f195dbfb61eb852e",
+  "media_prefix": "reports/2026-12-08/wi_01M9AP0C4NXQQB18EJ3M390QB8/verifier-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "@verifier/recordings/recordings-verification.pr.mp4",
+        "kind": "recording",
+        "file": "recordings/recordings-verification.pr.mp4",
+        "commit": "2bdf98246e61c4aba5058dad6d19e6f5ba2e0498",
+        "check": null,
+        "observed": "holds",
+        "route": null,
+        "viewport": null,
+        "line": "PASS: signed-in dashboard and invoices list at the start of the run (before temporary rows were added). Shows the Customers line after Drafts with value 3.",
+        "role": "verifier",
+        "poster": "recordings/recordings-verification.pr.gif"
+      },
+      {
+        "id": "dashboard-4-customers-390.png",
+        "kind": "screenshot",
+        "file": "dashboard-4-customers-390.png",
+        "commit": "",
+        "check": "Customers line appears after Drafts and counts void-only customer (4), excludes invoice-less and other-org customers",
+        "observed": "holds",
+        "route": "/dashboard",
+        "viewport": "390x844",
+        "line": "Dashboard at 390px shows Outstanding, Overdue invoices, Drafts, Customers in order with Customers at 4 as plain text, no link; the Outstanding, Overdue and Drafts values are unchanged.",
+        "role": "verifier"
+      },
+      {
+        "id": "dashboard-4-customers-desktop.png",
+        "kind": "screenshot",
+        "file": "dashboard-4-customers-desktop.png",
+        "commit": "",
+        "check": "Customers line counts void-only customer (4); no link, no chart",
+        "observed": "holds",
+        "route": "/dashboard",
+        "viewport": "1280x800",
+        "line": "Desktop dashboard shows the Customers line directly under Drafts with the number 4 beneath it; styling matches the other lines, nothing cut off.",
+        "role": "verifier"
+      },
+      {
+        "id": "dashboard-3-restored.png",
+        "kind": "screenshot",
+        "file": "dashboard-3-restored.png",
+        "commit": "",
+        "check": "Customers equals 3 after test rows removed (matches Invoices page's 3 distinct customers)",
+        "observed": "holds",
+        "route": "/dashboard",
+        "viewport": "1280x800",
+        "line": "Dashboard after cleanup: Customers 3, Drafts 2, Overdue 2, Outstanding $1,349.00; same as before the check.",
+        "role": "verifier"
+      },
+      {
+        "id": "dashboard-zero-invoices.png",
+        "kind": "screenshot",
+        "file": "dashboard-zero-invoices.png",
+        "commit": "",
+        "check": "Customers shows 0 when the organisation has no invoices",
+        "observed": "holds",
+        "route": "/dashboard",
+        "viewport": "1280x800",
+        "line": "Dashboard for an org with no invoices: Outstanding $0.00, Overdue 0, Drafts 0, Customers 0; the Customers value is a plain 0.",
+        "role": "verifier"
+      },
+      {
+        "id": "recordings/verification.webm",
+        "kind": "recording",
+        "file": "recordings/verification.webm",
+        "commit": "",
+        "check": "Journeys: signed-in dashboard and invoices list, Customers line",
+        "observed": "informational",
+        "route": "/dashboard, /invoices",
+        "viewport": null,
+        "line": "Recording of the signed-in dashboard and invoices-page checks at the start of the run; the test-data changes came after and are not in it.",
+        "role": "verifier"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "file": "recordings/recordings-verification.pr.mp4",
+      "seconds": 64.04,
+      "bytes": 103661
+    }
+  ],
+  "problems": [],
+  "degraded": [
+    "Summary line 1 is 575 characters, over the 200 the PR shows in its first view. It is kept whole.",
+    "recordings/verification.webm: the recording is mostly one still frame (96% frozen, longest 27.6 s); re-record the journey only, or trim the dead time"
+  ],
+  "weak": [
+    {
+      "file": "recordings/verification.webm",
+      "why": "recordings/verification.webm: the recording is mostly one still frame (96% frozen, longest 27.6 s); re-record the journey only, or trim the dead time"
+    }
+  ],
+  "stored_at": "2026-12-08T11:43:48.571Z"
+}
