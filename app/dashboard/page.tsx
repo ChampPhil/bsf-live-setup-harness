@@ -21,6 +21,8 @@ export default async function Dashboard() {
         <dd data-testid="overdue">{overdue.length}</dd>
         <dt>Drafts</dt>
         <dd>{invoices.filter((inv) => inv.status === "draft").length}</dd>
+        <dt>Customers</dt>
+        <dd data-testid="customers">{new Set(invoices.map((inv) => inv.customerId)).size}</dd>
       </dl>
       <p>
         <a href="/invoices">See all invoices</a>

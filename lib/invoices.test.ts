@@ -5,6 +5,7 @@ function invoice(over: Partial<Invoice>): Invoice {
   return {
     id: 1,
     number: "INV-1",
+    customerId: 1,
     customerName: "Northwind Traders",
     customerEmail: "ap@northwind.test",
     status: "sent",

@@ -5,6 +5,7 @@ export type InvoiceStatus = "draft" | "sent" | "paid" | "void";
 export interface Invoice {
   id: number;
   number: string;
+  customerId: number;
   customerName: string;
   customerEmail: string;
   status: InvoiceStatus;
