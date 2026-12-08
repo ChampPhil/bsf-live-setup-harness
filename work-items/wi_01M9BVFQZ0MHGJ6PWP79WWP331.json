@@ -15,7 +15,7 @@
   "body": "### What do you want?\n\nOn the dashboard, next to Drafts, I want a line called \"Customers\" with the number of customers in my organisation. It must match the number of different customers on the Invoices page.\n",
   "priority": "normal",
   "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
-  "status": "in_review",
+  "status": "running",
   "runs": [
     "run_01M9BVKQE26HPSKDQ6BAMY0C8A"
   ],
@@ -125,5 +125,7 @@
     ],
     "details": "Implementation: count distinct customer ids over the invoices the dashboard already loads via listInvoices(user.orgId). That needs the customer id on Invoice (add customerId to the row/mapper in lib/invoice-repo.ts and the Invoice type in lib/invoices.ts), plus a pure helper in lib/invoices.ts, e.g. customerCount(invoices) = new Set(invoices.map(i => i.customerId)).size, with a colocated unit test covering same-name-different-id, repeat invoices for one customer and an empty list. 'Any status' means draft, sent, paid and void, all of which appear on the Invoices page. Reusing listInvoices keeps the count org-scoped (AGENTS.md: every query is scoped by org_id) and means it cannot drift from the Invoices page, because both pages read the same list. Add <dt>Customers</dt><dd data-testid=\"customers\">…</dd> after the Drafts entry in app/dashboard/page.tsx. No migration and no new env settings. All of this can be checked on the running app with seeded data (3 customers), plus unit tests for the edge cases."
   },
-  "last_error": null
+  "last_error": null,
+  "reverifies": 0,
+  "gate_reruns": 0
 }
