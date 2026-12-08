@@ -1,7 +1,7 @@
 {
   "head_sha": "2bdf98246e61c4aba5058dad6d19e6f5ba2e0498",
-  "attempt": 1,
-  "recorded_at": "2026-12-08T11:47:24.516Z",
+  "attempt": 2,
+  "recorded_at": "2026-12-08T11:56:04.484Z",
   "verifier": {
     "verdict": "fail",
     "findings": [
@@ -12,6 +12,15 @@
       }
     ]
   },
+  "repeated_failures": [
+    {
+      "check": "The verifier said it did not do this",
+      "observed": "Did not re-run `npx vitest run app/dashboard/page.test.ts lib/customer-count.int.test.ts`; the gates already ran the tests and the brief says not to run them again. The zero, void, invoice-less and other-org cases were checked in the running app against the sandbox database instead."
+    }
+  ],
+  "repeated_note": "These already failed in an earlier attempt, for the same reason. The same change will fail the same way: change the approach.",
+  "final_attempt": true,
+  "note": "This is the last attempt before a person takes over. Patching the same approach again has not worked: read `history`, and if the same check failed before, change the approach rather than the details.",
   "items": [
     {
       "check": "factory/pr-report",
@@ -24,12 +33,6 @@
       "conclusion": "failure",
       "title": "A planned gate did not pass",
       "summary": "static: planned, success\nverification: planned, success\nagent: planned, failure — FAILED\nagent: the verifier judged this commit and rejected it (1 finding)"
-    },
-    {
-      "check": "factory/pr-report",
-      "conclusion": null,
-      "title": "Waiting for the gates and the verifier",
-      "summary": "Nothing is wrong yet: the gates and the verifier has not finished on this commit, and the proof it produces is part of this PR. This check is judged again as soon as factory/gates reports."
     }
   ]
 }
