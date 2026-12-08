@@ -1,0 +1,44 @@
+{
+  "schema": "evidence-manifest/1",
+  "artifacts": [
+    {
+      "id": "check1.png",
+      "kind": "screenshot",
+      "file": "check1.png",
+      "commit": "",
+      "check": "Customers line shows 3 after Drafts",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Dashboard lists Outstanding, Overdue, Drafts, Customers: 3; legible, nothing cut off.",
+      "role": "verifier",
+      "surface": "dashboard"
+    },
+    {
+      "id": "check3.png",
+      "kind": "screenshot",
+      "file": "check3.png",
+      "commit": "",
+      "check": "Edge data: same-name different-email, no-invoice, other org",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Customers shows 4 with a second Initech, a no-invoice customer and another org's customer added.",
+      "role": "verifier",
+      "surface": "dashboard"
+    },
+    {
+      "id": "check2.png",
+      "kind": "screenshot",
+      "file": "check2.png",
+      "commit": "",
+      "check": "Invoices page distinct customers",
+      "observed": "holds",
+      "route": "/invoices",
+      "viewport": "1280x720",
+      "line": "Six invoices across three customer names.",
+      "role": "verifier",
+      "surface": "invoices"
+    }
+  ]
+}
