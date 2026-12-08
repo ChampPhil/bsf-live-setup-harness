@@ -1,0 +1,78 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48160326068,
+  "role": "picture",
+  "attempt": 1,
+  "work_item": "picture",
+  "check_id": 147811855824,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48160326068",
+  "started_at": "2026-12-08T21:02:32.187Z",
+  "ended_at": "2026-12-08T21:04:21.987Z",
+  "finished": "success",
+  "spent_usd": 0.1319652,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat repo-prose.md | head -50; python3 …",
+      "at": "2026-12-08T21:03:49.671Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; cat commits-since.txt | head -40; ls …",
+      "at": "2026-12-08T21:03:55.149Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; cat previous/*; ls; cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git …",
+      "at": "2026-12-08T21:03:55.149Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; ls /usr/lib/postgresql 2>&1; which psql docker; …",
+      "at": "2026-12-08T21:03:55.149Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; cp previous/{feature-map,fundamentals,journeys,practices}.md .",
+      "at": "2026-12-08T21:04:05.160Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T21:04:05.160Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: calling \"tools/call\": Empty arguments are not allowed — this tool is write-once, not a discovery probe. To inspect the schema, use …",
+      "at": "2026-12-08T21:04:05.160Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; sed -i 's/ (proved; also/ (also/' …",
+      "at": "2026-12-08T21:04:10.162Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T21:04:10.162Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote `draft.json` and the six notes to `/tmp/gh-aw/agent/bsf/picture/`.",
+      "at": "2026-12-08T21:04:15.166Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T21:04:15.166Z"
+    }
+  ]
+}
