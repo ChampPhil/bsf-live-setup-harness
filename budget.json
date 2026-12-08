@@ -3,23 +3,13 @@
   "month": "2026-12",
   "spent_usd": {
     "setup": 2.3524,
-    "product_work": 48.6763,
+    "product_work": 48.877,
     "gardening": 4.7998,
     "hardening": 11.7252,
     "review": 2.7879,
     "conflict": 4.7347
   },
-  "inflight": [
-    {
-      "key": "48177026637-1-agent-verification-host",
-      "pipeline": "product_work",
-      "role": "verifier",
-      "model": "claude-sonnet-5-5",
-      "agent_ceiling_usd": 34.88,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-08T22:34:18.390Z"
-    }
-  ],
+  "inflight": [],
   "settled": [
     "46172265106-1-writer",
     "46172270387-1-writer",
@@ -497,9 +487,10 @@
     "48172731290-1-picture",
     "48173949891-1-talk",
     "48174289557-1-spec",
-    "48174289557-1-build-host"
+    "48174289557-1-build-host",
+    "48177026637-1-agent-verification-host"
   ],
-  "updated_at": "2026-12-08T22:34:18.390Z",
+  "updated_at": "2026-12-08T22:40:31.304Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -930,6 +921,11 @@
       "role": "builder",
       "usd": 0.2741,
       "at": "2026-12-08T22:30:46.975Z"
+    },
+    {
+      "role": "verifier",
+      "usd": 0.2007,
+      "at": "2026-12-08T22:40:31.304Z"
     }
   ]
 }
