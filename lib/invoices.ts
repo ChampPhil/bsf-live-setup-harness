@@ -99,3 +99,8 @@ export function matchingCustomer(invoices: readonly Invoice[], term: string): In
   const needle = term.toLowerCase();
   return invoices.filter((inv) => inv.customerName.toLowerCase().includes(needle));
 }
+
+/** How many different customers appear on the invoices, by customer name. */
+export function customerCount(invoices: readonly Invoice[]): number {
+  return new Set(invoices.map((inv) => inv.customerName)).size;
+}
