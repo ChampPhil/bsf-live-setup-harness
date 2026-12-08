@@ -60,14 +60,61 @@
       "text": "Just a count on the dashboard, no link and no chart. The label is exactly: Customers. Go with your recommendation for the rest.",
       "comment": 7534367405,
       "login": "ChampPhil"
+    },
+    {
+      "at": "2026-12-08T23:16:38.240Z",
+      "who": "factory",
+      "text": "All of these can be checked on the running app with the demo data, plus unit tests, so none of them relies on tests alone. Say yes if this is right, or tell me what to change.",
+      "comment": 7534368150,
+      "activity": [
+        {
+          "kind": "thought",
+          "text": "I'll compute the distinct customer names from the invoice list with a pure function in lib/invoices.ts and cover it with a unit test. The invoices page is the only place customers appear, and the dashboard is the target. For the case question, \"Initech\" and \"initech\" are differe…"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-08T23:16:38.240Z",
+      "who": "factory",
+      "text": "Proposed summary v1:\nThe dashboard gets a new line, \"Customers\", straight after Drafts, showing how many different customer names appear on your Invoices page. It's only a number: no link and no chart.\nPromises (each must be true when it is done):\n1. The dashboard shows a line labelled exactly \"Customers\" straight after Drafts, with a plain number and no link or chart.\n2. The Customers number equals the count of different customer names in the unsearched Invoices list (3 for the demo organisation).\n3. A customer is counted whatever the status of their invoices, including draft, sent, paid and void.\n4. A customer with no invoices is not counted.\n5. Two customer records with the same name count as one customer.\n6. Only customers from the signed-in person's own organisation are counted; other organisations' customers never affect the number.\n7. Searching on the Invoices page does not change the dashboard's Customers number.\n8. The existing Outstanding, Overdue invoices and Drafts lines on the dashboard are unchanged.\nDecided: Label is exactly \"Customers\", placed after Drafts; just a number, no link, no chart.; Customers with no invoices are not counted, so the number matches the Invoices page.; Customer records with the same name count once, because the Invoices page only shows names.; Customers whose invoices are all void or draft still count; searching the Invoices page doesn't change the number.\nLeft out: Any way to add or manage customers in the app (there is none today).; A customers page, a link from the count, or a chart.\nDetails: Where it happens: the dashboard (app/dashboard/page.tsx) is the only place the count appears. The Invoices page (app/invoices/page.tsx) is the reference. It lists every invoice from listInvoices(orgId) with the customer's name, before any search filter is applied. Customers are only created by scripts/seed.mjs; the app has no other way to create one.\n\nImplementation: add a pure function to lib/invoices.ts, e.g. customerCount(invoices), that returns the number of distinct customerName values, matched exactly (case-sensitive), which is the same text the Invoices page shows. It gets a doc comment and a colocated unit test in lib/invoices.test.ts covering: names repeated across invoices, all statuses counted, two records with the same name counting once, and an empty list giving 0. The dashboard calls it on the invoices it already loads with listInvoices(user.orgId), so there's no new SQL, and the existing org-scoped query keeps the count to your organisation (AGENTS.md rule). Render it as <dt>Customers</dt><dd data-testid=\"customers\">N</dd> after the Drafts line.\n\nChecking: every promise can be checked on the running app signed in as the seeded user (the demo org shows 3), plus the vitest suite.",
+      "comment": 7534376195
     }
   ],
-  "understood": null,
+  "understood": "The dashboard gets a new line, \"Customers\", straight after Drafts, showing how many different customer names appear on your Invoices page. It's only a number: no link and no chart.\nPromises (each must be true when it is done):\n1. The dashboard shows a line labelled exactly \"Customers\" straight after Drafts, with a plain number and no link or chart.\n2. The Customers number equals the count of different customer names in the unsearched Invoices list (3 for the demo organisation).\n3. A customer is counted whatever the status of their invoices, including draft, sent, paid and void.\n4. A customer with no invoices is not counted.\n5. Two customer records with the same name count as one customer.\n6. Only customers from the signed-in person's own organisation are counted; other organisations' customers never affect the number.\n7. Searching on the Invoices page does not change the dashboard's Customers number.\n8. The existing Outstanding, Overdue invoices and Drafts lines on the dashboard are unchanged.\nDecided: Label is exactly \"Customers\", placed after Drafts; just a number, no link, no chart.; Customers with no invoices are not counted, so the number matches the Invoices page.; Customer records with the same name count once, because the Invoices page only shows names.; Customers whose invoices are all void or draft still count; searching the Invoices page doesn't change the number.\nLeft out: Any way to add or manage customers in the app (there is none today).; A customers page, a link from the count, or a chart.\nDetails: Where it happens: the dashboard (app/dashboard/page.tsx) is the only place the count appears. The Invoices page (app/invoices/page.tsx) is the reference. It lists every invoice from listInvoices(orgId) with the customer's name, before any search filter is applied. Customers are only created by scripts/seed.mjs; the app has no other way to create one.\n\nImplementation: add a pure function to lib/invoices.ts, e.g. customerCount(invoices), that returns the number of distinct customerName values, matched exactly (case-sensitive), which is the same text the Invoices page shows. It gets a doc comment and a colocated unit test in lib/invoices.test.ts covering: names repeated across invoices, all statuses counted, two records with the same name counting once, and an empty list giving 0. The dashboard calls it on the invoices it already loads with listInvoices(user.orgId), so there's no new SQL, and the existing org-scoped query keeps the count to your organisation (AGENTS.md rule). Render it as <dt>Customers</dt><dd data-testid=\"customers\">N</dd> after the Drafts line.\n\nChecking: every promise can be checked on the running app signed in as the seeded user (the demo org shows 3), plus the vitest suite.",
   "open": [],
   "issue": 243,
-  "state": "writing",
+  "state": "waiting",
   "holder": "48184860985",
-  "heartbeat_at": "2026-12-08T23:16:21.691Z",
+  "heartbeat_at": "2026-12-08T23:16:40.116Z",
   "last_comment_id": 7534367405,
-  "spent_usd": 0.1153
+  "spent_usd": 0.1545,
+  "summaries": [
+    {
+      "build": "The dashboard gets a new line, \"Customers\", straight after Drafts, showing how many different customer names appear on your Invoices page. It's only a number: no link and no chart.",
+      "promises": [
+        "The dashboard shows a line labelled exactly \"Customers\" straight after Drafts, with a plain number and no link or chart.",
+        "The Customers number equals the count of different customer names in the unsearched Invoices list (3 for the demo organisation).",
+        "A customer is counted whatever the status of their invoices, including draft, sent, paid and void.",
+        "A customer with no invoices is not counted.",
+        "Two customer records with the same name count as one customer.",
+        "Only customers from the signed-in person's own organisation are counted; other organisations' customers never affect the number.",
+        "Searching on the Invoices page does not change the dashboard's Customers number.",
+        "The existing Outstanding, Overdue invoices and Drafts lines on the dashboard are unchanged."
+      ],
+      "decisions": [
+        "Label is exactly \"Customers\", placed after Drafts; just a number, no link, no chart.",
+        "Customers with no invoices are not counted, so the number matches the Invoices page.",
+        "Customer records with the same name count once, because the Invoices page only shows names.",
+        "Customers whose invoices are all void or draft still count; searching the Invoices page doesn't change the number."
+      ],
+      "left_out": [
+        "Any way to add or manage customers in the app (there is none today).",
+        "A customers page, a link from the count, or a chart."
+      ],
+      "details": "Where it happens: the dashboard (app/dashboard/page.tsx) is the only place the count appears. The Invoices page (app/invoices/page.tsx) is the reference. It lists every invoice from listInvoices(orgId) with the customer's name, before any search filter is applied. Customers are only created by scripts/seed.mjs; the app has no other way to create one.\n\nImplementation: add a pure function to lib/invoices.ts, e.g. customerCount(invoices), that returns the number of distinct customerName values, matched exactly (case-sensitive), which is the same text the Invoices page shows. It gets a doc comment and a colocated unit test in lib/invoices.test.ts covering: names repeated across invoices, all statuses counted, two records with the same name counting once, and an empty list giving 0. The dashboard calls it on the invoices it already loads with listInvoices(user.orgId), so there's no new SQL, and the existing org-scoped query keeps the count to your organisation (AGENTS.md rule). Render it as <dt>Customers</dt><dd data-testid=\"customers\">N</dd> after the Drafts line.\n\nChecking: every promise can be checked on the running app signed in as the seeded user (the demo org shows 3), plus the vitest suite.",
+      "version": 1,
+      "at": "2026-12-08T23:16:38.240Z",
+      "comment": 7534376195
+    }
+  ]
 }
