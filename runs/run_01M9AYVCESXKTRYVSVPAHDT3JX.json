@@ -1,0 +1,37 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9AYVCESXKTRYVSVPAHDT3JX",
+  "work_item": "wi_01M9AYV4112ZBP9XAK31N9RXS9",
+  "pipeline": "product_work",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-08T13:52:50.649Z",
+  "ended_at": "2026-12-08T13:55:06.341Z",
+  "duration_sec": 136,
+  "outcome": "talked",
+  "summary": "proposed v1: On the dashboard, directly after the \"Drafts\" line, a new line labelled \"Customers\" shows a plain number: how many different customers in your organisation have at least one invoice. The number is the same count you would get by counting the distinct customers across every row on the Invoices page, whatever each invoice's status (draft, sent, paid or void). There is no link and no chart. Customer records that have no invoices are not counted, so the number never disagrees with the Invoices page.",
+  "activity": [
+    "activity/48074924225/talk-1.json"
+  ],
+  "pr": null,
+  "steps": [
+    {
+      "role": "talk",
+      "model": "claude-haiku-5-5",
+      "attempt": 1,
+      "duration_sec": 136,
+      "tokens": {
+        "in": 15884,
+        "out": 2555,
+        "cached": 47490
+      },
+      "cost_usd": 0.0037,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.0037,
+  "escalated": false
+}
