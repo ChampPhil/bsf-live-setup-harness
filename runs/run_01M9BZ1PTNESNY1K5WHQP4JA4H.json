@@ -1,0 +1,37 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9BZ1PTNESNY1K5WHQP4JA4H",
+  "work_item": "wi_01M9BZ1W9X1TNBY4GZNAECV8M3",
+  "pipeline": "product_work",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-08T23:15:32.309Z",
+  "ended_at": "2026-12-08T23:17:20.023Z",
+  "duration_sec": 108,
+  "outcome": "talked",
+  "summary": "proposed v1: The dashboard gets a new line, \"Customers\", straight after Drafts, showing how many different customer names appear on your Invoices page. It's only a number: no link and no chart.",
+  "activity": [
+    "activity/48184860985/talk-1.json"
+  ],
+  "pr": null,
+  "steps": [
+    {
+      "role": "talk",
+      "model": "claude-opus-5-5",
+      "attempt": 1,
+      "duration_sec": 108,
+      "tokens": {
+        "in": 17244,
+        "out": 2753,
+        "cached": 66402
+      },
+      "cost_usd": 0.1545,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.1545,
+  "escalated": false
+}
