@@ -45,14 +45,21 @@
           "text": "The search came back empty, so I'll assume the path is wrong and move on. The sticking point is what \"different customers on the Invoices page\" means: that page lists one row per invoice with no distinct customer count, so I'm reading it as the number of distinct customers who h…"
         }
       ]
+    },
+    {
+      "at": "2026-12-08T13:54:19Z",
+      "who": "person",
+      "text": "Just a count on the dashboard, no link and no chart. The label is exactly: Customers. Go with your recommendation for the rest.",
+      "comment": 7519153159,
+      "login": "ChampPhil"
     }
   ],
   "understood": null,
   "open": [],
   "issue": 230,
-  "state": "waiting",
+  "state": "writing",
   "holder": "48074924225",
-  "heartbeat_at": "2026-12-08T13:54:19.492Z",
-  "last_comment_id": 0,
+  "heartbeat_at": "2026-12-08T13:54:24.955Z",
+  "last_comment_id": 7519153159,
   "spent_usd": 0.0028
 }
