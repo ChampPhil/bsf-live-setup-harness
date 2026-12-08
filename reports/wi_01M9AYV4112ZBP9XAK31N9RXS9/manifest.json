@@ -1,0 +1,18 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-08/wi_01M9AYV4112ZBP9XAK31N9RXS9/builder-1",
+  "artifacts": [
+    {
+      "id": "@builder/files/dashboard.png",
+      "kind": "screenshot",
+      "file": "files/dashboard.png",
+      "commit": "",
+      "check": null,
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Dashboard signed in as the test user",
+      "role": "builder"
+    }
+  ]
+}

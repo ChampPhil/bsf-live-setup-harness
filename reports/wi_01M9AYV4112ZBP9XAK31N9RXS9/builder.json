@@ -1,0 +1,60 @@
+{
+  "role": "builder",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/1",
+    "summary": [
+      "The dashboard shows a Customers count next to Drafts.",
+      "Why: users want to see how many customers they have, matching the Invoices page.",
+      "Seeded org shows 3 on /dashboard."
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "files/dashboard.png",
+        "caption": "Dashboard signed in as the test user"
+      }
+    ],
+    "focus": [
+      {
+        "title": "Invoice gains customerId",
+        "detail": "Needed to count by customer identity. The SELECT adds i.customer_id, still org-scoped.",
+        "files": [
+          "lib/invoice-repo.ts",
+          "lib/invoices.ts"
+        ]
+      },
+      {
+        "title": "Extra fixture updated",
+        "detail": "lib/email.test.ts also needed customerId for typecheck.",
+        "files": [
+          "lib/email.test.ts"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "65f7933b934fac6ad2e4d604e98a02d1f318dd90",
+  "media_prefix": "reports/2026-12-08/wi_01M9AYV4112ZBP9XAK31N9RXS9/builder-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "@builder/files/dashboard.png",
+        "kind": "screenshot",
+        "file": "files/dashboard.png",
+        "commit": "",
+        "check": null,
+        "observed": "informational",
+        "route": null,
+        "viewport": null,
+        "line": "Dashboard signed in as the test user",
+        "role": "builder"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-08T14:08:17.612Z"
+}
