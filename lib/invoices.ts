@@ -5,6 +5,7 @@ export type InvoiceStatus = "draft" | "sent" | "paid" | "void";
 export interface Invoice {
   id: number;
   number: string;
+  customerId: number;
   customerName: string;
   customerEmail: string;
   status: InvoiceStatus;
@@ -34,6 +35,11 @@ export function isOverdue(invoice: Invoice, today: string): boolean {
 /** Money still owed: every sent invoice that is not paid yet. */
 export function outstandingCents(invoices: readonly Invoice[]): number {
   return sumCents(invoices.filter((inv) => inv.status === "sent").map((inv) => inv.amountCents));
+}
+
+/** How many different customers the invoices belong to, in every status. Counted by customer id, so two customers with the same name count twice. */
+export function customerCount(invoices: readonly Invoice[]): number {
+  return new Set(invoices.map((inv) => inv.customerId)).size;
 }
 
 /** Whether an invoice can still be sent. Only drafts can. */

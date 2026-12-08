@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { canDispute, canPay, canSend, disputeReason, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
+import { canDispute, canPay, canSend, customerCount, disputeReason, exportable, isOverdue, matchingCustomer, searchTerm, outstandingCents, toCsv, type Invoice } from "./invoices";
 
 function invoice(over: Partial<Invoice>): Invoice {
   return {
     id: 1,
     number: "INV-1",
+    customerId: 1,
     customerName: "Northwind Traders",
     customerEmail: "ap@northwind.test",
     status: "sent",
@@ -106,5 +107,19 @@ describe("customer search", () => {
   it("returns everything for an empty term and nothing when no one matches", () => {
     expect(matchingCustomer(people, "")).toHaveLength(2);
     expect(matchingCustomer(people, "zzz")).toEqual([]);
+  });
+});
+
+describe("customerCount", () => {
+  it("counts customers by id, not by name", () => {
+    expect(customerCount([invoice({ id: 1, customerId: 1 }), invoice({ id: 2, customerId: 2 })])).toBe(2);
+  });
+
+  it("counts one customer once across every status", () => {
+    expect(customerCount(all)).toBe(1);
+  });
+
+  it("is 0 for no invoices", () => {
+    expect(customerCount([])).toBe(0);
   });
 });
