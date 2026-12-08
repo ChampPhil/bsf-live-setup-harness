@@ -1,7 +1,7 @@
 {
   "schema": "picture/1",
-  "built_at": "2026-12-08T11:14:49.558Z",
-  "commit": "3aae082792417dc37062532be1b4bb2b54cd67f2",
+  "built_at": "2026-12-08T13:49:21.889Z",
+  "commit": "9a56be51f76de7868dbfabe91aeb295a74499660",
   "top_dirs": [
     ".github",
     "app",
@@ -31,7 +31,7 @@
       "proof": {
         "started": true,
         "command": "npx next dev -H 127.0.0.1 -p 3000 (against local Postgres, after db:reset)",
-        "note": "/ returned HTML; after credentials login /dashboard contained 'Welcome back, Alice Moreno'"
+        "note": "/ returned HTML; after credentials login /dashboard contained 'Welcome back, Alice Moreno' Re-run this build: /api/health returned {ok:true,db:up,invoices:6}, / returned 200, /invoices/export returned 401 unauthenticated."
       }
     },
     {
@@ -49,7 +49,7 @@
       "proof": {
         "started": true,
         "command": "npx next dev -H 127.0.0.1 -p 3000",
-        "note": "/api/health returned {ok:true,db:up,invoices:6}; /invoices/export gave 401 unauthenticated and CSV when signed in. Stripe webhook not exercised (needs Stripe secret)."
+        "note": "/api/health returned {ok:true,db:up,invoices:6}; /invoices/export gave 401 unauthenticated and CSV when signed in. Stripe webhook not exercised (needs Stripe secret). Re-run this build: /api/health returned {ok:true,db:up,invoices:6}, / returned 200, /invoices/export returned 401 unauthenticated."
       }
     }
   ],
