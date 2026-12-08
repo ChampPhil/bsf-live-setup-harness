@@ -1,0 +1,114 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48048645760,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",
+  "check_id": 147417180279,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48048645760",
+  "started_at": "2026-12-08T11:21:09.528Z",
+  "ended_at": "2026-12-08T11:24:16.589Z",
+  "finished": "success",
+  "spent_usd": 0.6598642,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read factory inputs",
+      "at": "2026-12-08T11:22:26.032Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "List files and read key sources",
+      "at": "2026-12-08T11:22:26.032Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "More files and policy",
+      "at": "2026-12-08T11:22:31.599Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read practices, schema, seed, tests",
+      "at": "2026-12-08T11:22:31.599Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check tsconfig, usages, CI",
+      "at": "2026-12-08T11:22:41.609Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Inspect bsf spec tooling and picture",
+      "at": "2026-12-08T11:22:51.622Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Picture and spec role definition",
+      "at": "2026-12-08T11:22:56.624Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read vitest config, db, history",
+      "at": "2026-12-08T11:23:02.116Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 1 failed",
+      "at": "2026-12-08T11:23:02.116Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-08T11:23:38.724Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Validate spec",
+      "at": "2026-12-08T11:23:38.724Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Fix research field names and recheck",
+      "at": "2026-12-08T11:23:43.728Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Drop promises field and recheck",
+      "at": "2026-12-08T11:23:48.734Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Post plan comment on issue 226",
+      "at": "2026-12-08T11:23:53.736Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Signal completion",
+      "at": "2026-12-08T11:23:58.744Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote the plan for the dashboard \"Customers\" count (issue #226) and posted it on the issue.",
+      "at": "2026-12-08T11:24:09.264Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T11:24:09.264Z"
+    }
+  ]
+}
