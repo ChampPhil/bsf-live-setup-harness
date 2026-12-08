@@ -3,23 +3,13 @@
   "month": "2026-12",
   "spent_usd": {
     "setup": 2.3524,
-    "product_work": 45.869,
+    "product_work": 45.9031,
     "gardening": 4.6962,
     "hardening": 11.7252,
     "review": 2.3941,
     "conflict": 4.7347
   },
-  "inflight": [
-    {
-      "key": "48078289230-1-agent-verification-host",
-      "pipeline": "product_work",
-      "role": "verifier",
-      "model": "claude-haiku-5-5",
-      "agent_ceiling_usd": 35.54,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-08T14:16:52.146Z"
-    }
-  ],
+  "inflight": [],
   "settled": [
     "46172265106-1-writer",
     "46172270387-1-writer",
@@ -483,9 +473,10 @@
     "48073631898-1-picture",
     "48074924225-1-talk",
     "48075376229-1-spec",
-    "48075376229-1-build-host"
+    "48075376229-1-build-host",
+    "48078289230-1-agent-verification-host"
   ],
-  "updated_at": "2026-12-08T14:16:52.146Z",
+  "updated_at": "2026-12-08T14:24:40.345Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -951,6 +942,11 @@
       "role": "builder",
       "usd": 0.2528,
       "at": "2026-12-08T14:13:12.884Z"
+    },
+    {
+      "role": "verifier",
+      "usd": 0.0341,
+      "at": "2026-12-08T14:24:40.345Z"
     }
   ]
 }
