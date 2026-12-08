@@ -1,7 +1,18 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-08T08:50:06.033Z",
-  "open": [],
+  "updated_at": "2026-12-08T11:18:16.981Z",
+  "open": [
+    {
+      "work_item": "wi_01M9AP0C4NXQQB18EJ3M390QB8",
+      "pipeline": "product_work",
+      "request_kind": "feature",
+      "status": "in_conversation",
+      "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
+      "priority": "normal",
+      "created_at": "2026-12-08T11:18:16.981Z",
+      "source_ref": "#226"
+    }
+  ],
   "recent": [],
   "merge_queue": []
 }
