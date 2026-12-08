@@ -75,19 +75,6 @@
       "role": "verifier"
     },
     {
-      "id": "@builder/recordings/files-change.pr.mp4",
-      "kind": "recording",
-      "file": "recordings/files-change.pr.mp4",
-      "commit": "",
-      "check": null,
-      "observed": "informational",
-      "route": null,
-      "viewport": null,
-      "line": "Signed in as the test user, opened the dashboard, then the Invoices page.",
-      "role": "builder",
-      "poster": "recordings/files-change.pr.gif"
-    },
-    {
       "id": "@builder/files/dashboard.png",
       "kind": "screenshot",
       "file": "files/dashboard.png",
@@ -96,7 +83,7 @@
       "observed": "informational",
       "route": null,
       "viewport": null,
-      "line": "Dashboard: Outstanding, Overdue invoices, Drafts, Customers 3.",
+      "line": "Dashboard as the test user: Customers 3 after Drafts",
       "role": "builder"
     },
     {
@@ -108,8 +95,21 @@
       "observed": "informational",
       "route": null,
       "viewport": null,
-      "line": "Invoices page: Initech, Globex Corporation, Northwind Traders, so 3 customers.",
+      "line": "Invoices page: three different customers",
       "role": "builder"
+    },
+    {
+      "id": "@builder/recordings/files-change.pr.mp4",
+      "kind": "recording",
+      "file": "recordings/files-change.pr.mp4",
+      "commit": "",
+      "check": null,
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Dashboard then invoices page",
+      "role": "builder",
+      "poster": "recordings/files-change.pr.gif"
     }
   ]
 }

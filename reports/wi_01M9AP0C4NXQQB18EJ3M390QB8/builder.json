@@ -1,42 +1,49 @@
 {
   "role": "builder",
-  "attempt": 2,
+  "attempt": 3,
   "report": {
     "schema": "pr-report/1",
     "summary": [
-      "The dashboard now shows a Customers line after Drafts: how many customers have an invoice.",
+      "The dashboard now shows a Customers line after Drafts, with the number of customers who have an invoice.",
       "Why: the number must match the distinct customers on the Invoices page.",
-      "Seeded org shows 3 on /dashboard; /invoices lists the same 3 names."
+      "Seen at /dashboard: Customers 3 for the seeded organisation."
     ],
     "blocks": [
       {
         "type": "file",
-        "file": "recordings/files-change.pr.mp4",
-        "caption": "Signed in as the test user, opened the dashboard, then the Invoices page.",
-        "poster": "recordings/files-change.pr.gif"
-      },
-      {
-        "type": "file",
         "file": "files/dashboard.png",
-        "caption": "Dashboard: Outstanding, Overdue invoices, Drafts, Customers 3."
+        "caption": "Dashboard as the test user: Customers 3 after Drafts"
       },
       {
         "type": "file",
         "file": "files/invoices.png",
-        "caption": "Invoices page: Initech, Globex Corporation, Northwind Traders, so 3 customers."
+        "caption": "Invoices page: three different customers"
+      },
+      {
+        "type": "file",
+        "file": "recordings/files-change.pr.mp4",
+        "caption": "Dashboard then invoices page",
+        "poster": "recordings/files-change.pr.gif"
       }
     ],
     "focus": [
       {
-        "title": "One new org-scoped query",
-        "detail": "countInvoicedCustomers uses the same FROM/JOIN/WHERE as listInvoices, so the two cannot disagree. Void invoices count; customers with no invoices do not.",
+        "title": "New query counts customers by id, scoped by org",
+        "detail": "countInvoicedCustomers uses the same FROM/JOIN/WHERE as listInvoices, so both agree. Void invoices count; customers without invoices do not.",
         "files": [
           "lib/invoice-repo.ts"
         ]
       },
       {
-        "title": "Gate finding was about not re-running tests",
-        "detail": "The verifier's only finding said it skipped re-running the vitest command. No behaviour was reported wrong. I ran both test files here: 5 tests pass. The report was missing focus items; added.",
+        "title": "Dashboard renders one more dt/dd pair",
+        "detail": "The org comes from the session user, never from input. Nothing else on the page changed.",
+        "files": [
+          "app/dashboard/page.tsx"
+        ]
+      },
+      {
+        "title": "Tests re-run this attempt",
+        "detail": "The two new test files (5 tests) and the full suite (42 tests) passed against the sandbox Postgres. The earlier failure was only that the verifier did not re-run them; the code is unchanged.",
         "files": [
           "app/dashboard/page.test.ts",
           "lib/customer-count.int.test.ts"
@@ -46,25 +53,12 @@
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "25bed2dcb8a329da6f4a132b18004f02a3338828",
-  "media_prefix": "reports/2026-12-08/wi_01M9AP0C4NXQQB18EJ3M390QB8/builder-2",
+  "media_commit": "549493491e0b6f9095452e2bc8fb77c03698a846",
+  "media_prefix": "reports/2026-12-08/wi_01M9AP0C4NXQQB18EJ3M390QB8/builder-3",
   "inline": {},
   "manifest": {
     "schema": "evidence-manifest/1",
     "artifacts": [
-      {
-        "id": "@builder/recordings/files-change.pr.mp4",
-        "kind": "recording",
-        "file": "recordings/files-change.pr.mp4",
-        "commit": "",
-        "check": null,
-        "observed": "informational",
-        "route": null,
-        "viewport": null,
-        "line": "Signed in as the test user, opened the dashboard, then the Invoices page.",
-        "role": "builder",
-        "poster": "recordings/files-change.pr.gif"
-      },
       {
         "id": "@builder/files/dashboard.png",
         "kind": "screenshot",
@@ -74,7 +68,7 @@
         "observed": "informational",
         "route": null,
         "viewport": null,
-        "line": "Dashboard: Outstanding, Overdue invoices, Drafts, Customers 3.",
+        "line": "Dashboard as the test user: Customers 3 after Drafts",
         "role": "builder"
       },
       {
@@ -86,18 +80,31 @@
         "observed": "informational",
         "route": null,
         "viewport": null,
-        "line": "Invoices page: Initech, Globex Corporation, Northwind Traders, so 3 customers.",
+        "line": "Invoices page: three different customers",
         "role": "builder"
+      },
+      {
+        "id": "@builder/recordings/files-change.pr.mp4",
+        "kind": "recording",
+        "file": "recordings/files-change.pr.mp4",
+        "commit": "",
+        "check": null,
+        "observed": "informational",
+        "route": null,
+        "viewport": null,
+        "line": "Dashboard then invoices page",
+        "role": "builder",
+        "poster": "recordings/files-change.pr.gif"
       }
     ]
   },
   "videos": [
     {
       "file": "recordings/files-change.pr.mp4",
-      "seconds": 4.04,
-      "bytes": 30855
+      "seconds": 3,
+      "bytes": 27591
     }
   ],
   "problems": [],
-  "stored_at": "2026-12-08T11:52:40.838Z"
+  "stored_at": "2026-12-08T12:03:01.047Z"
 }
