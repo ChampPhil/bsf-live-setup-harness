@@ -1,0 +1,118 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48051678844,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 147427547169,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48051678844",
+  "started_at": "2026-12-08T11:39:49.761Z",
+  "ended_at": "2026-12-08T11:42:09.194Z",
+  "finished": "success",
+  "spent_usd": 0.2501951,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/setup/amend.json | head -c 3000; ls /tmp/gh-aw/agent/bsf/setup/",
+      "at": "2026-12-08T11:41:01.008Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; python3 -c \"",
+      "at": "2026-12-08T11:41:06.473Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat .factory/sandbox/manifest.json; ls -R .factory/sandbox/stubs .facto…",
+      "at": "2026-12-08T11:41:06.473Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/.factory/definition/context; wc -l *; grep -c '{{' …",
+      "at": "2026-12-08T11:41:11.474Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; S=/tmp/gh-aw/agent/bsf/setup; mkdir -p $S/context $S/report $S/stubs/si…",
+      "at": "2026-12-08T11:41:16.479Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; /tmp/gh-aw/agent/bsf/bin/bsf report guide | sed -n …",
+      "at": "2026-12-08T11:41:16.479Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/.factory/bin; ls; tar -tzf runner.tgz | grep …",
+      "at": "2026-12-08T11:41:16.479Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/.factory/bin; tar -xzOf runner.tgz schema/pr-report.json",
+      "at": "2026-12-08T11:41:21.482Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; cat > report.json <<'E'",
+      "at": "2026-12-08T11:41:36.997Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-08T11:41:36.997Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; /tmp/gh-aw/agent/bsf/bin/bsf report breakdown-check --dir /tmp/gh-aw/ag…",
+      "at": "2026-12-08T11:41:36.997Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-08T11:41:36.997Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; python3 - <<'E'",
+      "at": "2026-12-08T11:41:47.006Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-08T11:41:47.006Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; python3 - <<'E'",
+      "at": "2026-12-08T11:41:52.007Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-08T11:41:57.012Z"
+    },
+    {
+      "kind": "say",
+      "text": "The amendment is saved, and `bsf setup submit` answered `accepted`.",
+      "at": "2026-12-08T11:42:02.016Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T11:42:02.016Z"
+    }
+  ]
+}
