@@ -15,7 +15,7 @@
   "body": "### What do you want?\n\nOn the dashboard, next to Drafts, I want a line called \"Customers\" with the number of customers in my organisation. It must match the number of different customers on the Invoices page.\n",
   "priority": "normal",
   "fingerprint": "sha256:ae16ae398e05f281ebbd7d7f08ca744c71312d96c8d37f7a6bd45881ffc06589",
-  "status": "in_review",
+  "status": "rejected",
   "runs": [
     "run_01M9AZ0B5HGHE1AF45RH61M12F"
   ],
@@ -117,5 +117,6 @@
   ],
   "last_error": null,
   "reverifies": 0,
-  "gate_reruns": 0
+  "gate_reruns": 0,
+  "closed_at": "2026-12-08T20:14:24.381Z"
 }

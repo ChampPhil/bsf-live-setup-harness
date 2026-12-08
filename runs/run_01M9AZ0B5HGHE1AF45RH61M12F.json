@@ -10,7 +10,7 @@
   "started_at": "2026-12-08T13:55:33.169Z",
   "ended_at": "2026-12-08T14:33:04.034Z",
   "duration_sec": 2251,
-  "outcome": "draft_pr",
+  "outcome": "rejected",
   "pr": 231,
   "steps": [
     {
