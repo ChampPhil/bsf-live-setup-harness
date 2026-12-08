@@ -1,0 +1,68 @@
+{
+  "role": "briefer",
+  "attempt": 1,
+  "commit": "6d12984fb5863fb5211c7966e9e7373f6f0fd024",
+  "report": {
+    "schema": "pr-report/1",
+    "summary": [
+      "The dashboard now has a Customers line after Drafts: the number of different customers across all of the organisation's invoices.",
+      "Owners no longer count names by hand on the Invoices page; both pages read the same list, so they agree.",
+      "Verifier passed all seven checks in the running app; unit tests and typecheck were not rerun by the verifier."
+    ],
+    "blocks": [
+      {
+        "type": "diagram",
+        "title": "How the Customers number is produced",
+        "mermaid": "flowchart LR\n  A[Postgres invoices + customers] --> B[listInvoices in invoice-repo.ts]\n  B --> C[toInvoice adds customerId]\n  C --> D[Invoice list]\n  D --> E[Dashboard: new Set of customerId .size]\n  D --> F[Invoices page rows]\n  E --> G[Customers line]"
+      },
+      {
+        "type": "file",
+        "file": "@verifier/dashboard-final.png",
+        "caption": "The dashboard after all database changes: Outstanding, Overdue invoices, Drafts, then Customers showing 4. Look at the last pair: it is a plain number with no link."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/invoices-final.png",
+        "caption": "The Invoices page with 8 rows of every status. Count the distinct names in the Customer column: Hooli, Northwind Traders, Initech, Globex Corporation, which is 4 and matches the dashboard."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/invoices-before.png",
+        "caption": "The baseline Invoices page with the 6 seeded rows across 3 customers. This is the starting state where Customers reads 3."
+      }
+    ],
+    "focus": [
+      {
+        "title": "Count means customers with at least one invoice",
+        "detail": "Customers with no invoice are not counted, and void invoices still count. That matches the Invoices page but may differ from what someone means by all customers.",
+        "files": [
+          "app/dashboard/page.tsx"
+        ]
+      },
+      {
+        "title": "New required field on Invoice",
+        "detail": "customerId is selected in the query and required by the type. Any hand-built Invoice needs it; two test fixtures were updated, one of them (lib/email.test.ts) was not in the plan.",
+        "files": [
+          "lib/invoices.ts",
+          "lib/invoice-repo.ts",
+          "lib/email.test.ts",
+          "lib/invoices.test.ts"
+        ]
+      },
+      {
+        "title": "Gate results not shown",
+        "detail": "The verifier did not rerun unit tests or typecheck. Check CI before merging.",
+        "files": [
+          "app/dashboard/page.test.ts"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "99619edcd3f321fa97402fe4a74aa56b63e9228e",
+  "media_prefix": "reports/2026-12-08/wi_01M9AYV4112ZBP9XAK31N9RXS9/briefer-1",
+  "inline": {},
+  "problems": [],
+  "stored_at": "2026-12-08T14:28:54.610Z"
+}
