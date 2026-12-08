@@ -1,0 +1,75 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9AZ0B5HGHE1AF45RH61M12F",
+  "work_item": "wi_01M9AYV4112ZBP9XAK31N9RXS9",
+  "pipeline": "product_work",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-08T13:55:33.169Z",
+  "ended_at": "2026-12-08T14:13:50.183Z",
+  "duration_sec": 1097,
+  "outcome": "draft_pr",
+  "pr": 231,
+  "steps": [
+    {
+      "role": "spec",
+      "model": "claude-opus-5-5",
+      "attempt": 1,
+      "duration_sec": 350,
+      "tokens": {
+        "in": 27,
+        "out": 7962,
+        "cached": 530072
+      },
+      "cost_usd": 0.5794,
+      "transcript": null,
+      "exit": "ok"
+    },
+    {
+      "role": "builder",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 530,
+      "tokens": {
+        "in": 28,
+        "out": 7663,
+        "cached": 472559
+      },
+      "cost_usd": 0.2528,
+      "transcript": null,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.8322,
+  "escalated": false,
+  "phases": [
+    {
+      "name": "starting_up",
+      "at": "2026-12-08T13:55:33.169Z",
+      "ended_at": "2026-12-08T13:56:40.261Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-08T13:56:40.261Z",
+      "ended_at": "2026-12-08T14:02:29.722Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-08T14:02:29.722Z",
+      "ended_at": "2026-12-08T14:04:31.460Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-08T14:04:31.460Z",
+      "ended_at": "2026-12-08T14:13:19.042Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-08T14:13:19.042Z",
+      "ended_at": null
+    }
+  ]
+}
