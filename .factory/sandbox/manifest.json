@@ -154,6 +154,12 @@
       "tried": "Previous round booted and reached renders with the same design; its PR push was rejected because .factory/sandbox/command-cache tarballs (install 558 MB, build 80 MB) were committed.",
       "observed": "No design failure; the push failure is a factory artifact size problem, not an app problem.",
       "changed": "Rewrote the same recipe unchanged. The cache directory is runner output and should not be committed."
+    },
+    {
+      "attempt": 2,
+      "tried": "Amendment: two picture reports said the manifest does not run `next start -H 127.0.0.1 -p 3000` for the api and web surfaces.",
+      "observed": "The recipe already builds and runs `npm run start -- -p 3000`, which serves both the pages and the route handlers (app/api, app/invoices/export) from one Next.js process; the probes for sign-in, Postgres and Stripe settings cover them. The -H 127.0.0.1 flag is deliberately not used: next-auth with NEXTAUTH_URL=http://localhost:3000 expects localhost.",
+      "changed": "No recipe change. Kept the working design and added the api health route as context only. No new secrets needed."
     }
   ],
   "frozen_at": "2026-12-02T00:00:00Z",
