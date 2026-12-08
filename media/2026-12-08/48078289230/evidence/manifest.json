@@ -1,0 +1,53 @@
+{
+  "schema": "evidence-manifest/1",
+  "artifacts": [
+    {
+      "id": "dashboard-final.png",
+      "kind": "screenshot",
+      "file": "dashboard-final.png",
+      "commit": "",
+      "check": "The dashboard shows a Customers line directly after Drafts, with 4 after INV-1007 and Hooli were added",
+      "observed": "holds",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Dashboard after all DB changes: Outstanding, Overdue invoices, Drafts, then Customers 4; plain unlinked number, same unstyled layout as the Invoices page.",
+      "role": "verifier"
+    },
+    {
+      "id": "invoices-final.png",
+      "kind": "screenshot",
+      "file": "invoices-final.png",
+      "commit": "",
+      "check": "Invoices page lists 4 distinct customers (Hooli, Northwind Traders, Initech, Globex Corporation) across all statuses",
+      "observed": "holds",
+      "route": "/invoices",
+      "viewport": "1280x720",
+      "line": "Invoices table with all 8 rows; distinct Customer names are 4, matching the dashboard; Northwind has 3 rows, counted once.",
+      "role": "verifier"
+    },
+    {
+      "id": "invoices-before.png",
+      "kind": "screenshot",
+      "file": "invoices-before.png",
+      "commit": "",
+      "check": "Baseline Invoices page before the DB changes",
+      "observed": "informational",
+      "route": "/invoices",
+      "viewport": "1280x720",
+      "line": "Baseline: 6 seeded rows across 3 customers, same table layout as the final capture.",
+      "role": "verifier"
+    },
+    {
+      "id": "recordings/verification.webm",
+      "kind": "recording",
+      "file": "recordings/verification.webm",
+      "commit": "",
+      "check": "Journey: dashboard reload, invoices, dashboard again",
+      "observed": "informational",
+      "route": "/dashboard",
+      "viewport": "1280x720",
+      "line": "Short recording of the dashboard and invoices journey after the DB changes; the browser loads the page and navigates between the two.",
+      "role": "verifier"
+    }
+  ]
+}

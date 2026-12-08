@@ -1,0 +1,79 @@
+{
+  "schema": "pr-report/1",
+  "summary": [
+    "Signed in as alice@acme.test on the running app, checked the new Customers line on /dashboard against /invoices across seven DB states (seeded, Northwind invoice added, customer with no invoice added, new customer with a void invoice added, second org added). Every promise holds; the Customers count matched the distinct customers on /invoices each time, and the test diff only adds tests."
+  ],
+  "answers": [
+    {
+      "promise": "The dashboard shows a line labelled exactly \"Customers\" directly after the \"Drafts\" line.",
+      "answer": "fulfilled",
+      "evidence": "Snapshot of /dashboard shows definition-list terms in order: Outstanding, Overdue invoices, Drafts, Customers. The dt directly before the Customers dd is Customers and the preceding dd is Drafts's value.",
+      "files": ["dashboard-final.png"]
+    },
+    {
+      "promise": "The number on the Customers line equals the count of different customers across all invoices shown on the Invoices page, including draft, sent, paid and void invoices.",
+      "answer": "fulfilled",
+      "evidence": "Seeded state: Customers 3; /invoices shows 6 rows for Northwind Traders, Globex Corporation, Initech (3 distinct). Final state: /invoices shows 8 rows covering draft (Initech, Northwind), sent, paid (Globex) and void (Globex, Hooli); 4 distinct names (Hooli, Northwind Traders, Initech, Globex Corporation); dashboard Customers 4.",
+      "files": ["invoices-before.png", "invoices-final.png", "dashboard-final.png"]
+    },
+    {
+      "promise": "Two invoices for the same customer count as one on the Customers line.",
+      "answer": "fulfilled",
+      "evidence": "Northwind Traders has three invoices (INV-1001, INV-1004, INV-1007) and Globex has two; the Customers line went 3 -> 3 when INV-1007 was added for Northwind, and reads 4 with 8 invoices across 4 customers.",
+      "files": ["dashboard-final.png", "invoices-final.png"]
+    },
+    {
+      "promise": "A customer record with no invoices is not counted on the Customers line.",
+      "answer": "fulfilled",
+      "evidence": "Inserted customer Umbrella Labs in the Acme Studio org with no invoice via the sandbox DB; after reload /dashboard still read Customers 3. Umbrella Labs does not appear on /invoices.",
+      "files": ["dashboard-final.png"]
+    },
+    {
+      "promise": "The Customers line is a plain number with no link and no chart.",
+      "answer": "fulfilled",
+      "evidence": "In the running page the Customers dd (data-testid=customers) has innerHTML \"4\", zero <a> descendants, and the document has zero svg or canvas elements.",
+      "files": ["dashboard-final.png"]
+    },
+    {
+      "promise": "The count only includes customers of the signed-in user's organisation; another organisation's customers never change the number.",
+      "answer": "fulfilled",
+      "evidence": "Created org \"Other Co\" with customer Stranger Ltd and invoice OTH-1 in the DB. Reloaded /dashboard as alice: Customers stayed 4. OTH-1 does not appear on alice's /invoices.",
+      "files": ["dashboard-final.png", "invoices-final.png"]
+    },
+    {
+      "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
+      "answer": "fulfilled",
+      "evidence": "Read `git diff 9a56be5 HEAD` (the parent of the change commit 6d12984). The only removed line is the SELECT in lib/invoice-repo.ts, rewritten to add i.customer_id; no test was removed. The added tests are app/dashboard/page.test.ts (new) plus one added typed field in lib/invoices.test.ts and lib/email.test.ts. Grep for .skip, .only, .todo, xit, xdescribe, ts-ignore, eslint-disable found nothing new. package.json, vitest.config, tsconfig and .github are unchanged, so the test command and coverage command are the same as before. The gates' own test and coverage results were not rerun, per instructions.",
+      "files": []
+    }
+  ],
+  "blocks": [
+    {
+      "type": "file",
+      "file": "recordings/verification.webm",
+      "caption": "Recording of the dashboard and invoices journey after the DB changes; it proves the running app renders the Customers line on reload and the invoices page navigation works."
+    },
+    {
+      "type": "file",
+      "file": "invoices-before.png",
+      "caption": "PASS: baseline Invoices page with the seeded 6 rows across 3 customers, matching the Customers line of 3."
+    },
+    {
+      "type": "file",
+      "file": "dashboard-final.png",
+      "caption": "PASS: the dashboard lists Customers directly after Drafts and shows 4 after the DB changes; the value is a plain number with no link and no chart."
+    },
+    {
+      "type": "file",
+      "file": "invoices-final.png",
+      "caption": "PASS: the Invoices page shows 4 distinct customers across all 8 rows of every status, matching the dashboard's Customers value of 4; the other org's invoice is absent."
+    },
+    {
+      "type": "diagram",
+      "title": "What each check exercised",
+      "mermaid": "flowchart LR\n  S[Seeded: 3 customers] --> A[Add INV-1007 for Northwind] --> B[Still 3]\n  B --> C[Add Umbrella Labs, no invoice] --> D[Still 3]\n  D --> E[Add Hooli + void INV-1008] --> F[Now 4, matches /invoices]\n  F --> G[Add Other Co customer + invoice] --> H[Still 4 for alice]"
+    }
+  ],
+  "obvious_errors": [],
+  "findings": []
+}
