@@ -1,0 +1,11 @@
+{
+  "role": "picture",
+  "needs": "The sandbox starts \"npx next dev -H 127.0.0.1 -p 3000 (against local Postgres, after db:reset)\" (the ledgerly-web surface)",
+  "paths": [
+    ".factory/sandbox/manifest.json"
+  ],
+  "why": "The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Next.js App Router pages: landing (app/page.tsx), /login, /dashboard, /invoices, /invoices/[id], /settings/billing. Server-rendered, auth via requireUser() in lib/auth.ts. No breakpoints or device sizes in the repo.",
+  "reported_at": "2026-12-08T11:14:49.558Z",
+  "last_reported_at": "2026-12-08T11:14:49.558Z",
+  "reports": 1
+}
