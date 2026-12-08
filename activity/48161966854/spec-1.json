@@ -1,0 +1,162 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48161966854,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9BQQW8HH2W8FMEKE1Y2DQGP",
+  "check_id": 147817594001,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48161966854",
+  "started_at": "2026-12-08T21:10:59.935Z",
+  "ended_at": "2026-12-08T21:13:43.546Z",
+  "finished": "success",
+  "spent_usd": 0.6468938,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read spec inputs",
+      "at": "2026-12-08T21:12:12.852Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read work item and picture",
+      "at": "2026-12-08T21:12:12.852Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read factory files and dashboard code",
+      "at": "2026-12-08T21:12:18.540Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read picture and context files",
+      "at": "2026-12-08T21:12:18.540Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 1 failed",
+      "at": "2026-12-08T21:12:18.540Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read invoices page, repo, seed, tests",
+      "at": "2026-12-08T21:12:23.543Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read tests and run spec check",
+      "at": "2026-12-08T21:12:28.549Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read spec role and rubric",
+      "at": "2026-12-08T21:12:33.552Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-08T21:12:54.114Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Run spec check",
+      "at": "2026-12-08T21:12:54.114Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Fix spec fields and recheck",
+      "at": "2026-12-08T21:12:54.114Z"
+    },
+    {
+      "kind": "say",
+      "text": "Check passes.",
+      "at": "2026-12-08T21:12:59.121Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Post spec comment on issue",
+      "at": "2026-12-08T21:13:04.123Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-08T21:13:04.123Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Post spec comment on issue",
+      "at": "2026-12-08T21:13:10.423Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-08T21:13:10.423Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Post spec comment on issue",
+      "at": "2026-12-08T21:13:10.423Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-08T21:13:10.423Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Post spec comment on issue",
+      "at": "2026-12-08T21:13:15.424Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-08T21:13:15.424Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Post spec comment on issue",
+      "at": "2026-12-08T21:13:20.945Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-08T21:13:20.945Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Post spec comment on issue",
+      "at": "2026-12-08T21:13:25.951Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Signal completion",
+      "at": "2026-12-08T21:13:25.951Z"
+    },
+    {
+      "kind": "say",
+      "text": "The spec for issue #236 (a \"Customers\" count on the dashboard) is written to `/tmp/gh-aw/agent/bsf/spec.json`, and `bsf check --role spec` …",
+      "at": "2026-12-08T21:13:35.954Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-08T21:13:35.954Z"
+    }
+  ]
+}
