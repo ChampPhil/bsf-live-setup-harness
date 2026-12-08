@@ -9,7 +9,17 @@
     "review": 2.3941,
     "conflict": 4.7347
   },
-  "inflight": [],
+  "inflight": [
+    {
+      "key": "48075376229-1-spec",
+      "pipeline": "product_work",
+      "role": "spec",
+      "model": "claude-opus-5-5",
+      "agent_ceiling_usd": 35.71,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-08T13:56:33.248Z"
+    }
+  ],
   "settled": [
     "46172265106-1-writer",
     "46172270387-1-writer",
@@ -473,7 +483,7 @@
     "48073631898-1-picture",
     "48074924225-1-talk"
   ],
-  "updated_at": "2026-12-08T13:55:06.341Z",
+  "updated_at": "2026-12-08T13:56:33.248Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
