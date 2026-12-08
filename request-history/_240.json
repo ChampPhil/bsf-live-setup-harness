@@ -25,6 +25,13 @@
           "observed": "Nothing was captured of this web page, so nobody has looked at what the change made."
         }
       ]
+    },
+    {
+      "at": "2026-12-08T23:07:02.580Z",
+      "work_item": "wi_01M9BVFQZ0MHGJ6PWP79WWP331",
+      "kind": "pr_closed",
+      "pr": 241,
+      "note": "closed by ChampPhil, who wrote: Closed for the next v1.0.3 live proof."
     }
   ]
 }
