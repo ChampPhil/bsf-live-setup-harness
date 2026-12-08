@@ -65,7 +65,7 @@ budget:
   # estimate. Every agent step reserves the most it could cost before it
   # starts, and does not start if that could pass this or its share (below),
   # so the factory may stop with a little left but never spends past it.
-  monthly_usd: 70
+  monthly_usd: 250
   # Defaults to the plan's included minutes; null on public repos, where
   # standard runners are free.
   monthly_actions_minutes: 2000
