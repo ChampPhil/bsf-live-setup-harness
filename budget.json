@@ -9,7 +9,17 @@
     "review": 2.3941,
     "conflict": 4.7347
   },
-  "inflight": [],
+  "inflight": [
+    {
+      "key": "48074924225-1-talk",
+      "pipeline": "product_work",
+      "role": "talk",
+      "model": "claude-haiku-5-5",
+      "agent_ceiling_usd": 3,
+      "detection_ceiling_usd": 0,
+      "started_at": "2026-12-08T13:52:59.041Z"
+    }
+  ],
   "settled": [
     "46172265106-1-writer",
     "46172270387-1-writer",
@@ -472,7 +482,7 @@
     "48054591257-1-build-host",
     "48073631898-1-picture"
   ],
-  "updated_at": "2026-12-08T13:52:13.870Z",
+  "updated_at": "2026-12-08T13:52:59.041Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
