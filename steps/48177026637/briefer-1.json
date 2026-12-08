@@ -1,0 +1,14 @@
+{
+  "role": "briefer",
+  "run_id": "48177026637",
+  "attempt": 1,
+  "at": "2026-12-08T22:46:55.231Z",
+  "cost_usd": 0.2131,
+  "duration_sec": 283,
+  "model": "claude-sonnet-5-5",
+  "tokens": {
+    "in": 15,
+    "out": 6283,
+    "cached": 280308
+  }
+}
