@@ -67,5 +67,7 @@
   "promises": [
     "app/dashboard/page.tsx no longer imports Stripe and eslint reports no unused-variable error in it.",
     "The dashboard page shows the same content as before the change."
-  ]
+  ],
+  "reverifies": 0,
+  "gate_reruns": 0
 }
