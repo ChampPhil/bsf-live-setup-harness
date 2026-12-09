@@ -5,69 +5,67 @@
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "Adds seven guardrails and fixes the code that broke them: payments need the exact amount, and logging an email needs the org.",
-      "The three runtime ones were run in the app and hold; Stripe checkout redirect and the four lint rules were not shown by the verifier.",
-      "Users see no layout change; the CSV amount text and send/pay on wrong-status invoices now behave safely."
+      "Adds 7 guardrails (4 lint rules, 3 app-run checks) and fixes the code that broke them. Lint rules were not run by the verifier.",
+      "Why: org data leaks, short payments closing invoices, and double sends had no automatic check.",
+      "Users notice: payments now need exact amount, currency and a sent invoice; pay fails on non-sent invoices."
     ],
     "blocks": [
       {
         "type": "diagram",
-        "title": "Where the new rules sit",
-        "mermaid": "flowchart LR\n  A[Page or action] --> B[requireUser session check]\n  B --> C[lib/invoice-repo.ts query with org_id]\n  C --> D[(Database)]\n  E[Stripe webhook] --> F[recordPayment]\n  F -->|sent, same amount and currency| D\n  G[ESLint rules] -.->|check code of| A\n  G -.->|check code of| C"
+        "title": "Where the seven guardrails sit",
+        "mermaid": "flowchart LR\n  A[Browser] --> B[actions.ts: sendInvoice, payInvoice]\n  S[Stripe] --> W[webhooks/stripe/route.ts]\n  B --> R[lib/invoice-repo.ts]\n  W --> R\n  R --> D[(Database)]\n  L[eslint rules] -.checks.-> B\n  L -.checks.-> R\n  V[Verifier runs the app] -.checks.-> A\n  V -.checks.-> W"
       },
       {
         "type": "file",
         "file": "@verifier/check1.png",
-        "caption": "The invoice list for the signed-in organisation (Acme). Every row is an INV-* number; none from the second organisation the verifier created. Look at the rows: nothing foreign is mixed in."
+        "caption": "The invoice list while signed in as the first organisation, with an export link that counts 6 invoices. It backs the org-isolation check. Notice there is no row from the second organisation (RIV-*); the rows shown are INV-* and INV-W*."
       },
       {
         "type": "file",
         "file": "@verifier/other-org.png",
-        "caption": "Opening the other organisation's invoice (id 101) gives a plain 404. It shows no number, customer or amount. This is the page-level proof of the org-isolation rule."
+        "caption": "The page for an invoice id that belongs to the other organisation: a plain 404 with no invoice details. This is what the org-isolation check requires. Notice nothing about the invoice leaks."
       },
       {
         "type": "file",
         "file": "@verifier/sent.png",
-        "caption": "A draft (INV-W4) after pressing Send: status is sent and a confirmation line shows. The verifier counted exactly one email log row. Look at the Status line."
+        "caption": "Invoice INV-W4 after one press of Send: status sent, with the message that it went to the customer. It backs the send-once check. The picture alone does not show the email log count; the verifier's text reports exactly one row."
       }
     ],
     "focus": [
       {
-        "title": "Stripe checkout redirect was not seen",
-        "detail": "Pay on a sent invoice passed the new status check but Stripe rejected the sandbox's dummy key, so nobody saw the redirect. The 'pay on sent works' half of the send/pay guardrail is unproven.",
+        "title": "Static rules were not run by the verifier",
+        "detail": "The verifier exercised only the three app-run checks. Nothing in its report shows eslint passing or failing the four new lint rules, or the rules rejecting their bad examples.",
+        "files": [
+          "eslint.config.mjs",
+          ".factory/guardrails/eslint/ledgerly-plugin.mjs"
+        ]
+      },
+      {
+        "title": "Stripe checkout redirect not seen",
+        "detail": "Pay on a sent invoice passed the new status check but Stripe rejected the sandbox's dummy key, so the redirect was never observed.",
         "files": [
           "app/invoices/actions.ts"
         ]
       },
       {
-        "title": "Payments are now checked before they count",
-        "detail": "recordPayment inserts a payment only if the invoice is sent and amount and currency match. It is the one reviewed exception to the org_id rule, because the webhook has no signed-in user.",
+        "title": "Webhook amount and currency check",
+        "detail": "recordPayment now inserts a payment only when the invoice is sent and amount and currency match, and marks paid only if a row was inserted. It deliberately has no org_id, as a reviewed exception.",
         "files": [
           "lib/invoice-repo.ts",
           "app/api/webhooks/stripe/route.ts"
         ]
       },
       {
-        "title": "logEmail signature changed",
-        "detail": "It now takes orgId first and inserts only if the invoice belongs to that org. A wrong invoice id now silently logs nothing instead of writing a row.",
+        "title": "Request items not in the diff",
+        "detail": "The request asked that new env settings be listed in .env.example and that existing breakages be fixed or recorded in baselines.json. Neither file changed, and no env-example check appears in the diff.",
         "files": [
-          "lib/invoice-repo.ts",
-          "app/invoices/actions.ts"
-        ]
-      },
-      {
-        "title": "Static rules are heuristics",
-        "detail": "The four lint rules match SQL text and names. The verifier did not run them; there is no recorded lint run or rule test in the evidence. A reviewer should run npx eslint . and try the bad examples.",
-        "files": [
-          ".factory/guardrails/eslint/ledgerly-plugin.mjs",
           "eslint.config.mjs"
         ]
       },
       {
-        "title": "CSV amounts rewritten",
-        "detail": "plainAmount replaces (cents/100).toFixed(2). Same output for normal values; it throws for non-integers. No test output shows the CSV text.",
+        "title": "Guardrail 1 proof and the claim-limit proof",
+        "detail": "lib/invoices.ts is covered by the invoice-number proof. The change there only swaps the CSV amount formatter, but the proof was not changed or re-run in anything shown.",
         "files": [
-          "lib/money.ts",
           "lib/invoices.ts"
         ]
       }
@@ -75,9 +73,9 @@
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "45fbd19f78b9990d0c17408c62d22b608b5771e2",
+  "media_commit": "3dcf545cb6d8ccbc3103f53b3f6cc4fd724ec14e",
   "media_prefix": "reports/2026-12-09/wi_01M9E2TGQ8JAFTRQ2701D28X37/briefer-1",
   "inline": {},
   "problems": [],
-  "stored_at": "2026-12-09T19:28:49.605Z"
+  "stored_at": "2026-12-09T20:28:43.486Z"
 }
