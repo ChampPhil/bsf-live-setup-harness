@@ -1,0 +1,26 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9EAMNYKKSGDMFN1AX05B3GS",
+  "created_at": "2026-12-09T21:16:37.203Z",
+  "source": {
+    "kind": "schedule",
+    "ref": null,
+    "actor": "factory",
+    "via": null
+  },
+  "trigger_class": "scheduled",
+  "pipeline": "gardening",
+  "title": "Audit of the running app: health endpoint",
+  "body": "Nothing is being changed. This is a check of the app as it is now.\n\nFor each part of the product named here, do the steps of each check in the app and say whether what must be true is true: health endpoint.\nAnswer holds when it is true, broken when it is not, and not checked only when you truly could not do it, saying what was missing.",
+  "priority": "normal",
+  "fingerprint": "sha256:84cd85e2ff169b023f0c63744e43d44852d7d482827cf7dd6ac2171f0f341a64",
+  "status": "running",
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null,
+  "promises": [
+    "Guardrail check: The health check says ok when the database is up. Do: Start the app with its database running.; Request /api/health.. Then this must be true: The reply status is 200.; The reply body has ok equal to true and db equal to \"up\".."
+  ]
+}
