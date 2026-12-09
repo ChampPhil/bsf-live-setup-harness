@@ -2,19 +2,6 @@
   "schema": "evidence-manifest/1",
   "artifacts": [
     {
-      "id": "files/health.txt",
-      "kind": "capture",
-      "file": "files/health.txt",
-      "commit": "",
-      "check": "GET /api/health returns 200 ok true db up",
-      "observed": "holds",
-      "route": "/api/health",
-      "viewport": null,
-      "line": "GET /api/health returned HTTP 200 with ok true, db up, invoices 6, telemetry false.",
-      "role": "builder",
-      "surface": "health endpoint"
-    },
-    {
       "id": "health.txt",
       "kind": "capture",
       "file": "health.txt",
@@ -26,6 +13,19 @@
       "line": "HTTP 200, body ok:true db:up invoices:6 telemetry:false; DB count is 6.",
       "role": "verifier",
       "surface": "GET /api/health"
+    },
+    {
+      "id": "files/health.txt",
+      "kind": "capture",
+      "file": "files/health.txt",
+      "commit": "23730aa0173aa13993e4084587f79dc3af0535af",
+      "check": "GET /api/health returns 200 with ok true and db up",
+      "observed": "holds",
+      "route": "/api/health",
+      "viewport": null,
+      "line": "Live GET /api/health returned 200 with {ok:true, db:up, invoices:6, telemetry:false}.",
+      "role": "builder",
+      "surface": "ledgerly-api"
     }
   ]
 }

@@ -1,28 +1,48 @@
 {
   "role": "builder",
-  "attempt": 1,
+  "attempt": 2,
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "The health check now reports ok: true when the database is up.",
-      "Why: it said ok: false while healthy, so the host and watchers read the app as unwell.",
-      "Noticed at GET /api/health; the database-down reply is unchanged."
+      "The health check now says ok: true when the database is up.",
+      "Why: it reported ok: false even with a healthy database, misleading the host and watchers.",
+      "Seen at GET /api/health; the database-down reply is unchanged."
     ],
     "blocks": [
       {
         "type": "file",
         "file": "files/health.txt",
-        "caption": "GET /api/health against the running app: 200, ok true, db up"
+        "caption": "Live GET /api/health: 200 with ok true, db up, invoices 6"
       }
     ],
     "focus": [],
+    "answers": [
+      {
+        "promise": "With the sandbox Postgres running and the app started, request GET http://localhost:3000/api/health: the status is 200 and the JSON body has ok equal to true and db equal to \"up\".",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Requested the running app: 200, ok true, db up."
+      },
+      {
+        "promise": "In the same reply, the body still has a numeric invoices field equal to the number of rows in the invoices table and a boolean telemetry field.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Body had invoices 6 and telemetry false."
+      },
+      {
+        "promise": "npm test passes, including the new app/api/health/route.test.ts.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Sandbox test run: 9 files, 20 tests passed."
+      }
+    ],
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "90061b94a5ea50fe8413092714969e93a95ce6e2",
-  "media_prefix": "reports/2026-12-09/wi_01M9E9HJA30M3DKWYFNKB2R2KF/builder-1",
+  "media_commit": "038c4d6b27bc3da42bfae6d808d9cda203f5fb85",
+  "media_prefix": "reports/2026-12-09/wi_01M9E9HJA30M3DKWYFNKB2R2KF/builder-2",
   "inline": {
-    "files/health.txt": "{\"ok\":true,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}\nHTTP 200\n"
+    "files/health.txt": "HTTP/1.1 200 OK\r\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\r\ncontent-type: application/json\r\nDate: Wed, 09 Dec 2026 21:31:16 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n{\"ok\":true,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}"
   },
   "manifest": {
     "schema": "evidence-manifest/1",
@@ -31,17 +51,17 @@
         "id": "files/health.txt",
         "kind": "capture",
         "file": "files/health.txt",
-        "commit": "",
-        "check": "GET /api/health returns 200 ok true db up",
+        "commit": "23730aa0173aa13993e4084587f79dc3af0535af",
+        "check": "GET /api/health returns 200 with ok true and db up",
         "observed": "holds",
         "route": "/api/health",
         "viewport": null,
-        "line": "GET /api/health returned HTTP 200 with ok true, db up, invoices 6, telemetry false.",
+        "line": "Live GET /api/health returned 200 with {ok:true, db:up, invoices:6, telemetry:false}.",
         "role": "builder",
-        "surface": "health endpoint"
+        "surface": "ledgerly-api"
       }
     ]
   },
   "problems": [],
-  "stored_at": "2026-12-09T21:08:53.906Z"
+  "stored_at": "2026-12-09T21:32:21.875Z"
 }
