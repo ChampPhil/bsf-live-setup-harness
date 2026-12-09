@@ -1,6 +1,6 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-09T19:54:36.968Z",
+  "updated_at": "2026-12-09T19:55:28.297Z",
   "open": [
     {
       "work_item": "wi_01M9E23MMA0YQ0R43NR5EZX0HX",
@@ -33,7 +33,7 @@
     {
       "work_item": "wi_01M9E5WJV1FF1ZACDWMP9RFP2P",
       "pipeline": "gardening",
-      "status": "running",
+      "status": "queued",
       "fingerprint": "sha256:778e16cb7c79786bb6acffc4d73acdd3d8eb957f04f19f8e0ce48921dcabbe03",
       "priority": "normal",
       "created_at": "2026-12-09T19:53:33.281Z",
