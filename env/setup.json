@@ -1,10 +1,35 @@
 {
-  "stage": "boot",
-  "waiting_on": "the boot of the saved recipe (factory-setup-boot.yml)",
-  "failures": {},
-  "last_failure": null,
-  "retry": null,
+  "stage": "recipe",
+  "waiting_on": "factory-setup-recipe.yml, started again and given the reason for the last failure",
+  "failures": {
+    "boot": [
+      {
+        "step": "boot",
+        "code": "boot-missed",
+        "detail": "reached static: build failed (npm run build)\nThe recipe claimed \"renders\" and the boot reached \"static\".\n\nThe build step failed (exit 1): npm run build\n> ledgerly@0.4.2 build\n> next build\n\n   ▲ Next.js 15.5.29\n\n   Creating an optimized production build ...\n ✓ Compiled successfully in 2.7s\n   Linting and checking validity of types ...\n\n\n ⚠ The Next.js plugin was not detected in your ESLint configuration. See https://nextjs.org/docs/app/api-reference/config/eslint#migrating-existing-config\n\nFailed to compile.\n\n./app/dashboard/page.tsx\n5:8  Error: 'Stripe' is defined but never used.  @typescript-eslint/no-unused-vars\n\ninfo  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules",
+        "at": "2026-12-09T19:02:04.335Z",
+        "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48380397056"
+      }
+    ]
+  },
+  "last_failure": {
+    "step": "boot",
+    "code": "boot-missed",
+    "detail": "reached static: build failed (npm run build)\nThe recipe claimed \"renders\" and the boot reached \"static\".\n\nThe build step failed (exit 1): npm run build\n> ledgerly@0.4.2 build\n> next build\n\n   ▲ Next.js 15.5.29\n\n   Creating an optimized production build ...\n ✓ Compiled successfully in 2.7s\n   Linting and checking validity of types ...\n\n\n ⚠ The Next.js plugin was not detected in your ESLint configuration. See https://nextjs.org/docs/app/api-reference/config/eslint#migrating-existing-config\n\nFailed to compile.\n\n./app/dashboard/page.tsx\n5:8  Error: 'Stripe' is defined but never used.  @typescript-eslint/no-unused-vars\n\ninfo  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules",
+    "at": "2026-12-09T19:02:04.335Z",
+    "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48380397056"
+  },
+  "retry": {
+    "workflow": "factory-setup-recipe.yml",
+    "because": {
+      "step": "boot",
+      "code": "boot-missed",
+      "detail": "reached static: build failed (npm run build)\nThe recipe claimed \"renders\" and the boot reached \"static\".\n\nThe build step failed (exit 1): npm run build\n> ledgerly@0.4.2 build\n> next build\n\n   ▲ Next.js 15.5.29\n\n   Creating an optimized production build ...\n ✓ Compiled successfully in 2.7s\n   Linting and checking validity of types ...\n\n\n ⚠ The Next.js plugin was not detected in your ESLint configuration. See https://nextjs.org/docs/app/api-reference/config/eslint#migrating-existing-config\n\nFailed to compile.\n\n./app/dashboard/page.tsx\n5:8  Error: 'Stripe' is defined but never used.  @typescript-eslint/no-unused-vars\n\ninfo  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules",
+      "at": "2026-12-09T19:02:04.335Z",
+      "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48380397056"
+    }
+  },
   "request": "{\"reports\":[{\"role\":\"picture\",\"needs\":\"The sandbox starts \\\"npx next dev -H 127.0.0.1 -p 3000 (against local Postgres, after db:reset)\\\" (the ledgerly-web surface)\",\"paths\":[\".factory/sandbox/manifest.json\"],\"why\":\"The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Next.js App Router pages: landing (app/page.tsx), /login, /dashboard, /invoices, /invoices/[id], /settings/billing. Server-rendered, auth via requireUser() in lib/auth.ts. No breakpoints or device sizes in the repo.\",\"key\":\"652dcaa70d8231a0\"},{\"role\":\"picture\",\"needs\":\"The sandbox starts \\\"npx next dev -H 127.0.0.1 -p 3000\\\" (the ledgerly-api surface)\",\"paths\":[\".factory/sandbox/manifest.json\"],\"why\":\"The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Route handlers: GET /api/health (db count), POST /api/webhooks/stripe (signature-checked, records payment), next-auth at /api/auth/*, GET /invoices/export (CSV, 401 without session).\",\"key\":\"b18889cb10661d2c\"}]}",
   "pull": null,
-  "updated_at": "2026-12-09T18:59:08.159Z"
+  "updated_at": "2026-12-09T19:02:04.335Z"
 }
