@@ -1,0 +1,12 @@
+{
+  "role": "verifier",
+  "needs": "a Stripe test key",
+  "paths": [
+    "lib/stripe.ts"
+  ],
+  "why": "Checkout redirect for a sent invoice cannot be seen with the dummy key.",
+  "work_item": "wi_01M9E2TGQ8JAFTRQ2701D28X37",
+  "reported_at": "2026-12-09T19:20:32.616Z",
+  "last_reported_at": "2026-12-09T19:20:32.616Z",
+  "reports": 1
+}
