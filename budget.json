@@ -9,7 +9,17 @@
     "review": 3.1428,
     "conflict": 4.7347
   },
-  "inflight": [],
+  "inflight": [
+    {
+      "key": "48424657406-1-triage",
+      "pipeline": "product_work",
+      "role": "triage",
+      "model": "claude-haiku-5-5",
+      "agent_ceiling_usd": 22.46,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-09T22:53:11.802Z"
+    }
+  ],
   "settled": [
     "46220044470-1-writer",
     "46221910645-1-writer",
@@ -512,7 +522,7 @@
     "48415102946-1-build-host",
     "48424537276-1-route-wi_01M9EG1VG47P1HYBCXQ12E2NR6-1"
   ],
-  "updated_at": "2026-12-09T22:51:28.296Z",
+  "updated_at": "2026-12-09T22:53:11.802Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
