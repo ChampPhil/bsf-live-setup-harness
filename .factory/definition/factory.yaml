@@ -115,7 +115,7 @@ budget:
   # The most the factory spends on models in a month. Every agent step is given
   # an allowance out of what this and its share (below) have left, and is
   # stopped when it has spent it.
-  monthly_usd: 70
+  monthly_usd: 200
   # Defaults to the plan's included minutes; null on public repos, where
   # standard runners are free.
   monthly_actions_minutes: 2000
