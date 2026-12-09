@@ -1,0 +1,40 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48385968489,
+  "role": "builder",
+  "attempt": 3,
+  "work_item": "wi_01M9E26GR8QZP0BAGN37FHJXR7",
+  "check_id": 148598500396,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48385968489",
+  "started_at": "2026-12-09T19:29:44.538Z",
+  "ended_at": "2026-12-09T19:38:31.273Z",
+  "finished": "neutral",
+  "spent_usd": null,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T19:29:53.181Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T19:30:01.330Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T19:30:03.576Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T19:30:03.844Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T19:30:04.098Z"
+    }
+  ]
+}
