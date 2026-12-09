@@ -1,0 +1,8 @@
+{"schema":"pr-report/2","summary":["Home page shows new tagline, old line gone, heading and Sign in link work; npm test passes and no tests were dropped."],
+"answers":[
+{"promise":"The home page shows \"Get paid faster, with less chasing.\" as the line directly under the Ledgerly heading.","answer":"holds","seen":"directly","evidence":"Fetched / from the running app and viewed it: <h1>Ledgerly: invoices that get paid</h1> followed by <p>Get paid faster, with less chasing.</p>","files":["home.png"]},
+{"promise":"The previous line \"Send invoices, take card payments through Stripe, and see what is still owed at a glance.\" no longer appears on the home page.","answer":"holds","seen":"directly","evidence":"Page HTML of / has 0 matches for 'still owed'.","files":["home.png"]},
+{"promise":"The home page heading still starts with Ledgerly, and its Sign in link still opens the sign-in page.","answer":"holds","seen":"directly","evidence":"Clicked Sign in in the browser; landed on /login which rendered.","files":["login.png"]},
+{"promise":"Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did","answer":"holds","seen":"tests","evidence":"Diff vs 7da2c36 adds app/page.test.ts and only adds esbuild jsx automatic to vitest.config.ts; no tests removed or skipped. npm test: 18 passed, 2 skipped (the pre-existing int test, untouched). The diff also removes one unused import in app/dashboard/page.tsx."}],
+"blocks":[{"type":"file","file":"home.png","caption":"PASS: home page shows new tagline under the heading"},{"type":"file","file":"login.png","caption":"PASS: Sign in link opens /login"}],
+"problems":[]}

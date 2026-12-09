@@ -1,0 +1,31 @@
+{
+  "schema": "evidence-manifest/1",
+  "artifacts": [
+    {
+      "id": "home.png",
+      "kind": "screenshot",
+      "file": "home.png",
+      "commit": "",
+      "check": "tagline under heading",
+      "observed": "holds",
+      "route": "/",
+      "viewport": "1280x720",
+      "line": "Home page shows Ledgerly heading, new tagline line below, Sign in link.",
+      "role": "verifier",
+      "surface": "Home page"
+    },
+    {
+      "id": "login.png",
+      "kind": "screenshot",
+      "file": "login.png",
+      "commit": "",
+      "check": "Sign in link opens /login",
+      "observed": "holds",
+      "route": "/login",
+      "viewport": "1280x720",
+      "line": "After clicking Sign in, URL is /login and the sign-in page renders.",
+      "role": "verifier",
+      "surface": "Sign-in page"
+    }
+  ]
+}
