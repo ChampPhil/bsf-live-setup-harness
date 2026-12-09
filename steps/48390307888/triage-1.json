@@ -1,0 +1,14 @@
+{
+  "role": "triage",
+  "run_id": "48390307888",
+  "attempt": 1,
+  "at": "2026-12-09T19:55:02.435Z",
+  "cost_usd": 0.0116,
+  "duration_sec": 259,
+  "model": "claude-haiku-5-5",
+  "tokens": {
+    "in": 12,
+    "out": 1522,
+    "cached": 152157
+  }
+}
