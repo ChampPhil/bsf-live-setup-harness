@@ -1,6 +1,6 @@
 {
   "schema": "index/1",
-  "updated_at": "2026-12-08T23:51:58.223Z",
+  "updated_at": "2026-12-09T00:12:22.097Z",
   "factory": {
     "runner": "1.0.3 source",
     "harness": "claude-code"
@@ -12,14 +12,14 @@
     "escalated": 2,
     "human_interactions_per_pr": null,
     "revert_rate": 0,
-    "spend_usd": 7.33,
+    "spend_usd": 7.69,
     "cycle_time_p50_sec": 0,
     "cycle_time_p90_sec": 0,
     "by_pipeline": {
       "product_work": {
         "runs": 15,
         "merged": 0,
-        "spend_usd": 7.31,
+        "spend_usd": 7.67,
         "revert_rate": 0
       }
     },
