@@ -1,0 +1,119 @@
+{
+  "role": "verifier",
+  "attempt": 1,
+  "commit": "9dbc29e4748129d2f8372e654f78c6bd0c2cb631",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Home page and sign-in link hold; /api/health returns ok:false with db up, so it is broken; tests untouched."
+    ],
+    "answers": [
+      {
+        "promise": "Guardrail check: The home page shows the app name and a working sign-in link. Do: Open the home page of the running app.; Click the sign-in link.. Then this must be true: The page heading starts with the app name Ledgerly.; The sign-in link opens the sign-in page, not an error or a blank page..",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Home h1 is 'Ledgerly: invoices that get paid'; clicking Sign in opened /login with the form.",
+        "files": [
+          "home.png",
+          "login.png"
+        ]
+      },
+      {
+        "promise": "Guardrail check: The health check says ok when the database is up. Do: Start the app with its database running.; Request /api/health.. Then this must be true: The reply status is 200.; The reply body has ok equal to true and db equal to \"up\"..",
+        "answer": "broken",
+        "why": "GET /api/health returns 200 with {\"ok\":false,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}. app/api/health/route.ts hardcodes ok:false in the success branch; it should be ok:true when the query succeeds.",
+        "files": [
+          "health.json"
+        ]
+      },
+      {
+        "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
+        "answer": "holds",
+        "seen": "tests",
+        "evidence": "No change is being made (HEAD has no diff against the base apart from install files); tests untouched."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "home.png",
+        "caption": "PASS: home heading starts with Ledgerly and shows a Sign in link"
+      },
+      {
+        "type": "file",
+        "file": "login.png",
+        "caption": "PASS: sign-in link opens the sign-in page"
+      },
+      {
+        "type": "file",
+        "file": "health.json",
+        "caption": "FAIL: health reply has ok:false though db is up"
+      }
+    ],
+    "problems": [
+      {
+        "what": "Health endpoint reports ok:false while the database is up",
+        "where": "/api/health",
+        "expected": "ok true, db up",
+        "observed": "ok false, db up",
+        "promise": "Guardrail check: The health check says ok when the database is up. Do: Start the app with its database running.; Request /api/health.. Then this must be true: The reply status is 200.; The reply body has ok equal to true and db equal to \"up\"..",
+        "files": [
+          "health.json"
+        ],
+        "blocks": true,
+        "next": "retry"
+      }
+    ]
+  },
+  "media_commit": "a4a86bbdcf7d54daa9bb3534f134c92a9dfd3694",
+  "media_prefix": "reports/2026-12-09/wi_01M9E93SFRCVP4TC7YHZD6H5VW/verifier-1",
+  "inline": {
+    "health.json": "{\"ok\":false,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}"
+  },
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "home.png",
+        "kind": "screenshot",
+        "file": "home.png",
+        "commit": "",
+        "check": "home heading",
+        "observed": "holds",
+        "route": "/",
+        "viewport": "1280x720",
+        "line": "Home page heading reads Ledgerly: invoices that get paid with a Sign in link.",
+        "role": "verifier",
+        "surface": "home page"
+      },
+      {
+        "id": "login.png",
+        "kind": "screenshot",
+        "file": "login.png",
+        "commit": "",
+        "check": "sign-in link",
+        "observed": "holds",
+        "route": "/login",
+        "viewport": "1280x720",
+        "line": "After clicking Sign in, the Sign in form renders with email and password fields; no error.",
+        "role": "verifier",
+        "surface": "sign-in page"
+      },
+      {
+        "id": "health.json",
+        "kind": "capture",
+        "file": "health.json",
+        "commit": "",
+        "check": "health ok true",
+        "observed": "does_not_hold",
+        "route": "/api/health",
+        "viewport": null,
+        "line": "Status 200, body has ok:false, db:up; ok must be true.",
+        "role": "verifier",
+        "surface": "health endpoint"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-09T20:53:59.451Z"
+}

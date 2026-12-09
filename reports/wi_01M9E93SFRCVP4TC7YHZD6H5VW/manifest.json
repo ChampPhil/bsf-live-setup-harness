@@ -1,0 +1,45 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-09/wi_01M9E93SFRCVP4TC7YHZD6H5VW/verifier-1",
+  "artifacts": [
+    {
+      "id": "home.png",
+      "kind": "screenshot",
+      "file": "home.png",
+      "commit": "",
+      "check": "home heading",
+      "observed": "holds",
+      "route": "/",
+      "viewport": "1280x720",
+      "line": "Home page heading reads Ledgerly: invoices that get paid with a Sign in link.",
+      "role": "verifier",
+      "surface": "home page"
+    },
+    {
+      "id": "login.png",
+      "kind": "screenshot",
+      "file": "login.png",
+      "commit": "",
+      "check": "sign-in link",
+      "observed": "holds",
+      "route": "/login",
+      "viewport": "1280x720",
+      "line": "After clicking Sign in, the Sign in form renders with email and password fields; no error.",
+      "role": "verifier",
+      "surface": "sign-in page"
+    },
+    {
+      "id": "health.json",
+      "kind": "capture",
+      "file": "health.json",
+      "commit": "",
+      "check": "health ok true",
+      "observed": "does_not_hold",
+      "route": "/api/health",
+      "viewport": null,
+      "line": "Status 200, body has ok:false, db:up; ok must be true.",
+      "role": "verifier",
+      "surface": "health endpoint"
+    }
+  ]
+}
