@@ -1,16 +1,17 @@
 {
   "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-09/wi_01M9E5K75GAFMKET5MVM77TJF5/builder-3",
   "artifacts": [
     {
-      "id": "technical.md",
-      "kind": "log",
-      "file": "technical.md",
-      "commit": "1eb88385f62701e3df591cc47f6dc139dba09a03",
-      "check": "home tagline",
-      "observed": "not_viewed",
+      "id": "files/after.png",
+      "kind": "screenshot",
+      "file": "files/after.png",
+      "commit": "",
+      "check": "Open the home page (/) of the running app: the paragraph directly under the heading reads exactly \"Get paid faster, with less chasing.\"",
+      "observed": "holds",
       "route": "/",
-      "viewport": null,
-      "line": "App would not build (existing lint error in dashboard), so the page was not viewed; only the render test ran.",
+      "viewport": "1280x720",
+      "line": "Home page shows the Ledgerly heading, the new tagline under it, and the Sign in link.",
       "role": "builder",
       "surface": "ledgerly-web"
     }
