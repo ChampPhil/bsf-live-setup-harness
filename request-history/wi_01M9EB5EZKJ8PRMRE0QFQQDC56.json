@@ -1,0 +1,13 @@
+{
+  "schema": "request-history/1",
+  "request": "wi_01M9EB5EZKJ8PRMRE0QFQQDC56",
+  "entries": [
+    {
+      "at": "2026-12-09T21:56:22.826Z",
+      "work_item": "wi_01M9EB5EZKJ8PRMRE0QFQQDC56",
+      "kind": "pr_closed",
+      "pr": 263,
+      "note": "closed by the factory"
+    }
+  ]
+}

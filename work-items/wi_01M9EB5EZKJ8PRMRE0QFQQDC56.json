@@ -15,7 +15,7 @@
   "body": "On the home page, change the line under the Ledgerly heading to say: Invoices that get paid, without the chasing.",
   "priority": "normal",
   "fingerprint": "sha256:6f513bf595d7ee607fe74760fafe26611389aeeb84617930e310f30fb497cefb",
-  "status": "in_review",
+  "status": "rejected",
   "runs": [
     "run_01M9EB75P6MHYPKR63RXQA6BBH",
     "run_01M9EBJ97ENN1ARKAJMR6XA92P"
@@ -77,5 +77,6 @@
     "The home page shows \"Invoices that get paid, without the chasing.\" as the line directly under the Ledgerly heading.",
     "The old line \"Send invoices, take card payments through Stripe, and see what is still owed at a glance.\" is no longer shown on the home page.",
     "The home page heading and its Sign in link to /login are unchanged."
-  ]
+  ],
+  "closed_at": "2026-12-09T21:56:22.826Z"
 }
