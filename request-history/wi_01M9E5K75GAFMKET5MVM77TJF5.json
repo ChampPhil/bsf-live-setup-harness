@@ -1,0 +1,36 @@
+{
+  "schema": "request-history/1",
+  "request": "wi_01M9E5K75GAFMKET5MVM77TJF5",
+  "entries": [
+    {
+      "at": "2026-12-09T20:28:40.000Z",
+      "work_item": "wi_01M9E5K75GAFMKET5MVM77TJF5",
+      "kind": "attempt_failed",
+      "attempt": 1,
+      "head_sha": "b3767686dfb7b9428a35c60c98f196575fc86731",
+      "gates": [
+        {
+          "check": "factory/pr-report",
+          "title": "The PR does not show its proof"
+        },
+        {
+          "check": "factory/gates",
+          "title": "A planned gate did not pass"
+        },
+        {
+          "check": "factory/gate-static",
+          "title": "Static rules failed"
+        },
+        {
+          "check": "factory/gate-tests",
+          "title": "Tests failed"
+        },
+        {
+          "check": "factory/pr-report",
+          "title": "Waiting for the gates and the verifier"
+        }
+      ],
+      "findings": []
+    }
+  ]
+}
