@@ -1,0 +1,95 @@
+{
+  "role": "acceptance",
+  "attempt": 1,
+  "commit": "04c350d1d7cf8da2e3f3d6bb0a50899f83186b27",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [],
+    "blocks": [],
+    "problems": [
+      {
+        "what": "ledgerly-web: The link above the table says \"Export 6 invoices as CSV\", but the table lists 10 invoices (INV-W4, W3, W2, W1, 1006, 1005, 1004, 1003, 1002, 1001). The count and the list disagree, so one of them is wrong.",
+        "where": "Invoices page, the export link above the table compared with the table rows",
+        "expected": "the person who asked would accept it as finished",
+        "observed": "The link above the table says \"Export 6 invoices as CSV\", but the table lists 10 invoices (INV-W4, W3, W2, W1, 1006, 1005, 1004, 1003, 1002, 1001). The count and the list disagree, so one of them is wrong.",
+        "files": [
+          "recordings/recordings-verification.pr.mp4"
+        ],
+        "blocks": true,
+        "next": "retry"
+      }
+    ]
+  },
+  "media_commit": null,
+  "media_prefix": "",
+  "inline": {},
+  "problems": [],
+  "acceptance": {
+    "status": "judged",
+    "commit": "04c350d1d7cf8da2e3f3d6bb0a50899f83186b27",
+    "attempt": 1,
+    "result": {
+      "schema": "acceptance/1",
+      "commit": "04c350d1d7cf8da2e3f3d6bb0a50899f83186b27",
+      "attempt": 1,
+      "surfaces": [
+        {
+          "surface": "ledgerly-web",
+          "kind": "web_page",
+          "accept": false,
+          "problems": [
+            {
+              "what": "The link above the table says \"Export 6 invoices as CSV\", but the table lists 10 invoices (INV-W4, W3, W2, W1, 1006, 1005, 1004, 1003, 1002, 1001). The count and the list disagree, so one of them is wrong.",
+              "where": "Invoices page, the export link above the table compared with the table rows",
+              "file": "recordings/recordings-verification.pr.mp4"
+            }
+          ]
+        },
+        {
+          "surface": "ledgerly-api",
+          "kind": "api_only",
+          "accept": true,
+          "problems": []
+        }
+      ],
+      "earlier": []
+    },
+    "earlier_asked": [],
+    "captures": [
+      {
+        "surface": "ledgerly-web",
+        "role": "hardener",
+        "file": "files/after.txt",
+        "route": null,
+        "media_commit": "233e6908c42bdd85be47eee4d008d43067739d3b",
+        "media_prefix": "reports/2026-12-09/wi_01M9E2TGQ8JAFTRQ2701D28X37/hardener-1"
+      },
+      {
+        "surface": "ledgerly-web",
+        "role": "verifier",
+        "file": "recordings/recordings-verification.pr.mp4",
+        "route": null,
+        "media_commit": "0da4577a8c4261bf227e0007885552875ea64c19",
+        "media_prefix": "reports/2026-12-09/wi_01M9E2TGQ8JAFTRQ2701D28X37/verifier-1"
+      },
+      {
+        "surface": "ledgerly-api",
+        "role": "hardener",
+        "file": "files/bad-good.txt",
+        "route": null,
+        "media_commit": "233e6908c42bdd85be47eee4d008d43067739d3b",
+        "media_prefix": "reports/2026-12-09/wi_01M9E2TGQ8JAFTRQ2701D28X37/hardener-1"
+      },
+      {
+        "surface": "ledgerly-api",
+        "role": "verifier",
+        "file": "recordings/recordings-verification.pr.mp4",
+        "route": null,
+        "media_commit": "0da4577a8c4261bf227e0007885552875ea64c19",
+        "media_prefix": "reports/2026-12-09/wi_01M9E2TGQ8JAFTRQ2701D28X37/verifier-1"
+      }
+    ],
+    "cost_usd": 0.013386
+  },
+  "stored_at": "2026-12-09T19:23:45.554Z"
+}
