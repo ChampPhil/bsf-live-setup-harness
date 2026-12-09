@@ -1,18 +1,18 @@
 {
   "schema": "index/1",
-  "updated_at": "2026-12-09T12:58:42.352Z",
+  "updated_at": "2026-12-09T19:00:09.954Z",
   "factory": {
-    "runner": "1.0.3 source",
+    "runner": "2.0.0 source",
     "harness": "claude-code"
   },
   "metrics": {
     "window_days": 30,
-    "runs": 16,
+    "runs": 17,
     "merged": 0,
     "escalated": 3,
     "human_interactions_per_pr": null,
     "revert_rate": 0,
-    "spend_usd": 7.91,
+    "spend_usd": 7.97,
     "cycle_time_p50_sec": 0,
     "cycle_time_p90_sec": 0,
     "by_pipeline": {
@@ -20,6 +20,12 @@
         "runs": 16,
         "merged": 0,
         "spend_usd": 7.89,
+        "revert_rate": 0
+      },
+      "gardening": {
+        "runs": 1,
+        "merged": 0,
+        "spend_usd": 0.07,
         "revert_rate": 0
       }
     },
@@ -30,6 +36,7 @@
     }
   },
   "recent_runs": [
+    "run_01M9E283118A36021SBZBEVYZB",
     "run_01M9C21W1RXMR0YWAN23P32A4T",
     "run_01M9C0JNWWBH75QQRDKDRB5ZYA",
     "run_01M9BZ5KB0ACV6NFVX5NZ30MNS",
@@ -51,11 +58,11 @@
     "rules": 0,
     "baselined": 0,
     "coverage_floor_pct": 28.8,
-    "candidates_pending": 0
+    "proposals_pending": 0
   },
   "health": {
     "sandbox_profile": "docker",
-    "enforcement": "audit",
+    "enforcement": "branch_protection",
     "gardening_schedule_active": true
   }
 }

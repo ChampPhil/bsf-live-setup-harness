@@ -1,52 +1,38 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-09T18:59:59.848Z",
+  "updated_at": "2026-12-09T19:00:09.954Z",
   "open": [
     {
       "work_item": "wi_01M9E1X2Z06VVD6TY76M7PHB82",
       "pipeline": "gardening",
-      "request_kind": "tidy",
       "status": "queued",
-      "fingerprint": "sha256:a650c7b5d379a8bd2550049290ff19d597cce7d33090645fa857e7ad8b703296",
       "priority": "normal",
       "created_at": "2026-12-09T18:43:55.488Z",
-      "source_ref": null,
-      "last_error": "the run ended before the build (skipped)",
-      "requeues": 1
+      "fingerprint": "sha256:a650c7b5d379a8bd2550049290ff19d597cce7d33090645fa857e7ad8b703296"
     },
     {
       "work_item": "wi_01M9E23MMA0YQ0R43NR5EZX0HX",
       "pipeline": "product_work",
-      "request_kind": "feature",
       "status": "running",
-      "fingerprint": "sha256:bcc238ceea86fd4cead1708bb4f1cd90365d38d89053d119a0e872e03f999830",
       "priority": "normal",
       "created_at": "2026-12-09T18:47:30.186Z",
-      "source_ref": null,
-      "last_error": null
+      "fingerprint": "sha256:bcc238ceea86fd4cead1708bb4f1cd90365d38d89053d119a0e872e03f999830"
     },
     {
       "work_item": "wi_01M9E26GR8QZP0BAGN37FHJXR7",
       "pipeline": "gardening",
       "status": "running",
-      "fingerprint": "sha256:778e16cb7c79786bb6acffc4d73acdd3d8eb957f04f19f8e0ce48921dcabbe03",
       "priority": "normal",
       "created_at": "2026-12-09T18:49:04.520Z",
-      "fixes": [
-        "@typescript-eslint/no-unused-vars"
-      ],
-      "last_error": null
+      "fingerprint": "sha256:778e16cb7c79786bb6acffc4d73acdd3d8eb957f04f19f8e0ce48921dcabbe03"
     },
     {
       "work_item": "wi_01M9E2TGQ8JAFTRQ2701D28X37",
       "pipeline": "hardening",
       "status": "queued",
-      "fingerprint": "sha256:119a79bb4cad4beec0437d010a8370e04baab429defcc33c44bb362bd9b74b67",
       "priority": "normal",
       "created_at": "2026-12-09T18:59:59.848Z",
-      "fixes": [
-        "guardrail-finder"
-      ]
+      "fingerprint": "sha256:119a79bb4cad4beec0437d010a8370e04baab429defcc33c44bb362bd9b74b67"
     }
   ],
   "recent": [
