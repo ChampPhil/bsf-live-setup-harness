@@ -1,0 +1,86 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48411849097,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "check_id": 148692442624,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48411849097",
+  "started_at": "2026-12-09T21:45:35.322Z",
+  "ended_at": "2026-12-09T21:48:07.615Z",
+  "finished": "success",
+  "spent_usd": 0.1199022,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T21:45:42.832Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T21:46:03.096Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T21:46:04.874Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T21:46:05.227Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T21:46:05.421Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat spec.json | head -c …",
+      "at": "2026-12-09T21:47:44.919Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git diff origin/main...HEAD --stat; git status …",
+      "at": "2026-12-09T21:47:44.919Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git log --oneline | head; git …",
+      "at": "2026-12-09T21:47:44.919Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p media; curl -s http://host.docker.internal:8787/api/health …",
+      "at": "2026-12-09T21:47:55.567Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-09T21:47:55.567Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T21:47:55.567Z"
+    },
+    {
+      "kind": "say",
+      "text": "All six promises hold, and the report is written to `/tmp/gh-aw/agent/bsf/media/report.json`.",
+      "at": "2026-12-09T21:48:00.572Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:48:00.572Z"
+    }
+  ]
+}
