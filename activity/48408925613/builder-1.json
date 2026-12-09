@@ -1,0 +1,137 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48408925613,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "check_id": 148685430077,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48408925613",
+  "started_at": "2026-12-09T21:35:04.273Z",
+  "ended_at": "2026-12-09T21:38:54.380Z",
+  "finished": "success",
+  "spent_usd": 0.1799867,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T21:35:08.819Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T21:35:22.728Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T21:35:24.454Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T21:35:25.217Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T21:35:25.411Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; cat /tmp/gh-aw/agent/bsf/repo-prose.md | head -50",
+      "at": "2026-12-09T21:36:50.522Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat app/api/health/route.ts; cat app/invoices/export/route.test.ts | head -30; ls …",
+      "at": "2026-12-09T21:36:50.522Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running sed -i '0,/ok: false, db: \"up\"/s//ok: true, db: …",
+      "at": "2026-12-09T21:36:50.522Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 1 passed",
+      "at": "2026-12-09T21:36:55.958Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; for i in $(seq 40); do …",
+      "at": "2026-12-09T21:36:55.958Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running for i in $(seq 11); do curl -s …",
+      "at": "2026-12-09T21:37:10.969Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running for i in $(seq 11); do curl -s …",
+      "at": "2026-12-09T21:38:06.500Z"
+    },
+    {
+      "kind": "say",
+      "text": "Rebuilt and working.",
+      "at": "2026-12-09T21:38:06.500Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p report/files; curl -s -i …",
+      "at": "2026-12-09T21:38:17.075Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-09T21:38:37.087Z"
+    },
+    {
+      "kind": "say",
+      "text": "The flagged word is probably `ok` in backticks.",
+      "at": "2026-12-09T21:38:37.087Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-09T21:38:37.087Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running git checkout -q -b factory/health-ok && git add …",
+      "at": "2026-12-09T21:38:42.474Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-09T21:38:42.474Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__create_pull_request",
+      "text": "Opening the pull request",
+      "at": "2026-12-09T21:38:42.474Z"
+    },
+    {
+      "kind": "say",
+      "text": "The health endpoint now returns `ok: true` when the database is up.",
+      "at": "2026-12-09T21:38:47.479Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:38:47.479Z"
+    }
+  ]
+}
