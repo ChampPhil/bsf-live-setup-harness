@@ -1,0 +1,14 @@
+{
+  "role": "spec",
+  "run_id": "48378511126",
+  "attempt": 1,
+  "at": "2026-12-09T18:56:40.354Z",
+  "cost_usd": 0.3354,
+  "duration_sec": 334,
+  "model": "claude-opus-5-5",
+  "tokens": {
+    "in": 21,
+    "out": 3480,
+    "cached": 323235
+  }
+}

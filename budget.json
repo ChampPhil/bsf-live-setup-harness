@@ -4,21 +4,12 @@
   "spent_usd": {
     "setup": 2.8902,
     "product_work": 51.4772,
-    "gardening": 4.8033,
+    "gardening": 5.1387,
     "hardening": 11.7252,
     "review": 2.9234,
     "conflict": 4.7347
   },
   "inflight": [
-    {
-      "key": "48378511126-1-spec",
-      "pipeline": "gardening",
-      "role": "spec",
-      "model": "claude-opus-5-5",
-      "agent_ceiling_usd": 6.59,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-09T18:51:06.414Z"
-    },
     {
       "key": "48378798657-1-picture",
       "pipeline": "review",
@@ -543,9 +534,10 @@
     "48356588551-1-writer",
     "48358034776-1-writer",
     "48378162181-1-garden",
-    "48378541110-1-triage"
+    "48378541110-1-triage",
+    "48378511126-1-spec"
   ],
-  "updated_at": "2026-12-09T18:56:00.182Z",
+  "updated_at": "2026-12-09T18:56:40.354Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -698,6 +690,11 @@
       "role": "triage",
       "usd": 0.0112,
       "at": "2026-12-09T18:56:00.182Z"
+    },
+    {
+      "role": "spec",
+      "usd": 0.3354,
+      "at": "2026-12-09T18:56:40.354Z"
     }
   ]
 }
