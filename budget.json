@@ -36,6 +36,15 @@
       "agent_ceiling_usd": 18.61,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-09T18:57:23.097Z"
+    },
+    {
+      "key": "48378798657-1-guardrail-finder",
+      "pipeline": "review",
+      "role": "guardrail-finder",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 13.23,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-09T18:57:55.292Z"
     }
   ],
   "settled": [
@@ -538,7 +547,7 @@
     "48378511126-1-spec",
     "48378798657-1-picture"
   ],
-  "updated_at": "2026-12-09T18:57:23.097Z",
+  "updated_at": "2026-12-09T18:57:55.292Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
