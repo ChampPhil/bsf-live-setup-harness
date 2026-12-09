@@ -6,7 +6,7 @@
     "product_work": 51.4772,
     "gardening": 5.2077,
     "hardening": 11.7252,
-    "review": 3.0297,
+    "review": 3.1428,
     "conflict": 4.7347
   },
   "inflight": [
@@ -18,15 +18,6 @@
       "agent_ceiling_usd": 18.61,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-09T18:57:23.097Z"
-    },
-    {
-      "key": "48378798657-1-guardrail-finder",
-      "pipeline": "review",
-      "role": "guardrail-finder",
-      "model": "claude-sonnet-5-5",
-      "agent_ceiling_usd": 13.23,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-09T18:57:55.292Z"
     },
     {
       "key": "48378511126-1-build-host",
@@ -57,7 +48,6 @@
     }
   ],
   "settled": [
-    "46172265106-1-writer",
     "46172270387-1-writer",
     "46173256307-1-writer",
     "46173248705-1-writer",
@@ -556,9 +546,10 @@
     "48378511126-1-spec",
     "48378798657-1-picture",
     "48378501788-1-spec",
-    "48379014518-1-writer"
+    "48379014518-1-writer",
+    "48378798657-1-guardrail-finder"
   ],
-  "updated_at": "2026-12-09T19:02:28.923Z",
+  "updated_at": "2026-12-09T19:02:50.416Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -731,6 +722,11 @@
       "role": "setup",
       "usd": 0.181,
       "at": "2026-12-09T18:58:53.052Z"
+    },
+    {
+      "role": "guardrail-finder",
+      "usd": 0.1131,
+      "at": "2026-12-09T19:02:50.416Z"
     }
   ]
 }

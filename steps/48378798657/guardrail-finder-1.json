@@ -1,0 +1,14 @@
+{
+  "role": "guardrail-finder",
+  "run_id": "48378798657",
+  "attempt": 1,
+  "at": "2026-12-09T19:02:50.416Z",
+  "cost_usd": 0.1131,
+  "duration_sec": 295,
+  "model": "claude-sonnet-5-5",
+  "tokens": {
+    "in": 12,
+    "out": 4297,
+    "cached": 156378
+  }
+}
