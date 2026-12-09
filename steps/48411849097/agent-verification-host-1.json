@@ -1,0 +1,14 @@
+{
+  "role": "agent-verification-host",
+  "run_id": "48411849097",
+  "attempt": 1,
+  "at": "2026-12-09T21:50:50.152Z",
+  "cost_usd": 0.1258,
+  "duration_sec": 323,
+  "model": "claude-sonnet-5-5",
+  "tokens": {
+    "in": 14,
+    "out": 2337,
+    "cached": 147717
+  }
+}
