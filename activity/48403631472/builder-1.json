@@ -1,0 +1,120 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48403631472,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9E9HJA30M3DKWYFNKB2R2KF",
+  "check_id": 148665120048,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48403631472",
+  "started_at": "2026-12-09T21:05:36.348Z",
+  "ended_at": "2026-12-09T21:08:47.757Z",
+  "finished": "success",
+  "spent_usd": 0.1628813,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T21:05:44.005Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T21:05:52.570Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T21:05:54.760Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T21:05:55.005Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T21:05:55.242Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; cat /tmp/gh-aw/agent/bsf/repo-prose.md | head -50",
+      "at": "2026-12-09T21:07:29.681Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat app/api/health/route.ts; head -30 app/invoices/export/route.test.ts; ls /tmp/gh-aw/agent/bsf/; cat …",
+      "at": "2026-12-09T21:07:29.681Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running sed -i 's/ok: false, db: \"up\"/ok: true, db: …",
+      "at": "2026-12-09T21:07:35.102Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 9 passed",
+      "at": "2026-12-09T21:07:55.116Z"
+    },
+    {
+      "kind": "say",
+      "text": "Live check works.",
+      "at": "2026-12-09T21:07:55.116Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p report/files",
+      "at": "2026-12-09T21:08:00.118Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; bin/bsf check --role builder 2>&1 | …",
+      "at": "2026-12-09T21:08:05.496Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-09T21:08:25.509Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-09T21:08:30.513Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running git checkout -b factory/health-ok && git add app/api/health …",
+      "at": "2026-12-09T21:08:30.513Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-09T21:08:35.968Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__create_pull_request",
+      "text": "Opening the pull request",
+      "at": "2026-12-09T21:08:35.968Z"
+    },
+    {
+      "kind": "say",
+      "text": "`GET /api/health` now returns `ok: true` when the database is up.",
+      "at": "2026-12-09T21:08:40.974Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:08:40.974Z"
+    }
+  ]
+}
