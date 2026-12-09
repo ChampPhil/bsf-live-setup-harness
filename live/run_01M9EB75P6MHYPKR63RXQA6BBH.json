@@ -8,14 +8,21 @@
   "started_at": "2026-12-09T21:26:43.142Z",
   "actions_run": 48409082594,
   "phase": {
-    "name": "starting_up",
-    "since": "2026-12-09T21:26:43.142Z"
+    "name": "handing_over",
+    "since": "2026-12-09T21:30:36.719Z"
   },
   "phases": [
     {
       "name": "starting_up",
       "at": "2026-12-09T21:26:43.142Z",
+      "ended_at": "2026-12-09T21:30:36.719Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-09T21:30:36.719Z",
       "ended_at": null
     }
-  ]
+  ],
+  "cost_usd_so_far": 0.0038,
+  "updated_at": "2026-12-09T21:30:36.719Z"
 }
