@@ -1,0 +1,13 @@
+{
+  "role": "garden",
+  "run_id": "48390976085",
+  "attempt": 1,
+  "at": "2026-12-09T19:53:44.168Z",
+  "cost_usd": 0.0027,
+  "duration_sec": 11,
+  "model": "claude-sonnet-5-5",
+  "tokens": {
+    "in": 1769,
+    "out": 235
+  }
+}
