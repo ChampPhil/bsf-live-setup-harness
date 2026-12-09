@@ -1,0 +1,104 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48401912630,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9E93SFRCVP4TC7YHZD6H5VW",
+  "check_id": 148655673706,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48401912630",
+  "started_at": "2026-12-09T20:51:40.489Z",
+  "ended_at": "2026-12-09T20:53:52.235Z",
+  "finished": "success",
+  "spent_usd": 0.1445582,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T20:51:49.268Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T20:51:58.221Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T20:51:59.781Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T20:51:59.996Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T20:52:00.212Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat spec.json | head -c …",
+      "at": "2026-12-09T20:53:19.086Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat app.json | sed 's/\"session_file.*//' …",
+      "at": "2026-12-09T20:53:24.729Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && B=http://host.docker.internal:8787; for i in $(seq …",
+      "at": "2026-12-09T20:53:24.729Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/api/health/route.ts; git status --short | …",
+      "at": "2026-12-09T20:53:24.729Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && mkdir -p media && (playwright-cli …",
+      "at": "2026-12-09T20:53:24.729Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: media/login.png",
+      "at": "2026-12-09T20:53:29.732Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && B=bin/bsf",
+      "at": "2026-12-09T20:53:39.737Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T20:53:39.737Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-09T20:53:44.739Z"
+    },
+    {
+      "kind": "say",
+      "text": "The noop call already went through (output `so_yRV4qUywRe2q`), so I'm not sending it again.",
+      "at": "2026-12-09T20:53:44.739Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T20:53:44.739Z"
+    }
+  ]
+}
