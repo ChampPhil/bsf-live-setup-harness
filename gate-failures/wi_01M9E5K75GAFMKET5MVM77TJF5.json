@@ -1,7 +1,9 @@
 {
   "head_sha": "b3767686dfb7b9428a35c60c98f196575fc86731",
-  "attempt": 1,
-  "recorded_at": "2026-12-09T20:28:40.000Z",
+  "attempt": 2,
+  "recorded_at": "2026-12-09T20:54:02.234Z",
+  "final_attempt": true,
+  "note": "This is the last attempt before a person takes over. Patching the same approach again has not worked: read `history`, and if the same check failed before, change the approach rather than the details.",
   "items": [
     {
       "check": "factory/pr-report",
@@ -26,12 +28,6 @@
       "conclusion": "failure",
       "title": "Tests failed",
       "summary": "`npm run build && npx vitest run --coverage` failed with exit 1.\n\n\n> ledgerly@0.4.2 build\n> next build\n\n⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache\nAttention: Next.js now collects completely anonymous telemetry regarding usage.\nThis information is used to shape Next.js' roadmap and prioritize features.\nYou can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:\nhttps://nextjs.org/telemetry\n\n   ▲ Next.js 15.5.29\n\n   Creating an optimized production build ...\n ✓ Compiled successfully in 5.7s\n   Linting and checking validity of types ...\n\n ⚠ The Next.js plugin was not detected in your ESLint configuration. See https://nextjs.org/docs/app/api-reference/config/eslint#migrating-existing-config\n\nFailed to compile.\n\n./app/dashboard/page.tsx\n5:8  Error: 'Stripe' is defined but never used.  @typescript-eslint/no-unused-vars\n\ninfo  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules\n"
-    },
-    {
-      "check": "factory/pr-report",
-      "conclusion": null,
-      "title": "Waiting for the gates and the verifier",
-      "summary": "Nothing is wrong yet: the gates and the verifier has not finished on this commit, and the proof it produces is part of this PR. This check is judged again as soon as factory/gates reports."
     }
   ]
 }
