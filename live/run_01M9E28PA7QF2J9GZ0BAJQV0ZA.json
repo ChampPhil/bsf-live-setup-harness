@@ -8,8 +8,8 @@
   "started_at": "2026-12-09T18:50:15.751Z",
   "actions_run": 48378541110,
   "phase": {
-    "name": "working",
-    "since": "2026-12-09T18:51:35.095Z"
+    "name": "handing_over",
+    "since": "2026-12-09T18:56:08.578Z"
   },
   "phases": [
     {
@@ -20,6 +20,11 @@
     {
       "name": "working",
       "at": "2026-12-09T18:51:35.095Z",
+      "ended_at": "2026-12-09T18:56:08.578Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-09T18:56:08.578Z",
       "ended_at": null
     }
   ],
@@ -29,5 +34,6 @@
     "role": "triage"
   },
   "detail": null,
-  "updated_at": "2026-12-09T18:51:35.095Z"
+  "updated_at": "2026-12-09T18:56:08.578Z",
+  "cost_usd_so_far": 0.0112
 }
