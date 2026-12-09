@@ -1,0 +1,55 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48356588551,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 148492558343,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48356588551",
+  "started_at": "2026-12-09T17:03:52.330Z",
+  "ended_at": "2026-12-09T17:05:21.483Z",
+  "finished": "success",
+  "spent_usd": 0.1279608,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/setup/amend.json; ls /tmp/gh-aw/agent/bsf/setup/; cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harne…",
+      "at": "2026-12-09T17:04:59.158Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | grep -v '^\\.\\(factory\\|github\\)/'; …",
+      "at": "2026-12-09T17:05:04.700Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; sed -n 15,60p README.md; cat app/invoices/actions.ts …",
+      "at": "2026-12-09T17:05:04.700Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat > /tmp/gh-aw/agent/bsf/setup/journeys.json <<'EOF'",
+      "at": "2026-12-09T17:05:09.705Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T17:05:09.705Z"
+    },
+    {
+      "kind": "say",
+      "text": "I saved `journeys.json` with six Ledgerly journeys, and `bsf setup submit` accepted it.",
+      "at": "2026-12-09T17:05:14.708Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T17:05:14.708Z"
+    }
+  ]
+}
