@@ -1,0 +1,21 @@
+{
+  "schema": "live/1",
+  "run": "run_01M9E3GJTV6FYP2NCREETYTEV2",
+  "work_item": "wi_01M9E26GR8QZP0BAGN37FHJXR7",
+  "pipeline": "gardening",
+  "step": "builder",
+  "attempt": 2,
+  "started_at": "2026-12-09T19:12:02.907Z",
+  "actions_run": 48382853669,
+  "phase": {
+    "name": "starting_up",
+    "since": "2026-12-09T19:12:02.907Z"
+  },
+  "phases": [
+    {
+      "name": "starting_up",
+      "at": "2026-12-09T19:12:02.907Z",
+      "ended_at": null
+    }
+  ]
+}
