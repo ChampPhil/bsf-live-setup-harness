@@ -1,0 +1,95 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48403631472,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9E9HJA30M3DKWYFNKB2R2KF",
+  "check_id": 148660726370,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48403631472",
+  "started_at": "2026-12-09T20:59:09.909Z",
+  "ended_at": "2026-12-09T21:00:52.817Z",
+  "finished": "success",
+  "spent_usd": 0.323988,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read factory inputs",
+      "at": "2026-12-09T21:00:05.483Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read work item and picture",
+      "at": "2026-12-09T21:00:10.901Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Inspect health route and factory config",
+      "at": "2026-12-09T21:00:10.901Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Find tests, configs, libs",
+      "at": "2026-12-09T21:00:15.902Z"
+    },
+    {
+      "kind": "say",
+      "text": "Look at the existing route test pattern to model a health route test.",
+      "at": "2026-12-09T21:00:15.902Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read route test pattern",
+      "at": "2026-12-09T21:00:15.902Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-09T21:00:30.914Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Validate spec",
+      "at": "2026-12-09T21:00:30.914Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Rename field and recheck",
+      "at": "2026-12-09T21:00:30.914Z"
+    },
+    {
+      "kind": "say",
+      "text": "The check must run from the repo root.",
+      "at": "2026-12-09T21:00:30.914Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Recheck spec from repo root",
+      "at": "2026-12-09T21:00:35.920Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Signal completion via noop",
+      "at": "2026-12-09T21:00:35.920Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote the spec to `/tmp/gh-aw/agent/bsf/spec.json` and it passes `bsf check --role spec`.",
+      "at": "2026-12-09T21:00:46.312Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:00:46.312Z"
+    }
+  ]
+}
