@@ -1,0 +1,94 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48379014518,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 148572691679,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48379014518",
+  "started_at": "2026-12-09T18:53:40.803Z",
+  "ended_at": "2026-12-09T18:55:50.470Z",
+  "finished": "success",
+  "spent_usd": 0.1759756,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/setup/amend.json | head -c 3000",
+      "at": "2026-12-09T18:54:57.443Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; ls -R . | head -50; …",
+      "at": "2026-12-09T18:55:03.012Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat .factory/sandbox/manifest.json; ls -R .factory/sandbox/stubs .facto…",
+      "at": "2026-12-09T18:55:03.012Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/api/health/route.ts; head -30 .factory/definition/context/runbo…",
+      "at": "2026-12-09T18:55:03.012Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; S=/tmp/gh-aw/agent/bsf/setup; mkdir -p $S/context $S/stubs $S/report",
+      "at": "2026-12-09T18:55:13.022Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T18:55:13.022Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; python3 - <<'E'",
+      "at": "2026-12-09T18:55:18.028Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T18:55:18.028Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; cat > technical.md <<'E'",
+      "at": "2026-12-09T18:55:33.679Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T18:55:33.679Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; python3 - <<'E'",
+      "at": "2026-12-09T18:55:38.686Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T18:55:38.686Z"
+    },
+    {
+      "kind": "say",
+      "text": "I saved the amended manifest and report files, and `bsf setup submit` accepted them on the third answer.",
+      "at": "2026-12-09T18:55:43.688Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T18:55:43.688Z"
+    }
+  ]
+}
