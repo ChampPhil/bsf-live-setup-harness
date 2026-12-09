@@ -1,19 +1,57 @@
 {
-  "head_sha": "623a9ad3baeebdb144cca2fee028a49a3e7b4af6",
-  "attempt": 1,
-  "recorded_at": "2026-12-08T23:41:48.607Z",
+  "head_sha": "8986759b02128f8f10a02a192640c22185696332",
+  "attempt": 2,
+  "recorded_at": "2026-12-09T00:07:26.663Z",
+  "verifier": {
+    "verdict": "fail",
+    "findings": []
+  },
+  "acceptance": {
+    "attempt": 1,
+    "note": "The person who asked for this looked at what the change made, and would not accept it. Each item says what is wrong and names the capture it was seen in; that file is copied into `files_dir` (its `file`). Open it and look. Fix the cause in the change, then capture it again and look at the new capture. An item marked `still_there` was named on an earlier attempt and has not been fixed.",
+    "files_dir": "/tmp/gh-aw/agent/bsf/gate-failures/files",
+    "items": [
+      {
+        "surface": "ledgerly-web",
+        "where": "Dashboard after signing in",
+        "what": "The recording shows only a blank, almost white screen. No dashboard is visible. There is no Customers line and no Outstanding, Overdue invoices or Drafts lines, so none of the agreed behaviour can be checked.",
+        "capture": {
+          "name": "1-files-change.pr.mp4",
+          "media_commit": "5a3eb9e32cbd698ab8f721e0d7cc6093cbc8b684",
+          "media_path": "reports/2026-12-08/wi_01M9BZ1W9X1TNBY4GZNAECV8M3/builder-2/recordings/files-change.pr.mp4"
+        }
+      }
+    ]
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "head_sha": "623a9ad3baeebdb144cca2fee028a49a3e7b4af6",
+      "items": [
+        {
+          "check": "factory/gates",
+          "title": "A planned gate did not pass"
+        },
+        {
+          "check": "factory/gate-coverage",
+          "title": "Coverage failed"
+        },
+        {
+          "check": "factory/pr-report",
+          "title": "Waiting for the gates and the verifier"
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "final_attempt": true,
+  "note": "This is the last attempt before a person takes over. Patching the same approach again has not worked: read `history`, and if the same check failed before, change the approach rather than the details.",
   "items": [
     {
       "check": "factory/gates",
       "conclusion": "failure",
       "title": "A planned gate did not pass",
-      "summary": "static: planned, success\nverification: planned, failure — FAILED\nagent: planned, skipped — FAILED"
-    },
-    {
-      "check": "factory/gate-coverage",
-      "conclusion": "failure",
-      "title": "Coverage failed",
-      "summary": "| | measured | required |\n| --- | --- | --- |\n| diff coverage | 50% | 80% |\n| total coverage | 53.9% | 28.8% floor |\n| skipped tests | 0 | 10 cap |\n\n- diff coverage 50% is below the minimum 80%. No test runs these changed lines: app/dashboard/page.tsx lines 3, 24-25"
+      "summary": "static: planned, success\nverification: planned, success\nagent: planned, failure — FAILED\nagent: the verifier judged this commit and rejected it"
     },
     {
       "check": "factory/pr-report",

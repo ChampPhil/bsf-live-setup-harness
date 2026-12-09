@@ -8,9 +8,9 @@
     "harness": "claude-code"
   },
   "started_at": "2026-12-08T23:42:16.988Z",
-  "ended_at": "2026-12-08T23:51:13.413Z",
-  "duration_sec": 536,
-  "outcome": "draft_pr",
+  "ended_at": "2026-12-09T00:07:27.728Z",
+  "duration_sec": 1511,
+  "outcome": "failed",
   "pr": 244,
   "steps": [
     {
@@ -26,36 +26,87 @@
       "cost_usd": 0.2565,
       "transcript": null,
       "exit": "ok"
+    },
+    {
+      "role": "verifier",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 343,
+      "tokens": {
+        "in": 18,
+        "out": 4141,
+        "cached": 260978
+      },
+      "cost_usd": 0.1694,
+      "transcript": null,
+      "exit": "ok"
+    },
+    {
+      "role": "briefer",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 301,
+      "tokens": {
+        "in": 12,
+        "out": 5977,
+        "cached": 178691
+      },
+      "cost_usd": 0.1906,
+      "transcript": null,
+      "exit": "ok"
     }
   ],
-  "gates": [],
-  "cost_usd": 0.2565,
+  "gates": [
+    {
+      "gate": "static",
+      "attempt": 2,
+      "result": "pass",
+      "commit": "8986759b02128f8f10a02a192640c22185696332"
+    },
+    {
+      "gate": "verification",
+      "attempt": 2,
+      "result": "pass",
+      "commit": "8986759b02128f8f10a02a192640c22185696332"
+    },
+    {
+      "gate": "agent",
+      "attempt": 2,
+      "result": "fail",
+      "commit": "8986759b02128f8f10a02a192640c22185696332",
+      "failures": [
+        {
+          "rule": "fail",
+          "message": "the verifier judged this commit and rejected it"
+        }
+      ]
+    }
+  ],
+  "cost_usd": 0.6165,
   "escalated": false,
   "phases": [
     {
-      "name": "starting_up",
-      "at": "2026-12-08T23:42:16.988Z",
-      "ended_at": "2026-12-08T23:44:02.617Z"
-    },
-    {
-      "name": "working",
-      "at": "2026-12-08T23:44:02.617Z",
-      "ended_at": "2026-12-08T23:50:42.093Z"
-    },
-    {
-      "name": "handing_over",
-      "at": "2026-12-08T23:50:42.093Z",
-      "ended_at": "2026-12-08T23:51:18.534Z"
-    },
-    {
-      "name": "waiting_on_checks",
-      "at": "2026-12-08T23:51:18.534Z",
-      "ended_at": "2026-12-09T00:07:00.666Z"
-    },
-    {
       "name": "handing_over",
       "at": "2026-12-09T00:07:00.666Z",
+      "ended_at": "2026-12-09T00:07:27.728Z"
+    },
+    {
+      "name": "done",
+      "at": "2026-12-09T00:07:27.728Z",
       "ended_at": null
     }
-  ]
+  ],
+  "activity": [
+    "activity/48184860985/talk-1.json",
+    "activity/48189164558/builder-2.json",
+    "activity/48190395535/briefer-1.json",
+    "activity/48190395535/verifier-1.json"
+  ],
+  "conversation": {
+    "runs": [
+      "run_01M9BZ1PTNESNY1K5WHQP4JA4H"
+    ],
+    "cost_usd": 0.1545,
+    "duration_sec": 108
+  }
 }
