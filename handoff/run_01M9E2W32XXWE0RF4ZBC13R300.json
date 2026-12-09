@@ -1,0 +1,26 @@
+{
+  "run": "run_01M9E2W32XXWE0RF4ZBC13R300",
+  "work_item": "wi_01M9E2TGQ8JAFTRQ2701D28X37",
+  "pr": 254,
+  "attempt": 1,
+  "build_result": "skipped",
+  "steps": [
+    {
+      "role": "hardener",
+      "attempt": 1,
+      "model": "claude-sonnet-5-5",
+      "exit": "ok",
+      "duration_sec": 607,
+      "tokens": {
+        "in": 79,
+        "out": 25855,
+        "cached": 2858389
+      },
+      "cost_usd": 0.7554,
+      "transcript": null
+    }
+  ],
+  "parked_at": "2026-12-09T19:13:07.785Z",
+  "started_at": "2026-12-09T19:00:51.421Z",
+  "actions_run": 48380650710
+}
