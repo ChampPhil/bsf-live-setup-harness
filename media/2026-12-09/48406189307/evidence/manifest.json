@@ -2,17 +2,43 @@
   "schema": "evidence-manifest/1",
   "artifacts": [
     {
-      "id": "health.txt",
+      "id": "health_up.txt",
       "kind": "capture",
-      "file": "health.txt",
+      "file": "health_up.txt",
       "commit": "",
-      "check": "200 with ok true",
+      "check": "health ok when db up",
       "observed": "holds",
       "route": "/api/health",
       "viewport": null,
-      "line": "HTTP 200, body ok:true db:up invoices:6 telemetry:false; DB count is 6.",
+      "line": "HTTP 200 body ok:true, db:up, invoices:6, telemetry:false.",
       "role": "verifier",
       "surface": "GET /api/health"
+    },
+    {
+      "id": "home.png",
+      "kind": "screenshot",
+      "file": "home.png",
+      "commit": "",
+      "check": "home heading",
+      "observed": "holds",
+      "route": "/",
+      "viewport": "1280x720",
+      "line": "Home page heading reads Ledgerly with sign-in link.",
+      "role": "verifier",
+      "surface": "home page"
+    },
+    {
+      "id": "signin.png",
+      "kind": "screenshot",
+      "file": "signin.png",
+      "commit": "",
+      "check": "sign-in link",
+      "observed": "holds",
+      "route": "/login",
+      "viewport": "1280x720",
+      "line": "Clicking sign-in landed on /login with heading Sign in.",
+      "role": "verifier",
+      "surface": "sign-in page"
     }
   ]
 }
