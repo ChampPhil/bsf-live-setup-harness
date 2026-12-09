@@ -1,0 +1,15 @@
+{
+  "schema": "brainstorm/1",
+  "work_item": "wi_01M9EG1VG47P1HYBCXQ12E2NR6",
+  "turns": [
+    {
+      "at": "2026-12-09T22:54:41.405Z",
+      "who": "factory",
+      "text": "The sign-in button on the /login page currently says just \"Sign in\", not \"Sign in to Ledgerly\". Do you want the button to read \"Sign in to Ledgerly\", or did you see it show different text from what the title describes? If you do want the change, should the name come from the app-name setting (so white-label builds show their own name) or stay fixed as \"Ledgerly\"?"
+    }
+  ],
+  "understood": "You want the sign-in button on /login to read \"Sign in to Ledgerly\" in place of \"Sign in\".",
+  "open": [
+    "The sign-in button on the /login page currently says just \"Sign in\", not \"Sign in to Ledgerly\". Do you want the button to read \"Sign in to Ledgerly\", or did you see it show different text from what the title describes? If you do want the change, should the name come from the app-name setting (so white-label builds show their own name) or stay fixed as \"Ledgerly\"?"
+  ]
+}
