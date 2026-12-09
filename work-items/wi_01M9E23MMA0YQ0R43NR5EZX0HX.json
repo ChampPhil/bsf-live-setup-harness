@@ -22,6 +22,68 @@
   "pr": null,
   "parent": null,
   "related": [],
-  "spec": null,
-  "last_error": null
+  "spec": {
+    "plan": "Replace the home page's first paragraph in app/page.tsx with 'Send invoices, get paid by card, and see what is still owed at a glance.'; the heading, sign-in link and everything else stay as they are. Add app/page.test.ts rendering Home and asserting the new sentence and /login link. Rules followed: AGENTS.md and .factory/guardrails/GUARDRAILS.md.",
+    "files": [
+      "app/page.tsx",
+      "app/page.test.ts"
+    ],
+    "feature_folders": [
+      "app"
+    ],
+    "acceptance_checks": [
+      "Open http://localhost:3000/ in the running app: the paragraph directly under the heading reads exactly 'Send invoices, get paid by card, and see what is still owed at a glance.'",
+      "On http://localhost:3000/ the text 'take card payments through Stripe' appears nowhere on the page.",
+      "On http://localhost:3000/ the heading still reads 'Ledgerly: invoices that get paid', and clicking the 'Sign in' link opens the sign-in page at /login (not an error or blank page).",
+      "Running `npx vitest run app/page.test.ts` passes."
+    ],
+    "ui_change": true,
+    "tests_added": [
+      "app/page.test.ts: imports React and sets it on globalThis (Vitest compiles page.tsx with the classic JSX transform because tsconfig has jsx: preserve), then dynamically imports ./page, renders Home() with renderToStaticMarkup from react-dom/server, and asserts the HTML contains '<p>Send invoices, get paid by card, and see what is still owed at a glance.</p>', does not contain 'take card payments through Stripe', and contains href=\"/login\"."
+    ],
+    "research": [
+      {
+        "claim": "The sentence to change exists only once in app code, in the first <p> of the Home component; the heading is `{appName()}: invoices that get paid` and the sign-in link is <a href=\"/login\">.",
+        "source": "app/page.tsx:7"
+      },
+      {
+        "claim": "The only other match of the old phrase is the factory's feature-map product description, not the tagline; it is left alone (the request says change only that sentence).",
+        "source": "ran: grep -rn \"take card payments\" --exclude-dir=node_modules --exclude-dir=.git ."
+      },
+      {
+        "claim": "The home-page guardrail requires the heading to start with Ledgerly and the sign-in link to open the sign-in page; the change keeps both, and acceptance check 3 re-runs that guardrail.",
+        "source": ".factory/guardrails/GUARDRAILS.md"
+      },
+      {
+        "claim": "Diff coverage of changed files must be at least 80%, and app/** counts toward coverage, so the changed line in app/page.tsx needs a test that runs it.",
+        "source": ".factory/guardrails/coverage.json"
+      },
+      {
+        "claim": "Vitest runs only **/*.test.ts files in the node environment, with the @/ alias pointing at the repo root.",
+        "source": "vitest.config.ts"
+      },
+      {
+        "claim": "tsconfig sets jsx to preserve, so Vitest compiles .tsx with the classic transform; rendering Home() without React in scope throws 'ReferenceError: React is not defined'. Setting globalThis.React before a dynamic import of ./page fixes it, without changing the vitest config. The trial test passed and covered 100% of app/page.tsx, and tsc --noEmit and eslint were clean.",
+        "source": "ran: npx vitest run app/page.test.ts --coverage --coverage.include=app/page.tsx"
+      },
+      {
+        "claim": "react-dom 19.1.0 is a dependency, so renderToStaticMarkup from react-dom/server is available without adding a package.",
+        "source": "package.json"
+      },
+      {
+        "claim": "product_work may change code and tests; app/page.tsx and app/page.test.ts are not protected paths.",
+        "source": ".factory/definition/policy.yaml"
+      },
+      {
+        "claim": "The sandbox serves the web app on port 3000 with NEXT_PUBLIC_APP_NAME=Ledgerly, so the home page can be checked in a browser.",
+        "source": ".factory/sandbox/manifest.json"
+      }
+    ]
+  },
+  "last_error": null,
+  "promises": [
+    "The paragraph directly under the heading on the Ledgerly home page reads exactly 'Send invoices, get paid by card, and see what is still owed at a glance.'",
+    "The old sentence 'Send invoices, take card payments through Stripe, and see what is still owed at a glance.' no longer appears on the home page.",
+    "Nothing else on the home page changes: the heading still reads 'Ledgerly: invoices that get paid' and the 'Sign in' link still opens /login."
+  ]
 }
