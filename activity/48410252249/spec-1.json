@@ -1,0 +1,105 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48410252249,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9EB5EZKJ8PRMRE0QFQQDC56",
+  "check_id": 148688687858,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48410252249",
+  "started_at": "2026-12-09T21:39:54.986Z",
+  "ended_at": "2026-12-09T21:41:49.651Z",
+  "finished": "success",
+  "spent_usd": 0.352625,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read factory inputs",
+      "at": "2026-12-09T21:41:06.106Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "List repo files and factory picture",
+      "at": "2026-12-09T21:41:06.106Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read home page, history, policy, manifest",
+      "at": "2026-12-09T21:41:11.535Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Find references to current tagline and tests",
+      "at": "2026-12-09T21:41:11.535Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check test setup and spec check help",
+      "at": "2026-12-09T21:41:16.536Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-09T21:41:26.546Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Run spec check",
+      "at": "2026-12-09T21:41:26.546Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T21:41:31.552Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Rename research field and recheck",
+      "at": "2026-12-09T21:41:31.552Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-09T21:41:31.552Z"
+    },
+    {
+      "kind": "say",
+      "text": "That failure came from running the check from the wrong directory.",
+      "at": "2026-12-09T21:41:31.552Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Run spec check from repo root",
+      "at": "2026-12-09T21:41:31.552Z"
+    },
+    {
+      "kind": "say",
+      "text": "The check passes.",
+      "at": "2026-12-09T21:41:36.558Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Signal completion via noop",
+      "at": "2026-12-09T21:41:36.558Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote the spec to `/tmp/gh-aw/agent/bsf/spec.json`, and `bsf check --role spec` passes.",
+      "at": "2026-12-09T21:41:42.094Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:41:42.094Z"
+    }
+  ]
+}
