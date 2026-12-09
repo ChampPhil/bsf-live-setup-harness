@@ -1,10 +1,10 @@
 {
-  "stage": "not-started",
-  "waiting_on": "setup to start",
+  "stage": "recipe",
+  "waiting_on": "the writer, changing the recipe (factory-setup-recipe.yml)",
   "failures": {},
   "last_failure": null,
   "retry": null,
   "request": "{\"reports\":[{\"role\":\"picture\",\"needs\":\"The sandbox starts \\\"npx next dev -H 127.0.0.1 -p 3000 (against local Postgres, after db:reset)\\\" (the ledgerly-web surface)\",\"paths\":[\".factory/sandbox/manifest.json\"],\"why\":\"The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Next.js App Router pages: landing (app/page.tsx), /login, /dashboard, /invoices, /invoices/[id], /settings/billing. Server-rendered, auth via requireUser() in lib/auth.ts. No breakpoints or device sizes in the repo.\",\"key\":\"652dcaa70d8231a0\"},{\"role\":\"picture\",\"needs\":\"The sandbox starts \\\"npx next dev -H 127.0.0.1 -p 3000\\\" (the ledgerly-api surface)\",\"paths\":[\".factory/sandbox/manifest.json\"],\"why\":\"The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Route handlers: GET /api/health (db count), POST /api/webhooks/stripe (signature-checked, records payment), next-auth at /api/auth/*, GET /invoices/export (CSV, 401 without session).\",\"key\":\"b18889cb10661d2c\"}]}",
   "pull": null,
-  "updated_at": "2026-12-09T18:51:49.910Z"
+  "updated_at": "2026-12-09T18:52:07.997Z"
 }
