@@ -1,6 +1,6 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-09T19:27:25.206Z",
+  "updated_at": "2026-12-09T19:33:11.910Z",
   "open": [
     {
       "work_item": "wi_01M9E1X2Z06VVD6TY76M7PHB82",
@@ -33,7 +33,8 @@
       "priority": "normal",
       "created_at": "2026-12-09T18:59:59.848Z",
       "fingerprint": "sha256:119a79bb4cad4beec0437d010a8370e04baab429defcc33c44bb362bd9b74b67",
-      "pr": 254
+      "pr": 254,
+      "last_error": null
     }
   ],
   "recent": [

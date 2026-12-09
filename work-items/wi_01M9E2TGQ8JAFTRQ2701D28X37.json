@@ -22,5 +22,7 @@
   "parent": null,
   "related": [],
   "spec": null,
-  "last_error": null
+  "last_error": null,
+  "reverifies": 0,
+  "gate_reruns": 0
 }
