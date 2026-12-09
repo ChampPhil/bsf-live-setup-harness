@@ -15,7 +15,7 @@
   "body": "Filed from a local terminal to prove the request command. Close without building.",
   "priority": "normal",
   "fingerprint": "sha256:a650c7b5d379a8bd2550049290ff19d597cce7d33090645fa857e7ad8b703296",
-  "status": "running",
+  "status": "escalated",
   "runs": [
     "run_01M9E283118A36021SBZBEVYZB",
     "run_01M9E2WRMS28AMGW152XW7AZ4X",
@@ -25,7 +25,7 @@
   "parent": null,
   "related": [],
   "spec": null,
-  "last_error": null,
+  "last_error": "the run ended before the build twice (skipped)",
   "requeues": 2,
   "reverifies": 0,
   "gate_reruns": 0
