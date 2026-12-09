@@ -1,0 +1,131 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48410252249,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9EB5EZKJ8PRMRE0QFQQDC56",
+  "check_id": 148693107322,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48410252249",
+  "started_at": "2026-12-09T21:46:37.062Z",
+  "ended_at": "2026-12-09T21:49:45.717Z",
+  "finished": "success",
+  "spent_usd": 0.1655536,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T21:46:42.534Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T21:46:50.180Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T21:46:52.286Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T21:46:52.541Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T21:46:52.781Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; cat /tmp/gh-aw/agent/bsf/repo-prose.md | head -50",
+      "at": "2026-12-09T21:48:22.149Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat app/page.tsx; git branch --show-current; cat /tmp/gh-aw/agent/bsf/app.json | …",
+      "at": "2026-12-09T21:48:22.149Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running sed -i 's|<p>Send invoices.*</p>|<p>Invoices that get paid, without …",
+      "at": "2026-12-09T21:48:22.149Z"
+    },
+    {
+      "kind": "say",
+      "text": "Wait for rebuild, then capture.",
+      "at": "2026-12-09T21:48:27.606Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; for i in $(seq 40); do …",
+      "at": "2026-12-09T21:48:27.606Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls report/files; B=bin/bsf",
+      "at": "2026-12-09T21:48:52.641Z"
+    },
+    {
+      "kind": "say",
+      "text": "Needs answers.",
+      "at": "2026-12-09T21:48:58.078Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat > report/report.json <<'E'",
+      "at": "2026-12-09T21:48:58.078Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; bin/bsf check --role builder 2>&1 | …",
+      "at": "2026-12-09T21:49:03.082Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; cat > technical.md <<'E'",
+      "at": "2026-12-09T21:49:13.089Z"
+    },
+    {
+      "kind": "say",
+      "text": "Rewrite with shorter sentences and more length.",
+      "at": "2026-12-09T21:49:18.095Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; cat > technical.md <<'E'",
+      "at": "2026-12-09T21:49:23.101Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; python3 - <<'E'",
+      "at": "2026-12-09T21:49:28.638Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__create_pull_request",
+      "text": "Opening the pull request",
+      "at": "2026-12-09T21:49:33.644Z"
+    },
+    {
+      "kind": "say",
+      "text": "I changed the home page tagline in `app/page.tsx` to \"Invoices that get paid, without the chasing.\" and submitted it as a pull request from…",
+      "at": "2026-12-09T21:49:33.644Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:49:33.644Z"
+    }
+  ]
+}
