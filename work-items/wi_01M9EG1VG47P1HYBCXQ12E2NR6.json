@@ -14,8 +14,10 @@
   "body": null,
   "priority": "normal",
   "fingerprint": "sha256:7f3bd06d45a58be432be0c36be73225f291fe40f3106a6b4e4cfbb5ed5d53dff",
-  "status": "queued",
-  "runs": [],
+  "status": "running",
+  "runs": [
+    "run_01M9EG3M88CF894E4C8C1TZZZY"
+  ],
   "pr": null,
   "parent": null,
   "related": [],
@@ -25,5 +27,6 @@
     "reason": "routing_fallback",
     "at": "2026-12-09T22:51:11.748Z",
     "detail": "its answer was unusable: no JSON object in the reply"
-  }
+  },
+  "last_error": null
 }
