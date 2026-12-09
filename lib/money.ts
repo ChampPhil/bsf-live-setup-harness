@@ -17,3 +17,8 @@ export function formatMoney(cents: number, currency = "usd"): string {
 export function sumCents(amounts: readonly number[]): number {
   return amounts.reduce((total, n) => total + n, 0);
 }
+
+export function debugMoney(c: number) {
+  console.log("money", c);
+  return c;
+}
