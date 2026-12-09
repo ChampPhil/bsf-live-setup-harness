@@ -1,0 +1,29 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9EG1VG47P1HYBCXQ12E2NR6",
+  "created_at": "2026-12-09T22:51:11.748Z",
+  "source": {
+    "kind": "dashboard",
+    "ref": null,
+    "actor": "ChampPhil",
+    "via": null
+  },
+  "trigger_class": "request",
+  "pipeline": "product_work",
+  "title": "Sign-in button says Sign in to Ledgerly",
+  "body": null,
+  "priority": "normal",
+  "fingerprint": "sha256:7f3bd06d45a58be432be0c36be73225f291fe40f3106a6b4e4cfbb5ed5d53dff",
+  "status": "queued",
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null,
+  "routing": {
+    "by": "table",
+    "reason": "routing_fallback",
+    "at": "2026-12-09T22:51:11.748Z",
+    "detail": "its answer was unusable: no JSON object in the reply"
+  }
+}
