@@ -1,13 +1,16 @@
 {
   "schema": "audit/1",
-  "commit": "faf2f3fca80a20016c2ba202a17d2671f6fa65b7",
-  "verdict": "ok",
-  "headline": "#228 passed every gate it should have.",
-  "action": null,
-  "prs": [
-    228
+  "commit": "8cc8ab9d5d76b83bd1dc26d0b98e3216b3a64f5a",
+  "verdict": "needs_attention",
+  "headline": "8cc8ab9d reached the default branch without a pull request.",
+  "action": "Revert it, or open a pull request that puts it through the gates.",
+  "prs": [],
+  "findings": [
+    {
+      "kind": "direct_push",
+      "detail": "8cc8ab9d is on main with no pull request: the gates never saw it"
+    }
   ],
-  "findings": [],
-  "at": "2026-12-09T18:38:23.061Z",
-  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48376188461"
+  "at": "2026-12-09T18:42:02.183Z",
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48376906466"
 }
