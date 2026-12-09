@@ -16,9 +16,7 @@
       "status": "running",
       "priority": "normal",
       "created_at": "2026-12-09T18:47:30.186Z",
-      "fingerprint": "sha256:bcc238ceea86fd4cead1708bb4f1cd90365d38d89053d119a0e872e03f999830",
-      "request_kind": "feature",
-      "last_error": null
+      "fingerprint": "sha256:bcc238ceea86fd4cead1708bb4f1cd90365d38d89053d119a0e872e03f999830"
     },
     {
       "work_item": "wi_01M9E26GR8QZP0BAGN37FHJXR7",
@@ -35,8 +33,7 @@
       "priority": "normal",
       "created_at": "2026-12-09T18:59:59.848Z",
       "fingerprint": "sha256:119a79bb4cad4beec0437d010a8370e04baab429defcc33c44bb362bd9b74b67",
-      "pr": 254,
-      "last_error": null
+      "pr": 254
     }
   ],
   "recent": [
