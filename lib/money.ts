@@ -17,3 +17,5 @@ export function formatMoney(cents: number, currency = "usd"): string {
 export function sumCents(amounts: readonly number[]): number {
   return amounts.reduce((total, n) => total + n, 0);
 }
+
+// Amounts are always whole cents.
