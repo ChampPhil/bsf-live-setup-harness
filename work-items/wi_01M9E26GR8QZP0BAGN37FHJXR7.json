@@ -21,6 +21,51 @@
   "pr": null,
   "parent": null,
   "related": [],
-  "spec": null,
-  "last_error": null
+  "spec": {
+    "plan": "Delete the unused `import Stripe from \"stripe\";` line (line 5) in app/dashboard/page.tsx so eslint's @typescript-eslint/no-unused-vars passes. Nothing else changes: the dashboard shows the same greeting, outstanding amount, overdue and draft counts before and after. No new tests: no behavior changes.",
+    "files": [
+      "app/dashboard/page.tsx"
+    ],
+    "feature_folders": [
+      "app/dashboard"
+    ],
+    "acceptance_checks": [
+      "Running `npx eslint app/dashboard/page.tsx` reports no @typescript-eslint/no-unused-vars error (and no other error) for that file.",
+      "Signed in as the seeded user alice@acme.test, opening /dashboard shows the heading 'Welcome back, <name>', an Outstanding amount, an Overdue invoices count, a Drafts count, a 'See all invoices' link and a sign-out button, the same as before the change.",
+      "`npm run build` and `npm test` both succeed."
+    ],
+    "ui_change": false,
+    "tests_added": [],
+    "research": [
+      {
+        "claim": "Line 5 imports Stripe and nothing in the file uses it; every other import is used.",
+        "source": "app/dashboard/page.tsx:5"
+      },
+      {
+        "claim": "Lint uses typescript-eslint recommended config, which turns on @typescript-eslint/no-unused-vars as an error.",
+        "source": "eslint.config.mjs"
+      },
+      {
+        "claim": "Guardrail 'Pages never talk to Stripe directly' forbids importing Stripe in app/**/*.tsx; removing the import also keeps that rule.",
+        "source": ".factory/guardrails/GUARDRAILS.md"
+      },
+      {
+        "claim": "The gardening pipeline may change code; app/dashboard/page.tsx is not a protected or guardrail path.",
+        "source": ".factory/definition/policy.yaml"
+      },
+      {
+        "claim": "The sandbox can build, run and seed the app, and the dashboard journey is exercised with a minted session.",
+        "source": ".factory/definition/context/journeys.md"
+      },
+      {
+        "claim": "Repository conventions (integer cents, org_id scoping, no Stripe in pages) are unaffected by deleting an import.",
+        "source": "AGENTS.md"
+      }
+    ]
+  },
+  "last_error": null,
+  "promises": [
+    "app/dashboard/page.tsx no longer imports Stripe and eslint reports no unused-variable error in it.",
+    "The dashboard page shows the same content as before the change."
+  ]
 }
