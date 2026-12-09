@@ -1,0 +1,48 @@
+{
+  "role": "briefer",
+  "attempt": 1,
+  "commit": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "The health endpoint now says ok:true when the database is up. It said ok:false.",
+      "Owners require ok:true so hosts and watchers can tell the app is alive.",
+      "Callers see a changed ok value. The 503 path and other fields are unchanged."
+    ],
+    "blocks": [
+      {
+        "type": "diagram",
+        "title": "What GET /api/health does",
+        "mermaid": "flowchart TD\n  A[GET /api/health] --> B[query invoice count]\n  B -->|answers| C[200 ok true, db up]\n  B -->|fails| D[503 ok false, db down]"
+      },
+      {
+        "type": "file",
+        "file": "@verifier/health.json",
+        "caption": "The live reply from the running app with Postgres up: ok is true, db is up, invoices is 6, telemetry is false. Look at ok, which was false before."
+      }
+    ],
+    "focus": [
+      {
+        "title": "One-word fix on the success branch",
+        "detail": "Only the ok literal changes. The 503 branch is untouched, and the verifier could not stop the database, so that branch is covered only by the new test.",
+        "files": [
+          "app/api/health/route.ts"
+        ]
+      },
+      {
+        "title": "New unit test",
+        "detail": "Mocks the database for both branches. It also mocks telemetry.",
+        "files": [
+          "app/api/health/route.test.ts"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "863510cafaadd446042ce6b54e8d9ec10ae64bc3",
+  "media_prefix": "reports/2026-12-09/wi_01M9EB44EKEY5QXDCF0GFGQV56/briefer-1",
+  "inline": {},
+  "problems": [],
+  "stored_at": "2026-12-09T21:55:01.038Z"
+}
