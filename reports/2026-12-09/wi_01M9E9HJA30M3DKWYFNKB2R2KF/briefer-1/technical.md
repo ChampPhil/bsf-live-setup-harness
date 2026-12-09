@@ -1,54 +1,49 @@
 ## Start here
 
-One request enters and one reply leaves. A caller requests `GET /api/health`. The route file `app/api/health/route.ts` asks the database for a count of invoices through `query` from `lib/db.ts`. It then builds a JSON reply. A second file, `app/api/health/route.test.ts`, tests the route without a real database.
+One route handles the health check: `app/api/health/route.ts`. A request to `GET /api/health` enters its `GET()` function. The function asks the database through `query()` from `lib/db.ts`. It then returns JSON. A test file beside it, `app/api/health/route.test.ts`, checks both outcomes.
+
+Data flows from the request, to the database call, to the JSON reply. Open the route file to change behavior. Open the test file to see what is protected.
 
 ## app/api/health/route.ts
 
-This file is the health endpoint. Its `GET` function returns a `Response`.
+This file answers the health request. Before, the success branch returned `ok: false` with the default status 200. Now it returns `ok: true`.
 
-Before: when the count query succeeded, it returned `ok: false` with `db: "up"`. That was wrong. It still used the default status 200.
+`GET()` runs `SELECT count(*)::text AS invoices FROM invoices`. The cast to text makes the count arrive as a string. The code converts it with `Number(rows[0]?.invoices ?? 0)`. The reply also carries `telemetry: telemetryEnabled()`, a boolean.
 
-Now: the same line returns `ok: true`. Only that one literal changed. The `invoices` field is `Number(rows[0]?.invoices ?? 0)`. The query casts the count to text, so the code turns it back into a number. The `telemetry` field comes from `telemetryEnabled()`.
-
-The `catch` branch is unchanged. It returns `ok: false`, `db: "down"`, the error message and status 503.
+The `catch` branch is unchanged. It returns `ok: false`, `db: "down"` and the error message, with status 503. The change is a single literal, so the database-down behavior stays the same.
 
 ## app/api/health/route.test.ts
 
-This file tests the route with Vitest, the project's test runner. It replaces `@/lib/db` with a fake `query` using `vi.mock`. It loads `./route` after the mock is in place.
+This file tests the route. It is new. It replaces `@/lib/db` with a fake `query` using `vi.mock`, then imports `GET` from `./route`.
 
-The first test makes `query` resolve `[{ invoices: "6" }]`. It expects status 200, `ok` true, `db` "up", `invoices` 6 and a boolean `telemetry`.
+The first test makes `query` resolve `[{ invoices: "6" }]`. It expects status 200, `ok` true, `db` "up", `invoices` equal to 6, and `telemetry` of type boolean. The second test makes `query` reject with `connect ECONNREFUSED`. It expects status 503, `ok` false and `db` "down".
 
-The second test makes `query` reject with "connect ECONNREFUSED". It expects status 503, `ok` false and `db` "down". The body types are written out, so no `any` is used.
+The tests need no real database. This follows the style of the other route tests in the repository.
 
-## Across files
+## Why the change is this small
 
-The order is: request, database count, then success or failure reply. No data is added or changed. No setting is new. `telemetry` depends on an existing setting read by `telemetryEnabled()`.
+The spec asked for one literal to change and nothing else. The guardrail says that when the database answers, the reply is 200 with `ok` true. It says nothing about the failure case, so that branch was left alone. This keeps the review short: one word in one line, plus a test file.
 
-## Walk through one request
+The route sets `dynamic = "force-dynamic"`, so Next.js (the web framework) never caches the reply. Each request really asks the database. That is why a live request can prove the database is reachable, and why the fixed `ok` value is meaningful.
 
-Take a caller who requests `GET /api/health` while the database runs and holds six invoices.
+A reader might ask why `ok` is a fixed value and not computed. The route only reaches the success line if the query did not throw. So reaching that line already means the database answered. A fixed `true` there is correct, and a fixed `false` in the catch branch is correct too.
 
-1. Next.js, the web framework, routes the request to `GET` in `app/api/health/route.ts`. The line `export const dynamic = "force-dynamic"` makes the framework run the function on every request. It never serves a saved copy, so the reply always reflects the database right now.
-2. `GET` calls `query` with `SELECT count(*)::text AS invoices FROM invoices`. The `::text` part makes Postgres return the count as a string. This is a count over the whole table, which suits a health probe. It does not read any one organisation's data.
-3. `query` returns an array of rows. The code reads `rows[0]?.invoices`. If the row were missing, `?? 0` supplies zero. `Number(...)` turns the string "6" into the number 6.
-4. `Response.json` builds the JSON reply. Because no status is given, it is 200. The body is now `{"ok":true,"db":"up","invoices":6,"telemetry":false}`. This is exactly what the verifier saw in the live reply.
+## How the pieces fit together
 
-Now take the same caller with the database stopped.
+On success the order is: request, count query, JSON with 200. On failure the order is: request, query throws, JSON with 503. No data is added or changed. No setting or environment variable is involved, apart from whatever `telemetryEnabled()` already reads.
 
-1. `query` throws, for example "connect ECONNREFUSED".
-2. The `catch` block catches it. The cast `(err as Error).message` reads the message.
-3. The reply is status 503 with `ok` false and `db` "down". A monitor sees a clear failure. The code in this branch was not edited.
+## How each acceptance check was met
 
-## Why only one literal changed
+The first check asks for a live request returning 200 with `ok` true and `db` "up". The verifier's capture shows exactly that: an HTTP 200 status line, a JSON content type and the body `{"ok":true,"db":"up","invoices":6,"telemetry":false}`. The builder captured the same reply independently.
 
-The owners' rule covers one case: the database answers. The route already had the right status, the right `db` value and the right counts. Only the flag was wrong. Changing less keeps the risk small and the review short. The guardrail does not say what the down reply should look like, so that reply was left as it was.
+The second check asks that `invoices` stays numeric and `telemetry` stays boolean. The same capture shows `invoices` as the bare number 6, not a quoted string, and `telemetry` as `false`. The unit test asserts both types as well.
 
-## Rules the change keeps
-
-The change adds no `console.log`, no `any`, no money values, and no Stripe or Resend calls. The query has no `org_id` filter because it is a whole-app count, as it was before. The test uses typed bodies instead of `any`.
+The third check asks that `npm test` passes with the new file. The builder reported 20 tests passing across 9 files. The verifier did not rerun the whole suite as a separate step. It ran the new test file and confirmed from the diff that no test was removed and no test configuration changed.
 
 ## What was not tested
 
-The live check covered the success case only. It saw 200, `ok` true, `db` "up", `invoices` 6 and `telemetry` false. The count matched the table.
+The verifier saw the live success reply: 200, `ok` true, `db` "up", `invoices` 6, `telemetry` false. The builder reported that `npm test` passed with 20 tests in 9 files. That result is the builder's report only. The verifier read the diff and ran the new file, and found no tests removed.
 
-The database-down case was not seen live. The tests mock the database, so they do not test a real connection. The verifier reported `npm test` passing and no test config changed. A guardrail check by using the app covers this endpoint, and its checks hold in the live reply.
+The database-down case was never produced live. The sandbox refused to restart with a bad database setting. Only the mocked test covers it.
+
+The home page and sign-in guardrail check ran and held. The home heading starts with Ledgerly and the Sign in link opens the sign-in page. The invoice-number proof in `lib/invoices.ts` is not touched by this change.
