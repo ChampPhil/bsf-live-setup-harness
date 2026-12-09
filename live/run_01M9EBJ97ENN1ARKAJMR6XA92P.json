@@ -34,11 +34,11 @@
     }
   ],
   "progress": {
-    "check_id": 148684702532,
+    "check_id": 148688687858,
     "sha": "58c8f1d46954cde57040c7b1b0d97dd0053388a6",
-    "role": "triage"
+    "role": "spec"
   },
   "detail": null,
-  "updated_at": "2026-12-09T21:38:57.016Z",
+  "updated_at": "2026-12-09T21:39:57.329Z",
   "cost_usd_so_far": 0.0107
 }
