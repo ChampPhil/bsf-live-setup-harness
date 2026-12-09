@@ -1,0 +1,43 @@
+{
+  "schema": "garden-audit/1",
+  "commit": "071e72a6d9d483ff92ac121f0a587d0e3cdd7b4c",
+  "list_version": "56cf5c1839e1aeb3",
+  "files": {
+    "app/invoices/page.tsx": {
+      "hash": "4d7ac1efd3542338e87c83ee9f44d725e94e9252",
+      "list_version": "b730dbb56ffbbc4a"
+    },
+    "app/invoices/[id]/page.tsx": {
+      "hash": "1d993bead3dc4d09cfe00c4111038a9024b10e0a",
+      "list_version": "b730dbb56ffbbc4a"
+    },
+    "app/layout.tsx": {
+      "hash": "08563659929e5749d54917a4975836723396e7cd",
+      "list_version": "b730dbb56ffbbc4a"
+    },
+    "app/login/page.tsx": {
+      "hash": "4f58951a43e79efbaf95bfc2d3e0169365690915",
+      "list_version": "b730dbb56ffbbc4a"
+    },
+    "app/page.tsx": {
+      "hash": "2679daf7469eeb622e22f25bffbab335d36f81b0",
+      "list_version": "b730dbb56ffbbc4a"
+    },
+    "app/settings/billing/PublishableKey.tsx": {
+      "hash": "62d285586688e06bf7f3fd569c1d5d0910af342d",
+      "list_version": "b730dbb56ffbbc4a"
+    },
+    "app/settings/billing/page.tsx": {
+      "hash": "b5f7ac453dc210c528391db3e3912d5ad091b5d6",
+      "list_version": "b730dbb56ffbbc4a"
+    }
+  },
+  "parts": {},
+  "audited_at": "2026-12-09T18:49:04.520Z",
+  "last_run": {
+    "at": "2026-12-09T18:49:04.520Z",
+    "found": 2,
+    "filed": 1,
+    "waiting": 0
+  }
+}
