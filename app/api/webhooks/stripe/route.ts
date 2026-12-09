@@ -17,7 +17,7 @@ export async function POST(request: Request): Promise<Response> {
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
     if (session.client_reference_id && session.amount_total !== null) {
-      await recordPayment(Number(session.client_reference_id), session.id, session.amount_total);
+      await recordPayment(Number(session.client_reference_id), session.id, session.amount_total, session.currency ?? "");
     }
   }
   return Response.json({ received: true });

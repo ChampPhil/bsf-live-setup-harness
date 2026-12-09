@@ -54,17 +54,25 @@ export async function markSent(orgId: number, id: number): Promise<boolean> {
 }
 
 /** Record a completed Stripe checkout and mark the invoice paid. Safe to call twice for one session. */
-export async function recordPayment(invoiceId: number, sessionId: string, amountCents: number): Promise<void> {
-  await query(
-    "INSERT INTO payments (invoice_id, stripe_session_id, amount_cents) VALUES ($1, $2, $3) ON CONFLICT (stripe_session_id) DO NOTHING",
-    [invoiceId, sessionId, amountCents],
+export async function recordPayment(invoiceId: number, sessionId: string, amountCents: number, currency: string): Promise<void> {
+  // Reviewed exception to the org_id rule: the Stripe webhook has no signed-in user. The invoice id comes from our own checkout.
+  // Only a sent invoice, paid in full and in its own currency, is touched.
+  const rows = await query<{ id: number }>(
+    `INSERT INTO payments (invoice_id, stripe_session_id, amount_cents)
+     SELECT id, $2, $3 FROM invoices WHERE id = $1 AND status = 'sent' AND amount_cents = $3 AND lower(currency) = lower($4)
+     ON CONFLICT (stripe_session_id) DO NOTHING RETURNING id`,
+    [invoiceId, sessionId, amountCents, currency],
   );
+  if (rows.length === 0) return;
   await query("UPDATE invoices SET status = 'paid' WHERE id = $1 AND status = 'sent'", [invoiceId]);
 }
 
 /** Keep a record of every invoice email, whichever transport sent it. */
-export async function logEmail(invoiceId: number, recipient: string, subject: string, transport: string): Promise<void> {
-  await query("INSERT INTO email_log (invoice_id, recipient, subject, transport) VALUES ($1, $2, $3, $4)", [invoiceId, recipient, subject, transport]);
+export async function logEmail(orgId: number, invoiceId: number, recipient: string, subject: string, transport: string): Promise<void> {
+  await query(
+    "INSERT INTO email_log (invoice_id, recipient, subject, transport) SELECT id, $3, $4, $5 FROM invoices WHERE org_id = $1 AND id = $2",
+    [orgId, invoiceId, recipient, subject, transport],
+  );
 }
 
 /** Look up a user for sign-in. */
