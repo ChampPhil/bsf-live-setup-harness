@@ -1,0 +1,142 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48193150995,
+  "role": "builder",
+  "attempt": 3,
+  "work_item": "wi_01M9BZ1W9X1TNBY4GZNAECV8M3",
+  "check_id": 147927447335,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48193150995",
+  "started_at": "2026-12-09T00:10:30.112Z",
+  "ended_at": "2026-12-09T00:13:53.068Z",
+  "finished": "success",
+  "spent_usd": 0.2125787,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T00:10:36.696Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T00:10:45.345Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T00:10:47.702Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T00:10:48.248Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; cat /tmp/gh-aw/agent/bsf/repo-prose.md | head -30; ls …",
+      "at": "2026-12-09T00:12:15.504Z"
+    },
+    {
+      "kind": "say",
+      "text": "Work already exists.",
+      "at": "2026-12-09T00:12:21.406Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat gate-failures.json | head -80; ls …",
+      "at": "2026-12-09T00:12:21.406Z"
+    },
+    {
+      "kind": "say",
+      "text": "The code is complete; the earlier failure was a blank recording.",
+      "at": "2026-12-09T00:12:21.406Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; U=$(python3 -c \"import json;print(json.load(open('/tmp/gh-aw/agent/bsf/…",
+      "at": "2026-12-09T00:12:21.406Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 12 passed",
+      "at": "2026-12-09T00:12:37.590Z"
+    },
+    {
+      "kind": "say",
+      "text": "The URL already includes /dashboard.",
+      "at": "2026-12-09T00:12:37.590Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p report/files; B=http://host.docker.internal:8787; curl -s …",
+      "at": "2026-12-09T00:12:37.590Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; B=http://host.docker.internal:8787; R=/tmp/gh-aw/agent/bsf/report/files",
+      "at": "2026-12-09T00:12:47.601Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: report/files/dashboard.png",
+      "at": "2026-12-09T00:12:47.601Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; E=\"bin/bsf evidence add --role builder\";",
+      "at": "2026-12-09T00:13:08.108Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; bin/bsf check --role builder 2>&1 | …",
+      "at": "2026-12-09T00:13:08.108Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; cat > technical.md <<'E'",
+      "at": "2026-12-09T00:13:23.599Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; python3 - <<'E'",
+      "at": "2026-12-09T00:13:33.603Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; python3 - <<'E'",
+      "at": "2026-12-09T00:13:33.603Z"
+    },
+    {
+      "kind": "say",
+      "text": "Nothing in the repo changed, so there's nothing to commit.",
+      "at": "2026-12-09T00:13:33.603Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T00:13:38.605Z"
+    },
+    {
+      "kind": "say",
+      "text": "The dashboard feature from the earlier attempt already meets the spec, so I changed no source code and left nothing to push.",
+      "at": "2026-12-09T00:13:38.605Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T00:13:38.605Z"
+    }
+  ]
+}
