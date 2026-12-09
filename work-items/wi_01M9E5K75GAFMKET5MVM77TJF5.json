@@ -1,0 +1,24 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9E5K75GAFMKET5MVM77TJF5",
+  "created_at": "2026-12-09T19:48:26.416Z",
+  "source": {
+    "kind": "dashboard",
+    "ref": null,
+    "actor": "ChampPhil",
+    "via": null
+  },
+  "trigger_class": "request",
+  "pipeline": "product_work",
+  "request_kind": "feature",
+  "title": "[Feature] Change the home page tagline",
+  "body": "On the home page, change the line under the Ledgerly heading to say: Get paid faster, with less chasing.",
+  "priority": "normal",
+  "fingerprint": "sha256:a0c6060eebb79b0f814876c58215b3333838248cf35649a36643336fe5293c1e",
+  "status": "queued",
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null
+}
