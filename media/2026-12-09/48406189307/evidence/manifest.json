@@ -1,0 +1,18 @@
+{
+  "schema": "evidence-manifest/1",
+  "artifacts": [
+    {
+      "id": "health.txt",
+      "kind": "capture",
+      "file": "health.txt",
+      "commit": "",
+      "check": "200 with ok true",
+      "observed": "holds",
+      "route": "/api/health",
+      "viewport": null,
+      "line": "HTTP 200, body ok:true db:up invoices:6 telemetry:false; DB count is 6.",
+      "role": "verifier",
+      "surface": "GET /api/health"
+    }
+  ]
+}
