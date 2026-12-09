@@ -29,6 +29,17 @@
       "created_at": "2026-12-09T19:48:26.416Z",
       "source_ref": null,
       "last_error": null
+    },
+    {
+      "work_item": "wi_01M9E5WJV1FF1ZACDWMP9RFP2P",
+      "pipeline": "gardening",
+      "status": "queued",
+      "fingerprint": "sha256:778e16cb7c79786bb6acffc4d73acdd3d8eb957f04f19f8e0ce48921dcabbe03",
+      "priority": "normal",
+      "created_at": "2026-12-09T19:53:33.281Z",
+      "fixes": [
+        "@typescript-eslint/no-unused-vars"
+      ]
     }
   ],
   "recent": [
