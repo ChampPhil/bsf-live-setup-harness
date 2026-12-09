@@ -1,0 +1,118 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48404545945,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9E5K75GAFMKET5MVM77TJF5",
+  "check_id": 148665220092,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48404545945",
+  "started_at": "2026-12-09T21:05:44.373Z",
+  "ended_at": "2026-12-09T21:08:20.051Z",
+  "finished": "success",
+  "spent_usd": 0.1021423,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T21:05:52.908Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T21:06:01.598Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T21:06:03.768Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T21:06:04.026Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T21:06:04.265Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat spec.json | head -c …",
+      "at": "2026-12-09T21:07:42.475Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat app.json | head -30; …",
+      "at": "2026-12-09T21:07:42.475Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 128",
+      "at": "2026-12-09T21:07:42.475Z"
+    },
+    {
+      "kind": "say",
+      "text": "URL is the login page; use base.",
+      "at": "2026-12-09T21:07:42.475Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; for i in $(seq 30); do …",
+      "at": "2026-12-09T21:07:48.022Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 128",
+      "at": "2026-12-09T21:07:48.022Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; curl -s http://host.docker.internal:8787/ | grep -c …",
+      "at": "2026-12-09T21:07:48.022Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 8 passed",
+      "at": "2026-12-09T21:07:48.022Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p media; playwright-cli open http://host.docker.internal:8787/ …",
+      "at": "2026-12-09T21:07:53.028Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; playwright-cli open http://host.docker.internal:8787/ >/dev/null 2>&1; playwright-cli …",
+      "at": "2026-12-09T21:07:58.032Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; B=bin/bsf",
+      "at": "2026-12-09T21:08:08.039Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T21:08:08.039Z"
+    },
+    {
+      "kind": "say",
+      "text": "All four promises hold, and I found no problems.",
+      "at": "2026-12-09T21:08:13.041Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:08:13.041Z"
+    }
+  ]
+}
