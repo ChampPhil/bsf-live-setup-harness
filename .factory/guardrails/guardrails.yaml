@@ -62,3 +62,18 @@ guardrails:
       id: eslint
       rule: no-console
       config: eslint.config.mjs
+  - id: invoice-numbers-never-repeat
+    kind: formal
+    title: An invoice number is never given out twice
+    rule: However many people create invoices at the same time, no more numbers are handed out than the limit allows, and none is handed out twice.
+    scope:
+      - lib/invoices.ts
+    why: A repeated invoice number is a legal and accounting problem for the customer.
+    origin: setup
+    status: active
+    spec: .factory/guardrails/formal/claim-limit
+    covers:
+      - lib/invoices.ts
+    command: sh check.sh
+    time_limit_s: 180
+    seeded_violation: seeded

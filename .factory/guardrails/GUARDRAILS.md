@@ -22,6 +22,16 @@ Keeps the rule:
 console.error("charge failed", amount);
 ```
 
+## Proven by a checker on every change that touches the code it covers
+
+### An invoice number is never given out twice
+
+However many people create invoices at the same time, no more numbers are handed out than the limit allows, and none is handed out twice.
+
+Why: A repeated invoice number is a legal and accounting problem for the customer.
+Where: lib/invoices.ts
+Proven for: lib/invoices.ts. If you change that code, change the proof in the same pull request: .factory/guardrails/formal/claim-limit
+
 ## Checked by using the app, every time the part of the app it covers changes
 
 ### The home page shows the app name and a working sign-in link
