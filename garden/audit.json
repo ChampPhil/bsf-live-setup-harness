@@ -33,12 +33,11 @@
     }
   },
   "parts": {},
-  "audited_at": "2026-12-09T20:09:09.836Z",
+  "audited_at": "2026-12-09T20:24:04.194Z",
   "last_run": {
-    "at": "2026-12-09T20:22:53.383Z",
+    "at": "2026-12-09T20:24:04.194Z",
     "found": 1,
     "filed": 0,
-    "waiting": 2,
-    "note": "2 parts of the product could not be fully checked by using the app. They go first next run."
+    "waiting": 0
   }
 }
