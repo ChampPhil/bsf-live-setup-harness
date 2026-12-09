@@ -3,6 +3,25 @@
 This file is written by the software factory from its list of guardrails. Do not edit it by hand.
 Each guardrail is a rule the code must keep. The factory checks them for you.
 
+## Checked automatically on every change
+
+### No console.log in app code
+
+Code must not call console.log. Use console.warn or console.error for real problems.
+
+Why: Stray console.log lines leak data into server logs and hide real problems.
+Where: **/*.{ts,tsx}
+
+Breaks the rule:
+```
+console.log("charge", amount);
+```
+
+Keeps the rule:
+```
+console.error("charge failed", amount);
+```
+
 ## Checked by using the app, every time the part of the app it covers changes
 
 ### The home page shows the app name and a working sign-in link
