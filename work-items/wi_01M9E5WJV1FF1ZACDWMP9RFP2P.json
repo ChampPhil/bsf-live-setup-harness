@@ -14,8 +14,10 @@
   "body": "The owners agreed to a guardrail, a rule the repository's checking tools enforce, and the code does not keep it yet. Bring the code under it.\n\nGuardrail: Rule @typescript-eslint/no-unused-vars\nWhat it requires: Follow the rule @typescript-eslint/no-unused-vars, which eslint checks.\nWhy it is kept: The repository's own checks require it.\n\nWhat is wrong:\n- app/dashboard/page.tsx:5: 'Stripe' is defined but never used.\n\nChange nothing beyond what the guardrail requires. In the pull request, say in plain words what now behaves differently, or say that nothing does.\nIf the guardrail can be kept in more than one way and the results differ, do not choose: ask the one question a person must answer, and wait for the answer.\n\nFiles:\n- app/dashboard/page.tsx\n",
   "priority": "normal",
   "fingerprint": "sha256:778e16cb7c79786bb6acffc4d73acdd3d8eb957f04f19f8e0ce48921dcabbe03",
-  "status": "queued",
-  "runs": [],
+  "status": "running",
+  "runs": [
+    "run_01M9E5YH188TSD1NFMYSFG0G3Q"
+  ],
   "pr": null,
   "parent": null,
   "related": [],
@@ -26,5 +28,6 @@
     "action": "Fix the base yourself (the request resumes by itself once it is green), or reply /build-anyway on the issue to build on a failing base",
     "ref": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48390931454/job/148614239562",
     "since": "2026-12-09T19:54:25.465Z"
-  }
+  },
+  "last_error": null
 }
