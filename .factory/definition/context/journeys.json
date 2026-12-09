@@ -1,0 +1,53 @@
+{
+  "schema": "journeys/1",
+  "journeys": [
+    {
+      "name": "Sign in with email and password",
+      "how_a_person_gets_there": "Open /login, enter alice@acme.test and the demo password, submit; a wrong password shows an error instead.",
+      "what_proves_it": "The person lands signed in and can open the dashboard; a wrong password stays on the login page with an error.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Seed creates alice@acme.test; the minted session cookie is accepted and a signed-in page renders. The wrong-password path is clicked on /login.",
+      "check": "Sign-in"
+    },
+    {
+      "name": "See what is outstanding on the dashboard",
+      "how_a_person_gets_there": "Signed in, open /dashboard.",
+      "what_proves_it": "The page shows the outstanding amount and the number of overdue invoices.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open /dashboard with the minted session and read the Outstanding figure and overdue count from seeded invoices.",
+      "check": "Sign-in"
+    },
+    {
+      "name": "Browse invoices and export them as CSV",
+      "how_a_person_gets_there": "Signed in, open /invoices and click Export N invoices as CSV.",
+      "what_proves_it": "The list shows every invoice, and the downloaded CSV holds only sent and paid invoices.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open /invoices, see seeded INV-1001..1006, click the export link and inspect the CSV.",
+      "check": "Postgres"
+    },
+    {
+      "name": "Send a draft invoice to the customer",
+      "how_a_person_gets_there": "Signed in, open a draft invoice at /invoices/<id> and click send.",
+      "what_proves_it": "The invoice shows as sent and an email entry is recorded (printed to the server log when the log transport is on).",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open the seeded draft INV-1004, click send; the log transport prints the email and the invoice shows sent.",
+      "check": "Postgres"
+    },
+    {
+      "name": "Pay a sent invoice by card",
+      "how_a_person_gets_there": "Signed in, open a sent invoice and click pay; the person goes to Stripe Checkout, and Stripe then calls the webhook.",
+      "what_proves_it": "The browser reaches a Stripe Checkout page, and after the webhook the invoice shows as paid.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open sent INV-1001 and click pay; Checkout is created with the Stripe test key and the browser lands on Stripe. The webhook is posted locally signed with the sandbox secret.",
+      "check": "Stripe"
+    },
+    {
+      "name": "Check the billing connection",
+      "how_a_person_gets_there": "Signed in, open /settings/billing.",
+      "what_proves_it": "The page shows whether Stripe is connected, based on the publishable key built into the page.",
+      "signed_in": true,
+      "how_the_sandbox_tests_it": "Open /settings/billing; it must say Stripe is connected in test mode.",
+      "check": "Stripe"
+    }
+  ]
+}

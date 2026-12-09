@@ -1,75 +1,32 @@
-<!--
-  How to build, run, test and verify this app. Written by setup's phase 2,
-  with every command tested rather than copied from a README.
-
-  This is the most load-bearing context file: a verifier agent that cannot
-  start the app cannot verify anything, and then the factory produces
-  confident unverified PRs.
--->
-
-# Runbook — {{REPO_NAME}}
+# Runbook — Ledgerly
 
 ## Build
 
 ```bash
-{{BUILD_COMMAND}}
+npm ci
+npm run build
 ```
 
-{{BUILD_NOTES}}
+`NEXT_PUBLIC_*` variables are baked in at build, so set them first.
 
 ## Run
 
 ```bash
-{{RUN_COMMAND}}
+npm run db:migrate && npm run db:seed   # needs Postgres and DATABASE_URL
+npx next start -H 0.0.0.0 -p 3000
 ```
 
-The app is then at {{APP_URL}}.
+The app is then at http://localhost:3000/login. Sign in as `alice@acme.test` / `ledgerly-demo-pass`.
 
 ## Test
 
 ```bash
-{{TEST_COMMAND}}
+npm test
+npx vitest run --coverage   # writes coverage/lcov.info
 ```
 
-{{TEST_NOTES}}
+Repository tests (`lib/invoice-repo.int.test.ts`) need `DATABASE_URL` and migrated tables.
 
 ## Verify
 
-How to see for yourself that the app works, as a developer would:
-
-{{VERIFY_STEPS}}
-
-## Seed data
-
-```bash
-{{SEED_COMMAND}}
-```
-
-{{SEED_NOTES}}
-
-## Commands that change persistent state
-
-These are kept out of the build path on purpose. Each one writes to something
-that outlives the process, so running it against the wrong target is the kind
-of mistake that cannot be undone by reverting a commit.
-
-| Command | Writes to | Only when |
-| --- | --- | --- |
-{{STATEFUL_COMMAND_ROWS}}
-
-## Services this app needs
-
-| Service | How it starts | Reached at |
-| --- | --- | --- |
-{{SERVICE_ROWS}}
-
-## The sandbox's environment
-
-Built from this list, and from nothing else. It does not inherit a
-developer's environment and it does not read any `.env` file, because a
-documented build command that runs a migration would otherwise migrate
-whatever a developer's credentials happen to point at.
-
-| Variable | Value in the sandbox |
-| --- | --- |
-{{SANDBOX_ENV_ROWS}}
+`/api/health` returns 200 when the database is reachable. Sandbox sessions come from `.factory/sandbox/stubs/sign-in/mint.mjs`, which signs a next-auth JWT with `NEXTAUTH_SECRET`.
