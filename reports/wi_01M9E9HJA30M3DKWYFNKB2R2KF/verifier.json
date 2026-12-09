@@ -1,0 +1,78 @@
+{
+  "role": "verifier",
+  "attempt": 1,
+  "commit": "23730aa0173aa13993e4084587f79dc3af0535af",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Live GET /api/health returns 200 ok:true db:up invoices:6 telemetry:false; down branch checked by unit test only; tests untouched."
+    ],
+    "answers": [
+      {
+        "promise": "When the database answers, GET /api/health replies with status 200 and a body where ok is true and db is \"up\".",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "curl on running app: HTTP 200, {\"ok\":true,\"db\":\"up\",...}",
+        "files": [
+          "health.txt"
+        ]
+      },
+      {
+        "promise": "When the database cannot be reached, GET /api/health still replies 503 with ok false and db \"down\", as before.",
+        "answer": "holds",
+        "seen": "tests",
+        "evidence": "Could not take the sandbox db down; catch branch is unchanged in diff and the new unit test asserts 503, ok false, db down (npm test passed).",
+        "files": []
+      },
+      {
+        "promise": "The health reply keeps its invoices count and telemetry fields unchanged.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Body has invoices:6, matching psql count(*) = 6, and telemetry:false (boolean).",
+        "files": [
+          "health.txt"
+        ]
+      },
+      {
+        "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
+        "answer": "holds",
+        "seen": "tests",
+        "evidence": "Diff touches only route.ts (one literal) and adds route.test.ts; no test config changes. Pre-existing int test skip is unchanged.",
+        "files": []
+      }
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "health.txt",
+        "caption": "PASS: health reply is 200 with ok true, db up, invoices 6"
+      }
+    ],
+    "problems": []
+  },
+  "media_commit": "0485148477d17ca42bf95fb43121740255180c89",
+  "media_prefix": "reports/2026-12-09/wi_01M9E9HJA30M3DKWYFNKB2R2KF/verifier-1",
+  "inline": {
+    "health.txt": "HTTP/1.1 200 OK\r\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\r\ncontent-type: application/json\r\nDate: Wed, 09 Dec 2026 21:17:21 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n{\"ok\":true,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}"
+  },
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "health.txt",
+        "kind": "capture",
+        "file": "health.txt",
+        "commit": "",
+        "check": "200 with ok true",
+        "observed": "holds",
+        "route": "/api/health",
+        "viewport": null,
+        "line": "HTTP 200, body ok:true db:up invoices:6 telemetry:false; DB count is 6.",
+        "role": "verifier",
+        "surface": "GET /api/health"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-09T21:17:37.161Z"
+}

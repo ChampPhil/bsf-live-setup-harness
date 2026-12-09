@@ -1,6 +1,5 @@
 {
   "schema": "evidence-manifest/1",
-  "media_prefix": "reports/2026-12-09/wi_01M9E9HJA30M3DKWYFNKB2R2KF/builder-1",
   "artifacts": [
     {
       "id": "files/health.txt",
@@ -14,6 +13,19 @@
       "line": "GET /api/health returned HTTP 200 with ok true, db up, invoices 6, telemetry false.",
       "role": "builder",
       "surface": "health endpoint"
+    },
+    {
+      "id": "health.txt",
+      "kind": "capture",
+      "file": "health.txt",
+      "commit": "",
+      "check": "200 with ok true",
+      "observed": "holds",
+      "route": "/api/health",
+      "viewport": null,
+      "line": "HTTP 200, body ok:true db:up invoices:6 telemetry:false; DB count is 6.",
+      "role": "verifier",
+      "surface": "GET /api/health"
     }
   ]
 }
