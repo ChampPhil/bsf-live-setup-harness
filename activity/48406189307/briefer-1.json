@@ -1,0 +1,81 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48406189307,
+  "role": "briefer",
+  "attempt": 1,
+  "work_item": "wi_01M9E9HJA30M3DKWYFNKB2R2KF",
+  "check_id": 148676479410,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48406189307",
+  "started_at": "2026-12-09T21:21:58.649Z",
+  "ended_at": "2026-12-09T21:23:47.517Z",
+  "finished": "success",
+  "spent_usd": 0.1144991,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls brief-context brief-context/evidence; cat brief-context/spec.md brief-context/files.json …",
+      "at": "2026-12-09T21:23:07.873Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/brief-context; cat verifier-report.json | head -80; cat …",
+      "at": "2026-12-09T21:23:07.873Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running mkdir -p /tmp/gh-aw/agent/bsf/brief; cd /tmp/gh-aw/agent/bsf/brief",
+      "at": "2026-12-09T21:23:23.424Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T21:23:23.424Z"
+    },
+    {
+      "kind": "say",
+      "text": "Fix: remove code names from the problem section (`/api/health`, `ok`, `db` fields) and expand technical.",
+      "at": "2026-12-09T21:23:23.424Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/brief",
+      "at": "2026-12-09T21:23:33.435Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T21:23:33.435Z"
+    },
+    {
+      "kind": "say",
+      "text": "Move the \"What was not tested\" section to the end.",
+      "at": "2026-12-09T21:23:33.435Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/brief",
+      "at": "2026-12-09T21:23:33.435Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T21:23:33.435Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote the briefing and `bsf check --role briefer` passes.",
+      "at": "2026-12-09T21:23:38.442Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:23:38.442Z"
+    }
+  ]
+}
