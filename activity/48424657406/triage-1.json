@@ -1,0 +1,55 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48424657406,
+  "role": "triage",
+  "attempt": 1,
+  "work_item": "wi_01M9EG1VG47P1HYBCXQ12E2NR6",
+  "check_id": 148735818144,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48424657406",
+  "started_at": "2026-12-09T22:53:16.279Z",
+  "ended_at": "2026-12-09T22:54:33.898Z",
+  "finished": "success",
+  "spent_usd": 0.00641449,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read work item, conversation, and repo conventions",
+      "at": "2026-12-09T22:54:17.031Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read factory picture and search for sign-in text",
+      "at": "2026-12-09T22:54:17.031Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Find sign-in and brand text in code",
+      "at": "2026-12-09T22:54:17.031Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Write triage outcome file and validate JSON",
+      "at": "2026-12-09T22:54:22.494Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T22:54:22.494Z"
+    },
+    {
+      "kind": "say",
+      "text": "Triage is `needs_info`, and I've written `/tmp/gh-aw/agent/bsf/triage.json` and signalled `noop`.",
+      "at": "2026-12-09T22:54:27.500Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T22:54:27.500Z"
+    }
+  ]
+}
