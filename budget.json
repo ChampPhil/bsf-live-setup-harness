@@ -45,6 +45,15 @@
       "agent_ceiling_usd": 12.9,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-09T19:02:06.963Z"
+    },
+    {
+      "key": "48380726967-1-spec",
+      "pipeline": "gardening",
+      "role": "spec",
+      "model": "claude-opus-5-5",
+      "agent_ceiling_usd": 12.41,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-09T19:02:28.923Z"
     }
   ],
   "settled": [
@@ -549,7 +558,7 @@
     "48378501788-1-spec",
     "48379014518-1-writer"
   ],
-  "updated_at": "2026-12-09T19:02:06.963Z",
+  "updated_at": "2026-12-09T19:02:28.923Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
