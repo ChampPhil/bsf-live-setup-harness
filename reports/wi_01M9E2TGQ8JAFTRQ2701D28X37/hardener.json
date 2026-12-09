@@ -1,0 +1,96 @@
+{
+  "role": "hardener",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Adds the 7 proposed guardrails: 4 static (org_id in SQL, session first, whole cents, only lib/ talks to vendors) and 3 runtime.",
+      "Fixes what already broke them: logEmail and recordPayment now scope or check, pay needs a sent invoice, the CSV and dashboard no longer use floats or Stripe."
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "files/bad-good.txt",
+        "caption": "Each new static rule failing on its bad example and quiet on the good one."
+      },
+      {
+        "type": "file",
+        "file": "files/after.txt",
+        "caption": "Lint clean across the repo and guardrail list in agreement, after fixing the existing violations."
+      }
+    ],
+    "focus": [
+      {
+        "title": "New eslint plugin and rule pack",
+        "detail": "Custom rules live in .factory/guardrails/eslint/ledgerly-plugin.mjs and are registered in .factory/rules/ledgerly.yaml (outside guardrails/**, needed so the factory knows the rule ids)."
+      },
+      {
+        "title": "Behaviour changes",
+        "detail": "recordPayment now takes the currency and marks paid only a sent invoice whose amount and currency match; logEmail takes orgId; payInvoice refuses non-sent invoices."
+      },
+      {
+        "title": "Proof still holds",
+        "detail": "invoice-numbers-never-repeat: lib/invoices.ts changed only in the CSV amount formatting, not in number claiming."
+      }
+    ],
+    "problems": [
+      {
+        "what": "The factory's prove command cannot run examples for custom eslint rules here, so those were proven by hand with eslint (see the capture).",
+        "blocks": false,
+        "next": "needs_person",
+        "need": "Confirm the proof is acceptable."
+      },
+      {
+        "what": "The existing health check replies ok:false even when the database is up, so the home/health runtime guardrail would fail; not changed here.",
+        "blocks": false,
+        "next": "retry"
+      },
+      {
+        "what": "Integer-only money columns in migrations and listing new settings in .env.example are not machine-checked by these rules.",
+        "blocks": false,
+        "next": "retry"
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "233e6908c42bdd85be47eee4d008d43067739d3b",
+  "media_prefix": "reports/2026-12-09/wi_01M9E2TGQ8JAFTRQ2701D28X37/hardener-1",
+  "inline": {
+    "files/bad-good.txt": "\n/home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/app/zz/actions.ts\n  2:23   error  Call requireUser or getServerSession as the first statement, before reading input or touching data  ledgerly/session-first\n  2:103  error  Take the org from the session, never from form data                                                 ledgerly/session-first\n\n/home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/app/zz/bad.tsx\n  1:1   error  Only lib/ may import stripe or resend or read their secrets. Go through lib/  ledgerly/only-lib-talks-to-vendors\n  2:18  error  Only lib/ may import stripe or resend or read their secrets. Go through lib/  ledgerly/only-lib-talks-to-vendors\n\n/home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/lib/zbad.ts\n  2:51   error  SQL on org data must filter by org_id (reviewed exceptions are listed in eslint.config.mjs)  ledgerly/sql-names-org\n  2:121  error  Money is whole cents. Convert only in lib/money.ts                                           ledgerly/no-float-money\n  2:122  error  Money is whole cents. Convert only in lib/money.ts                                           ledgerly/no-float-money\n\n✖ 7 problems (7 errors, 0 warnings)\n\ngood examples (lib/zgood.ts, app/zz/route.ts) produced no findings in the run above; bad examples produced 7 findings across 4 rules\n",
+    "files/after.txt": "$ npx eslint .  (after the fixes)\nexit=0\n\n12 guardrail(s); the list and the tools agree\n"
+  },
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "files/bad-good.txt",
+        "kind": "log",
+        "file": "files/bad-good.txt",
+        "commit": "",
+        "check": null,
+        "observed": "holds",
+        "route": null,
+        "viewport": null,
+        "line": "Each new rule fails on its bad example (7 findings) and the good examples report nothing.",
+        "role": "hardener",
+        "surface": "ledgerly-api"
+      },
+      {
+        "id": "files/after.txt",
+        "kind": "log",
+        "file": "files/after.txt",
+        "commit": "",
+        "check": null,
+        "observed": "holds",
+        "route": null,
+        "viewport": null,
+        "line": "The dashboard page no longer imports Stripe; lint is clean.",
+        "role": "hardener",
+        "surface": "ledgerly-web"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-09T19:09:06.613Z"
+}

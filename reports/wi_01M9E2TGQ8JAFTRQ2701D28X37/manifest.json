@@ -1,0 +1,32 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-09/wi_01M9E2TGQ8JAFTRQ2701D28X37/hardener-1",
+  "artifacts": [
+    {
+      "id": "files/bad-good.txt",
+      "kind": "log",
+      "file": "files/bad-good.txt",
+      "commit": "",
+      "check": null,
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Each new rule fails on its bad example (7 findings) and the good examples report nothing.",
+      "role": "hardener",
+      "surface": "ledgerly-api"
+    },
+    {
+      "id": "files/after.txt",
+      "kind": "log",
+      "file": "files/after.txt",
+      "commit": "",
+      "check": null,
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "The dashboard page no longer imports Stripe; lint is clean.",
+      "role": "hardener",
+      "surface": "ledgerly-web"
+    }
+  ]
+}
