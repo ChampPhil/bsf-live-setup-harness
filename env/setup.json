@@ -1,10 +1,10 @@
 {
-  "stage": "boot",
-  "waiting_on": "the boot of the saved recipe (factory-setup-boot.yml)",
+  "stage": "pr",
+  "waiting_on": "the pull request being opened (factory-setup-pr.yml)",
   "failures": {},
   "last_failure": null,
   "retry": null,
   "request": null,
   "pull": null,
-  "updated_at": "2026-12-09T17:17:19.874Z"
+  "updated_at": "2026-12-09T17:18:50.359Z"
 }
