@@ -1,0 +1,17 @@
+
+/home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/app/zz/actions.ts
+  2:23   error  Call requireUser or getServerSession as the first statement, before reading input or touching data  ledgerly/session-first
+  2:103  error  Take the org from the session, never from form data                                                 ledgerly/session-first
+
+/home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/app/zz/bad.tsx
+  1:1   error  Only lib/ may import stripe or resend or read their secrets. Go through lib/  ledgerly/only-lib-talks-to-vendors
+  2:18  error  Only lib/ may import stripe or resend or read their secrets. Go through lib/  ledgerly/only-lib-talks-to-vendors
+
+/home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/lib/zbad.ts
+  2:51   error  SQL on org data must filter by org_id (reviewed exceptions are listed in eslint.config.mjs)  ledgerly/sql-names-org
+  2:121  error  Money is whole cents. Convert only in lib/money.ts                                           ledgerly/no-float-money
+  2:122  error  Money is whole cents. Convert only in lib/money.ts                                           ledgerly/no-float-money
+
+✖ 7 problems (7 errors, 0 warnings)
+
+good examples (lib/zgood.ts, app/zz/route.ts) produced no findings in the run above; bad examples produced 7 findings across 4 rules

@@ -1,0 +1,4 @@
+$ npx eslint .  (after the fixes)
+exit=0
+
+12 guardrail(s); the list and the tools agree
