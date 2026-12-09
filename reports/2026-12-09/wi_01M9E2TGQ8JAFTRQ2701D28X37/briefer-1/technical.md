@@ -1,139 +1,126 @@
 ## Start here
 
-A request enters at a page, a server action or a route. Each one should check who is signed in, then call a function in `lib/` that queries the database with the org id.
+A guardrail is a written rule that the factory checks on every change. This change adds seven of them. It also fixes the code that already broke some of them.
 
-The Stripe webhook is the exception. Stripe calls it with no login, so it checks a signature and then calls `recordPayment`.
+There are two kinds. A static guardrail is checked by reading the source code. Here a lint tool, ESLint, does the reading. A runtime guardrail is checked by using the running app, the way a visitor would.
 
-Open these first. `lib/invoice-repo.ts` holds the queries. `app/invoices/actions.ts` holds send and pay. `.factory/guardrails/eslint/ledgerly-plugin.mjs` holds the new lint rules. `eslint.config.mjs` says where they apply.
+Four of the seven are static. They are about queries that name the organisation, the session check in actions and routes, whole-cent money, and keeping Stripe and Resend inside `lib/`. Three are runtime. They are about invoices staying inside their organisation, payment notices from Stripe, and send and pay only from the right status.
 
-The new rules live in the guardrail files. The code edits remove what already broke them.
+An organisation is one customer company using Ledgerly. Every invoice belongs to one. Money is stored as whole cents, as integers, so there are no rounding errors.
 
-## .factory/guardrails/guardrails.yaml
+The map of files is short.
 
-This file lists every guardrail the factory enforces. It gains seven entries, all with `origin: guardrail_finder`.
+- `.factory/guardrails/eslint/ledgerly-plugin.mjs` holds the four new lint rules.
+- `eslint.config.mjs` switches those rules on for the right folders.
+- `.factory/guardrails/guardrails.yaml`, `.factory/guardrails/GUARDRAILS.md` and `.factory/rules/ledgerly.yaml` describe the rules for the factory and for people.
+- `lib/money.ts`, `lib/invoices.ts` and `lib/invoice-repo.ts` are the shared code that the app calls for money, invoice logic and the database.
+- `app/invoices/actions.ts` and `app/api/webhooks/stripe/route.ts` are the two places where a request enters and changes an invoice.
+- `app/dashboard/page.tsx` is a page that had a stray import.
 
-Four are `static`: `sql-on-org-data-names-the-org`, `session-checked-before-anything-else`, `money-is-whole-cents`, `only-lib-talks-to-stripe-and-resend`. Each names an ESLint rule and a bad and good example.
-
-Three are `runtime`, with steps and "must be true" lines for the verifier: `invoices-stay-inside-their-org`, `stripe-payment-notice-matches-invoice`, and the send-once rule.
-
-## .factory/guardrails/GUARDRAILS.md
-
-This is the human-readable copy that builders and reviewers read. It adds the same seven rules with the reason, scope and examples. It is the file the factory shows to every future change.
-
-## .factory/rules/ledgerly.yaml
-
-A rule pack tells the factory how to run ESLint and which rules exist. This one is new. It lists the four `ledgerly/...` rules as errors with bad and good samples. It says the check command is `npx eslint .`.
+A request enters either through a form on an invoice page, which calls a server action, or through Stripe calling the webhook. Both end in `lib/invoice-repo.ts`, which talks to the database.
 
 ## .factory/guardrails/eslint/ledgerly-plugin.mjs
 
-This new file is a small ESLint plugin with four rules.
+This file is new. It is a small ESLint plugin named `ledgerly`. It holds one custom rule per static guardrail. Each rule walks the syntax tree of a file and reports a spot that breaks the rule.
 
-`sql-names-org` reads string and template literals. If one names invoices, customers, payments or email_log after FROM, JOIN, UPDATE or INTO, it must also contain `org_id`. It skips functions on an allow list. A template literal assigned to a variable is skipped, as it is checked where it is used.
+`sql-names-org` looks at every string and template string. It decides the text is a query on org data when it contains FROM, JOIN, UPDATE or INTO followed by `invoices`, `customers`, `payments` or `email_log`. If that text does not contain `org_id`, it reports. A query inside a function named on the allow list is let through. A template string assigned straight to a variable is skipped, on the idea that the real query is checked where it is used.
 
-`session-first` runs on `'use server'` files and route files. Each exported function, or HTTP-method handler, must have `requireUser` or `getServerSession` in its first statement. It also reports `.get("...org...")` on form data.
+`session-first` applies to files that start with the `"use server"` directive, and to `route.ts` files. In a server file, every exported function is checked. In a route file, only exported functions named like HTTP methods (GET, POST and so on) are checked. The first statement of each must contain a call to `requireUser` or `getServerSession`. A second check reports any `.get("...")` call whose argument mentions "org". That catches reading the organisation from form data.
 
-`no-float-money` reports `parseFloat`, `toFixed`, and `* 100` or `/ 100`.
+`no-float-money` reports `parseFloat`, `.toFixed`, a multiplication by the literal 100 and a division by the literal 100. It only sees the literal number 100. A divisor held in a variable would not be caught.
 
-`only-lib-talks-to-vendors` reports imports of `stripe` or `resend`, and reads of `STRIPE_SECRET_KEY`, `RESEND_API_KEY` or `DATABASE_URL` from `process.env`.
+`only-lib-talks-to-vendors` reports an import of `stripe` or `resend`, including their subpaths. It also reports reading `process.env.STRIPE_SECRET_KEY`, `RESEND_API_KEY` or `DATABASE_URL`.
+
+All four rules were written to match the examples in the guardrail text. No lint output appears in the verifier's report, so these rules were not seen running in the evidence.
 
 ## eslint.config.mjs
 
-This file decides which rules run where. It imports the plugin and adds four blocks.
+This is the lint configuration. It imports the plugin and adds four blocks. Each block names the folders it applies to and the rule it turns on as an error.
 
-The SQL rule covers `lib/` and `app/` and allows `recordPayment` and `GET` (the health check). The session rule covers `actions.ts` and `route.ts`, except health, auth and the Stripe webhook. The money rule skips `lib/money.ts`. The vendor rule covers `app/` and `components/`. Test files are ignored.
+The org rule covers `lib/` and `app/`. It skips test files. Its allow list is `recordPayment` and `GET`. The first is the payment webhook's database function, which has no signed-in person. The second is the health check's route handler, which counts rows. The comment beside the block explains both exceptions.
 
-## app/api/webhooks/stripe/route.ts
+The session rule covers `app/**/actions.ts` and `app/**/route.ts`. It skips the health endpoint, the sign-in routes and the Stripe webhook. Those three are public by design.
 
-This is the endpoint Stripe calls after checkout. It used to pass the invoice id, session id and amount. It now also passes `session.currency` (empty string if missing) so `recordPayment` can compare it.
+The money rule covers `lib/`, `app/` and `components/`. It skips `lib/money.ts`, the one file allowed to convert, and test files.
 
-## lib/invoice-repo.ts
+The vendor rule covers `app/` and `components/` and skips test files. Because `lib/` is not in its scope, `lib/` stays free to call Stripe and Resend.
 
-This file holds the database queries.
+## .factory/guardrails/guardrails.yaml
 
-`recordPayment` took three values and inserted a payment, then marked the invoice paid. Now it takes a currency too. The insert is `INSERT ... SELECT` from `invoices` with `status = 'sent'`, equal `amount_cents` and equal lowercased currency. `ON CONFLICT DO NOTHING RETURNING id` returns a row only for a new payment. If there is no row it returns, so a replay, short amount, wrong currency or draft changes nothing. Otherwise it sets the invoice to paid. A comment records the org_id exception.
+This is the machine-readable list of guardrails. Seven entries are added, each with `origin: guardrail_finder`, which marks that a finder tool proposed them.
 
-`logEmail` took only an invoice id. Now `orgId` comes first. The insert selects from `invoices WHERE org_id AND id`, so a foreign invoice id logs nothing.
+The four static entries name the lint rule that checks them and the config file. They each carry a bad example and a good example. The three runtime entries carry steps and must-be-true lines. The verifier follows those steps in the running app.
 
-## app/invoices/actions.ts
+The runtime entries are `invoices-stay-inside-their-org`, `stripe-payment-notice-matches-invoice` and `invoice-sends-once-and-pays-only-when-sent`. The static ones are `sql-on-org-data-names-the-org`, `session-checked-before-anything-else`, `money-is-whole-cents` and `only-lib-talks-to-stripe-and-resend`.
 
-This file holds the send and pay server actions. A server action runs on the server. The browser calls it when a form is submitted.
+The request described the vendor rule as also requiring new settings to appear in `.env.example`. The entry as written does not mention that, and no lint rule here checks it.
 
-`sendInvoice` loads the invoice for the signed-in org. It calls `markSent`, which only succeeds for a draft. It then sends the email and calls `logEmail`. The new first argument to `logEmail` is `user.orgId`.
+## .factory/guardrails/GUARDRAILS.md
 
-`payInvoice` loads the invoice the same way. Before this change it went straight to `createCheckout`. Now it calls `canPay(invoice)` first. If the invoice is not `sent`, it throws "is not payable". A draft was never sent to the customer, so charging it makes no sense. A paid invoice would be charged twice.
+This is the same list written for people. Anyone changing code is told to follow it. The file gains seven sections. Each has the rule, why it exists, where it applies, and the bad and good example, or the steps for runtime ones. It is the text the verifier and builder read, so it must match the YAML.
 
-The throw shows up as an error in the app log. The person sees the error page, not a Stripe redirect.
+## .factory/rules/ledgerly.yaml
 
-## lib/invoices.ts
-
-This holds invoice rules and the CSV export. `toCsv` used `(amountCents / 100).toFixed(2)`. It now calls `plainAmount`. `canPay` already existed and is now used.
+This file is new. It is a rule pack, which tells the factory's tooling how to run a linter and which rules belong to it. It names ESLint, how to detect its config, the commands to check and to fix, and a baseline file for known suppressions. Then it lists the four `ledgerly/...` rules, each with the concern and the bad and good example. Without it the factory would not know that the custom rules exist.
 
 ## lib/money.ts
 
-This is the one place allowed to convert cents. It gains `plainAmount(cents)`. It throws for non-integers. It returns an optional minus sign, whole part from `Math.floor(abs / 100)`, and two cent digits padded from `abs % 100`.
+This file holds the helpers for turning cents into text. It is the one place allowed to convert.
+
+A new function, `plainAmount(cents)`, returns a plain decimal string such as "12.50". It throws if given a value that is not an integer. It splits the absolute value into whole units with `Math.floor(abs / 100)` and cents with `abs % 100`. It pads the cents to two digits. It puts a minus sign in front for negatives. Only integer arithmetic is used.
+
+Inside this file the division by 100 stays, because the money rule skips it. The older `formatMoney` still divides by 100 for display.
+
+## lib/invoices.ts
+
+This file holds pure invoice logic: overdue, outstanding amounts, who may send or pay, and the CSV export. The export function `toCsv` used to build the amount column with `(inv.amountCents / 100).toFixed(2)`. That breaks the new money rule. It now calls `plainAmount(inv.amountCents)`.
+
+For a normal whole-cent amount the text is meant to be the same. Only the way it is computed changed. This file is also covered by an existing proof that invoice numbers are never given out twice. The change here does not touch number handing-out, and the proof was not changed. The report does not show it being re-run.
+
+## lib/invoice-repo.ts
+
+This file is the database layer. Every other part of the app asks it for data. Two functions change.
+
+`logEmail` records each invoice email in the `email_log` table. It used to take only an invoice id. A wrong id could therefore log an email against another organisation's invoice. It now takes `orgId` first. It inserts with `SELECT id, ... FROM invoices WHERE org_id = $1 AND id = $2`. If the invoice belongs to another organisation, the select returns nothing and no row is written.
+
+`recordPayment` is called by the Stripe webhook after a checkout completes. It used to insert a payment and then set the invoice to paid, with no checks. It now takes a fourth argument, `currency`. The insert selects from `invoices` and only produces a row when the id matches, the status is `sent`, the invoice amount equals the paid amount, and the currencies match ignoring case. The existing conflict clause on the Stripe session id still makes a repeat notice add nothing.
+
+The insert uses `RETURNING id`. If no row came back, the function returns and does nothing more. Only when a row was added does it run the update that sets the invoice to `paid`, and that update still requires status `sent`.
+
+`recordPayment` does not filter by `org_id`. A comment says why. The webhook has no signed-in user, and the invoice id comes from the checkout the app itself created. This is the reviewed exception listed in the lint config.
+
+## app/api/webhooks/stripe/route.ts
+
+This is the route Stripe calls. It checks the signature of each notice and refuses a bad or missing one. For a `checkout.session.completed` event with an invoice reference and a total, it calls `recordPayment`.
+
+The only change is that the call now also passes `session.currency`, or an empty string if Stripe sent none. An empty string cannot equal an invoice currency, so such a notice marks nothing paid. The signature handling is unchanged.
+
+## app/invoices/actions.ts
+
+This file holds the server actions for the invoice page. A server action is a function that runs on the server when a form is submitted. Each starts by calling `requireUser`, which returns the signed-in person and their organisation.
+
+`sendInvoice` now passes `user.orgId` as the new first argument to `logEmail`. The order is the same as before: find the invoice for this organisation, mark it sent only if it is a draft, send the email, then log it. A second send fails at the draft check, before any email.
+
+`payInvoice` gains one line. It first loads the invoice for the user's organisation. Then it throws `invoice <number> is not payable` unless `canPay(invoice)` is true. `canPay` already existed in `lib/invoices.ts`, and its unit test expects true for a sent invoice and false for a void one. So a draft or paid invoice no longer reaches Stripe checkout. An import of `canPay` was added.
+
+Both actions throw rather than redirect on failure, so the person sees an error page.
 
 ## app/dashboard/page.tsx
 
-The dashboard page imported `Stripe` and never used it. The import is removed, since pages must not import Stripe.
-
-## How the three runtime checks were exercised
-
-The verifier started the app with its database. It created a second organisation with its own draft and sent invoices. It signed in as the first organisation, called Acme.
-
-For org isolation it opened the list and the CSV link. Only Acme rows appeared. It opened invoice 101, which belongs to the other organisation, and got a 404 page. It then forged the hidden id field on the Send form to 101. The invoice stayed a draft and no email log row appeared. This works because `getInvoice` and `markSent` already filter by the session's org. The new rule keeps it that way.
-
-For the payment notice it signed notices with the test webhook secret. The exact notice made one invoice paid and added one payment row. The same notice again returned 200 and changed nothing. A short amount, a euro currency and a draft invoice each kept their status and got no payment row. A bad signature and a missing one returned 400.
-
-For send and pay it pressed Send on a draft and saw status sent and one email log row. A second send failed, and so did sending a paid invoice. The count stayed at one. Pay on a draft and on a paid invoice failed with "not payable". Pay on a sent invoice passed the check, then Stripe refused the dummy key.
-
-## Why the checks are shaped this way
-
-The SQL rule reads text, not types. It looks for table names after SQL keywords in string literals. That is cheap and catches the common slip of leaving out `org_id`. It cannot follow a query that is assembled from several variables. The allow list keeps the exceptions few and visible.
-
-The session rule looks only at the first statement of each exported function. That is strict on purpose. If the check comes second, input may be read before the user is known. The rule also flags form fields whose name contains "org", because a hidden field can be forged by the person sending the form.
-
-The money rule bans the literal 100 in multiplication and division. It will not catch other ways to make floats, such as dividing by a variable. It is a guard against the usual mistake, not a proof.
-
-The vendor rule bans imports and secret reads outside `lib/`. The rule only covers `app/` and `components/`. Test files are ignored so tests can set up their own data.
-
-## Reading the plugin in more detail
-
-The helper `literalText` turns a string or template literal into plain text. For a template with parts, it joins the fixed pieces with spaces. Anything else gives null and is ignored.
-
-The helper `enclosingFunctionNames` walks up from a node and collects the names of function declarations around it. The SQL rule uses it to honour the allow list. That is why `recordPayment` and `GET` are named in `eslint.config.mjs` and not in the plugin.
-
-In `session-first`, the check `hasSessionCall` walks the first statement's syntax tree. It looks for a call to `requireUser` or `getServerSession` anywhere inside that statement. So `const user = await requireUser();` passes. A first line that reads `form.get("id")` fails.
-
-The same rule decides what counts as a route handler. A file named `route.ts` is a route file. Only exports named GET, POST, PUT, PATCH, DELETE, HEAD or OPTIONS are checked there. Other exports are left alone.
-
-In a `'use server'` file, every exported function is checked. Arrow functions assigned to an exported constant are checked too. A function with an expression body, such as `() => x`, is reported because it has no first statement.
-
-## What the existing code looked like against the rules
-
-`app/invoices/actions.ts` already called `requireUser` first in both actions. `app/api/export/route.ts` did the same by hand. So no change was needed there for the session rule.
-
-The Stripe import on the dashboard page and the `toFixed` in the CSV code were the two direct breaks of the vendor and money rules. Both are fixed in this change.
-
-The two queries that took only an invoice id were `logEmail` and `recordPayment`. `logEmail` now takes the org. `recordPayment` cannot, so it is on the allow list. It is protected by the status, amount and currency checks.
-
-No baseline file was added. A baseline would have recorded known breaks and let them stay. Here the breaks were fixed instead.
-
-## Order of events for one send
-
-The person presses Send on a draft. The form posts the invoice id. `sendInvoice` runs `requireUser`, then `getInvoice`, then `markSent`. Only then is the email sent and logged. If the invoice was already sent, `markSent` returns false and the action throws before any email goes out. That ordering is what gives the "once" in the send-once rule.
+This is the dashboard page. It had `import Stripe from "stripe"` which it never used. A page must not talk to Stripe, and the new vendor rule would flag it. The line is removed. Nothing else changes.
 
 ## Across files
 
-Order for a payment: signature check, `recordPayment` insert guarded by status, amount and currency, then the paid update. The insert and update are two statements, not one transaction.
+For a payment, the order is: Stripe calls the webhook, the signature is checked, `recordPayment` runs the guarded insert, and only a successful insert leads to the update to paid.
 
-Empty states: with no matching invoice, `recordPayment` returns quietly and the webhook still answers 200. Bad or missing signatures give 400, which the verifier saw.
+For a send, the order is: session check, load invoice by organisation, mark sent, send email, log email by organisation.
 
-No database column, migration or environment variable changed.
+No migration is added. No data shape changes. No new environment settings were added. The change does not touch `.env.example`.
 
 ## What was not tested
 
-The verifier ran the three runtime rules in the live app. It saw the org-scoped list, the 404, the sent page and the signed webhook cases. It reported them as holding. Screenshots cover the list, the 404 and the sent page. The webhook and pay results are in the verifier's text, with no picture.
+The verifier ran the three runtime guardrails in the running app, and all held. It created a second organisation. It saw the list and the CSV contain only the first organisation's rows. It saw a 404 for the other organisation's invoice. It saw that a forged hidden id on Send left the other invoice a draft with no email row. It sent signed notices and saw the exact-amount one mark an invoice paid once, and the repeat, short, wrong-currency, draft, bad-signature and missing-signature cases change nothing. It saw one email row after a send, and failures on a second send and on pay for draft and paid invoices.
 
-The Stripe checkout redirect was not seen, because the sandbox key is a dummy.
+Not shown: any run of ESLint, so the four static rules are untested in the evidence. Nothing shows them rejecting a bad example or accepting the current code. The Stripe checkout redirect for a sent invoice was not seen. Stripe rejected the sandbox's dummy key after the status check passed.
 
-The four lint rules have no recorded run in the evidence. No test of the rules, no CSV output and no run of the invoice-number proof is shown. The verifier says no test files or scripts changed.
+Also absent: a `.env.example` check, a check on database column types, and any entry in `baselines.json`. The change touches no tests.
