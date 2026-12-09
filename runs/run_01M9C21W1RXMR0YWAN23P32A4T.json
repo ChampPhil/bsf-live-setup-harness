@@ -1,0 +1,51 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9C21W1RXMR0YWAN23P32A4T",
+  "work_item": "wi_01M9BZ1W9X1TNBY4GZNAECV8M3",
+  "pipeline": "product_work",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-09T00:08:03.384Z",
+  "ended_at": "2026-12-09T00:17:32.788Z",
+  "duration_sec": 569,
+  "outcome": "draft_pr",
+  "pr": 244,
+  "steps": [
+    {
+      "role": "builder",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 387,
+      "tokens": {
+        "in": 23,
+        "out": 6188,
+        "cached": 409677
+      },
+      "cost_usd": 0.2188,
+      "transcript": null,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.2188,
+  "escalated": false,
+  "phases": [
+    {
+      "name": "starting_up",
+      "at": "2026-12-09T00:08:03.384Z",
+      "ended_at": "2026-12-09T00:10:32.210Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-09T00:10:32.210Z",
+      "ended_at": "2026-12-09T00:16:57.502Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-09T00:16:57.502Z",
+      "ended_at": null
+    }
+  ]
+}
