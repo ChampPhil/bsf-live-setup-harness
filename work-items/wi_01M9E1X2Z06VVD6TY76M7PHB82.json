@@ -1,0 +1,24 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9E1X2Z06VVD6TY76M7PHB82",
+  "created_at": "2026-12-09T18:43:55.488Z",
+  "source": {
+    "kind": "dashboard",
+    "ref": null,
+    "actor": "ChampPhil",
+    "via": null
+  },
+  "trigger_class": "request",
+  "pipeline": "gardening",
+  "request_kind": "tidy",
+  "title": "[Tidy] Live proof: local-terminal request check (do not build)",
+  "body": "Filed from a local terminal to prove the request command. Close without building.",
+  "priority": "normal",
+  "fingerprint": "sha256:a650c7b5d379a8bd2550049290ff19d597cce7d33090645fa857e7ad8b703296",
+  "status": "queued",
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null
+}
