@@ -1,0 +1,52 @@
+{
+  "role": "acceptance",
+  "attempt": 1,
+  "commit": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [],
+    "blocks": [],
+    "problems": [
+      {
+        "what": "ledgerly-api: Nothing was captured of this service response, so nobody has looked at what the change made.",
+        "where": "ledgerly-api",
+        "expected": "the person who asked would accept it as finished",
+        "observed": "Nothing was captured of this service response, so nobody has looked at what the change made.",
+        "blocks": true,
+        "next": "retry"
+      }
+    ]
+  },
+  "media_commit": null,
+  "media_prefix": "",
+  "inline": {},
+  "problems": [],
+  "acceptance": {
+    "status": "judged",
+    "commit": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
+    "attempt": 1,
+    "result": {
+      "schema": "acceptance/1",
+      "commit": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
+      "attempt": 1,
+      "surfaces": [
+        {
+          "surface": "ledgerly-api",
+          "kind": "api_only",
+          "accept": false,
+          "problems": [
+            {
+              "what": "Nothing was captured of this service response, so nobody has looked at what the change made.",
+              "where": "ledgerly-api"
+            }
+          ]
+        }
+      ],
+      "earlier": []
+    },
+    "earlier_asked": [],
+    "captures": [],
+    "cost_usd": null
+  },
+  "stored_at": "2026-12-09T21:51:06.504Z"
+}
