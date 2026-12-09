@@ -1,64 +1,81 @@
 ## Start here
 
-Three files change. The home page is the screen at `/`. Its code is `app/page.tsx`. A new unit test, `app/page.test.ts`, checks that page. The test runner's settings file, `vitest.config.ts`, gets one new line so the runner can read the page.
+A visitor requests `/`. Next.js runs the home page component in `app/page.tsx`. It sends back HTML. The wording change lives there.
 
-A visitor opens `/`. Next.js runs the `Home` function in `app/page.tsx` and sends back the HTML. The test does the same thing without a browser. It calls `Home()` and turns the result into an HTML string.
+A new test, `app/page.test.ts`, calls that same component and checks the HTML it produces. The test tool is Vitest. It is configured in `vitest.config.ts`. A separate cleanup touches `app/dashboard/page.tsx`, the signed-in dashboard.
 
-No one opened the running app. The app build fails on an old lint error in `app/dashboard/page.tsx`. That is an unused Stripe import. Only the unit test saw the new text.
+Which file to open for what:
+
+- To see the new words, open `app/page.tsx`.
+- To see how the words are guarded, open `app/page.test.ts`.
+- To see why the test can load a `.tsx` file, open `vitest.config.ts`.
+- To see the unrelated cleanup, open `app/dashboard/page.tsx`.
+
+The run ends in two places. For a visitor, it ends in the browser, which shows the page. For a developer, it ends in the test report, which shows pass or fail.
 
 ## app/page.tsx
 
-This file is the home page. It returns a section with a heading, a tagline paragraph and a Sign in link.
+This file is the home page. It exports a function, `Home`, that returns a `section`. The section holds an `h1`, a paragraph and a second paragraph with the Sign in link.
 
-Before, the first paragraph held a long sentence. It began "Send invoices, take card payments through Stripe". It ended "see what is still owed at a glance." Now it reads "Get paid faster, with less chasing." The request asked for that copy.
+Before, the first paragraph held a long sentence. It named Stripe and said invoices could be sent and card payments taken. It also said the visitor could see what was still owed at a glance.
 
-The heading is still `{appName()}: invoices that get paid`. The function `appName()` comes from `lib/brand.ts`. It gives "Ledgerly" unless `NEXT_PUBLIC_APP_NAME` is set. The link `<a href="/login">Sign in</a>` is untouched. The page imports nothing from Stripe.
+Now that paragraph says "Get paid faster, with less chasing." Only the text inside the `p` tag changed. The tag, its position and the markup around it are the same.
+
+The `h1` still reads `{appName()}: invoices that get paid`. The function `appName()` lives in `lib/brand.ts`. It returns the setting `NEXT_PUBLIC_APP_NAME`, or "Ledgerly" when that setting is empty. So the heading still starts with "Ledgerly". The Sign in link still points at `/login`.
+
+Why change it: the owner asked for new wording. The request said to change the line under the Ledgerly heading to this exact sentence. No other file shows this tagline. The README and the page description in the site layout use different wording. The request did not cover them, so they were left alone.
 
 ## vitest.config.ts
 
-This file holds the settings for vitest, the test runner. It now has `esbuild: { jsx: "automatic" }`.
+This file configures Vitest, the tool that runs the tests. Vitest runs in a Node environment. It only picks up files that match `**/*.test.ts`. It also holds the coverage settings and a path alias, `@`, which points at the project root.
 
-`tsconfig.json` sets `jsx` to `preserve`, because Next.js compiles JSX itself. Vitest does not use Next.js. It compiles files with esbuild. The page has no `import React`. Without this line, the test would fail with "React is not defined".
+The change adds one line: `esbuild: { jsx: "automatic" }`. JSX is the tag-like syntax that page files use, such as `<h1>`. A tool must turn it into plain function calls before it can run. esbuild is the compiler Vitest uses for that step.
 
-The setting affects only how tests compile. The Next.js build does not read it.
+Why it was needed: `tsconfig.json` sets JSX to "preserve". Next.js wants that, because Next compiles JSX itself. But "preserve" leaves the tags in place. The new test imports `app/page.tsx`. Without this line, the import could fail on the first tag.
+
+With "automatic", esbuild compiles the tags and adds the React import by itself. That is why the page file needs no `import React`. Nothing else in the config changed. The include pattern, the environment and the coverage list are as before.
+
+One effect to know: this setting applies to every test run, not just the new test. Existing tests are plain `.ts` files without JSX, so it should not change them. The verifier reports that none was removed or skipped.
 
 ## app/page.test.ts
 
-This is a new test. It is a plain `.ts` file because the config only includes `**/*.test.ts`, so it holds no JSX.
+This is a new test file. It checks the home page.
 
-It calls `Home()` and passes the result to `renderToStaticMarkup` from `react-dom/server`. That package is already a dependency. Two cases run:
+It is a `.ts` file, not `.tsx`, because Vitest only includes `**/*.test.ts`. So the file contains no JSX. It imports `renderToStaticMarkup` from `react-dom/server`, which turns a component into an HTML string. It imports `Home` from `./page`.
 
-- The HTML contains `<p>Get paid faster, with less chasing.</p>`. It does not contain "see what is still owed at a glance".
-- The HTML matches `<h1>Ledgerly`. It contains `<a href="/login">Sign in</a>`.
+At the top of the `describe("Home")` block, it runs `renderToStaticMarkup(Home())` once. The string is stored in `html`. `Home()` is called directly, like a plain function. This works because `Home` takes no arguments and uses no hooks.
 
-The test also covers the changed line. The repository's coverage rule asks for at least 80% on changed files.
+There are two tests:
 
-## How the three files fit together
+- "shows the new tagline" expects `html` to contain `<p>Get paid faster, with less chasing.</p>`. It also expects `html` not to contain "see what is still owed at a glance", a piece of the old line. This proves the new words are present and the old ones are gone.
+- "keeps the heading and sign in link" expects `html` to match `/<h1>Ledgerly/`. It also expects the exact link `<a href="/login">Sign in</a>`. This guards the two things the home-page rule cares about: the app name in the heading, and a link to sign in.
 
-The page is the thing being changed. The test is the proof of the change. The config is the bridge that lets the proof read the page.
+Why add it: the project has a gate that wants at least 80% coverage of changed lines. No test covered `app/page.tsx` before, so the changed line would have been uncovered. The file uses no `console.log`, which the repo forbids.
 
-Think of one run of `npx vitest run`. Vitest finds `app/page.test.ts` because its name ends in `.test.ts`. The test imports `./page`. That import pulls in `app/page.tsx`. The page file contains JSX, which is the HTML-like syntax React uses. Vitest hands the file to esbuild, a fast compiler. The new `jsx: "automatic"` setting tells esbuild how to turn that syntax into plain function calls. Then `Home()` runs, and the test inspects the output.
+A limit: the test assumes `NEXT_PUBLIC_APP_NAME` is not set to something else. If it were, the `h1` would not start with "Ledgerly". The test would then fail.
 
-The test builds its HTML once, in the body of `describe`, and both cases read the same string. That is fine here because the page takes no input and reads no database. It does call `appName()`, which reads an environment variable. If `NEXT_PUBLIC_APP_NAME` were set in the test environment, the heading check would fail, because it expects "Ledgerly".
+## app/dashboard/page.tsx
 
-## Across the files
+This is the dashboard page for a signed-in user. It loads invoices, works out what is overdue and outstanding, and shows the totals.
 
-Order of events: the page text changes, and the config lets the test compile the page. The test then checks the text. No data, settings or environment variables are added. No `console.log` is used, which the repository forbids.
+The change deletes one line: `import Stripe from "stripe";`. Nothing on the page used it. An unused import fails the lint rule for unused variables. The lint step runs as part of `next build`, so the build failed, and the tests gate with it. The builder removed the line to get the build green.
 
-## Guardrails touched
+This was not in the plan. The planned files were the home page, the test and the config. The line is safe to remove because it was never called. The page's other imports, its `requireUser` check and its exported `dynamic = "force-dynamic"` are the same.
 
-The repository keeps a list of rules every change must respect. Four matter here.
+It also fits an owner rule: a page under `app/` must never import Stripe. Payment calls go through `lib/stripe.ts`. So the deleted line was breaking that rule as well as the build.
 
-The first forbids `console.log` in `.ts` and `.tsx` files. Neither the page nor the test calls it.
+## Across files
 
-The second says pages must never talk to Stripe directly. The page imports nothing from Stripe. The old tagline only named Stripe in its words, and the new one does not.
+The order of events for a visitor is simple. They request `/`. Next.js calls `Home`. `Home` calls `appName()` and returns the markup. The browser shows the new line.
 
-The third says the home page must show the app name in its heading and a Sign in link that opens the sign-in page. The heading and link code are unchanged. The test confirms they are still in the HTML. Only a run in the real app can confirm the link opens the sign-in page, and that did not happen.
+For a developer, `npm test` starts Vitest. Vitest reads `vitest.config.ts` and finds `app/page.test.ts`. esbuild compiles `app/page.tsx` on import. The test renders it and checks the HTML.
 
-The fourth covers invoice numbers and the health check. Nothing in this change touches `lib/invoices.ts` or the health endpoint, so those proofs do not need to change.
+No data is added, changed or removed. There is no new setting and no new environment variable. There are no error or empty states, because the page is static text. Money, `org_id` scoping and Stripe or Resend calls are not touched.
 
 ## What was not tested
 
-The builder ran `npx vitest run`. Eight files passed and one integration file was skipped. That includes the new test.
+The verifier opened `/` in the running app and saw the new line under the heading, with the Sign in link below. It searched the page HTML and found no match for "still owed". It then clicked Sign in and landed on a rendered `/login` page. These cover the first three acceptance checks.
 
-No one loaded `/` in a running app. No one clicked Sign in to see `/login` open. The home-page check that works by using the app was therefore not done. The render test shows the link exists, not that the sign-in page loads. No verifier report was available, so none of this has an independent check.
+For the fourth check, the verifier reports `npm test`: 18 passed and 2 skipped. The skipped ones are an integration test that already existed and was not touched. I did not see the test output myself, so this rests on the verifier's report.
+
+Not exercised: the health-check rule was not run, and neither was the invoice-number proof. The change touches neither area. The dashboard page was not opened in the running app. Its import removal is covered only by the build and the test run. The README and layout description were left as they were, so they still use older wording.
