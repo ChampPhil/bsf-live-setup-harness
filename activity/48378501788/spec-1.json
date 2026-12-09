@@ -1,0 +1,49 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48378501788,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9E1X2Z06VVD6TY76M7PHB82",
+  "check_id": 148573062370,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48378501788",
+  "started_at": "2026-12-09T18:54:12.274Z",
+  "ended_at": "2026-12-09T18:55:46.466Z",
+  "finished": "success",
+  "spent_usd": 0.0651566,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Inspect factory work files",
+      "at": "2026-12-09T18:55:29.269Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read guardrails and bsf check output",
+      "at": "2026-12-09T18:55:29.269Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Run spec check fully",
+      "at": "2026-12-09T18:55:34.802Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Record noop outcome",
+      "at": "2026-12-09T18:55:34.802Z"
+    },
+    {
+      "kind": "say",
+      "text": "I didn't write a spec for this work item, because there's nothing to build.",
+      "at": "2026-12-09T18:55:39.809Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T18:55:39.809Z"
+    }
+  ]
+}
