@@ -3,7 +3,7 @@
   "month": "2026-12",
   "spent_usd": {
     "setup": 2.8902,
-    "product_work": 51.466,
+    "product_work": 51.4772,
     "gardening": 4.8033,
     "hardening": 11.7252,
     "review": 2.9234,
@@ -18,15 +18,6 @@
       "agent_ceiling_usd": 6.59,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-09T18:51:06.414Z"
-    },
-    {
-      "key": "48378541110-1-triage",
-      "pipeline": "product_work",
-      "role": "triage",
-      "model": "claude-haiku-5-5",
-      "agent_ceiling_usd": 28.46,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-09T18:51:21.306Z"
     },
     {
       "key": "48378798657-1-picture",
@@ -551,9 +542,10 @@
     "48354257520-1-writer",
     "48356588551-1-writer",
     "48358034776-1-writer",
-    "48378162181-1-garden"
+    "48378162181-1-garden",
+    "48378541110-1-triage"
   ],
-  "updated_at": "2026-12-09T18:54:07.701Z",
+  "updated_at": "2026-12-09T18:56:00.182Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -701,6 +693,11 @@
       "role": "garden",
       "usd": 0.0035,
       "at": "2026-12-09T18:49:17.929Z"
+    },
+    {
+      "role": "triage",
+      "usd": 0.0112,
+      "at": "2026-12-09T18:56:00.182Z"
     }
   ]
 }
