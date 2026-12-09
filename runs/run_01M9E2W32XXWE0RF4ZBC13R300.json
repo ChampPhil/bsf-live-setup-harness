@@ -1,0 +1,51 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9E2W32XXWE0RF4ZBC13R300",
+  "work_item": "wi_01M9E2TGQ8JAFTRQ2701D28X37",
+  "pipeline": "hardening",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-09T19:00:51.421Z",
+  "ended_at": "2026-12-09T19:12:58.124Z",
+  "duration_sec": 727,
+  "outcome": "draft_pr",
+  "pr": 254,
+  "steps": [
+    {
+      "role": "hardener",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 607,
+      "tokens": {
+        "in": 79,
+        "out": 25855,
+        "cached": 2858389
+      },
+      "cost_usd": 0.7554,
+      "transcript": null,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.7554,
+  "escalated": false,
+  "phases": [
+    {
+      "name": "starting_up",
+      "at": "2026-12-09T19:00:51.421Z",
+      "ended_at": "2026-12-09T19:02:19.669Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-09T19:02:19.669Z",
+      "ended_at": "2026-12-09T19:12:21.453Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-09T19:12:21.453Z",
+      "ended_at": null
+    }
+  ]
+}
