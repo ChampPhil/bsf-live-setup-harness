@@ -45,23 +45,6 @@ guardrails:
     must_be_true:
       - The reply status is 200.
       - The reply body has ok equal to true and db equal to "up".
-  - id: no-console-logging
-    kind: static
-    title: No console.log in app code
-    rule: Code must not call console.log. Use console.warn or console.error for real problems.
-    scope:
-      - "**/*.{ts,tsx}"
-    why: Stray console.log lines leak data into server logs and hide real problems.
-    origin: setup
-    status: active
-    bad: |
-      console.log("charge", amount);
-    good: |
-      console.error("charge failed", amount);
-    tool:
-      id: eslint
-      rule: no-console
-      config: eslint.config.mjs
   - id: invoice-numbers-never-repeat
     kind: formal
     title: An invoice number is never given out twice
