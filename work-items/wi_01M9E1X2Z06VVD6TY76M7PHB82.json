@@ -15,16 +15,17 @@
   "body": "Filed from a local terminal to prove the request command. Close without building.",
   "priority": "normal",
   "fingerprint": "sha256:a650c7b5d379a8bd2550049290ff19d597cce7d33090645fa857e7ad8b703296",
-  "status": "queued",
+  "status": "running",
   "runs": [
     "run_01M9E283118A36021SBZBEVYZB",
-    "run_01M9E2WRMS28AMGW152XW7AZ4X"
+    "run_01M9E2WRMS28AMGW152XW7AZ4X",
+    "run_01M9E3D2PGGAEY0RC2DM6K72N8"
   ],
   "pr": null,
   "parent": null,
   "related": [],
   "spec": null,
-  "last_error": "the run ended before the build (skipped)",
+  "last_error": null,
   "requeues": 2,
   "reverifies": 0,
   "gate_reruns": 0
