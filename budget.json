@@ -3,7 +3,7 @@
   "month": "2026-12",
   "spent_usd": {
     "setup": 3.2704,
-    "product_work": 54.777,
+    "product_work": 54.7808,
     "gardening": 6.7248,
     "hardening": 12.4806,
     "review": 3.1428,
@@ -30,7 +30,6 @@
     }
   ],
   "settled": [
-    "46201199641-1-writer",
     "46202168024-1-writer",
     "46203350304-1-writer",
     "46203352263-1-writer",
@@ -529,9 +528,10 @@
     "48404545945-1-briefer",
     "48406189307-1-agent-verification-host",
     "48407052607-1-runtime-audit-host",
-    "48406189307-1-briefer"
+    "48406189307-1-briefer",
+    "48409082594-1-triage"
   ],
-  "updated_at": "2026-12-09T21:29:15.541Z",
+  "updated_at": "2026-12-09T21:30:27.908Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
