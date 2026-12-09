@@ -1,0 +1,128 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48382844405,
+  "role": "briefer",
+  "attempt": 1,
+  "work_item": "wi_01M9E2TGQ8JAFTRQ2701D28X37",
+  "check_id": 148595721586,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48382844405",
+  "started_at": "2026-12-09T19:25:47.245Z",
+  "ended_at": "2026-12-09T19:28:40.931Z",
+  "finished": "success",
+  "spent_usd": 0.2838299,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls brief-context brief-context/evidence; cat brief-context/spec.md brief-context/facts.json …",
+      "at": "2026-12-09T19:27:19.682Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; sed -n 80,400p guardrails.md; cat brief-context/verifier-report.json …",
+      "at": "2026-12-09T19:27:19.682Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; grep -v '^ ' brief-context/change.diff | …",
+      "at": "2026-12-09T19:27:19.682Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now the code changes.",
+      "at": "2026-12-09T19:27:19.682Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; awk '/^diff --git a\\/(app|eslint|lib|\\.factory\\/rules)/{p=1} /^diff --git …",
+      "at": "2026-12-09T19:27:25.292Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; grep -n \"canPay\" -A4 /workspace/lib/invoices.ts | …",
+      "at": "2026-12-09T19:27:25.292Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: brief-context/evidence/verifier/check1.png",
+      "at": "2026-12-09T19:27:25.292Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: brief-context/evidence/verifier/other-org.png",
+      "at": "2026-12-09T19:27:25.292Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Read",
+      "text": "Reading factory: brief-context/evidence/verifier/sent.png",
+      "at": "2026-12-09T19:27:25.292Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running mkdir -p /tmp/gh-aw/agent/bsf/brief && cd /tmp/gh-aw/agent/bsf/brief && cat …",
+      "at": "2026-12-09T19:28:00.934Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T19:28:00.934Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/brief && python3 - <<'EOF'",
+      "at": "2026-12-09T19:28:10.943Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T19:28:10.943Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/brief && python3 - <<'EOF'",
+      "at": "2026-12-09T19:28:15.946Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T19:28:15.946Z"
+    },
+    {
+      "kind": "say",
+      "text": "The long sentence is the actions paragraph; split it.",
+      "at": "2026-12-09T19:28:20.947Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/brief && python3 - <<'EOF'",
+      "at": "2026-12-09T19:28:20.947Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T19:28:26.563Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote the briefing, and `bsf check --role briefer` now passes.",
+      "at": "2026-12-09T19:28:26.563Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T19:28:26.563Z"
+    }
+  ]
+}
