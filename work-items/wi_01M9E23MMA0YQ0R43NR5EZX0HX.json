@@ -15,10 +15,13 @@
   "body": "On the Ledgerly home page, change the first line under the heading from 'Send invoices, take card payments through Stripe, and see what is still owed at a glance.' to 'Send invoices, get paid by card, and see what is still owed at a glance.' Change only that sentence.",
   "priority": "normal",
   "fingerprint": "sha256:bcc238ceea86fd4cead1708bb4f1cd90365d38d89053d119a0e872e03f999830",
-  "status": "queued",
-  "runs": [],
+  "status": "running",
+  "runs": [
+    "run_01M9E28PA7QF2J9GZ0BAJQV0ZA"
+  ],
   "pr": null,
   "parent": null,
   "related": [],
-  "spec": null
+  "spec": null,
+  "last_error": null
 }
