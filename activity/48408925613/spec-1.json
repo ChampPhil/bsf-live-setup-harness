@@ -1,0 +1,89 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48408925613,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "check_id": 148680033339,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48408925613",
+  "started_at": "2026-12-09T21:27:06.257Z",
+  "ended_at": "2026-12-09T21:29:05.170Z",
+  "finished": "success",
+  "spent_usd": 0.3484212,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read factory inputs",
+      "at": "2026-12-09T21:28:22.099Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read guardrails, route, policy",
+      "at": "2026-12-09T21:28:22.099Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Find tests and picture",
+      "at": "2026-12-09T21:28:27.671Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read test pattern",
+      "at": "2026-12-09T21:28:27.671Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-09T21:28:42.688Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Run spec check",
+      "at": "2026-12-09T21:28:42.688Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Fix fields and recheck",
+      "at": "2026-12-09T21:28:47.695Z"
+    },
+    {
+      "kind": "say",
+      "text": "The check has to run from the repository root.",
+      "at": "2026-12-09T21:28:47.695Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Recheck spec from repo root",
+      "at": "2026-12-09T21:28:47.695Z"
+    },
+    {
+      "kind": "say",
+      "text": "The spec check passes.",
+      "at": "2026-12-09T21:28:47.695Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Record final outcome via noop",
+      "at": "2026-12-09T21:28:52.701Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote the spec to `/tmp/gh-aw/agent/bsf/spec.json`, and `bsf check --role spec` passes.",
+      "at": "2026-12-09T21:28:58.292Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:28:58.292Z"
+    }
+  ]
+}
