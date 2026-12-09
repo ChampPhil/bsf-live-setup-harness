@@ -1,0 +1,64 @@
+{
+  "role": "builder",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "The home page tagline under the Ledgerly heading now reads: Invoices that get paid, without the chasing.",
+      "Why: the requested rewording.",
+      "Seen on / only."
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "files/after.png",
+        "caption": "Home page after the change"
+      }
+    ],
+    "focus": [],
+    "answers": [
+      {
+        "promise": "Open the home page at / of the running app: the paragraph directly under the heading reads exactly \"Invoices that get paid, without the chasing.\"",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Served HTML of / shows the paragraph after the h1 with that exact text; screenshot taken."
+      },
+      {
+        "promise": "On the home page, the text \"Send invoices, take card payments through Stripe, and see what is still owed at a glance.\" no longer appears anywhere.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Served HTML of / no longer contains the old sentence."
+      },
+      {
+        "promise": "On the home page, the heading still starts with \"Ledgerly\", and clicking the Sign in link opens the sign-in page at /login rather than an error or a blank page.",
+        "answer": "not_checked",
+        "why": "Heading and link href=/login seen in HTML; I did not read back the page after clicking."
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "2b11801bb8406d558e609539934f90bb24001b39",
+  "media_prefix": "reports/2026-12-09/wi_01M9EB5EZKJ8PRMRE0QFQQDC56/builder-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "files/after.png",
+        "kind": "screenshot",
+        "file": "files/after.png",
+        "commit": "",
+        "check": "paragraph under heading reads new tagline",
+        "observed": "holds",
+        "route": "/",
+        "viewport": "1440x900",
+        "line": "Home page shows the new tagline under the Ledgerly heading.",
+        "role": "builder",
+        "surface": "ledgerly-web"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-09T21:49:51.605Z"
+}

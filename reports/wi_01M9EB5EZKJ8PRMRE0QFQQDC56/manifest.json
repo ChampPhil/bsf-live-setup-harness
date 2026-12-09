@@ -1,0 +1,19 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-09/wi_01M9EB5EZKJ8PRMRE0QFQQDC56/builder-1",
+  "artifacts": [
+    {
+      "id": "files/after.png",
+      "kind": "screenshot",
+      "file": "files/after.png",
+      "commit": "",
+      "check": "paragraph under heading reads new tagline",
+      "observed": "holds",
+      "route": "/",
+      "viewport": "1440x900",
+      "line": "Home page shows the new tagline under the Ledgerly heading.",
+      "role": "builder",
+      "surface": "ledgerly-web"
+    }
+  ]
+}
