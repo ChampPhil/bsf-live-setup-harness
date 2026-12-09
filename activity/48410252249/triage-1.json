@@ -1,0 +1,55 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48410252249,
+  "role": "triage",
+  "attempt": 1,
+  "work_item": "wi_01M9EB5EZKJ8PRMRE0QFQQDC56",
+  "check_id": 148684702532,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48410252249",
+  "started_at": "2026-12-09T21:33:58.864Z",
+  "ended_at": "2026-12-09T21:35:37.653Z",
+  "finished": "success",
+  "spent_usd": 0.00688165,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read work item, conversation, and repo context files",
+      "at": "2026-12-09T21:35:15.925Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Inspect home page and tagline history",
+      "at": "2026-12-09T21:35:15.925Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check prior page change and guardrails",
+      "at": "2026-12-09T21:35:21.359Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: triage.json",
+      "at": "2026-12-09T21:35:26.364Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T21:35:26.364Z"
+    },
+    {
+      "kind": "say",
+      "text": "Triage decided: proceed.",
+      "at": "2026-12-09T21:35:26.364Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:35:26.364Z"
+    }
+  ]
+}
