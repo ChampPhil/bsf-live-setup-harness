@@ -15,15 +15,16 @@
   "body": "On the home page, change the line under the Ledgerly heading to say: Invoices that get paid, without the chasing.",
   "priority": "normal",
   "fingerprint": "sha256:6f513bf595d7ee607fe74760fafe26611389aeeb84617930e310f30fb497cefb",
-  "status": "queued",
+  "status": "running",
   "runs": [
-    "run_01M9EB75P6MHYPKR63RXQA6BBH"
+    "run_01M9EB75P6MHYPKR63RXQA6BBH",
+    "run_01M9EBJ97ENN1ARKAJMR6XA92P"
   ],
   "pr": null,
   "parent": null,
   "related": [],
   "spec": null,
-  "last_error": "the run ended before the build (skipped)",
+  "last_error": null,
   "requeues": 1,
   "reverifies": 0,
   "gate_reruns": 0
