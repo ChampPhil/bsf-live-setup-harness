@@ -502,7 +502,7 @@
     "48190395535-1-briefer",
     "48193150995-1-build-host"
   ],
-  "updated_at": "2026-12-09T00:16:51.970Z",
+  "updated_at": "2026-12-09T16:47:32.368Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -511,7 +511,8 @@
     "47550180616-1-build-host",
     "47553417677-1-agent-verification-host",
     "47559249928-1-hardener",
-    "48017031564-1-build-host"
+    "48017031564-1-build-host",
+    "48352933286-1-writer"
   ],
   "recent": [
     {
