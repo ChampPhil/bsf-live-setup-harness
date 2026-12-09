@@ -1,0 +1,97 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48406189307,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9E9HJA30M3DKWYFNKB2R2KF",
+  "check_id": 148672080144,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48406189307",
+  "started_at": "2026-12-09T21:15:38.119Z",
+  "ended_at": "2026-12-09T21:17:32.057Z",
+  "finished": "success",
+  "spent_usd": 0.1015368,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T21:15:42.366Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T21:15:52.357Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T21:15:53.511Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T21:15:53.671Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T21:15:53.835Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat spec.json; cat guardrails.md | head …",
+      "at": "2026-12-09T21:17:10.598Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat /tmp/gh-aw/agent/bsf/app.json | head -30; git …",
+      "at": "2026-12-09T21:17:10.598Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; B=http://host.docker.internal:8787; curl -si $B/api/health | head …",
+      "at": "2026-12-09T21:17:15.992Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git diff 9dbc29e HEAD --stat; git …",
+      "at": "2026-12-09T21:17:15.992Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; grep -n \"invoices\\|telemetry\" /tmp/gh-aw/agent/bsf/app.json | head …",
+      "at": "2026-12-09T21:17:15.992Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 8 passed",
+      "at": "2026-12-09T21:17:15.992Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p media; curl -si http://host.docker.internal:8787/api/health …",
+      "at": "2026-12-09T21:17:26.001Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T21:17:26.001Z"
+    },
+    {
+      "kind": "say",
+      "text": "All four promises hold.",
+      "at": "2026-12-09T21:17:26.001Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:17:26.001Z"
+    }
+  ]
+}
