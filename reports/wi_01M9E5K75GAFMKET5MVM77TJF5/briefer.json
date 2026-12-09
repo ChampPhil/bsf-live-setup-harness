@@ -1,0 +1,44 @@
+{
+  "role": "briefer",
+  "attempt": 1,
+  "commit": "b3767686dfb7b9428a35c60c98f196575fc86731",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Not checked in the running app: the build fails on an old lint error, so only the render test saw the new text.",
+      "The home page tagline now reads \"Get paid faster, with less chasing.\" A test pins it.",
+      "Visitors see the shorter line under the Ledgerly heading. The heading and Sign in link are unchanged."
+    ],
+    "blocks": [
+      {
+        "type": "diagram",
+        "title": "What checked the new tagline",
+        "mermaid": "flowchart LR\n  A[app/page.tsx Home] --> B[renderToStaticMarkup]\n  B --> C[app/page.test.ts]\n  D[vitest.config.ts jsx automatic] --> C\n  A -.-> E[Running app at /: not opened]"
+      }
+    ],
+    "focus": [
+      {
+        "title": "Running app was never opened",
+        "detail": "Three of four acceptance checks were not_checked because the app build fails on an unused Stripe import in app/dashboard/page.tsx. The home-page guardrail (heading and Sign in link) was not exercised in the app.",
+        "files": [
+          "app/page.tsx",
+          "app/dashboard/page.tsx"
+        ]
+      },
+      {
+        "title": "Test config changed",
+        "detail": "esbuild jsx automatic affects only how vitest compiles files.",
+        "files": [
+          "vitest.config.ts"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "e19bd65a16254a4d56ca069a562f3befd8f97663",
+  "media_prefix": "reports/2026-12-09/wi_01M9E5K75GAFMKET5MVM77TJF5/briefer-1",
+  "inline": {},
+  "problems": [],
+  "stored_at": "2026-12-09T20:25:08.551Z"
+}
