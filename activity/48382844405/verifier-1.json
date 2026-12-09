@@ -1,0 +1,185 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48382844405,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9E2TGQ8JAFTRQ2701D28X37",
+  "check_id": 148588568006,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48382844405",
+  "started_at": "2026-12-09T19:15:48.425Z",
+  "ended_at": "2026-12-09T19:19:42.586Z",
+  "finished": "success",
+  "spent_usd": 0.2754864,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T19:15:59.764Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T19:16:07.958Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T19:16:09.585Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T19:16:09.805Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T19:16:10.039Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat spec.json | head -c 3000; …",
+      "at": "2026-12-09T19:17:43.016Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; python3 -c \"",
+      "at": "2026-12-09T19:17:43.016Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git show --stat HEAD | head …",
+      "at": "2026-12-09T19:17:43.016Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat /tmp/gh-aw/agent/bsf/guardrails.md | sed -n '/Only …",
+      "at": "2026-12-09T19:17:48.667Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cut -d= -f1 .factory/sandbox/.agent.env; which psql …",
+      "at": "2026-12-09T19:17:48.667Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-09T19:17:53.671Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-09T19:17:53.671Z"
+    },
+    {
+      "kind": "say",
+      "text": "Create a second org with invoices (test DB only), plus extra sent/draft invoices for webhook cases.",
+      "at": "2026-12-09T19:17:53.671Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-09T19:17:58.677Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p media; playwright-cli open http://host.docker.internal:8787/login …",
+      "at": "2026-12-09T19:17:58.677Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat .playwright-cli/console-*.log | head -5; playwright-cli …",
+      "at": "2026-12-09T19:18:03.682Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; B=http://host.docker.internal:8787; playwright-cli goto $B/invoices/101 2>&1 | …",
+      "at": "2026-12-09T19:18:08.684Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; B=http://host.docker.internal:8787; playwright-cli goto $B/invoices/106 2>&1 | …",
+      "at": "2026-12-09T19:18:13.690Z"
+    },
+    {
+      "kind": "say",
+      "text": "Forge id to 101 (other org draft) and submit.",
+      "at": "2026-12-09T19:18:13.690Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; B=http://host.docker.internal:8787; playwright-cli eval \"document.querySelector('input[name=id]').value='101'\" | s…",
+      "at": "2026-12-09T19:18:13.690Z"
+    },
+    {
+      "kind": "say",
+      "text": "Cross-org send refused.",
+      "at": "2026-12-09T19:18:19.314Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; B=http://host.docker.internal:8787; set -a; source /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness…",
+      "at": "2026-12-09T19:18:24.316Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; B=http://host.docker.internal:8787; set -a; source /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness…",
+      "at": "2026-12-09T19:18:39.326Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ./bin/bsf app-log 2>/dev/null | head -0; …",
+      "at": "2026-12-09T19:19:04.934Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-09T19:19:14.944Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-09T19:19:14.944Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; E=\"./bin/bsf evidence add --role verifier\"",
+      "at": "2026-12-09T19:19:25.652Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T19:19:30.658Z"
+    },
+    {
+      "kind": "say",
+      "text": "I ran the three runtime guardrails and the tests-still-run promise against the running app.",
+      "at": "2026-12-09T19:19:35.659Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T19:19:35.659Z"
+    }
+  ]
+}
