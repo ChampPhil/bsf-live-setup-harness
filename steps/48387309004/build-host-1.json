@@ -1,0 +1,9 @@
+{
+  "role": "build-host",
+  "run_id": "48387309004",
+  "attempt": 1,
+  "at": "2026-12-09T19:47:05.236Z",
+  "cost_usd": 0.0062,
+  "duration_sec": 697,
+  "model": "claude-sonnet-5-5"
+}
