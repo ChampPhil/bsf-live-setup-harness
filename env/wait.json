@@ -3,43 +3,43 @@
     {
       "name": "DATABASE_URL",
       "where": ".env.example:4",
-      "decision": "missing",
+      "decision": "use",
       "client": false
     },
     {
       "name": "EMAIL_FROM",
       "where": ".env.example:21",
-      "decision": "missing",
+      "decision": "use",
       "client": false
     },
     {
       "name": "EMAIL_TRANSPORT",
       "where": ".env.example:19",
-      "decision": "missing",
+      "decision": "use",
       "client": false
     },
     {
       "name": "NEXT_PUBLIC_APP_NAME",
       "where": ".env.example:11",
-      "decision": "missing",
+      "decision": "use",
       "client": true
     },
     {
       "name": "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY",
       "where": ".env.example:14",
-      "decision": "missing",
+      "decision": "use",
       "client": true
     },
     {
       "name": "NEXTAUTH_SECRET",
       "where": ".env.example:8",
-      "decision": "missing",
+      "decision": "use",
       "client": false
     },
     {
       "name": "NEXTAUTH_URL",
       "where": ".env.example:7",
-      "decision": "missing",
+      "decision": "use",
       "client": false
     },
     {
@@ -57,7 +57,7 @@
     {
       "name": "STRIPE_SECRET_KEY",
       "where": ".env.example:15",
-      "decision": "missing",
+      "decision": "use",
       "client": false
     },
     {
@@ -79,5 +79,5 @@
       "inputs": {}
     }
   ],
-  "waiting": 8
+  "waiting": 0
 }
