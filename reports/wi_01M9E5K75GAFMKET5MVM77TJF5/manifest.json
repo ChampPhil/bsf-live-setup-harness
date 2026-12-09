@@ -1,6 +1,5 @@
 {
   "schema": "evidence-manifest/1",
-  "media_prefix": "reports/2026-12-09/wi_01M9E5K75GAFMKET5MVM77TJF5/builder-3",
   "artifacts": [
     {
       "id": "files/after.png",
@@ -14,6 +13,32 @@
       "line": "Home page shows the Ledgerly heading, the new tagline under it, and the Sign in link.",
       "role": "builder",
       "surface": "ledgerly-web"
+    },
+    {
+      "id": "home.png",
+      "kind": "screenshot",
+      "file": "home.png",
+      "commit": "",
+      "check": "tagline under heading",
+      "observed": "holds",
+      "route": "/",
+      "viewport": "1280x720",
+      "line": "Home page shows Ledgerly heading, new tagline line below, Sign in link.",
+      "role": "verifier",
+      "surface": "Home page"
+    },
+    {
+      "id": "login.png",
+      "kind": "screenshot",
+      "file": "login.png",
+      "commit": "",
+      "check": "Sign in link opens /login",
+      "observed": "holds",
+      "route": "/login",
+      "viewport": "1280x720",
+      "line": "After clicking Sign in, URL is /login and the sign-in page renders.",
+      "role": "verifier",
+      "surface": "Sign-in page"
     }
   ]
 }
