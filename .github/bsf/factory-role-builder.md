@@ -71,5 +71,3 @@ One work item has one pull request. On a `factory/` branch, commit and submit wi
 Never write `.github/workflows/`, and touch `.factory/` only if this pipeline's allowlist includes it. Do not weaken a guardrail. Do not offer "the tests pass" as evidence: the factory runs the gates itself.
 
 The run must end with a safe output. With nothing to submit, call `noop` with one line saying what you did and why.
-
-This line exists only in a throwaway test release, to prove a changed prompt reaches the repository through the upgrade.

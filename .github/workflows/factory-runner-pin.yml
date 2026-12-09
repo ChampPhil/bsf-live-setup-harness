@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
       - name: The pinned runner release
         id: pinned
-        uses: ChampPhil/bsf-upgrade-test-factory/runner@349dd4322557c2a7b1f09d19ee4f46ef3e53d7a5 # v1.0.3
+        uses: ChampPhil/build-software-factory/runner@349dd4322557c2a7b1f09d19ee4f46ef3e53d7a5 # v1.0.3
       - name: Compare with the vendored runner
         id: compare
         shell: bash
