@@ -1,0 +1,46 @@
+{
+  "role": "acceptance",
+  "attempt": 1,
+  "commit": "46dd265dabbafd9d5e10e85557d6e6a211cc6545",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [],
+    "blocks": []
+  },
+  "media_commit": null,
+  "media_prefix": "",
+  "inline": {},
+  "problems": [],
+  "acceptance": {
+    "status": "judged",
+    "commit": "46dd265dabbafd9d5e10e85557d6e6a211cc6545",
+    "attempt": 1,
+    "result": {
+      "schema": "acceptance/1",
+      "commit": "46dd265dabbafd9d5e10e85557d6e6a211cc6545",
+      "attempt": 1,
+      "surfaces": [
+        {
+          "surface": "ledgerly-web",
+          "kind": "web_page",
+          "accept": true,
+          "problems": []
+        }
+      ],
+      "earlier": []
+    },
+    "earlier_asked": [],
+    "captures": [
+      {
+        "surface": "ledgerly-web",
+        "role": "builder",
+        "file": "files/after.png",
+        "route": "/",
+        "media_commit": "ea4d4c61ead1e15876adcc8d0a8d569431ee219a",
+        "media_prefix": "reports/2026-12-09/wi_01M9E5K75GAFMKET5MVM77TJF5/builder-3"
+      }
+    ],
+    "cost_usd": 0.00697
+  },
+  "stored_at": "2026-12-09T21:11:45.376Z"
+}
