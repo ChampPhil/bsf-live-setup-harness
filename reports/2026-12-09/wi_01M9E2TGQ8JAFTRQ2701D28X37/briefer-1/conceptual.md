@@ -1,46 +1,53 @@
 ## The problem
 
-Ledgerly is an invoicing app. Each customer company is an organisation, and each must see only its own invoices.
+Ledgerly is an invoicing app. Each customer company is an "organisation", and it must only ever see its own invoices.
 
-Picture a clerk at Acme who types the id of a Globex invoice into the address bar. Nothing in the repository checked, from end to end, that they would be refused.
+Picture a person from organisation 1 who guesses the number of an invoice that belongs to organisation 2. Today the app mostly stops them. But "mostly" rests on every developer remembering a rule each time they write code.
 
-Other gaps were similar. A Stripe payment notice for less than the invoice total could still close the invoice. Pressing pay on a draft or already paid invoice could start a charge. Some database writes took only an invoice id, with no organisation named.
+Some code did not follow the rule. Two database calls, one that logs an email and one that records a payment, only looked at an invoice's id. They did not check whose invoice it was.
 
-The factory is the set of automated helpers that check each change against written rules. It had no rules for any of this.
+The payment path had a worse gap. When the payment company (Stripe) tells the app "this invoice was paid", the app marked it paid without comparing the amount. A short payment could close an invoice that was still owed. The "Pay" button also never checked the invoice's status, so a draft or already paid invoice could be sent to checkout.
+
+Finally, some money code used decimal arithmetic (dividing by 100, rounding with a decimal helper). That can drift by a cent. And one page imported the Stripe library although pages must never do that.
 
 ## The idea
 
-Think of a building with a few locked doors. Until now the doors were locked by habit. This change adds a guard who tries every door on each change.
+Think of a building with a rulebook and a guard. Until now the rulebook was a page of text. People had to remember it.
 
-Some guards read the code (a lint tool flags a bad pattern). Others use the running app, as a visitor would, and see whether the door holds.
+This change turns the rulebook into automatic checks that run on every change, and it fixes the places that already broke the rules. It also adds spot checks where someone really uses the running app and tries to break in.
 
-Where a door was found open, it is shut in the same change.
+Seven rules were proposed. Four are enforced by a code-reading tool. Three are enforced by driving the live app. Along the way, the code that already broke those rules was fixed.
 
 ## How it works, step by step
 
-1. Follow the Acme clerk. They open the invoice list. The app asks only for rows of their organisation.
-2. They open an invoice id from Globex. The app answers "not found" and shows nothing about it. The verifier saw this.
-3. They forge the hidden id field on a Send form. The invoice stays a draft and no email is logged. The verifier saw this too.
-4. Now a payment. Stripe sends a notice after checkout. The code inserts a payment only if the invoice is sent and the amount and currency match. Otherwise it does nothing.
-5. The invoice is marked paid only when that payment row was really added. A repeated notice adds nothing.
-6. Pay and send are limited by status. Send works only from draft. Pay works only for a sent invoice.
-7. Four lint rules now guard the code itself. One demands an organisation in every query on org data. One demands a session check first in actions and routes. One bans float money maths outside the money helper. One bans Stripe and Resend use outside `lib/`.
-8. Three app-run checks repeat the Acme walk-through, the payment notice cases and the send/pay cases on later changes.
+Take the payment example from the start.
 
-Two stray things were cleaned up. The dashboard page no longer imports Stripe. The CSV export no longer divides by 100 and calls `toFixed`; it uses a new money helper.
+1. Stripe sends a signed "payment completed" notice to the app's webhook. A webhook is a web address that another service calls to report an event. The route now also passes the notice's currency along.
+2. The function that records payments (`recordPayment`) now inserts a payment row only when the invoice is `sent`, the amount equals the invoice's amount, and the currency matches. Otherwise it stops and changes nothing.
+3. If a row was inserted, the invoice is marked paid. Stripe repeating the same notice inserts nothing, so nothing changes twice.
+4. When someone presses "Pay with card", the action now refuses unless the invoice is `sent`.
+5. Logging an email now takes the organisation too, and only writes a row if the invoice belongs to it.
+6. Four custom lint rules check the code on every change. Lint is a tool that reads code and flags rule breaks. They flag SQL without `org_id`, server actions that do not check the session first, float money maths, and Stripe or Resend use outside `lib/`.
+7. Three runtime rules describe what a tester must do in the running app, and what must be true after.
 
 ## What we chose not to do
 
-The payment path has no organisation in its query. The notice comes from Stripe, not a signed-in person. It is on a short reviewed list instead.
+The payment check could have sat in the webhook route. It sits in the database statement instead, so a check and the update cannot disagree.
 
-The request also asked for a check that new settings appear in `.env.example`, and a check on migration columns. The diff has neither. `baselines.json`, where known breakages could be recorded, is untouched. Nothing was recorded as left broken.
+`recordPayment` was not given an `org_id`. The webhook has no signed-in user. It is on a short, named exception list in `eslint.config.mjs`, together with the health check.
+
+The `.env.example` part of the sixth proposal is not enforced by any new rule. The lint rule covers imports and secret reads only. A reviewer must still check new settings by eye.
+
+The "money columns stay integer" part of the fifth proposal also relies on reviewers reading migrations. No tool checks it.
 
 ## What to watch for
 
-The four lint rules are only proven by reading the code. The verifier's report does not show lint results, so run lint before trusting them.
+The lint rules read text patterns. A SQL string built in an unusual way, or an org taken from somewhere odd, could slip past them. They are a net, not a proof.
 
-The checkout redirect for a sent invoice was never seen, because the sandbox Stripe key is a dummy.
+The exception list is a promise. Anything added to it skips the org check, so each addition deserves a real review.
 
-The reviewed list for the org rule names two functions, `recordPayment` and `GET`. Any later function with those names is exempt. Keep the list short.
+The verifier drove the app and saw four runtime rules hold. It could not see a real Stripe checkout page, because the test setup has a placeholder key. It saw only that the pay action reached Stripe for a sent invoice.
 
-A future change to `lib/invoices.ts` must update the invoice-number proof too.
+The verifier says the static rules pass because lint exits clean. It did not show a lint run catching a deliberately bad example. Treat "catches violations" as claimed, not seen.
+
+A second send fails with a server error (HTTP 500) rather than a friendly message. It is safe, but the person sees a crash page.
