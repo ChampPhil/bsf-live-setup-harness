@@ -1,0 +1,17 @@
+schema: guardrails/1
+guardrails:
+  - id: home-page-shows-brand-and-sign-in
+    kind: runtime
+    title: The home page shows the app name and a working sign-in link
+    rule: The home page must always show the app name in its heading and a sign-in link that leads to the sign-in page.
+    why: A visitor who lands on the home page must see what the app is and be able to get in.
+    origin: practice
+    status: active
+    scope:
+      - home page
+    steps:
+      - Open the home page of the running app.
+      - Click the sign-in link.
+    must_be_true:
+      - The page heading starts with the app name Ledgerly.
+      - The sign-in link opens the sign-in page, not an error or a blank page.
