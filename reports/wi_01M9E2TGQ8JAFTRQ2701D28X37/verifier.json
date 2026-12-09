@@ -5,68 +5,84 @@
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "Ran the three runtime guardrails in the running app (org scoping, Stripe webhook, send/pay status) and all hold; Stripe checkout redirect itself is not exercisable in the sandbox."
+      "Drove the four runtime guardrails in the running app (org isolation, webhook, send once, pay only when sent): all hold; real Stripe checkout redirect could not be seen (placeholder key)."
     ],
     "answers": [
       {
-        "promise": "Guardrail check: Only the signed-in org sees its own invoices",
+        "promise": "Only the signed-in org sees its own invoices",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "Created org 2 with draft and sent invoices. List and CSV showed only org 1 rows; /invoices/101 gave 404 with no data; forging the hidden id to 101 on Send left it draft with no email_log row.",
+        "evidence": "Created org 2 with 5 invoices. As Alice (org 1): list and CSV had only org 1 rows; /invoices/8 gave 404; forged send for 8 and 10 and pay for 8 failed ('invoice not found'), statuses and email log unchanged.",
         "files": [
-          "check1.png",
-          "other-org.png"
+          "list.png",
+          "other.png"
         ]
       },
       {
-        "promise": "Guardrail check: A payment notice only marks the right invoice paid for the right amount",
+        "promise": "A payment notice only marks the right invoice paid for the right amount",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "Signed notices: exact sent invoice became paid once with one payment row; repeat returned 200 with no change; short amount, eur currency and a draft invoice kept status with no payment row; bad and missing signatures returned 400 and changed nothing.",
+        "evidence": "Signed notices: exact amount marked invoice 7 paid with one payment row, repeat gave 200 with no change; short amount, wrong currency, draft all stayed unchanged with no payment row; bad and missing signature gave 400.",
         "files": []
       },
       {
-        "promise": "Guardrail check: Sending an invoice works once and only from draft",
+        "promise": "Sending an invoice works once and only from draft",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "Send on draft made it sent with exactly 1 email_log row; re-sending it and sending a paid invoice failed (errors in app log), email count stayed 1; pay on draft and paid failed with 'not payable'; pay on sent passed the check and reached Stripe, which rejected the sandbox's dummy API key, so the checkout redirect itself was not seen.",
+        "evidence": "Sent draft 4: became sent, exactly one email_log row. Second send and send of paid invoice 2 failed with 500 and added no row.",
         "files": [
-          "sent.png"
+          "draft4.png"
         ]
+      },
+      {
+        "promise": "Paying only starts for a sent invoice",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Forged pay on draft 6 and paid 2 failed with 'not payable' in the app log; on sent invoice 1 the action reached Stripe (fails only on the sandbox's placeholder key, so the redirect itself was not seen).",
+        "files": [
+          "sent1.png"
+        ]
+      },
+      {
+        "promise": "Static guardrails (org_id in SQL, session first, whole cents, vendor access only in lib/) are enforced and the code passes them",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "npx eslint . exits clean with the new rules configured; CSV amounts still render as 99.00, 480.00, 1250.00.",
+        "files": []
       },
       {
         "promise": "Everything that tested the code before still tests it",
         "answer": "holds",
         "seen": "tests",
-        "evidence": "The change touches no test files, package scripts or runner config."
+        "evidence": "The diff touches no tests, package scripts or runner config."
       }
     ],
     "blocks": [
       {
         "type": "file",
         "file": "recordings/recordings-verification.pr.mp4",
-        "caption": "Recording of the journeys",
+        "caption": "Recording of the signed-in journeys",
         "poster": "recordings/recordings-verification.pr.gif"
       },
       {
         "type": "file",
-        "file": "check1.png",
-        "caption": "PASS: list shows only own org invoices"
+        "file": "list.png",
+        "caption": "PASS: list shows only own-org invoices"
       },
       {
         "type": "file",
-        "file": "other-org.png",
-        "caption": "PASS: other org invoice is 404"
+        "file": "other.png",
+        "caption": "PASS: other org's invoice is a 404"
       },
       {
-        "type": "file",
-        "file": "sent.png",
-        "caption": "PASS: draft sent once"
+        "type": "diagram",
+        "title": "What each check exercised",
+        "mermaid": "flowchart LR\n  A[Alice org 1] --> B[list/CSV/page]\n  A --> C[send/pay forged ids]\n  D[signed webhook] --> E[payments and status]"
       }
     ],
     "problems": []
   },
-  "media_commit": "0da4577a8c4261bf227e0007885552875ea64c19",
+  "media_commit": "13ce1347e68219fb673a38bbbfc6f7ab888060b8",
   "media_prefix": "reports/2026-12-09/wi_01M9E2TGQ8JAFTRQ2701D28X37/verifier-1",
   "inline": {},
   "manifest": {
@@ -81,85 +97,98 @@
         "observed": "informational",
         "route": null,
         "viewport": null,
-        "line": "Recording of the journeys",
+        "line": "Recording of the signed-in journeys",
         "role": "verifier",
         "poster": "recordings/recordings-verification.pr.gif"
-      },
-      {
-        "id": "check1.png",
-        "kind": "screenshot",
-        "file": "check1.png",
-        "commit": "",
-        "check": "list shows only own org",
-        "observed": "holds",
-        "route": "/invoices",
-        "viewport": "1280x720",
-        "line": "Invoice list shows only Acme invoices (INV-*), no RIV-* rows; table populated.",
-        "role": "verifier",
-        "surface": "Invoice list"
-      },
-      {
-        "id": "other-org.png",
-        "kind": "screenshot",
-        "file": "other-org.png",
-        "commit": "",
-        "check": "other org invoice is not found",
-        "observed": "holds",
-        "route": "/invoices/101",
-        "viewport": "1280x720",
-        "line": "404 not found page with no numbers or customer details.",
-        "role": "verifier",
-        "surface": "Other org invoice page"
-      },
-      {
-        "id": "sent.png",
-        "kind": "screenshot",
-        "file": "sent.png",
-        "commit": "",
-        "check": "send once from draft",
-        "observed": "holds",
-        "route": "/invoices/106",
-        "viewport": "1280x720",
-        "line": "Invoice 106 shows as sent after Send; one email_log row.",
-        "role": "verifier",
-        "surface": "Invoice page after send"
       },
       {
         "id": "recordings/verification.webm",
         "kind": "recording",
         "file": "recordings/verification.webm",
         "commit": "",
-        "check": "send/pay/list journeys",
+        "check": "journeys",
         "observed": "informational",
         "route": "/invoices",
-        "viewport": "1280x720",
-        "line": "Recording of invoice list, other-org 404, send and pay attempts.",
+        "viewport": null,
+        "line": "Recording of signed-in session visiting list, other-org invoice, draft and sent invoice pages.",
         "role": "verifier",
-        "surface": "Journeys"
+        "surface": "invoice list and pages"
+      },
+      {
+        "id": "list.png",
+        "kind": "screenshot",
+        "file": "list.png",
+        "commit": "",
+        "check": "list shows only own org",
+        "observed": "holds",
+        "route": "/invoices",
+        "viewport": "1280x720",
+        "line": "List shows INV-1001..1006 only; no INV-90xx rows from the other org.",
+        "role": "verifier",
+        "surface": "invoice list"
+      },
+      {
+        "id": "other.png",
+        "kind": "screenshot",
+        "file": "other.png",
+        "commit": "",
+        "check": "other org invoice is not found",
+        "observed": "holds",
+        "route": "/invoices/8",
+        "viewport": "1280x720",
+        "line": "Other org invoice 8 shows 404 with no number or customer.",
+        "role": "verifier",
+        "surface": "invoice page"
+      },
+      {
+        "id": "draft4.png",
+        "kind": "screenshot",
+        "file": "draft4.png",
+        "commit": "",
+        "check": "draft invoice page",
+        "observed": "informational",
+        "route": "/invoices/4",
+        "viewport": "1280x720",
+        "line": "Draft invoice page before the send, with Send invoice button.",
+        "role": "verifier",
+        "surface": "invoice page"
+      },
+      {
+        "id": "sent1.png",
+        "kind": "screenshot",
+        "file": "sent1.png",
+        "commit": "",
+        "check": "sent invoice page",
+        "observed": "informational",
+        "route": "/invoices/1",
+        "viewport": "1280x720",
+        "line": "Sent invoice with Pay with card button.",
+        "role": "verifier",
+        "surface": "invoice page"
       }
     ]
   },
   "videos": [
     {
       "file": "recordings/recordings-verification.pr.mp4",
-      "seconds": 76.96,
-      "bytes": 113533
+      "seconds": 37.28,
+      "bytes": 38100
     }
   ],
   "problems": [],
   "degraded": [
-    "recordings/verification.webm: the recording is mostly one still frame (96% frozen, longest 17.6 s); re-record the journey only, or trim the dead time",
-    "other-org.png: the screenshot is blank (99.4% one colour); check the page rendered before capturing it"
+    "recordings/verification.webm: the recording is mostly one still frame (99% frozen, longest 17.6 s); re-record the journey only, or trim the dead time",
+    "other.png: the screenshot is blank (99.4% one colour); check the page rendered before capturing it"
   ],
   "weak": [
     {
       "file": "recordings/verification.webm",
-      "why": "recordings/verification.webm: the recording is mostly one still frame (96% frozen, longest 17.6 s); re-record the journey only, or trim the dead time"
+      "why": "recordings/verification.webm: the recording is mostly one still frame (99% frozen, longest 17.6 s); re-record the journey only, or trim the dead time"
     },
     {
-      "file": "other-org.png",
-      "why": "other-org.png: the screenshot is blank (99.4% one colour); check the page rendered before capturing it"
+      "file": "other.png",
+      "why": "other.png: the screenshot is blank (99.4% one colour); check the page rendered before capturing it"
     }
   ],
-  "stored_at": "2026-12-09T19:20:00.763Z"
+  "stored_at": "2026-12-09T21:04:16.171Z"
 }
