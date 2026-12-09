@@ -18,6 +18,15 @@
       "agent_ceiling_usd": 27.68,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-09T20:05:36.449Z"
+    },
+    {
+      "key": "48394045549-1-runtime-audit-host",
+      "pipeline": "gardening",
+      "role": "verifier",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 7.88,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-09T20:11:05.415Z"
     }
   ],
   "settled": [
@@ -522,7 +531,7 @@
     "48390307888-1-spec",
     "48390976085-1-runtime-audit-host"
   ],
-  "updated_at": "2026-12-09T20:06:59.938Z",
+  "updated_at": "2026-12-09T20:11:05.415Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
