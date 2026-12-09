@@ -1,6 +1,6 @@
 {
   "schema": "garden-audit/1",
-  "commit": "f12af4e0eaf952376534b888f1cdf58b90d65af4",
+  "commit": "7da2c362413706b624b9e875052cc4cb0d8583d4",
   "list_version": "56cf5c1839e1aeb3",
   "files": {
     "app/invoices/page.tsx": {
@@ -33,12 +33,11 @@
     }
   },
   "parts": {},
-  "audited_at": "2026-12-09T19:53:33.281Z",
+  "audited_at": "2026-12-09T20:09:09.836Z",
   "last_run": {
-    "at": "2026-12-09T20:07:27.052Z",
-    "found": 2,
-    "filed": 1,
-    "waiting": 2,
-    "note": "2 parts of the product could not be fully checked by using the app. They go first next run."
+    "at": "2026-12-09T20:09:09.836Z",
+    "found": 1,
+    "filed": 0,
+    "waiting": 0
   }
 }
