@@ -2,56 +2,69 @@
   "schema": "evidence-manifest/1",
   "artifacts": [
     {
-      "id": "check1.png",
+      "id": "recordings/verification.webm",
+      "kind": "recording",
+      "file": "recordings/verification.webm",
+      "commit": "",
+      "check": "journeys",
+      "observed": "informational",
+      "route": "/invoices",
+      "viewport": null,
+      "line": "Recording of signed-in session visiting list, other-org invoice, draft and sent invoice pages.",
+      "role": "verifier",
+      "surface": "invoice list and pages"
+    },
+    {
+      "id": "list.png",
       "kind": "screenshot",
-      "file": "check1.png",
+      "file": "list.png",
       "commit": "",
       "check": "list shows only own org",
       "observed": "holds",
       "route": "/invoices",
       "viewport": "1280x720",
-      "line": "Invoice list shows only Acme invoices (INV-*), no RIV-* rows; table populated.",
+      "line": "List shows INV-1001..1006 only; no INV-90xx rows from the other org.",
       "role": "verifier",
-      "surface": "Invoice list"
+      "surface": "invoice list"
     },
     {
-      "id": "other-org.png",
+      "id": "other.png",
       "kind": "screenshot",
-      "file": "other-org.png",
+      "file": "other.png",
       "commit": "",
       "check": "other org invoice is not found",
       "observed": "holds",
-      "route": "/invoices/101",
+      "route": "/invoices/8",
       "viewport": "1280x720",
-      "line": "404 not found page with no numbers or customer details.",
+      "line": "Other org invoice 8 shows 404 with no number or customer.",
       "role": "verifier",
-      "surface": "Other org invoice page"
+      "surface": "invoice page"
     },
     {
-      "id": "sent.png",
+      "id": "draft4.png",
       "kind": "screenshot",
-      "file": "sent.png",
+      "file": "draft4.png",
       "commit": "",
-      "check": "send once from draft",
-      "observed": "holds",
-      "route": "/invoices/106",
+      "check": "draft invoice page",
+      "observed": "informational",
+      "route": "/invoices/4",
       "viewport": "1280x720",
-      "line": "Invoice 106 shows as sent after Send; one email_log row.",
+      "line": "Draft invoice page before the send, with Send invoice button.",
       "role": "verifier",
-      "surface": "Invoice page after send"
+      "surface": "invoice page"
     },
     {
-      "id": "recordings/verification.webm",
-      "kind": "recording",
-      "file": "recordings/verification.webm",
+      "id": "sent1.png",
+      "kind": "screenshot",
+      "file": "sent1.png",
       "commit": "",
-      "check": "send/pay/list journeys",
+      "check": "sent invoice page",
       "observed": "informational",
-      "route": "/invoices",
+      "route": "/invoices/1",
       "viewport": "1280x720",
-      "line": "Recording of invoice list, other-org 404, send and pay attempts.",
+      "line": "Sent invoice with Pay with card button.",
       "role": "verifier",
-      "surface": "Journeys"
+      "surface": "invoice page"
     }
   ]
 }

@@ -1,11 +1,17 @@
-{"schema":"pr-report/2","summary":["Ran the three runtime guardrails in the running app (org scoping, Stripe webhook, send/pay status) and all hold; Stripe checkout redirect itself is not exercisable in the sandbox."],
+{"schema":"pr-report/2",
+"summary":["Drove the four runtime guardrails in the running app (org isolation, webhook, send once, pay only when sent): all hold; real Stripe checkout redirect could not be seen (placeholder key)."],
 "answers":[
-{"promise":"Guardrail check: Only the signed-in org sees its own invoices","answer":"holds","seen":"directly","evidence":"Created org 2 with draft and sent invoices. List and CSV showed only org 1 rows; /invoices/101 gave 404 with no data; forging the hidden id to 101 on Send left it draft with no email_log row.","files":["check1.png","other-org.png"]},
-{"promise":"Guardrail check: A payment notice only marks the right invoice paid for the right amount","answer":"holds","seen":"directly","evidence":"Signed notices: exact sent invoice became paid once with one payment row; repeat returned 200 with no change; short amount, eur currency and a draft invoice kept status with no payment row; bad and missing signatures returned 400 and changed nothing.","files":[]},
-{"promise":"Guardrail check: Sending an invoice works once and only from draft","answer":"holds","seen":"directly","evidence":"Send on draft made it sent with exactly 1 email_log row; re-sending it and sending a paid invoice failed (errors in app log), email count stayed 1; pay on draft and paid failed with 'not payable'; pay on sent passed the check and reached Stripe, which rejected the sandbox's dummy API key, so the checkout redirect itself was not seen.","files":["sent.png"]},
-{"promise":"Everything that tested the code before still tests it","answer":"holds","seen":"tests","evidence":"The change touches no test files, package scripts or runner config."}],
-"blocks":[{"type":"file","file":"recordings/verification.webm","caption":"Recording of the journeys"},
-{"type":"file","file":"check1.png","caption":"PASS: list shows only own org invoices"},
-{"type":"file","file":"other-org.png","caption":"PASS: other org invoice is 404"},
-{"type":"file","file":"sent.png","caption":"PASS: draft sent once"}],
+{"promise":"Only the signed-in org sees its own invoices","answer":"holds","seen":"directly","evidence":"Created org 2 with 5 invoices. As Alice (org 1): list and CSV had only org 1 rows; /invoices/8 gave 404; forged send for 8 and 10 and pay for 8 failed ('invoice not found'), statuses and email log unchanged.","files":["list.png","other.png"]},
+{"promise":"A payment notice only marks the right invoice paid for the right amount","answer":"holds","seen":"directly","evidence":"Signed notices: exact amount marked invoice 7 paid with one payment row, repeat gave 200 with no change; short amount, wrong currency, draft all stayed unchanged with no payment row; bad and missing signature gave 400.","files":[]},
+{"promise":"Sending an invoice works once and only from draft","answer":"holds","seen":"directly","evidence":"Sent draft 4: became sent, exactly one email_log row. Second send and send of paid invoice 2 failed with 500 and added no row.","files":["draft4.png"]},
+{"promise":"Paying only starts for a sent invoice","answer":"holds","seen":"directly","evidence":"Forged pay on draft 6 and paid 2 failed with 'not payable' in the app log; on sent invoice 1 the action reached Stripe (fails only on the sandbox's placeholder key, so the redirect itself was not seen).","files":["sent1.png"]},
+{"promise":"Static guardrails (org_id in SQL, session first, whole cents, vendor access only in lib/) are enforced and the code passes them","answer":"holds","seen":"directly","evidence":"npx eslint . exits clean with the new rules configured; CSV amounts still render as 99.00, 480.00, 1250.00.","files":[]},
+{"promise":"Everything that tested the code before still tests it","answer":"holds","seen":"tests","evidence":"The diff touches no tests, package scripts or runner config."}
+],
+"blocks":[
+{"type":"file","file":"recordings/verification.webm","caption":"Recording of the signed-in journeys"},
+{"type":"file","file":"list.png","caption":"PASS: list shows only own-org invoices"},
+{"type":"file","file":"other.png","caption":"PASS: other org's invoice is a 404"},
+{"type":"diagram","title":"What each check exercised","mermaid":"flowchart LR\n  A[Alice org 1] --> B[list/CSV/page]\n  A --> C[send/pay forged ids]\n  D[signed webhook] --> E[payments and status]"}
+],
 "problems":[]}
