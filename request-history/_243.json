@@ -54,6 +54,13 @@
       "kind": "stopped",
       "attempt": 3,
       "note": "the verification gate failed on attempt 3 of 3: a human takes it from here"
+    },
+    {
+      "at": "2026-12-09T00:57:24.549Z",
+      "work_item": "wi_01M9BZ1W9X1TNBY4GZNAECV8M3",
+      "kind": "pr_closed",
+      "pr": 244,
+      "note": "closed by ChampPhil, who wrote: Closed after the v1.0.3 live proof."
     }
   ]
 }
