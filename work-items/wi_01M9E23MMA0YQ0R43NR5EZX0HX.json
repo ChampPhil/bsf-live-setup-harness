@@ -85,5 +85,7 @@
     "The paragraph directly under the heading on the Ledgerly home page reads exactly 'Send invoices, get paid by card, and see what is still owed at a glance.'",
     "The old sentence 'Send invoices, take card payments through Stripe, and see what is still owed at a glance.' no longer appears on the home page.",
     "Nothing else on the home page changes: the heading still reads 'Ledgerly: invoices that get paid' and the 'Sign in' link still opens /login."
-  ]
+  ],
+  "reverifies": 0,
+  "gate_reruns": 0
 }
