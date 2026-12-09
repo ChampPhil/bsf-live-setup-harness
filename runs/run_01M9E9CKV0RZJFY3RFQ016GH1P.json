@@ -8,8 +8,8 @@
     "harness": "claude-code"
   },
   "started_at": "2026-12-09T20:54:44.320Z",
-  "ended_at": "2026-12-09T21:04:24.499Z",
-  "duration_sec": 580,
+  "ended_at": "2026-12-09T21:19:06.295Z",
+  "duration_sec": 1462,
   "outcome": "draft_pr",
   "pr": 256,
   "steps": [
@@ -26,36 +26,73 @@
       "cost_usd": 0.2674,
       "transcript": null,
       "exit": "ok"
+    },
+    {
+      "role": "verifier",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 340,
+      "tokens": {
+        "in": 16,
+        "out": 2720,
+        "cached": 231328
+      },
+      "cost_usd": 0.1064,
+      "transcript": null,
+      "exit": "ok"
+    },
+    {
+      "role": "briefer",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 276,
+      "tokens": {
+        "in": 14,
+        "out": 5870,
+        "cached": 215998
+      },
+      "cost_usd": 0.1496,
+      "transcript": null,
+      "exit": "ok"
     }
   ],
-  "gates": [],
-  "cost_usd": 0.2674,
+  "gates": [
+    {
+      "gate": "static",
+      "attempt": 3,
+      "result": "pass",
+      "commit": "46dd265dabbafd9d5e10e85557d6e6a211cc6545"
+    },
+    {
+      "gate": "verification",
+      "attempt": 3,
+      "result": "pass",
+      "commit": "46dd265dabbafd9d5e10e85557d6e6a211cc6545"
+    },
+    {
+      "gate": "agent",
+      "attempt": 3,
+      "result": "pass",
+      "commit": "46dd265dabbafd9d5e10e85557d6e6a211cc6545"
+    }
+  ],
+  "cost_usd": 0.5234,
   "escalated": false,
   "phases": [
     {
-      "name": "starting_up",
-      "at": "2026-12-09T20:54:44.320Z",
-      "ended_at": "2026-12-09T20:56:11.064Z"
-    },
-    {
-      "name": "working",
-      "at": "2026-12-09T20:56:11.064Z",
-      "ended_at": "2026-12-09T21:03:46.356Z"
-    },
-    {
-      "name": "handing_over",
-      "at": "2026-12-09T21:03:46.356Z",
-      "ended_at": "2026-12-09T21:04:34.758Z"
-    },
-    {
-      "name": "waiting_on_checks",
-      "at": "2026-12-09T21:04:34.758Z",
-      "ended_at": "2026-12-09T21:18:52.825Z"
-    },
-    {
       "name": "handing_over",
       "at": "2026-12-09T21:18:52.825Z",
+      "ended_at": "2026-12-09T21:19:06.295Z"
+    },
+    {
+      "name": "done",
+      "at": "2026-12-09T21:19:06.295Z",
       "ended_at": null
     }
+  ],
+  "activity": [
+    "activity/48402963388/builder-3.json",
+    "activity/48404545945/briefer-1.json",
+    "activity/48404545945/verifier-1.json"
   ]
 }
