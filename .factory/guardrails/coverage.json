@@ -1,8 +1,11 @@
 {
   "schema": "coverage/1",
-  "high_pct": 0,
-  "floor_pct": 0,
+  "high_pct": 29.8,
+  "floor_pct": 28.8,
   "tolerance_pts": 1,
   "diff_min_pct": 80,
-  "skips": { "count": 0, "cap": 10 }
+  "skips": {
+    "count": 0,
+    "cap": 10
+  }
 }
