@@ -1,0 +1,130 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48358034776,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 148498018416,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48358034776",
+  "started_at": "2026-12-09T17:11:00.971Z",
+  "ended_at": "2026-12-09T17:13:46.662Z",
+  "finished": "success",
+  "spent_usd": 0.3833278,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/setup/amend.json; ls /tmp/gh-aw/agent/bsf/setup/; ls",
+      "at": "2026-12-09T17:12:07.533Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat package.json compose.yaml README.md .env.example next.config.ts …",
+      "at": "2026-12-09T17:12:13.092Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat lib/auth.ts lib/stripe.ts lib/email.ts lib/db.ts scripts/*.mjs …",
+      "at": "2026-12-09T17:12:13.092Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; ls .factory/bin; mkdir -p /tmp/gh-aw/agent/x && …",
+      "at": "2026-12-09T17:12:13.092Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/x/schema; cat sandbox.json | head -400; ls …",
+      "at": "2026-12-09T17:12:18.098Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/x/schema; sed -n 400,700p sandbox.json; /tmp/gh-aw/agent/bsf/bin/bsf report …",
+      "at": "2026-12-09T17:12:18.098Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/settings/billing/*.tsx; grep -n \"<h1\\|Outstanding\\|overdue\" app…",
+      "at": "2026-12-09T17:12:28.105Z"
+    },
+    {
+      "kind": "say",
+      "text": "Write files.",
+      "at": "2026-12-09T17:12:28.105Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; mkdir -p stubs/sign-in context report",
+      "at": "2026-12-09T17:12:43.753Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; python3 - <<'EOF'",
+      "at": "2026-12-09T17:12:58.767Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running sed -n 80,200p /tmp/gh-aw/agent/x/schema/pr-report.json",
+      "at": "2026-12-09T17:12:58.767Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; cat > report.json <<'EOF'",
+      "at": "2026-12-09T17:13:19.333Z"
+    },
+    {
+      "kind": "say",
+      "text": "Submit first, then lengthen breakdowns as instructed.",
+      "at": "2026-12-09T17:13:19.333Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; /tmp/gh-aw/agent/bsf/bin/bsf setup submit --dir . 2>&1 …",
+      "at": "2026-12-09T17:13:19.333Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; cat >> technical.md <<'EOF'",
+      "at": "2026-12-09T17:13:24.338Z"
+    },
+    {
+      "kind": "say",
+      "text": "Move that section to the end.",
+      "at": "2026-12-09T17:13:29.340Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; python3 - <<'EOF'",
+      "at": "2026-12-09T17:13:29.340Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T17:13:29.340Z"
+    },
+    {
+      "kind": "say",
+      "text": "`bsf setup submit` accepted the recipe round, but I haven't booted the app, so none of it is proven yet.",
+      "at": "2026-12-09T17:13:39.352Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T17:13:39.352Z"
+    }
+  ]
+}
