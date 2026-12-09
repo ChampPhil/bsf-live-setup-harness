@@ -3,25 +3,14 @@
   "month": "2026-12",
   "spent_usd": {
     "setup": 3.2704,
-    "product_work": 55.8414,
+    "product_work": 55.8531,
     "gardening": 7.6861,
     "hardening": 12.4806,
     "review": 3.1428,
     "conflict": 4.7347
   },
-  "inflight": [
-    {
-      "key": "48424657406-1-triage",
-      "pipeline": "product_work",
-      "role": "triage",
-      "model": "claude-haiku-5-5",
-      "agent_ceiling_usd": 22.46,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-09T22:53:11.802Z"
-    }
-  ],
+  "inflight": [],
   "settled": [
-    "46220044470-1-writer",
     "46221910645-1-writer",
     "46221912880-1-writer",
     "46222267141-1-writer",
@@ -520,9 +509,10 @@
     "48410252249-1-build-host",
     "48411849097-1-briefer",
     "48415102946-1-build-host",
-    "48424537276-1-route-wi_01M9EG1VG47P1HYBCXQ12E2NR6-1"
+    "48424537276-1-route-wi_01M9EG1VG47P1HYBCXQ12E2NR6-1",
+    "48424657406-1-triage"
   ],
-  "updated_at": "2026-12-09T22:53:11.802Z",
+  "updated_at": "2026-12-09T22:57:58.478Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -536,41 +526,6 @@
     "48354257520-1-writer"
   ],
   "recent": [
-    {
-      "role": "picture",
-      "usd": 0.1189,
-      "at": "2026-12-08T22:12:36.027Z"
-    },
-    {
-      "role": "talk",
-      "usd": 0.1741,
-      "at": "2026-12-08T22:15:02.827Z"
-    },
-    {
-      "role": "spec",
-      "usd": 0.6422,
-      "at": "2026-12-08T22:22:18.223Z"
-    },
-    {
-      "role": "builder",
-      "usd": 0.2741,
-      "at": "2026-12-08T22:30:46.975Z"
-    },
-    {
-      "role": "verifier",
-      "usd": 0.2007,
-      "at": "2026-12-08T22:40:31.304Z"
-    },
-    {
-      "role": "briefer",
-      "usd": 0.2131,
-      "at": "2026-12-08T22:46:55.231Z"
-    },
-    {
-      "role": "builder",
-      "usd": 0.2141,
-      "at": "2026-12-08T22:57:03.846Z"
-    },
     {
       "role": "builder",
       "usd": 0.2079,
@@ -880,6 +835,11 @@
       "role": "builder",
       "usd": 0.2177,
       "at": "2026-12-09T22:06:27.702Z"
+    },
+    {
+      "role": "triage",
+      "usd": 0.0117,
+      "at": "2026-12-09T22:57:58.478Z"
     }
   ]
 }
