@@ -1,0 +1,19 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-09/wi_01M9EAMNYKKSGDMFN1AX05B3GS/verifier-1",
+  "artifacts": [
+    {
+      "id": "health.txt",
+      "kind": "capture",
+      "file": "health.txt",
+      "commit": "",
+      "check": "ok true and db up when db up",
+      "observed": "does_not_hold",
+      "route": "/api/health",
+      "viewport": null,
+      "line": "Status 200, body {ok:false,db:up,invoices:6,telemetry:false}; ok is false.",
+      "role": "verifier",
+      "surface": "GET /api/health"
+    }
+  ]
+}

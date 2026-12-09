@@ -1,0 +1,73 @@
+{
+  "role": "verifier",
+  "attempt": 1,
+  "commit": "9dbc29e4748129d2f8372e654f78c6bd0c2cb631",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "/api/health returns 200 with db up but ok is false, so the health guardrail is broken; tests untouched."
+    ],
+    "answers": [
+      {
+        "promise": "Guardrail check: The health check says ok when the database is up. Do: Start the app with its database running.; Request /api/health.. Then this must be true: The reply status is 200.; The reply body has ok equal to true and db equal to \"up\"..",
+        "answer": "broken",
+        "why": "GET /api/health returned 200 and db \"up\" but ok:false. app/api/health/route.ts hardcodes ok:false in the success branch; it should be ok:true.",
+        "files": [
+          "health.txt"
+        ]
+      },
+      {
+        "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
+        "answer": "holds",
+        "seen": "tests",
+        "evidence": "No diff against main; tests and test config untouched."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "health.txt",
+        "caption": "FAIL: /api/health replies 200 with db up but ok is false"
+      }
+    ],
+    "problems": [
+      {
+        "what": "Health endpoint reports ok:false while db is up",
+        "where": "/api/health",
+        "expected": "ok:true, db:\"up\"",
+        "observed": "ok:false, db:\"up\"",
+        "promise": "Guardrail check: The health check says ok when the database is up. Do: Start the app with its database running.; Request /api/health.. Then this must be true: The reply status is 200.; The reply body has ok equal to true and db equal to \"up\"..",
+        "files": [
+          "health.txt"
+        ],
+        "blocks": true,
+        "next": "retry"
+      }
+    ]
+  },
+  "media_commit": "2d69a46bb69ee552c882f0d454d82d8ed1bf4a31",
+  "media_prefix": "reports/2026-12-09/wi_01M9EAMNYKKSGDMFN1AX05B3GS/verifier-1",
+  "inline": {
+    "health.txt": "HTTP/1.1 200 OK\r\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\r\ncontent-type: application/json\r\nDate: Wed, 09 Dec 2026 21:20:52 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n{\"ok\":false,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}"
+  },
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "health.txt",
+        "kind": "capture",
+        "file": "health.txt",
+        "commit": "",
+        "check": "ok true and db up when db up",
+        "observed": "does_not_hold",
+        "route": "/api/health",
+        "viewport": null,
+        "line": "Status 200, body {ok:false,db:up,invoices:6,telemetry:false}; ok is false.",
+        "role": "verifier",
+        "surface": "GET /api/health"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-09T21:21:13.054Z"
+}
