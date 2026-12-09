@@ -1,0 +1,66 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48378798657,
+  "role": "picture",
+  "attempt": 1,
+  "work_item": "picture",
+  "check_id": 148571678130,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48378798657",
+  "started_at": "2026-12-09T18:52:16.857Z",
+  "ended_at": "2026-12-09T18:53:41.408Z",
+  "finished": "success",
+  "spent_usd": 0.1024414,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat repo-prose.md | head -50; head …",
+      "at": "2026-12-09T18:53:19.139Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; python3 -c \"",
+      "at": "2026-12-09T18:53:19.139Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git log --stat --oneline 5c0bd2f..HEAD | …",
+      "at": "2026-12-09T18:53:24.707Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture/previous; wc -c *; cat runbook.md; cd …",
+      "at": "2026-12-09T18:53:24.707Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T18:53:24.707Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/picture; cp previous/*.md .; python3 - <<'E'",
+      "at": "2026-12-09T18:53:29.712Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T18:53:29.712Z"
+    },
+    {
+      "kind": "say",
+      "text": "I carried the previous picture forward unchanged.",
+      "at": "2026-12-09T18:53:34.718Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T18:53:34.718Z"
+    }
+  ]
+}
