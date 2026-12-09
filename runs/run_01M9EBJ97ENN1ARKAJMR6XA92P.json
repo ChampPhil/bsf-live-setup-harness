@@ -8,8 +8,8 @@
     "harness": "claude-code"
   },
   "started_at": "2026-12-09T21:32:47.214Z",
-  "ended_at": "2026-12-09T21:53:19.113Z",
-  "duration_sec": 1232,
+  "ended_at": "2026-12-09T23:37:49.115Z",
+  "duration_sec": 7502,
   "outcome": "rejected",
   "pr": 263,
   "steps": [
@@ -54,56 +54,36 @@
       "cost_usd": 0.1705,
       "transcript": null,
       "exit": "ok"
+    },
+    {
+      "role": "briefer",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 183,
+      "cost_usd": 0.0054,
+      "transcript": null,
+      "exit": "ok"
     }
   ],
   "gates": [],
-  "cost_usd": 0.5376,
+  "cost_usd": 0.543,
   "escalated": false,
   "phases": [
     {
-      "name": "starting_up",
-      "at": "2026-12-09T21:32:47.214Z",
-      "ended_at": "2026-12-09T21:34:01.933Z"
-    },
-    {
-      "name": "working",
-      "at": "2026-12-09T21:34:01.933Z",
-      "ended_at": "2026-12-09T21:38:34.221Z"
-    },
-    {
-      "name": "handing_over",
-      "at": "2026-12-09T21:38:34.221Z",
-      "ended_at": "2026-12-09T21:38:57.016Z"
-    },
-    {
-      "name": "working",
-      "at": "2026-12-09T21:38:57.016Z",
-      "ended_at": "2026-12-09T21:44:40.873Z"
-    },
-    {
-      "name": "handing_over",
-      "at": "2026-12-09T21:44:40.873Z",
-      "ended_at": "2026-12-09T21:46:38.792Z"
-    },
-    {
-      "name": "working",
-      "at": "2026-12-09T21:46:38.792Z",
-      "ended_at": "2026-12-09T21:52:46.836Z"
-    },
-    {
-      "name": "handing_over",
-      "at": "2026-12-09T21:52:46.836Z",
-      "ended_at": "2026-12-09T21:53:26.297Z"
-    },
-    {
-      "name": "waiting_on_checks",
-      "at": "2026-12-09T21:53:26.297Z",
-      "ended_at": "2026-12-09T23:37:39.424Z"
-    },
-    {
       "name": "handing_over",
       "at": "2026-12-09T23:37:39.424Z",
+      "ended_at": "2026-12-09T23:37:49.115Z"
+    },
+    {
+      "name": "done",
+      "at": "2026-12-09T23:37:49.115Z",
       "ended_at": null
     }
+  ],
+  "activity": [
+    "activity/48410252249/builder-1.json",
+    "activity/48410252249/spec-1.json",
+    "activity/48410252249/triage-1.json",
+    "activity/48430533041/briefer-1.json"
   ]
 }
