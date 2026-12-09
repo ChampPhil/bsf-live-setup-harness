@@ -60,3 +60,5 @@ export function toCsv(invoices: readonly Invoice[]): string {
   }
   return `${rows.map((row) => row.map(csvCell).join(",")).join("\n")}\n`;
 }
+
+// Numbers come from one counter.
