@@ -1,0 +1,165 @@
+{
+  "role": "verifier",
+  "attempt": 1,
+  "commit": "04c350d1d7cf8da2e3f3d6bb0a50899f83186b27",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Ran the three runtime guardrails in the running app (org scoping, Stripe webhook, send/pay status) and all hold; Stripe checkout redirect itself is not exercisable in the sandbox."
+    ],
+    "answers": [
+      {
+        "promise": "Guardrail check: Only the signed-in org sees its own invoices",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Created org 2 with draft and sent invoices. List and CSV showed only org 1 rows; /invoices/101 gave 404 with no data; forging the hidden id to 101 on Send left it draft with no email_log row.",
+        "files": [
+          "check1.png",
+          "other-org.png"
+        ]
+      },
+      {
+        "promise": "Guardrail check: A payment notice only marks the right invoice paid for the right amount",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Signed notices: exact sent invoice became paid once with one payment row; repeat returned 200 with no change; short amount, eur currency and a draft invoice kept status with no payment row; bad and missing signatures returned 400 and changed nothing.",
+        "files": []
+      },
+      {
+        "promise": "Guardrail check: Sending an invoice works once and only from draft",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Send on draft made it sent with exactly 1 email_log row; re-sending it and sending a paid invoice failed (errors in app log), email count stayed 1; pay on draft and paid failed with 'not payable'; pay on sent passed the check and reached Stripe, which rejected the sandbox's dummy API key, so the checkout redirect itself was not seen.",
+        "files": [
+          "sent.png"
+        ]
+      },
+      {
+        "promise": "Everything that tested the code before still tests it",
+        "answer": "holds",
+        "seen": "tests",
+        "evidence": "The change touches no test files, package scripts or runner config."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "recordings/recordings-verification.pr.mp4",
+        "caption": "Recording of the journeys",
+        "poster": "recordings/recordings-verification.pr.gif"
+      },
+      {
+        "type": "file",
+        "file": "check1.png",
+        "caption": "PASS: list shows only own org invoices"
+      },
+      {
+        "type": "file",
+        "file": "other-org.png",
+        "caption": "PASS: other org invoice is 404"
+      },
+      {
+        "type": "file",
+        "file": "sent.png",
+        "caption": "PASS: draft sent once"
+      }
+    ],
+    "problems": []
+  },
+  "media_commit": "0da4577a8c4261bf227e0007885552875ea64c19",
+  "media_prefix": "reports/2026-12-09/wi_01M9E2TGQ8JAFTRQ2701D28X37/verifier-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "@verifier/recordings/recordings-verification.pr.mp4",
+        "kind": "recording",
+        "file": "recordings/recordings-verification.pr.mp4",
+        "commit": "04c350d1d7cf8da2e3f3d6bb0a50899f83186b27",
+        "check": null,
+        "observed": "informational",
+        "route": null,
+        "viewport": null,
+        "line": "Recording of the journeys",
+        "role": "verifier",
+        "poster": "recordings/recordings-verification.pr.gif"
+      },
+      {
+        "id": "check1.png",
+        "kind": "screenshot",
+        "file": "check1.png",
+        "commit": "",
+        "check": "list shows only own org",
+        "observed": "holds",
+        "route": "/invoices",
+        "viewport": "1280x720",
+        "line": "Invoice list shows only Acme invoices (INV-*), no RIV-* rows; table populated.",
+        "role": "verifier",
+        "surface": "Invoice list"
+      },
+      {
+        "id": "other-org.png",
+        "kind": "screenshot",
+        "file": "other-org.png",
+        "commit": "",
+        "check": "other org invoice is not found",
+        "observed": "holds",
+        "route": "/invoices/101",
+        "viewport": "1280x720",
+        "line": "404 not found page with no numbers or customer details.",
+        "role": "verifier",
+        "surface": "Other org invoice page"
+      },
+      {
+        "id": "sent.png",
+        "kind": "screenshot",
+        "file": "sent.png",
+        "commit": "",
+        "check": "send once from draft",
+        "observed": "holds",
+        "route": "/invoices/106",
+        "viewport": "1280x720",
+        "line": "Invoice 106 shows as sent after Send; one email_log row.",
+        "role": "verifier",
+        "surface": "Invoice page after send"
+      },
+      {
+        "id": "recordings/verification.webm",
+        "kind": "recording",
+        "file": "recordings/verification.webm",
+        "commit": "",
+        "check": "send/pay/list journeys",
+        "observed": "informational",
+        "route": "/invoices",
+        "viewport": "1280x720",
+        "line": "Recording of invoice list, other-org 404, send and pay attempts.",
+        "role": "verifier",
+        "surface": "Journeys"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "file": "recordings/recordings-verification.pr.mp4",
+      "seconds": 76.96,
+      "bytes": 113533
+    }
+  ],
+  "problems": [],
+  "degraded": [
+    "recordings/verification.webm: the recording is mostly one still frame (96% frozen, longest 17.6 s); re-record the journey only, or trim the dead time",
+    "other-org.png: the screenshot is blank (99.4% one colour); check the page rendered before capturing it"
+  ],
+  "weak": [
+    {
+      "file": "recordings/verification.webm",
+      "why": "recordings/verification.webm: the recording is mostly one still frame (96% frozen, longest 17.6 s); re-record the journey only, or trim the dead time"
+    },
+    {
+      "file": "other-org.png",
+      "why": "other-org.png: the screenshot is blank (99.4% one colour); check the page rendered before capturing it"
+    }
+  ],
+  "stored_at": "2026-12-09T19:20:00.763Z"
+}

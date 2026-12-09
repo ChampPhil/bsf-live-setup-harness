@@ -1,6 +1,5 @@
 {
   "schema": "evidence-manifest/1",
-  "media_prefix": "reports/2026-12-09/wi_01M9E2TGQ8JAFTRQ2701D28X37/hardener-1",
   "artifacts": [
     {
       "id": "files/bad-good.txt",
@@ -27,6 +26,71 @@
       "line": "The dashboard page no longer imports Stripe; lint is clean.",
       "role": "hardener",
       "surface": "ledgerly-web"
+    },
+    {
+      "id": "@verifier/recordings/recordings-verification.pr.mp4",
+      "kind": "recording",
+      "file": "recordings/recordings-verification.pr.mp4",
+      "commit": "04c350d1d7cf8da2e3f3d6bb0a50899f83186b27",
+      "check": null,
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Recording of the journeys",
+      "role": "verifier",
+      "poster": "recordings/recordings-verification.pr.gif"
+    },
+    {
+      "id": "check1.png",
+      "kind": "screenshot",
+      "file": "check1.png",
+      "commit": "",
+      "check": "list shows only own org",
+      "observed": "holds",
+      "route": "/invoices",
+      "viewport": "1280x720",
+      "line": "Invoice list shows only Acme invoices (INV-*), no RIV-* rows; table populated.",
+      "role": "verifier",
+      "surface": "Invoice list"
+    },
+    {
+      "id": "other-org.png",
+      "kind": "screenshot",
+      "file": "other-org.png",
+      "commit": "",
+      "check": "other org invoice is not found",
+      "observed": "holds",
+      "route": "/invoices/101",
+      "viewport": "1280x720",
+      "line": "404 not found page with no numbers or customer details.",
+      "role": "verifier",
+      "surface": "Other org invoice page"
+    },
+    {
+      "id": "sent.png",
+      "kind": "screenshot",
+      "file": "sent.png",
+      "commit": "",
+      "check": "send once from draft",
+      "observed": "holds",
+      "route": "/invoices/106",
+      "viewport": "1280x720",
+      "line": "Invoice 106 shows as sent after Send; one email_log row.",
+      "role": "verifier",
+      "surface": "Invoice page after send"
+    },
+    {
+      "id": "recordings/verification.webm",
+      "kind": "recording",
+      "file": "recordings/verification.webm",
+      "commit": "",
+      "check": "send/pay/list journeys",
+      "observed": "informational",
+      "route": "/invoices",
+      "viewport": "1280x720",
+      "line": "Recording of invoice list, other-org 404, send and pay attempts.",
+      "role": "verifier",
+      "surface": "Journeys"
     }
   ]
 }
