@@ -29,6 +29,13 @@
           "observed": "Nothing was captured of this service response, so nobody has looked at what the change made."
         }
       ]
+    },
+    {
+      "at": "2026-12-09T22:59:17.184Z",
+      "work_item": "wi_01M9E9HJA30M3DKWYFNKB2R2KF",
+      "kind": "pr_closed",
+      "pr": 258,
+      "note": "merged"
     }
   ]
 }
