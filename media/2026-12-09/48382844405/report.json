@@ -1,0 +1,11 @@
+{"schema":"pr-report/2","summary":["Ran the three runtime guardrails in the running app (org scoping, Stripe webhook, send/pay status) and all hold; Stripe checkout redirect itself is not exercisable in the sandbox."],
+"answers":[
+{"promise":"Guardrail check: Only the signed-in org sees its own invoices","answer":"holds","seen":"directly","evidence":"Created org 2 with draft and sent invoices. List and CSV showed only org 1 rows; /invoices/101 gave 404 with no data; forging the hidden id to 101 on Send left it draft with no email_log row.","files":["check1.png","other-org.png"]},
+{"promise":"Guardrail check: A payment notice only marks the right invoice paid for the right amount","answer":"holds","seen":"directly","evidence":"Signed notices: exact sent invoice became paid once with one payment row; repeat returned 200 with no change; short amount, eur currency and a draft invoice kept status with no payment row; bad and missing signatures returned 400 and changed nothing.","files":[]},
+{"promise":"Guardrail check: Sending an invoice works once and only from draft","answer":"holds","seen":"directly","evidence":"Send on draft made it sent with exactly 1 email_log row; re-sending it and sending a paid invoice failed (errors in app log), email count stayed 1; pay on draft and paid failed with 'not payable'; pay on sent passed the check and reached Stripe, which rejected the sandbox's dummy API key, so the checkout redirect itself was not seen.","files":["sent.png"]},
+{"promise":"Everything that tested the code before still tests it","answer":"holds","seen":"tests","evidence":"The change touches no test files, package scripts or runner config."}],
+"blocks":[{"type":"file","file":"recordings/verification.webm","caption":"Recording of the journeys"},
+{"type":"file","file":"check1.png","caption":"PASS: list shows only own org invoices"},
+{"type":"file","file":"other-org.png","caption":"PASS: other org invoice is 404"},
+{"type":"file","file":"sent.png","caption":"PASS: draft sent once"}],
+"problems":[]}
