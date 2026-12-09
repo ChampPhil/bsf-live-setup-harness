@@ -1,0 +1,18 @@
+{
+  "schema": "evidence-manifest/1",
+  "artifacts": [
+    {
+      "id": "health.json",
+      "kind": "capture",
+      "file": "health.json",
+      "commit": "",
+      "check": "ok true when db up",
+      "observed": "holds",
+      "route": "/api/health",
+      "viewport": null,
+      "line": "Reply 200 body {ok:true,db:up,invoices:6,telemetry:false}.",
+      "role": "verifier",
+      "surface": "GET /api/health"
+    }
+  ]
+}
