@@ -1,0 +1,92 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48407052607,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9EAMNYKKSGDMFN1AX05B3GS",
+  "check_id": 148674271360,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48407052607",
+  "started_at": "2026-12-09T21:18:46.905Z",
+  "ended_at": "2026-12-09T21:21:06.803Z",
+  "finished": "success",
+  "spent_usd": 0.0925118,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T21:18:52.622Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T21:19:08.866Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T21:19:10.406Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T21:19:10.685Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T21:19:10.910Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat spec.json | head -c …",
+      "at": "2026-12-09T21:20:44.915Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && grep -o '\"url\"[^,]*' app.json; U=$(grep …",
+      "at": "2026-12-09T21:20:44.915Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; grep -ril health --exclude-dir=node_modules --exclude-dir=.next --exclu…",
+      "at": "2026-12-09T21:20:50.387Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; curl -s -i http://host.docker.internal:8787/api/health | head …",
+      "at": "2026-12-09T21:20:50.387Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p media; curl -s -i …",
+      "at": "2026-12-09T21:20:55.394Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T21:20:55.394Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-09T21:20:55.394Z"
+    },
+    {
+      "kind": "say",
+      "text": "The health guardrail check is broken.",
+      "at": "2026-12-09T21:21:00.398Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:21:00.398Z"
+    }
+  ]
+}
