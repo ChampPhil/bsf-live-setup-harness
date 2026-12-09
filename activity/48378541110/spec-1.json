@@ -1,0 +1,133 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48378541110,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9E23MMA0YQ0R43NR5EZX0HX",
+  "check_id": 148575363073,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48378541110",
+  "started_at": "2026-12-09T18:57:27.345Z",
+  "ended_at": "2026-12-09T19:00:18.394Z",
+  "finished": "success",
+  "spent_usd": 0.3302348,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read factory inputs",
+      "at": "2026-12-09T18:58:44.222Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read guardrails, picture, find tagline",
+      "at": "2026-12-09T18:58:49.832Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read guardrails dir, page, tests",
+      "at": "2026-12-09T18:58:49.832Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Inspect bsf check and tests",
+      "at": "2026-12-09T18:58:54.838Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check tsconfig, brand, coverage",
+      "at": "2026-12-09T18:58:59.841Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check whether npm registry is reachable",
+      "at": "2026-12-09T18:59:09.847Z"
+    },
+    {
+      "kind": "say",
+      "text": "Registry is reachable, so I'll check whether a vitest test can render `app/page.tsx` under this repo's `jsx: preserve` setting.",
+      "at": "2026-12-09T18:59:09.847Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Install dependencies for a test trial",
+      "at": "2026-12-09T18:59:09.847Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Trial a render test of the home page",
+      "at": "2026-12-09T18:59:25.423Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 1 failed",
+      "at": "2026-12-09T18:59:25.423Z"
+    },
+    {
+      "kind": "say",
+      "text": "Classic JSX transform with no React in scope.",
+      "at": "2026-12-09T18:59:25.423Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Retry render test with React global",
+      "at": "2026-12-09T18:59:30.426Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 1 passed",
+      "at": "2026-12-09T18:59:40.435Z"
+    },
+    {
+      "kind": "say",
+      "text": "The test works: it passes, covers 100% of `app/page.tsx`, and typecheck and lint are clean.",
+      "at": "2026-12-09T18:59:40.435Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-09T18:59:51.001Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Validate the spec",
+      "at": "2026-12-09T18:59:56.004Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Rename field and re-check",
+      "at": "2026-12-09T18:59:56.004Z"
+    },
+    {
+      "kind": "say",
+      "text": "The check passes.",
+      "at": "2026-12-09T18:59:56.004Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Signal completion via safe output",
+      "at": "2026-12-09T19:00:01.009Z"
+    },
+    {
+      "kind": "say",
+      "text": "The spec for the tagline change is written to `/tmp/gh-aw/agent/bsf/spec.json` and passes `bsf check --role spec`.",
+      "at": "2026-12-09T19:00:06.014Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T19:00:06.014Z"
+    }
+  ]
+}
