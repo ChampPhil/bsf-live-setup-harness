@@ -1,16 +1,10 @@
 {
-  "stage": "done",
-  "waiting_on": "you: review and merge pull request #228",
+  "stage": "not-started",
+  "waiting_on": "setup to start",
   "failures": {},
-  "last_failure": {
-    "step": "pr",
-    "code": "report-not-rendered",
-    "detail": "`bsf report setup` failed:\nbsf: bsf report setup cannot run: ANTHROPIC_API_KEY is not set. It is needed because it asks a model to judge, shorten or explain text that people will read, and the model only answers a call that carries this key. This step must be given it (in a workflow step, under env:, for example ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}).",
-    "at": "2026-12-09T17:35:51.864Z",
-    "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48363052394"
-  },
+  "last_failure": null,
   "retry": null,
-  "request": null,
-  "pull": 228,
-  "updated_at": "2026-12-09T17:39:54.856Z"
+  "request": "{\"reports\":[{\"role\":\"picture\",\"needs\":\"The sandbox starts \\\"npx next dev -H 127.0.0.1 -p 3000 (against local Postgres, after db:reset)\\\" (the ledgerly-web surface)\",\"paths\":[\".factory/sandbox/manifest.json\"],\"why\":\"The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Next.js App Router pages: landing (app/page.tsx), /login, /dashboard, /invoices, /invoices/[id], /settings/billing. Server-rendered, auth via requireUser() in lib/auth.ts. No breakpoints or device sizes in the repo.\",\"key\":\"652dcaa70d8231a0\"},{\"role\":\"picture\",\"needs\":\"The sandbox starts \\\"npx next dev -H 127.0.0.1 -p 3000\\\" (the ledgerly-api surface)\",\"paths\":[\".factory/sandbox/manifest.json\"],\"why\":\"The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Route handlers: GET /api/health (db count), POST /api/webhooks/stripe (signature-checked, records payment), next-auth at /api/auth/*, GET /invoices/export (CSV, 401 without session).\",\"key\":\"b18889cb10661d2c\"}]}",
+  "pull": null,
+  "updated_at": "2026-12-09T18:51:49.910Z"
 }
