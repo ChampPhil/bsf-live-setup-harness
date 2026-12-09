@@ -1,0 +1,132 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48390307888,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9E5K75GAFMKET5MVM77TJF5",
+  "check_id": 148623847299,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48390307888",
+  "started_at": "2026-12-09T20:05:41.194Z",
+  "ended_at": "2026-12-09T20:17:04.235Z",
+  "finished": "success",
+  "spent_usd": 0.224538,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T20:05:47.757Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T20:06:05.923Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T20:06:07.724Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T20:06:08.047Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T20:06:08.262Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; ls /tmp/gh-aw/agent/bsf",
+      "at": "2026-12-09T20:15:40.610Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/page.tsx vitest.config.ts; cat /tmp/gh-aw/agent/bsf/app.json; c…",
+      "at": "2026-12-09T20:15:40.610Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-09T20:15:46.089Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 8 passed",
+      "at": "2026-12-09T20:15:51.093Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-09T20:16:01.122Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; python3 - <<'EOF'",
+      "at": "2026-12-09T20:16:01.122Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; /tmp/gh-aw/agent/bsf/bin/bsf check --role builder 2>&1 | …",
+      "at": "2026-12-09T20:16:06.128Z"
+    },
+    {
+      "kind": "say",
+      "text": "Need longer write-ups.",
+      "at": "2026-12-09T20:16:06.128Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-09T20:16:21.599Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-09T20:16:31.610Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-09T20:16:36.616Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git checkout -b factory/home-tagline && git …",
+      "at": "2026-12-09T20:16:36.616Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-09T20:16:36.616Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__create_pull_request",
+      "text": "Opening the pull request",
+      "at": "2026-12-09T20:16:41.622Z"
+    },
+    {
+      "kind": "say",
+      "text": "I changed the home page tagline to \"Get paid faster, with less chasing.\" and opened a pull request for it.",
+      "at": "2026-12-09T20:16:47.069Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T20:16:47.069Z"
+    }
+  ]
+}
