@@ -1,7 +1,7 @@
 {
   "head_sha": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
   "attempt": 1,
-  "recorded_at": "2026-12-09T21:58:24.286Z",
+  "recorded_at": "2026-12-09T23:07:05.923Z",
   "verifier": {
     "verdict": "fail",
     "findings": []
@@ -18,6 +18,14 @@
       }
     ]
   },
+  "repeated_failures": [
+    {
+      "check": "ledgerly-api: Nothing was captured of this service response, so nobody has looked at what the change made.",
+      "route": "ledgerly-api",
+      "observed": "Nothing was captured of this service response, so nobody has looked at what the change made."
+    }
+  ],
+  "repeated_note": "These already failed in an earlier attempt, for the same reason. The same change will fail the same way: change the approach.",
   "items": [
     {
       "check": "factory/pr-report",
@@ -30,12 +38,6 @@
       "conclusion": "failure",
       "title": "A planned gate did not pass",
       "summary": "static: planned, success\nformal: not planned, skipped\nverification: planned, success\nagent: planned, failure — FAILED\nagent: the acceptance judge looked at what was made and said the person who asked would not accept it as finished"
-    },
-    {
-      "check": "factory/pr-report",
-      "conclusion": null,
-      "title": "Waiting for the gates and the verifier",
-      "summary": "Nothing is wrong yet: the gates and the verifier has not finished on this commit, and the proof it produces is part of this PR. This check is judged again as soon as factory/gates reports."
     }
   ]
 }
