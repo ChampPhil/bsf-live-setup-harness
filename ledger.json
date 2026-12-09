@@ -1,6 +1,6 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-09T20:58:05.848Z",
+  "updated_at": "2026-12-09T21:04:34.758Z",
   "open": [
     {
       "work_item": "wi_01M9E1X2Z06VVD6TY76M7PHB82",
@@ -38,7 +38,7 @@
     {
       "work_item": "wi_01M9E5K75GAFMKET5MVM77TJF5",
       "pipeline": "product_work",
-      "status": "running",
+      "status": "in_review",
       "priority": "normal",
       "created_at": "2026-12-09T19:48:26.416Z",
       "fingerprint": "sha256:a0c6060eebb79b0f814876c58215b3333838248cf35649a36643336fe5293c1e",
