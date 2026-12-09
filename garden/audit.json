@@ -1,6 +1,6 @@
 {
   "schema": "garden-audit/1",
-  "commit": "7da2c362413706b624b9e875052cc4cb0d8583d4",
+  "commit": "9dbc29e4748129d2f8372e654f78c6bd0c2cb631",
   "list_version": "56cf5c1839e1aeb3",
   "files": {
     "app/invoices/page.tsx": {
@@ -33,10 +33,10 @@
     }
   },
   "parts": {},
-  "audited_at": "2026-12-09T20:24:04.194Z",
+  "audited_at": "2026-12-09T20:49:55.192Z",
   "last_run": {
-    "at": "2026-12-09T20:24:04.194Z",
-    "found": 1,
+    "at": "2026-12-09T20:49:55.192Z",
+    "found": 0,
     "filed": 0,
     "waiting": 0
   }
