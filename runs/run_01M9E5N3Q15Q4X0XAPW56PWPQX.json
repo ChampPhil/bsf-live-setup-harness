@@ -1,0 +1,99 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9E5N3Q15Q4X0XAPW56PWPQX",
+  "work_item": "wi_01M9E5K75GAFMKET5MVM77TJF5",
+  "pipeline": "product_work",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-09T19:49:28.417Z",
+  "ended_at": "2026-12-09T20:20:31.027Z",
+  "duration_sec": 1863,
+  "outcome": "draft_pr",
+  "pr": 256,
+  "steps": [
+    {
+      "role": "triage",
+      "model": "claude-haiku-5-5",
+      "attempt": 1,
+      "duration_sec": 259,
+      "tokens": {
+        "in": 12,
+        "out": 1522,
+        "cached": 152157
+      },
+      "cost_usd": 0.0116,
+      "transcript": null,
+      "exit": "ok"
+    },
+    {
+      "role": "spec",
+      "model": "claude-opus-5-5",
+      "attempt": 1,
+      "duration_sec": 372,
+      "tokens": {
+        "in": 23,
+        "out": 6240,
+        "cached": 395784
+      },
+      "cost_usd": 0.4358,
+      "transcript": null,
+      "exit": "ok"
+    },
+    {
+      "role": "builder",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 855,
+      "tokens": {
+        "in": 25,
+        "out": 7364,
+        "cached": 399180
+      },
+      "cost_usd": 0.231,
+      "transcript": null,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.6784,
+  "escalated": false,
+  "phases": [
+    {
+      "name": "starting_up",
+      "at": "2026-12-09T19:49:28.417Z",
+      "ended_at": "2026-12-09T19:50:51.170Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-09T19:50:51.170Z",
+      "ended_at": "2026-12-09T19:55:11.747Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-09T19:55:11.747Z",
+      "ended_at": "2026-12-09T19:55:33.473Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-09T19:55:33.473Z",
+      "ended_at": "2026-12-09T20:03:06.059Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-09T20:03:06.059Z",
+      "ended_at": "2026-12-09T20:05:43.241Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-09T20:05:43.241Z",
+      "ended_at": "2026-12-09T20:19:56.424Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-09T20:19:56.424Z",
+      "ended_at": null
+    }
+  ]
+}
