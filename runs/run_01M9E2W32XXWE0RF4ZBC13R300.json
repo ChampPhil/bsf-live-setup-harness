@@ -10,7 +10,7 @@
   "started_at": "2026-12-09T19:00:51.421Z",
   "ended_at": "2026-12-09T19:33:12.271Z",
   "duration_sec": 1941,
-  "outcome": "draft_pr",
+  "outcome": "merged",
   "pr": 254,
   "steps": [
     {
