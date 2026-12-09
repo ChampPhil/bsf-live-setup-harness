@@ -5,17 +5,13 @@ next-auth (email and password), Stripe Checkout, and Resend for email.
 
 ## Local development
 
-Requires Node 22.
-
 ```bash
 cp .env.example .env          # then fill in your own test-mode keys
-docker compose up -d db       # starts Postgres
+docker compose up -d db
 npm ci
 npm run db:reset              # migrations + demo data
 npm run dev                   # http://localhost:3000
 ```
-
-Set your Stripe test-mode secret key as `STRIPE_SECRET_KEY` in `.env`.
 
 Sign in as `alice@acme.test` / `ledgerly-demo-pass` (seeded demo user).
 
@@ -41,7 +37,3 @@ npm test                      # unit tests; repository tests run when DATABASE_U
 npm run typecheck
 npm run lint
 ```
-
-## Support
-
-Open an issue on this repository.

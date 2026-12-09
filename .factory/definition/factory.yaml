@@ -7,23 +7,45 @@ harness: claude-code
 # Model per step. A person chooses these; the review never changes them.
 # Reasoning goes where the decisions are made — the spec says what to build
 # and how to check it — and cheaper models do the work the spec lays out.
+brainstorm:
+  # The conversation about a request: how hard its model thinks, and how long
+  # it waits for a reply before it parks (the next reply wakes it).
+  effort: medium
+  idle_minutes: 20
+
 models:
   # Routes each request a person makes and writes its goal. One small call, no tools.
   chief_of_staff: claude-haiku-5-5
+  # The one small call that judges and rewrites the text a person reads
+  # (failure explanations, plans, reports). No tools.
+  judge: claude-haiku-5-5
+  # Talks each request through with the person who asked, searches the code
+  # for every place the request touches, and writes the promises it is built to.
+  brainstorm: claude-opus-5-5
   triage: claude-haiku-5-5
   spec: claude-opus-5-5
   builder: claude-sonnet-5-5
+  # Checks every promise on the running app. A judge as strong as the builder.
   verifier: claude-sonnet-5-5
   # Writes the briefing a person reads before the diff. Long, exact prose is
   # the work, so it is a writing model, not the cheapest one.
   briefer: claude-sonnet-5-5
-  gardener: claude-sonnet-5-5
   hardener: claude-sonnet-5-5
   scorer: claude-haiku-5-5
-  judge: claude-haiku-5-5
-  brainstorm: claude-opus-5-5
+  # Reads the code and builds the picture of the repo, then proves each start
+  # command. Reading code well is the work, so it is not the cheapest model.
   picture: claude-sonnet-5-5
+  # Looks at what a change made (pictures, output, files) and says whether the
+  # person who asked would accept it. A code step asks it; it has no tools.
   acceptance: claude-sonnet-5-5
+  # The nightly gardening run reads code against the written rules by code, not
+  # by an agent. A small model flags places that may break a rule, file by file;
+  # a stronger one checks each flag before it counts as a violation.
+  garden_flag: claude-haiku-5-5
+  garden_confirm: claude-sonnet-5-5
+  # Reads the fresh picture and the guardrail list, and proposes guardrails for
+  # the parts of the product that have none. Runs only when the picture is rebuilt.
+  guardrail_finder: claude-sonnet-5-5
 
 # Product work, gardening, hardening, definition changes, and conflict
 # rebuilds start with auto-merge off. Setup pull requests are not these pipelines.
@@ -33,8 +55,6 @@ pipelines:
   gardening:
     auto_merge: false
     schedule: "0 6 * * *"
-    # One cleanup PR a night: steady, reviewable, and cheap.
-    max_prs_per_run: 1
   hardening:
     auto_merge: false
   # A change to the factory's own definition. Off: a person merges it.
@@ -44,6 +64,13 @@ pipelines:
   conflict_fix:
     auto_merge: false
 
+# The picture of the repo (surfaces, feature map, fundamentals,
+# history, journeys) is built by an agent that reads the code. It is rebuilt
+# when it is this old, or earlier after a big change such as a new top-level
+# folder. It lives in the factory's data, so a rebuild needs no pull request.
+context:
+  refresh_days: 4
+
 # The review grades recent runs and files what it finds as hardening work. The
 # first one runs once 3 days have passed since the first run, however few runs
 # there are; later ones are skipped under skip_below_runs.
@@ -52,41 +79,43 @@ review:
   run_early_at_runs: 50
   skip_below_runs: 5
 
-# Short for the live proof of parking; the default is 20.
-brainstorm:
-  idle_minutes: 3
-  effort: medium
-
 limits:
+  # The most one request's conversation may spend on its model, its code
+  # search included.
+  brainstorm_usd: 3
   retry_cap: 3
+  # After this many failed attempts at one request with no merge, in any
+  # pipeline, the factory stops and asks the person. A merge starts it over.
+  request_attempts: 3
   # The longest any one role may run. The builder's write, run, look, fix
   # loop is the longest; each role workflow's timeout stays within this.
   step_time_budget_sec: 4500
   concurrency:
     max_runs: 5
-  brainstorm_usd: 3
-  request_attempts: 3
-  revisions: 3
-  reverifies: 2
-  sandbox_repair_attempts: 2
-  min_step_allowance_usd: 0.5
-  least_step_allowance_usd: 0.05
-  files_per_tidy_pr: 20
-  conflict_retry_minutes: 60
-  progress_publish_seconds: 30
-  progress_heartbeat_seconds: 120
-  progress_comment_seconds: 120
-  amendment_give_up_minutes: 180
-  amendment_ended_minutes: 30
-  mining_correction_threshold: 0.4
-  mining_strong_confidence: 0.7
+  # What a person feels, each with its default. The same names, defaults and
+  # meanings are in the schema; delete a line to get its default back.
+  # After this many failed hardening runs in a row the factory stops them
+  # too: it is request_attempts, above.
+  revisions: 3                    # change requests acted on before a person is asked
+  reverifies: 2                   # verifier re-runs when it could not run its checks
+  sandbox_repair_attempts: 2      # tries to repair the sandbox for one problem
+  min_step_allowance_usd: 0.5     # the least a step is given when there is money
+  least_step_allowance_usd: 0.05  # under this much left, nothing starts
+  files_per_tidy_pr: 20           # the most files one tidy-up pull request touches
+  conflict_retry_minutes: 60      # wait before a conflict rebuild is tried again
+  progress_publish_seconds: 30    # how often a step's progress line is updated
+  progress_heartbeat_seconds: 120 # how often a step says it is still alive
+  progress_comment_seconds: 120   # how often the progress comment is updated
+  amendment_give_up_minutes: 180  # a sandbox repair not landed by now has ended
+  amendment_ended_minutes: 30     # a repair none is running or open for has ended
+  mining_correction_threshold: 0.4  # how clearly a message must be a correction
+  mining_strong_confidence: 0.7   # at this, a correction skips the model's check
 
 budget:
-  # The most the factory spends on models in a month: a ceiling, not an
-  # estimate. Every agent step reserves the most it could cost before it
-  # starts, and does not start if that could pass this or its share (below),
-  # so the factory may stop with a little left but never spends past it.
-  monthly_usd: 250
+  # The most the factory spends on models in a month. Every agent step is given
+  # an allowance out of what this and its share (below) have left, and is
+  # stopped when it has spent it.
+  monthly_usd: 70
   # Defaults to the plan's included minutes; null on public repos, where
   # standard runners are free.
   monthly_actions_minutes: 2000
@@ -113,7 +142,7 @@ data:
 
 enforcement:
   merge_queue: auto
-  branch_protection: on
+  branch_protection: auto
   audit_revert_pr: false
 
 # Set at setup. docker-sudo-iptables only where the app needs an Actions
@@ -122,8 +151,14 @@ enforcement:
 # user which posture their repo gets.
 sandbox:
   agent_runtime: docker
+  # The browser that clicks through the app runs on the runner, outside the
+  # agent's firewall, so it reaches whatever the app calls without a host
+  # list. The agent's own commands stay firewalled; the browser holds no
+  # secret. false: every host the app calls is listed in the sandbox.
   open_network: true
+  # A sandbox repair that cannot widen what an agent may reach merges itself.
   amendments_auto_merge: true
+  # A sandbox repair that passes a new secret waits for a person.
   secrets_guard: true
 
 human_prs:
@@ -131,12 +166,10 @@ human_prs:
   verify_label: "factory:verify"
 
 existing_ci:
-  test_check: test
+  test_check: null
   wait_minutes: 15
 
 # The second, minimal App that recompiles gh-aw lock files in Actions. Without
 # it, the skill's repair mode is the upgrade path.
 recompiler:
   enabled: false
-context:
-  refresh_days: 4
