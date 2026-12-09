@@ -1,35 +1,33 @@
 ## Start here
 
-Ledgerly is a web app for invoices. It keeps its data in a Postgres database. Next.js (the web framework) serves pages and also small web addresses called API routes. One of these is the health route at `/api/health`, defined in `app/api/health/route.ts`. Hosting platforms and people use it to ask one question: is the app alive and able to reach its database?
+The health check is a small web address, `/api/health`, that the app answers with a short piece of data. Hosting systems and people watching the app call it to learn whether the app is alive. Only one file decides the answer: `app/api/health/route.ts`. A second file beside it, `app/api/health/route.test.ts`, checks that answer without needing a real database.
 
-The route talks to the database through a helper in `lib/db` (imported as `@/lib/db`) and reads a telemetry flag from `lib/telemetry`. Only the health route and its new test file changed.
+A request enters at the `GET` function in the route file. That function asks the database a question through the shared database helper in `lib/db`. If the database answers, the function replies with status 200. If the database fails, the function replies with status 503, which means "service unavailable". The reply is a JSON object, a small block of named values, such as `{"ok":true,"db":"up","invoices":6,"telemetry":false}`.
 
-## What changed, file by file
+## app/api/health/route.ts
 
-### `app/api/health/route.ts`
+What it is for: it is the health endpoint. It reports whether the database answers and gives two extra facts, a count of invoices and whether telemetry is switched on.
 
-The `GET` function runs one query: `SELECT count(*)::text AS invoices FROM invoices`. If the query works, the function returns JSON with four fields: `ok`, `db`, `invoices` and `telemetry`. The `db` field is `"up"`. The `invoices` field is the row count turned into a number. The `telemetry` field tells whether telemetry is on.
+Before: when the database answered, the success branch replied with status 200 and `db: "up"`, but it also set `ok` to `false`. The reply contradicted itself. A caller reading `ok` saw an unhealthy app even though the database was up.
 
-Before the change, the `ok` field in that success reply was the literal `false`. So the route said the database was up and, in the same breath, said the app was not ok. A monitor that reads `ok` would see a healthy app as failing. Now the literal is `true`. This is the only line changed in the file.
+Now: the success branch sets `ok` to `true`. This is a one-literal change. The `db`, `invoices` and `telemetry` fields are unchanged. The catch branch, which runs when the database query throws, still returns status 503 with `ok: false` and `db: "down"`.
 
-If the query throws, the `catch` branch runs. It returns `ok: false`, `db: "down"` and the error message, with HTTP status 503. This branch is untouched. That keeps the contract simple: `ok` is true exactly when the database answered.
+Why: the owners agreed on a rule that, when the database answers, the endpoint must reply 200 with `ok` true. This change makes the code keep that rule. The invoice count query is not scoped by organisation. That was already there and is left alone, because the request says to change nothing beyond what the rule requires.
 
-### `app/api/health/route.test.ts`
+## app/api/health/route.test.ts
 
-This is a new test file beside the route, run with Vitest. It replaces `@/lib/db` with a fake `query` function and replaces the telemetry helper so it always returns `false`. It then imports the route and calls `GET()` directly.
+What it is for: automated checks that run with `npm test` under vitest. It follows the pattern used by other route tests in the repository: it replaces the database helper `@/lib/db` with a stand-in using `vi.mock`, then loads `./route` and calls `GET()` directly.
 
-The first test makes the fake query resolve with `[{ invoices: "3" }]`. It expects status 200 and a body equal to `{ ok: true, db: "up", invoices: 3, telemetry: false }`. This pins the fix. If someone sets `ok` back to `false`, this test fails.
+It holds two cases. In the first, the stand-in query resolves with one row whose invoice count is the text "3". The test expects status 200 and a body of `ok: true`, `db: "up"`, `invoices: 3`. The count becomes a number because the route converts it. In the second case the stand-in query rejects, and the test expects status 503 with `ok` false and `db` "down". The second case guards the unchanged failure branch so the fix cannot flip it by accident.
 
-The second test makes the fake query reject. It expects status 503 and a body containing `ok: false` and `db: "down"`. This pins the behaviour we chose not to change.
+## Across the files
 
-## How it was checked
+The order of events for one request is: the caller asks for `/api/health`; `GET` runs one query; the reply is built from the result; the caller reads status and `ok`. No data is added, changed or removed. No setting or environment variable is involved, apart from the one that already decides the `telemetry` value.
 
-I ran `npx vitest run app/api/health`. Both tests passed. I also requested `GET /api/health` from the running app, backed by its sandbox Postgres. It replied 200 with `{"ok":true,"db":"up","invoices":6,"telemetry":false}`. The saved response is `files/health-response.txt`. The `invoices` field was a number and `telemetry` was a boolean, as before.
+## What was tested
 
-## Why only one line moved
-
-The guardrail says: when the database answers, the health route replies 200 with `ok` true. The wrong value was a single literal, so the smallest correct fix is a single literal. Rewriting the route, for example to compute `ok` from several checks, would risk changing what monitors already read. The test file exists so the next person who touches this route cannot silently reintroduce the contradiction between `db: "up"` and `ok: false`.
+I requested `/api/health` on the running app with its Postgres database up. The reply was status 200 with `{"ok":true,"db":"up","invoices":6,"telemetry":false}`. The saved response is `files/health.txt`. The invoices value is a number and telemetry is a boolean, as before.
 
 ## What was not tested
 
-I did not test the 503 branch against the running app, because that needs the database to be stopped. The unit test covers it with a mock only. I did not run the full test suite, lint or type check; only the health tests ran. No screen is involved, so there is no browser capture.
+I did not stop the database on the running app, so the 503 branch was not seen live; it is covered only by the mocked test. I did not run the host's own probe against the endpoint. There is no screen to look at, so no screenshot or video exists.
