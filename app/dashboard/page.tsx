@@ -2,7 +2,6 @@ import { requireUser } from "@/lib/auth";
 import { listInvoices } from "@/lib/invoice-repo";
 import { isOverdue, outstandingCents } from "@/lib/invoices";
 import { formatMoney } from "@/lib/money";
-import Stripe from "stripe";
 import { SignOutButton } from "@/components/SignOutButton";
 
 export const dynamic = "force-dynamic";
