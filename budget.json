@@ -9,7 +9,17 @@
     "review": 3.1428,
     "conflict": 4.7347
   },
-  "inflight": [],
+  "inflight": [
+    {
+      "key": "48425931724-1-build-host",
+      "pipeline": "conflict",
+      "role": "builder",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 22.46,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-09T23:01:22.038Z"
+    }
+  ],
   "settled": [
     "46221910645-1-writer",
     "46221912880-1-writer",
@@ -512,7 +522,7 @@
     "48424537276-1-route-wi_01M9EG1VG47P1HYBCXQ12E2NR6-1",
     "48424657406-1-triage"
   ],
-  "updated_at": "2026-12-09T22:57:58.478Z",
+  "updated_at": "2026-12-09T23:01:22.038Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
