@@ -1,0 +1,54 @@
+{
+  "run": "run_01M9EBJ97ENN1ARKAJMR6XA92P",
+  "work_item": "wi_01M9EB5EZKJ8PRMRE0QFQQDC56",
+  "pr": 263,
+  "attempt": 1,
+  "build_result": "success",
+  "steps": [
+    {
+      "role": "triage",
+      "attempt": 1,
+      "model": "claude-haiku-5-5",
+      "exit": "ok",
+      "duration_sec": 271,
+      "tokens": {
+        "in": 10,
+        "out": 2439,
+        "cached": 122702
+      },
+      "cost_usd": 0.0107,
+      "transcript": null
+    },
+    {
+      "role": "spec",
+      "attempt": 1,
+      "model": "claude-opus-5-5",
+      "exit": "ok",
+      "duration_sec": 284,
+      "tokens": {
+        "in": 19,
+        "out": 3861,
+        "cached": 314945
+      },
+      "cost_usd": 0.3564,
+      "transcript": null
+    },
+    {
+      "role": "builder",
+      "attempt": 1,
+      "model": "claude-sonnet-5-5",
+      "exit": "ok",
+      "duration_sec": 369,
+      "tokens": {
+        "in": 23,
+        "out": 6208,
+        "cached": 389851
+      },
+      "cost_usd": 0.1705,
+      "transcript": null
+    }
+  ],
+  "parked_at": "2026-12-09T21:53:26.297Z",
+  "started_at": "2026-12-09T21:32:47.214Z",
+  "actions_run": 48410252249
+}
