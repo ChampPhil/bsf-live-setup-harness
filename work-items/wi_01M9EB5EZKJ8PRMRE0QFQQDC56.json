@@ -1,0 +1,24 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9EB5EZKJ8PRMRE0QFQQDC56",
+  "created_at": "2026-12-09T21:25:47.123Z",
+  "source": {
+    "kind": "dashboard",
+    "ref": null,
+    "actor": "ChampPhil",
+    "via": null
+  },
+  "trigger_class": "request",
+  "pipeline": "product_work",
+  "request_kind": "feature",
+  "title": "[Feature] Reword the home page tagline again",
+  "body": "On the home page, change the line under the Ledgerly heading to say: Invoices that get paid, without the chasing.",
+  "priority": "normal",
+  "fingerprint": "sha256:6f513bf595d7ee607fe74760fafe26611389aeeb84617930e310f30fb497cefb",
+  "status": "queued",
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null
+}
