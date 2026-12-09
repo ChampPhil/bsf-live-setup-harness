@@ -1,7 +1,7 @@
 {
   "schema": "picture/1",
-  "built_at": "2026-12-08T23:12:16.542Z",
-  "commit": "5c0bd2f04517eba04bd4b60b4e3e914ec51e2401",
+  "built_at": "2026-12-09T18:53:48.515Z",
+  "commit": "071e72a6d9d483ff92ac121f0a587d0e3cdd7b4c",
   "top_dirs": [
     ".github",
     "app",
@@ -55,7 +55,6 @@
   "parts": [
     "fundamentals",
     "feature-map",
-    "practices",
     "history",
     "journeys",
     "runbook"
