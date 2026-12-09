@@ -1,0 +1,101 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48381037370,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 148579965889,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48381037370",
+  "started_at": "2026-12-09T19:03:52.138Z",
+  "ended_at": "2026-12-09T19:05:50.344Z",
+  "finished": "success",
+  "spent_usd": 0.1941027,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/setup/amend.json; ls /tmp/gh-aw/agent/bsf/setup/",
+      "at": "2026-12-09T19:04:53.176Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat .factory/sandbox/manifest.json; ls -a . .factory/sandbox …",
+      "at": "2026-12-09T19:04:58.691Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; sed -n 1,12p app/dashboard/page.tsx; cat next.config.ts; …",
+      "at": "2026-12-09T19:04:58.691Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cd .factory/definition/context; wc -l *; cat …",
+      "at": "2026-12-09T19:05:03.696Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-09T19:05:03.696Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; S=/tmp/gh-aw/agent/bsf/setup; mkdir -p $S/context $S/report $S/stubs/si…",
+      "at": "2026-12-09T19:05:18.709Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; grep -n \"mermaid\" -r /tmp/gh-aw/agent/bsf/bin 2>/dev/null …",
+      "at": "2026-12-09T19:05:23.712Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; sed -i 's/\"type\":\"mermaid\",\"mermaid\"/\"type\":\"diagram\",\"title\":\"The sandbox\",\"mermaid\"/; s/,\"caption\":…",
+      "at": "2026-12-09T19:05:23.712Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running /tmp/gh-aw/agent/bsf/bin/bsf setup submit --dir /tmp/gh-aw/agent/bsf/setup 2>&1 | tail …",
+      "at": "2026-12-09T19:05:23.712Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; cat >> technical.md <<'E'",
+      "at": "2026-12-09T19:05:34.159Z"
+    },
+    {
+      "kind": "say",
+      "text": "Move that section to the end.",
+      "at": "2026-12-09T19:05:34.159Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; python3 - <<'E'",
+      "at": "2026-12-09T19:05:39.163Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T19:05:39.163Z"
+    },
+    {
+      "kind": "say",
+      "text": "I fixed the one thing that broke the last boot, and `bsf setup submit` accepted the round.",
+      "at": "2026-12-09T19:05:44.168Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T19:05:44.168Z"
+    }
+  ]
+}
