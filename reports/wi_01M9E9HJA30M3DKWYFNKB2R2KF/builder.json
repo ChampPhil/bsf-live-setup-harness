@@ -1,0 +1,47 @@
+{
+  "role": "builder",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "The health check now reports ok: true when the database is up.",
+      "Why: it said ok: false while healthy, so the host and watchers read the app as unwell.",
+      "Noticed at GET /api/health; the database-down reply is unchanged."
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "files/health.txt",
+        "caption": "GET /api/health against the running app: 200, ok true, db up"
+      }
+    ],
+    "focus": [],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "90061b94a5ea50fe8413092714969e93a95ce6e2",
+  "media_prefix": "reports/2026-12-09/wi_01M9E9HJA30M3DKWYFNKB2R2KF/builder-1",
+  "inline": {
+    "files/health.txt": "{\"ok\":true,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}\nHTTP 200\n"
+  },
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "files/health.txt",
+        "kind": "capture",
+        "file": "files/health.txt",
+        "commit": "",
+        "check": "GET /api/health returns 200 ok true db up",
+        "observed": "holds",
+        "route": "/api/health",
+        "viewport": null,
+        "line": "GET /api/health returned HTTP 200 with ok true, db up, invoices 6, telemetry false.",
+        "role": "builder",
+        "surface": "health endpoint"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-09T21:08:53.906Z"
+}
