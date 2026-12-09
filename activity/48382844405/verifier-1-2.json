@@ -1,0 +1,178 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48382844405,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9E2TGQ8JAFTRQ2701D28X37",
+  "check_id": 148661666012,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48382844405",
+  "started_at": "2026-12-09T21:00:33.812Z",
+  "ended_at": "2026-12-09T21:04:00.215Z",
+  "finished": "success",
+  "spent_usd": 0.2528417,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T21:00:40.962Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T21:00:57.214Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T21:00:58.939Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T21:00:59.215Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T21:00:59.420Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat spec.json | head -c 3000; …",
+      "at": "2026-12-09T21:02:27.078Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; python3 -c \"",
+      "at": "2026-12-09T21:02:27.078Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; python3 -c \"",
+      "at": "2026-12-09T21:02:32.523Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; sed -n 150,400p .factory/guardrails/guardrails.yaml; git show …",
+      "at": "2026-12-09T21:02:32.523Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git show HEAD -- app lib …",
+      "at": "2026-12-09T21:02:32.523Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-09T21:02:37.526Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-09T21:02:42.532Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-09T21:02:47.535Z"
+    },
+    {
+      "kind": "say",
+      "text": "NEXTAUTH_URL is localhost:3000; the app is at host.docker.internal:8787.",
+      "at": "2026-12-09T21:02:47.535Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-09T21:02:47.535Z"
+    },
+    {
+      "kind": "say",
+      "text": "Webhook holds.",
+      "at": "2026-12-09T21:02:52.537Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running mkdir -p /tmp/gh-aw/agent/bsf/media/recordings; cd /tmp/gh-aw/agent/bsf/media; playwright-cli open http://host.docker.internal:8787/login …",
+      "at": "2026-12-09T21:02:52.537Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; cat .playwright-cli/console-*.log | head; grep -E …",
+      "at": "2026-12-09T21:02:57.543Z"
+    },
+    {
+      "kind": "say",
+      "text": "Rendered; list only org 1.",
+      "at": "2026-12-09T21:02:57.543Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; B=http://host.docker.internal:8787",
+      "at": "2026-12-09T21:02:57.543Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; B=http://host.docker.internal:8787",
+      "at": "2026-12-09T21:03:12.943Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; B=http://host.docker.internal:8787",
+      "at": "2026-12-09T21:03:27.955Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ./bin/bsf sandbox app-log --out /tmp/gh-aw/agent/app.log >/dev/null …",
+      "at": "2026-12-09T21:03:33.418Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; npx eslint . 2>&1 | tail …",
+      "at": "2026-12-09T21:03:33.418Z"
+    },
+    {
+      "kind": "say",
+      "text": "ESLint is clean and no tests were touched.",
+      "at": "2026-12-09T21:03:38.425Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; B=../bin/bsf",
+      "at": "2026-12-09T21:03:43.428Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T21:03:48.434Z"
+    },
+    {
+      "kind": "say",
+      "text": "All four runtime guardrails hold in the running app, and `npx eslint .` passes with the new rules.",
+      "at": "2026-12-09T21:03:53.439Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T21:03:53.439Z"
+    }
+  ]
+}
