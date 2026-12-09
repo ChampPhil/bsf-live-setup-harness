@@ -19,5 +19,12 @@
   "pr": null,
   "parent": null,
   "related": [],
-  "spec": null
+  "spec": null,
+  "blocked": {
+    "kind": "base_red",
+    "reason": "the base branch already fails a check (test), so any change would fail it too",
+    "action": "Fix the base yourself (the request resumes by itself once it is green), or reply /build-anyway on the issue to build on a failing base",
+    "ref": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48390931454/job/148614239562",
+    "since": "2026-12-09T19:54:25.465Z"
+  }
 }
