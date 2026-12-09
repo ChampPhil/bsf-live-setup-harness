@@ -3,13 +3,13 @@
   "run": "run_01M9E4CKTE1F7TCYZSPHESB43Y",
   "work_item": "wi_01M9E26GR8QZP0BAGN37FHJXR7",
   "pipeline": "gardening",
-  "step": "builder",
+  "step": "gate",
   "attempt": 3,
   "started_at": "2026-12-09T19:27:21.422Z",
   "actions_run": 48385968489,
   "phase": {
-    "name": "working",
-    "since": "2026-12-09T19:29:46.776Z"
+    "name": "handing_over",
+    "since": "2026-12-09T19:41:35.075Z"
   },
   "phases": [
     {
@@ -20,6 +20,11 @@
     {
       "name": "working",
       "at": "2026-12-09T19:29:46.776Z",
+      "ended_at": "2026-12-09T19:41:35.075Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-09T19:41:35.075Z",
       "ended_at": null
     }
   ],
@@ -29,5 +34,6 @@
     "role": "builder"
   },
   "detail": null,
-  "updated_at": "2026-12-09T19:29:46.776Z"
+  "updated_at": "2026-12-09T19:41:35.075Z",
+  "cost_usd_so_far": 0.0063
 }
