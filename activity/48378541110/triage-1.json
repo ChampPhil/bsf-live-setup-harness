@@ -1,0 +1,60 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48378541110,
+  "role": "triage",
+  "attempt": 1,
+  "work_item": "wi_01M9E23MMA0YQ0R43NR5EZX0HX",
+  "check_id": 148571158787,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48378541110",
+  "started_at": "2026-12-09T18:51:32.508Z",
+  "ended_at": "2026-12-09T18:53:11.919Z",
+  "finished": "success",
+  "spent_usd": 0.00587648,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read work item, brainstorm, prose and picture files",
+      "at": "2026-12-09T18:52:44.710Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read home page and search for tagline text",
+      "at": "2026-12-09T18:52:50.288Z"
+    },
+    {
+      "kind": "say",
+      "text": "The request is specific, the text matches exactly at `app/page.tsx:7`, and the landing page is in the feature map.",
+      "at": "2026-12-09T18:52:50.288Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Write triage outcome file and validate JSON",
+      "at": "2026-12-09T18:52:50.288Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-09T18:52:55.291Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T18:52:55.291Z"
+    },
+    {
+      "kind": "say",
+      "text": "Triage decided **proceed**.",
+      "at": "2026-12-09T18:53:00.297Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T18:53:00.297Z"
+    }
+  ]
+}
