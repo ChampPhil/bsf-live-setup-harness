@@ -1,0 +1,55 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48390307888,
+  "role": "triage",
+  "attempt": 1,
+  "work_item": "wi_01M9E5K75GAFMKET5MVM77TJF5",
+  "check_id": 148613366804,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48390307888",
+  "started_at": "2026-12-09T19:50:47.848Z",
+  "ended_at": "2026-12-09T19:52:27.667Z",
+  "finished": "success",
+  "spent_usd": 0.00642015,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read work item, brainstorm, prose, and picture files",
+      "at": "2026-12-09T19:52:05.834Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read home page and search for existing tagline",
+      "at": "2026-12-09T19:52:05.834Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Write triage.json decision and validate JSON",
+      "at": "2026-12-09T19:52:11.306Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-09T19:52:11.306Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T19:52:11.306Z"
+    },
+    {
+      "kind": "say",
+      "text": "I decided to proceed with this request and wrote the outcome to `/tmp/gh-aw/agent/bsf/triage.json`.",
+      "at": "2026-12-09T19:52:16.312Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T19:52:21.318Z"
+    }
+  ]
+}
