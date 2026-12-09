@@ -2,7 +2,7 @@
   "schema": "budget/2",
   "month": "2026-12",
   "spent_usd": {
-    "setup": 2.359,
+    "setup": 2.3656,
     "product_work": 51.466,
     "gardening": 4.7998,
     "hardening": 11.7252,
@@ -501,9 +501,10 @@
     "48190395535-1-agent-verification-host",
     "48190395535-1-briefer",
     "48193150995-1-build-host",
-    "48352933286-1-writer"
+    "48352933286-1-writer",
+    "48354257520-1-writer"
   ],
-  "updated_at": "2026-12-09T16:53:07.997Z",
+  "updated_at": "2026-12-09T16:56:00.320Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
