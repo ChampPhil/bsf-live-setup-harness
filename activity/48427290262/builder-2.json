@@ -1,0 +1,139 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48427290262,
+  "role": "builder",
+  "attempt": 2,
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "check_id": 148745800257,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48427290262",
+  "started_at": "2026-12-09T23:10:00.020Z",
+  "ended_at": "2026-12-09T23:15:47.761Z",
+  "finished": "success",
+  "spent_usd": 0.1742567,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-09T23:10:08.674Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-09T23:10:21.756Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-09T23:10:22.926Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-09T23:10:23.097Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-09T23:10:23.270Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat work-item.json; ls; cat gate-failures.json …",
+      "at": "2026-12-09T23:11:57.657Z"
+    },
+    {
+      "kind": "say",
+      "text": "The code is done; what's missing is a captured response and report.",
+      "at": "2026-12-09T23:11:57.657Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat app.json | head -20; …",
+      "at": "2026-12-09T23:11:57.657Z"
+    },
+    {
+      "kind": "say",
+      "text": "The URL includes /login; my base was wrong.",
+      "at": "2026-12-09T23:12:58.162Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && curl -si -m 20 http://host.docker.internal:8787/api/health …",
+      "at": "2026-12-09T23:12:58.162Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && bin/bsf evidence add --role builder …",
+      "at": "2026-12-09T23:13:03.562Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T23:13:03.562Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && bin/bsf report guide | head …",
+      "at": "2026-12-09T23:13:08.567Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report && cat /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/app/api/health/route.ts; cat > techni…",
+      "at": "2026-12-09T23:13:23.584Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-09T23:13:23.584Z"
+    },
+    {
+      "kind": "say",
+      "text": "Likely the backticked `ok` / \"/api/health\" in the problem section.",
+      "at": "2026-12-09T23:13:28.590Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report && python3 - <<'E'",
+      "at": "2026-12-09T23:13:28.590Z"
+    },
+    {
+      "kind": "say",
+      "text": "Check passes.",
+      "at": "2026-12-09T23:13:28.590Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running git status --short; git branch --show-current",
+      "at": "2026-12-09T23:13:28.590Z"
+    },
+    {
+      "kind": "say",
+      "text": "Code is already committed; only the report was missing.",
+      "at": "2026-12-09T23:13:28.590Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-09T23:13:34.104Z"
+    },
+    {
+      "kind": "say",
+      "text": "The code fix was already on the branch, and this attempt's job was the missing evidence and report.",
+      "at": "2026-12-09T23:13:34.104Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T23:13:34.104Z"
+    }
+  ]
+}
