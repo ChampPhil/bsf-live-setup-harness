@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <section>
       <h1>{appName()}: invoices that get paid</h1>
-      <p>Send invoices, take card payments through Stripe, and see what is still owed at a glance.</p>
+      <p>Get paid faster, with less chasing.</p>
       <p>
         <a href="/login">Sign in</a>
       </p>

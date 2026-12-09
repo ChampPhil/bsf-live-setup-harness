@@ -12,5 +12,6 @@ export default defineConfig({
       include: ["app/**", "lib/**"],
     },
   },
+  esbuild: { jsx: "automatic" },
   resolve: { alias: { "@": fileURLToPath(new URL(".", import.meta.url)) } },
 });
