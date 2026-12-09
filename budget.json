@@ -18,6 +18,15 @@
       "agent_ceiling_usd": 23.43,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-09T19:15:43.178Z"
+    },
+    {
+      "key": "48384202001-1-build-host",
+      "pipeline": "product_work",
+      "role": "builder",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 23.66,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-09T19:21:18.214Z"
     }
   ],
   "settled": [
@@ -522,7 +531,7 @@
     "48382548289-1-spec",
     "48378541110-1-build-host"
   ],
-  "updated_at": "2026-12-09T19:17:11.636Z",
+  "updated_at": "2026-12-09T19:21:18.214Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
