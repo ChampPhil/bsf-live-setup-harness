@@ -4,7 +4,7 @@
   "spent_usd": {
     "setup": 3.2704,
     "product_work": 51.8112,
-    "gardening": 5.2768,
+    "gardening": 5.4639,
     "hardening": 12.4806,
     "review": 3.1428,
     "conflict": 4.7347
@@ -20,15 +20,6 @@
       "started_at": "2026-12-09T19:05:07.252Z"
     },
     {
-      "key": "48382548289-1-spec",
-      "pipeline": "gardening",
-      "role": "spec",
-      "model": "claude-opus-5-5",
-      "agent_ceiling_usd": 6.36,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-09T19:11:31.038Z"
-    },
-    {
       "key": "48382844405-1-agent-verification-host",
       "pipeline": "product_work",
       "role": "verifier",
@@ -39,7 +30,6 @@
     }
   ],
   "settled": [
-    "46174509291-1-writer",
     "46175275301-1-writer",
     "46185824650-1-writer",
     "46185822270-1-writer",
@@ -538,9 +528,10 @@
     "48380726967-1-spec",
     "48381037370-1-writer",
     "48378511126-1-build-host",
-    "48380650710-1-hardener"
+    "48380650710-1-hardener",
+    "48382548289-1-spec"
   ],
-  "updated_at": "2026-12-09T19:15:43.178Z",
+  "updated_at": "2026-12-09T19:16:11.474Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -743,6 +734,11 @@
       "role": "hardener",
       "usd": 0.7554,
       "at": "2026-12-09T19:12:14.338Z"
+    },
+    {
+      "role": "spec",
+      "usd": 0.1871,
+      "at": "2026-12-09T19:16:11.474Z"
     }
   ]
 }
