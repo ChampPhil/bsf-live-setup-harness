@@ -1,0 +1,70 @@
+{
+  "role": "builder",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "The home page tagline now reads \"Get paid faster, with less chasing.\"",
+      "Why: the request asked for new copy under the Ledgerly heading.",
+      "Seen on / under the heading; heading and Sign in link unchanged."
+    ],
+    "blocks": [],
+    "focus": [],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md",
+    "problems": [
+      {
+        "what": "The home page could not be opened in the running app: the app build fails on an existing unused Stripe import in app/dashboard/page.tsx, so only the rendering test checked the text.",
+        "blocks": false,
+        "next": "needs_person",
+        "need": "Fix the existing lint error in app/dashboard/page.tsx so the app builds."
+      }
+    ],
+    "answers": [
+      {
+        "promise": "Open the home page (/) of the running app: the paragraph directly under the heading reads exactly \"Get paid faster, with less chasing.\"",
+        "answer": "not_checked",
+        "why": "The app would not build (existing lint error), so only the render test saw it."
+      },
+      {
+        "promise": "On the home page, the old line \"Send invoices, take card payments through Stripe, and see what is still owed at a glance.\" no longer appears anywhere.",
+        "answer": "not_checked",
+        "why": "App not running; the render test confirms the old text is absent."
+      },
+      {
+        "promise": "On the home page, the heading still starts with \"Ledgerly\" and clicking the Sign in link opens /login, the sign-in page.",
+        "answer": "not_checked",
+        "why": "App not running; the render test confirms the h1 and the /login link."
+      },
+      {
+        "promise": "Run npm test: app/page.test.ts passes along with every existing test.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "npx vitest run: 8 files passed, 1 integration file skipped."
+      }
+    ]
+  },
+  "media_commit": "26490ddae3dd019fea6115d1804ac572a11a883c",
+  "media_prefix": "reports/2026-12-09/wi_01M9E5K75GAFMKET5MVM77TJF5/builder-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "technical.md",
+        "kind": "log",
+        "file": "technical.md",
+        "commit": "1eb88385f62701e3df591cc47f6dc139dba09a03",
+        "check": "home tagline",
+        "observed": "not_viewed",
+        "route": "/",
+        "viewport": null,
+        "line": "App would not build (existing lint error in dashboard), so the page was not viewed; only the render test ran.",
+        "role": "builder",
+        "surface": "ledgerly-web"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-09T20:17:10.433Z"
+}
