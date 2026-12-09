@@ -1,10 +1,10 @@
 {
-  "stage": "recipe",
-  "waiting_on": "the writer, writing the recipe (factory-setup-recipe.yml)",
+  "stage": "boot",
+  "waiting_on": "the boot of the saved recipe (factory-setup-boot.yml)",
   "failures": {},
   "last_failure": null,
   "retry": null,
   "request": null,
   "pull": null,
-  "updated_at": "2026-12-09T17:09:06.701Z"
+  "updated_at": "2026-12-09T17:17:19.874Z"
 }
