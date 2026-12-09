@@ -1,10 +1,35 @@
 {
   "stage": "journeys",
-  "waiting_on": "the writer, writing the journey list (factory-setup-journeys.yml)",
-  "failures": {},
-  "last_failure": null,
-  "retry": null,
+  "waiting_on": "factory-setup-journeys.yml, started again and given the reason for the last failure",
+  "failures": {
+    "journeys": [
+      {
+        "step": "journeys",
+        "code": "missing-file",
+        "detail": "journeys.json was not written",
+        "at": "2026-12-09T16:51:01.305Z",
+        "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48352933286"
+      }
+    ]
+  },
+  "last_failure": {
+    "step": "journeys",
+    "code": "missing-file",
+    "detail": "journeys.json was not written",
+    "at": "2026-12-09T16:51:01.305Z",
+    "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48352933286"
+  },
+  "retry": {
+    "workflow": "factory-setup-journeys.yml",
+    "because": {
+      "step": "journeys",
+      "code": "missing-file",
+      "detail": "journeys.json was not written",
+      "at": "2026-12-09T16:51:01.305Z",
+      "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48352933286"
+    }
+  },
   "request": null,
   "pull": null,
-  "updated_at": "2026-12-09T16:44:51.653Z"
+  "updated_at": "2026-12-09T16:51:01.305Z"
 }
