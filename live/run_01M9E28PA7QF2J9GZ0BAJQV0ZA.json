@@ -3,13 +3,13 @@
   "run": "run_01M9E28PA7QF2J9GZ0BAJQV0ZA",
   "work_item": "wi_01M9E23MMA0YQ0R43NR5EZX0HX",
   "pipeline": "product_work",
-  "step": "builder",
+  "step": "gate",
   "attempt": 1,
   "started_at": "2026-12-09T18:50:15.751Z",
   "actions_run": 48378541110,
   "phase": {
-    "name": "working",
-    "since": "2026-12-09T19:05:16.105Z"
+    "name": "handing_over",
+    "since": "2026-12-09T19:17:18.720Z"
   },
   "phases": [
     {
@@ -40,6 +40,11 @@
     {
       "name": "working",
       "at": "2026-12-09T19:05:16.105Z",
+      "ended_at": "2026-12-09T19:17:18.720Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-09T19:17:18.720Z",
       "ended_at": null
     }
   ],
@@ -49,6 +54,6 @@
     "role": "builder"
   },
   "detail": null,
-  "updated_at": "2026-12-09T19:05:16.105Z",
-  "cost_usd_so_far": 0.3452
+  "updated_at": "2026-12-09T19:17:18.720Z",
+  "cost_usd_so_far": 0.3499
 }
