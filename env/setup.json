@@ -1,10 +1,10 @@
 {
-  "stage": "not-started",
-  "waiting_on": "setup to start",
+  "stage": "journeys",
+  "waiting_on": "the writer, writing the journey list (factory-setup-journeys.yml)",
   "failures": {},
   "last_failure": null,
   "retry": null,
   "request": null,
   "pull": null,
-  "updated_at": "2026-12-09T17:01:59.955Z"
+  "updated_at": "2026-12-09T17:02:19.734Z"
 }
