@@ -47,6 +47,13 @@
           "observed": "The recording shows only a blank, almost white screen. No dashboard is visible. There is no Customers line and no Outstanding, Overdue invoices or Drafts lines, so none of the agreed behaviour can be checked."
         }
       ]
+    },
+    {
+      "at": "2026-12-09T00:17:44.551Z",
+      "work_item": "wi_01M9BZ1W9X1TNBY4GZNAECV8M3",
+      "kind": "stopped",
+      "attempt": 3,
+      "note": "the verification gate failed on attempt 3 of 3: a human takes it from here"
     }
   ]
 }

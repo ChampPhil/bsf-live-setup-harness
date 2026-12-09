@@ -1,7 +1,7 @@
 {
   "head_sha": "8986759b02128f8f10a02a192640c22185696332",
-  "attempt": 2,
-  "recorded_at": "2026-12-09T00:07:26.663Z",
+  "attempt": 3,
+  "recorded_at": "2026-12-09T00:17:44.551Z",
   "verifier": {
     "verdict": "fail",
     "findings": []
@@ -44,20 +44,20 @@
       "findings": []
     }
   ],
-  "final_attempt": true,
-  "note": "This is the last attempt before a person takes over. Patching the same approach again has not worked: read `history`, and if the same check failed before, change the approach rather than the details.",
+  "repeated_failures": [
+    {
+      "check": "ledgerly-web: The recording shows only a blank, almost white screen. No dashboard is visible. There is no Customers line and no Outstanding, Overdue invoices or Drafts lines, so none of the agreed behaviour can be checked.",
+      "route": "Dashboard after signing in",
+      "observed": "The recording shows only a blank, almost white screen. No dashboard is visible. There is no Customers line and no Outstanding, Overdue invoices or Drafts lines, so none of the agreed behaviour can be checked."
+    }
+  ],
+  "repeated_note": "These already failed in an earlier attempt, for the same reason. The same change will fail the same way: change the approach.",
   "items": [
     {
       "check": "factory/gates",
       "conclusion": "failure",
       "title": "A planned gate did not pass",
       "summary": "static: planned, success\nverification: planned, success\nagent: planned, failure — FAILED\nagent: the verifier judged this commit and rejected it"
-    },
-    {
-      "check": "factory/pr-report",
-      "conclusion": null,
-      "title": "Waiting for the gates and the verifier",
-      "summary": "Nothing is wrong yet: the gates and the verifier has not finished on this commit, and the proof it produces is part of this PR. This check is judged again as soon as factory/gates reports."
     }
   ]
 }

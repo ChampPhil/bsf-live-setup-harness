@@ -8,9 +8,9 @@
     "harness": "claude-code"
   },
   "started_at": "2026-12-09T00:08:03.384Z",
-  "ended_at": "2026-12-09T00:17:32.788Z",
-  "duration_sec": 569,
-  "outcome": "draft_pr",
+  "ended_at": "2026-12-09T00:17:44.899Z",
+  "duration_sec": 582,
+  "outcome": "escalated",
   "pr": 244,
   "steps": [
     {
@@ -28,9 +28,34 @@
       "exit": "ok"
     }
   ],
-  "gates": [],
+  "gates": [
+    {
+      "gate": "static",
+      "attempt": 3,
+      "result": "pass",
+      "commit": "8986759b02128f8f10a02a192640c22185696332"
+    },
+    {
+      "gate": "verification",
+      "attempt": 3,
+      "result": "pass",
+      "commit": "8986759b02128f8f10a02a192640c22185696332"
+    },
+    {
+      "gate": "agent",
+      "attempt": 3,
+      "result": "fail",
+      "commit": "8986759b02128f8f10a02a192640c22185696332",
+      "failures": [
+        {
+          "rule": "fail",
+          "message": "the verifier judged this commit and rejected it"
+        }
+      ]
+    }
+  ],
   "cost_usd": 0.2188,
-  "escalated": false,
+  "escalated": true,
   "phases": [
     {
       "name": "starting_up",
@@ -45,7 +70,23 @@
     {
       "name": "handing_over",
       "at": "2026-12-09T00:16:57.502Z",
+      "ended_at": "2026-12-09T00:17:44.899Z"
+    },
+    {
+      "name": "waiting_on_person",
+      "at": "2026-12-09T00:17:44.899Z",
       "ended_at": null
     }
-  ]
+  ],
+  "activity": [
+    "activity/48184860985/talk-1.json",
+    "activity/48193150995/builder-3.json"
+  ],
+  "conversation": {
+    "runs": [
+      "run_01M9BZ1PTNESNY1K5WHQP4JA4H"
+    ],
+    "cost_usd": 0.1545,
+    "duration_sec": 108
+  }
 }
