@@ -5,28 +5,43 @@
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "The health endpoint now says ok:true when the database answers; before, it said ok:false while the database was up.",
-      "The owners' guardrail requires ok:true with a working database. Monitors reading ok no longer see a false alarm.",
-      "A new test covers both branches. The database-down case was checked by test only, not live."
+      "The health check now replies ok:true when the database is up; it said ok:false before.",
+      "Why: the host and anyone watching read ok to judge whether the app is alive.",
+      "Database-down reply (503, ok:false) is unchanged; that case was checked by a unit test only."
     ],
     "blocks": [
       {
+        "type": "diagram",
+        "title": "The two answers /api/health can give",
+        "mermaid": "flowchart LR\n  A[GET /api/health] --> B[query count of invoices]\n  B -->|answers| C[200 ok true db up]\n  B -->|fails| D[503 ok false db down]"
+      },
+      {
         "type": "file",
-        "file": "@verifier/health.txt",
-        "caption": "The live reply from the running app: HTTP 200 and a body with ok true, db up, invoices 6, telemetry false. Look at the ok field, which was false before."
+        "file": "@verifier/health_up.txt",
+        "caption": "The raw reply from the running app: status 200 and a body with ok true, db up, invoices 6, telemetry false. Look at the first body field: ok is now true."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/home.png",
+        "caption": "The home page, checked because a guardrail covers it. The heading starts with Ledgerly and a Sign in link is visible; this change did not touch it."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/signin.png",
+        "caption": "The page the Sign in link opens: heading Sign in with email and password fields. It shows the second guardrail check still holds."
       }
     ],
     "focus": [
       {
-        "title": "Database-down case was not seen live",
-        "detail": "The verifier could not stop the sandbox database. The 503 reply is covered by the new unit test and an unchanged code branch only.",
+        "title": "Database-down branch seen only in a unit test",
+        "detail": "The verifier could not stop the database in the sandbox. The 503 reply is covered by the new mocked test and by the unchanged catch branch in the diff, not by a live request.",
         "files": [
           "app/api/health/route.test.ts"
         ]
       },
       {
         "title": "One-word fix",
-        "detail": "Only the literal false became true in the success branch. Confirm nothing else should change.",
+        "detail": "ok:false became ok:true in the success branch. Check that nothing else was meant to change.",
         "files": [
           "app/api/health/route.ts"
         ]
@@ -35,9 +50,9 @@
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "208c1e055032ec72ba8cf9b90e0580186dd7a845",
+  "media_commit": "e9bec9e9c6befd90e78ef08a44e85ba9072a4cfe",
   "media_prefix": "reports/2026-12-09/wi_01M9E9HJA30M3DKWYFNKB2R2KF/briefer-1",
   "inline": {},
   "problems": [],
-  "stored_at": "2026-12-09T21:23:54.248Z"
+  "stored_at": "2026-12-09T21:48:41.402Z"
 }
