@@ -1,0 +1,107 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48390307888,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9E5K75GAFMKET5MVM77TJF5",
+  "check_id": 148617606295,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48390307888",
+  "started_at": "2026-12-09T19:56:52.071Z",
+  "ended_at": "2026-12-09T19:59:29.778Z",
+  "finished": "success",
+  "spent_usd": 0.4304338,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "List spec inputs",
+      "at": "2026-12-09T19:58:15.806Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read work item, guardrails, picture",
+      "at": "2026-12-09T19:58:15.806Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read context docs and repo files",
+      "at": "2026-12-09T19:58:21.415Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read home page, brand, policy, manifest",
+      "at": "2026-12-09T19:58:21.415Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read package.json, vitest config, layout",
+      "at": "2026-12-09T19:58:26.422Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check tsconfig, coverage config, test pattern",
+      "at": "2026-12-09T19:58:31.425Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check spec role schema hints",
+      "at": "2026-12-09T19:58:52.068Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-09T19:59:02.080Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Validate spec",
+      "at": "2026-12-09T19:59:07.084Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Rename field and re-check",
+      "at": "2026-12-09T19:59:07.084Z"
+    },
+    {
+      "kind": "say",
+      "text": "It has to run from the repo root.",
+      "at": "2026-12-09T19:59:07.084Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Re-run spec check from repo root",
+      "at": "2026-12-09T19:59:07.084Z"
+    },
+    {
+      "kind": "say",
+      "text": "The spec check passes.",
+      "at": "2026-12-09T19:59:12.089Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Signal completion via noop",
+      "at": "2026-12-09T19:59:12.089Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote the spec to `/tmp/gh-aw/agent/bsf/spec.json` and it passes `bsf check --role spec`.",
+      "at": "2026-12-09T19:59:17.095Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-09T19:59:17.095Z"
+    }
+  ]
+}
