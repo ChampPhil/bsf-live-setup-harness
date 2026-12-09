@@ -1,54 +1,40 @@
 {
   "role": "builder",
-  "attempt": 2,
+  "attempt": 3,
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "The dashboard now shows a Customers line, right after Drafts, with the number of different customers.",
-      "Why: users had to count customer names on the Invoices page by hand.",
-      "Look at the dashboard's list: Customers shows 3 for the seeded data, matching the Invoices page."
+      "The dashboard shows a Customers count after Drafts.",
+      "Why: users wanted to see how many customers their organisation has.",
+      "Seen on /dashboard as a plain number."
     ],
     "blocks": [
       {
         "type": "file",
-        "file": "files/after.png",
-        "caption": "Dashboard signed in as the test user: Customers shows 3"
+        "file": "recordings/files-change.pr.mp4",
+        "caption": "Invoices, then the dashboard with Customers 3, signed in as the test user",
+        "poster": "recordings/files-change.pr.gif"
       },
       {
         "type": "file",
-        "file": "recordings/files-change.pr.mp4",
-        "caption": "Dashboard loading signed in",
-        "poster": "recordings/files-change.pr.gif"
+        "file": "files/dashboard.png",
+        "caption": "Dashboard with the Customers line"
       }
     ],
     "focus": [
       {
-        "title": "Added a dashboard test",
-        "detail": "The earlier attempt failed the coverage gate because no test ran the dashboard page. app/dashboard/page.test.ts now does.",
+        "title": "Blank recording from the last attempt",
+        "detail": "The code was unchanged; the recording was re-taken after the app answered and shows the dashboard.",
         "files": [
-          "app/dashboard/page.test.ts"
+          "app/dashboard/page.tsx"
         ]
       }
     ],
     "technical": "technical.md",
-    "conceptual": "conceptual.md",
-    "answers": [
-      {
-        "promise": "Signed in as the seeded alice@acme.test, open /dashboard: the definition list reads Outstanding, Overdue invoices, Drafts, Customers in that order, and the Customers value (data-testid=\"customers\") is the plain number 3 with no link or chart inside it.",
-        "answer": "holds",
-        "seen": "directly",
-        "evidence": "Opened /dashboard as the test user; the list text read Outstanding, Overdue invoices, Drafts, Customers 3."
-      },
-      {
-        "promise": "npm test passes, including the new customerCount unit tests in lib/invoices.test.ts.",
-        "answer": "holds",
-        "seen": "directly",
-        "evidence": "Ran the manifest test command: 12 files, 43 tests passed."
-      }
-    ]
+    "conceptual": "conceptual.md"
   },
-  "media_commit": "5a3eb9e32cbd698ab8f721e0d7cc6093cbc8b684",
-  "media_prefix": "reports/2026-12-08/wi_01M9BZ1W9X1TNBY4GZNAECV8M3/builder-2",
+  "media_commit": "847296d669af15f256644f44c1933643efe7b6ef",
+  "media_prefix": "reports/2026-12-09/wi_01M9BZ1W9X1TNBY4GZNAECV8M3/builder-3",
   "inline": {},
   "manifest": {
     "schema": "evidence-manifest/1",
@@ -62,54 +48,67 @@
         "observed": "informational",
         "route": null,
         "viewport": null,
-        "line": "Dashboard loading signed in",
+        "line": "Invoices, then the dashboard with Customers 3, signed in as the test user",
         "role": "builder",
         "poster": "recordings/files-change.pr.gif"
       },
       {
-        "id": "files/after.png",
+        "id": "files/dashboard.png",
         "kind": "screenshot",
-        "file": "files/after.png",
+        "file": "files/dashboard.png",
         "commit": "",
-        "check": "Customers line after Drafts shows 3",
+        "check": "Dashboard shows Customers 3 after Drafts",
         "observed": "holds",
         "route": "/dashboard",
         "viewport": "1280x720",
-        "line": "Dashboard list reads Outstanding, Overdue invoices, Drafts, Customers with Customers 3.",
+        "line": "Dashboard lists Outstanding, Overdue invoices, Drafts, Customers with Customers = 3.",
         "role": "builder",
-        "surface": "Dashboard"
+        "surface": "ledgerly-web"
+      },
+      {
+        "id": "files/invoices.png",
+        "kind": "screenshot",
+        "file": "files/invoices.png",
+        "commit": "",
+        "check": "Invoices page customers",
+        "observed": "informational",
+        "route": "/invoices",
+        "viewport": "1280x720",
+        "line": "Invoices list for comparison with the dashboard count.",
+        "role": "builder",
+        "surface": "ledgerly-web"
       },
       {
         "id": "files/change.webm",
         "kind": "recording",
         "file": "files/change.webm",
         "commit": "",
-        "check": "Customers line",
-        "observed": "informational",
+        "check": "Dashboard Customers line",
+        "observed": "holds",
         "route": "/dashboard",
-        "viewport": null,
-        "line": "Short recording of the dashboard loading signed in.",
+        "viewport": "1280x720",
+        "line": "Recording of invoices then the dashboard with the Customers line rendered.",
         "role": "builder",
-        "surface": "Dashboard"
+        "surface": "ledgerly-web"
       }
     ]
   },
   "videos": [
     {
       "file": "recordings/files-change.pr.mp4",
-      "seconds": 3.88,
-      "bytes": 8850
+      "seconds": 13.28,
+      "bytes": 26468
     }
   ],
   "problems": [],
   "degraded": [
-    "files/change.webm: the recording is mostly one still frame (86% frozen, longest 3.3 s); re-record the journey only, or trim the dead time"
+    "files/change.webm: the recording is mostly one still frame (96% frozen, longest 8.5 s); re-record the journey only, or trim the dead time"
   ],
   "weak": [
     {
       "file": "files/change.webm",
-      "why": "files/change.webm: the recording is mostly one still frame (86% frozen, longest 3.3 s); re-record the journey only, or trim the dead time"
+      "why": "files/change.webm: the recording is mostly one still frame (96% frozen, longest 8.5 s); re-record the journey only, or trim the dead time"
     }
   ],
-  "stored_at": "2026-12-08T23:47:34.468Z"
+  "stored_at": "2026-12-09T00:14:16.811Z"
 }
