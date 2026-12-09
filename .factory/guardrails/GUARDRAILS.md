@@ -19,3 +19,39 @@ Do:
 Must be true:
 - The page heading starts with the app name Ledgerly.
 - The sign-in link opens the sign-in page, not an error or a blank page.
+
+### The health check says ok when the database is up
+
+When the database answers, the health endpoint replies 200 with ok set to true.
+
+Why: The host and the person watching use this endpoint to know the app is alive.
+Where: health endpoint
+
+Do:
+- Start the app with its database running.
+- Request /api/health.
+
+Must be true:
+- The reply status is 200.
+- The reply body has ok equal to true and db equal to "up".
+
+## Rules the code must live by (checked by reading it)
+
+### Pages never talk to Stripe directly
+
+A page component under app/ must not import or call Stripe. Payments go through the helper in lib/stripe.ts.
+
+Why: Keeping payment calls in one helper keeps the secret key and the test-mode check in one place.
+Where: app/**/*.tsx
+
+Breaks the rule:
+```
+import Stripe from "stripe";
+export default async function Page() { const s = new Stripe(process.env.STRIPE_SECRET_KEY!); return null; }
+```
+
+Keeps the rule:
+```
+import { createCheckout } from "@/lib/stripe";
+export default async function Page() { await createCheckout(); return null; }
+```
