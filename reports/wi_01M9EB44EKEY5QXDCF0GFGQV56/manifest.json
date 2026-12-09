@@ -15,15 +15,15 @@
       "surface": "GET /api/health"
     },
     {
-      "id": "files/health-response.txt",
+      "id": "files/health.txt",
       "kind": "capture",
-      "file": "files/health-response.txt",
-      "commit": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
-      "check": "GET /api/health returns 200 with ok true and db up",
+      "file": "files/health.txt",
+      "commit": "",
+      "check": "GET /api/health returns 200 with ok true, db up, numeric invoices, boolean telemetry",
       "observed": "holds",
       "route": "/api/health",
       "viewport": null,
-      "line": "Live response is 200 with ok:true, db:up, invoices:6, telemetry:false.",
+      "line": "Live response is 200 with {ok:true, db:up, invoices:6, telemetry:false}.",
       "role": "builder",
       "surface": "ledgerly-api"
     }

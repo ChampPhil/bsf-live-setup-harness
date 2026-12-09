@@ -5,52 +5,51 @@
     "schema": "pr-report/2",
     "summary": [
       "The health check now says ok:true when the database is up.",
-      "Why: it said ok:false while also saying the database was up, so monitors saw a healthy app as broken.",
-      "Noticed at GET /api/health; nothing else behaves differently."
+      "Why: it said ok:false while reporting the database up, so hosts and people watching saw a healthy app as unhealthy.",
+      "What changes: GET /api/health returns {ok:true,db:\"up\",...}; the database-down reply is unchanged."
     ],
     "blocks": [
       {
         "type": "file",
-        "file": "files/health-response.txt",
-        "caption": "Live GET /api/health: 200, ok true, db up"
+        "file": "files/health.txt",
+        "caption": "Live GET /api/health: 200 with ok true, db up"
       }
     ],
     "focus": [
       {
         "title": "One literal changed",
-        "detail": "The success branch returns ok:true. The 503 branch and other fields are unchanged. A test beside the route covers both branches.",
+        "detail": "The success branch returns ok:true instead of ok:false; the 503 branch is untouched.",
         "files": [
-          "app/api/health/route.ts",
-          "app/api/health/route.test.ts"
+          "app/api/health/route.ts"
         ]
       }
     ],
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "204cbd3b9aa488c44e20c021cef8611002a708ce",
+  "media_commit": "ac29d936000ca88c8426dc0d90ef6e4e9e054907",
   "media_prefix": "reports/2026-12-09/wi_01M9EB44EKEY5QXDCF0GFGQV56/builder-2",
   "inline": {
-    "files/health-response.txt": "HTTP/1.1 200 OK\r\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\r\ncontent-type: application/json\r\nDate: Wed, 09 Dec 2026 22:02:52 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n{\"ok\":true,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}"
+    "files/health.txt": "HTTP/1.1 200 OK\r\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\r\ncontent-type: application/json\r\nDate: Wed, 09 Dec 2026 23:12:57 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n{\"ok\":true,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}"
   },
   "manifest": {
     "schema": "evidence-manifest/1",
     "artifacts": [
       {
-        "id": "files/health-response.txt",
+        "id": "files/health.txt",
         "kind": "capture",
-        "file": "files/health-response.txt",
-        "commit": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
-        "check": "GET /api/health returns 200 with ok true and db up",
+        "file": "files/health.txt",
+        "commit": "",
+        "check": "GET /api/health returns 200 with ok true, db up, numeric invoices, boolean telemetry",
         "observed": "holds",
         "route": "/api/health",
         "viewport": null,
-        "line": "Live response is 200 with ok:true, db:up, invoices:6, telemetry:false.",
+        "line": "Live response is 200 with {ok:true, db:up, invoices:6, telemetry:false}.",
         "role": "builder",
         "surface": "ledgerly-api"
       }
     ]
   },
   "problems": [],
-  "stored_at": "2026-12-09T22:03:59.719Z"
+  "stored_at": "2026-12-09T23:15:58.106Z"
 }
