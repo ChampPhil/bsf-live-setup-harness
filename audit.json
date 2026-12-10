@@ -1,13 +1,13 @@
 {
   "schema": "audit/1",
-  "commit": "de629326af745ed905e69eb25d8f8055423993e5",
+  "commit": "643c3d6a0d07df940d2db86c055fb51869fd55e3",
   "verdict": "ok",
-  "headline": "#258 passed every gate it should have.",
+  "headline": "#267 passed every gate it should have.",
   "action": null,
   "prs": [
-    258
+    267
   ],
   "findings": [],
-  "at": "2026-12-09T22:24:19.404Z",
-  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48419800887"
+  "at": "2026-12-10T03:58:31.632Z",
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48468384596"
 }
