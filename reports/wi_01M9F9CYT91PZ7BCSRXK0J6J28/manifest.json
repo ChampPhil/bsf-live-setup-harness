@@ -1,4 +1,19 @@
 {
   "schema": "evidence-manifest/1",
-  "artifacts": []
+  "media_prefix": "reports/2026-12-10/wi_01M9F9CYT91PZ7BCSRXK0J6J28/verifier-1",
+  "artifacts": [
+    {
+      "id": "app.log",
+      "kind": "log",
+      "file": "app.log",
+      "commit": "",
+      "check": "one warning with event id per genuine notice, none for bad/missing signature, no amounts or emails",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Log shows one 'stripe webhook received evt_...' line per signed notice (5 lines for 5 genuine sends), none for bad or missing signature, and no customer email.",
+      "role": "verifier",
+      "surface": "server log"
+    }
+  ]
 }
