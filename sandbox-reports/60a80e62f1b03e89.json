@@ -9,5 +9,7 @@
   "work_item": "wi_01M9H01ZCSD3JV8KPV7AB3G499",
   "reported_at": "2026-12-10T22:15:43.583Z",
   "last_reported_at": "2026-12-10T22:15:43.583Z",
-  "reports": 1
+  "reports": 1,
+  "dispatched_at": "2026-12-10T22:15:43.583Z",
+  "attempts": 1
 }
