@@ -3,13 +3,13 @@
   "run": "run_01M9ESTR3H580CHWDY4MYHW6BR",
   "work_item": "wi_01M9ERZBXG0EJ9RPYWHVTEJQR9",
   "pipeline": "hardening",
-  "step": "spec",
+  "step": "builder",
   "attempt": 1,
   "started_at": "2026-12-10T01:42:04.657Z",
   "actions_run": 48450495244,
   "phase": {
-    "name": "working",
-    "since": "2026-12-10T01:47:57.036Z"
+    "name": "handing_over",
+    "since": "2026-12-10T01:52:12.185Z"
   },
   "phases": [
     {
@@ -30,6 +30,11 @@
     {
       "name": "working",
       "at": "2026-12-10T01:47:57.036Z",
+      "ended_at": "2026-12-10T01:52:12.185Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-10T01:52:12.185Z",
       "ended_at": null
     }
   ],
@@ -39,6 +44,6 @@
     "role": "spec"
   },
   "detail": null,
-  "updated_at": "2026-12-10T01:47:57.036Z",
-  "cost_usd_so_far": 0.0833
+  "updated_at": "2026-12-10T01:52:12.185Z",
+  "cost_usd_so_far": 0.4276
 }
