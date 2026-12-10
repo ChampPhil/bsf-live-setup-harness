@@ -1,0 +1,227 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48411849097,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "check_id": 148877712899,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48411849097",
+  "started_at": "2026-12-10T03:38:25.940Z",
+  "ended_at": "2026-12-10T03:42:31.543Z",
+  "finished": "success",
+  "spent_usd": 0.3376496,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T03:38:31.487Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T03:38:45.841Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T03:38:47.340Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T03:38:47.551Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T03:38:47.712Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat spec.json | head -100; …",
+      "at": "2026-12-10T03:40:07.516Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git diff origin/main...HEAD --stat; git diff …",
+      "at": "2026-12-10T03:40:07.516Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git log --oneline -3; git status …",
+      "at": "2026-12-10T03:40:07.516Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; find app lib -type f | …",
+      "at": "2026-12-10T03:40:12.964Z"
+    },
+    {
+      "kind": "say",
+      "text": "Home page first.",
+      "at": "2026-12-10T03:40:12.964Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p media; U=http://host.docker.internal:8787; playwright-cli open …",
+      "at": "2026-12-10T03:40:12.964Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat .playwright-cli/console-*.log 2>/dev/null | head; ls …",
+      "at": "2026-12-10T03:40:18.028Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env 2>/dev/null; set …",
+      "at": "2026-12-10T03:40:18.028Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; playwright-cli goto http://host.docker.internal:8787/invoices | grep -E …",
+      "at": "2026-12-10T03:40:18.028Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-10T03:40:23.031Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-10T03:40:28.032Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-10T03:40:28.032Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-10T03:40:28.032Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; U=http://host.docker.internal:8787; playwright-cli goto $U/invoices | grep …",
+      "at": "2026-12-10T03:40:33.034Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; grep -c \"INV-900\\|Secret\" /tmp/gh-aw/agent/bsf/.playwright-cli/invoices…",
+      "at": "2026-12-10T03:40:38.036Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; sed -n 30,48p \"app/invoices/[id]/page.tsx\"; cat .factory/sandbox/manife…",
+      "at": "2026-12-10T03:40:38.036Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; U=http://host.docker.internal:8787; playwright-cli goto $U/invoices/4 >/dev/null; playwright-cli …",
+      "at": "2026-12-10T03:40:43.541Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; U=http://host.docker.internal:8787; playwright-cli click \"button:has-text('Send invoice')\" 2>&1 …",
+      "at": "2026-12-10T03:40:43.541Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; U=http://host.docker.internal:8787; playwright-cli goto $U/invoices/1 >/dev/null; playwright-cli …",
+      "at": "2026-12-10T03:40:48.546Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now pay: invoices 1 (sent), 6 (draft), 2 (paid).",
+      "at": "2026-12-10T03:40:53.548Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; PAY=4095736f963ec0286de8b7a54c7bf8ee251f5a606b",
+      "at": "2026-12-10T03:40:58.554Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; SEND=40d5d435395b3cc45e95473a09f7f6fab907d336ae; playwright-cli eval \"async () => …",
+      "at": "2026-12-10T03:41:08.565Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; U=http://host.docker.internal:8787",
+      "at": "2026-12-10T03:41:14.029Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-10T03:41:49.512Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; npx vitest run app/api/health 2>&1 | …",
+      "at": "2026-12-10T03:41:54.518Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 1 passed",
+      "at": "2026-12-10T03:41:59.521Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; cat > report.json <<'EOF'",
+      "at": "2026-12-10T03:42:14.979Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ./bin/bsf check --role verifier 2>&1 | …",
+      "at": "2026-12-10T03:42:14.979Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; python3 - <<'EOF'",
+      "at": "2026-12-10T03:42:14.979Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T03:42:19.985Z"
+    },
+    {
+      "kind": "say",
+      "text": "The health fix works in the running app, but the payment-notice guardrail check fails, and I couldn't check payment start at all.",
+      "at": "2026-12-10T03:42:24.991Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T03:42:24.991Z"
+    }
+  ]
+}
