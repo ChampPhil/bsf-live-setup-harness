@@ -1,0 +1,80 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48489220261,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "check_id": 148956489059,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48489220261",
+  "started_at": "2026-12-10T06:41:59.719Z",
+  "ended_at": "2026-12-10T06:43:48.074Z",
+  "finished": "success",
+  "spent_usd": 0.0689007,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T06:42:03.913Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T06:42:17.787Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T06:42:19.327Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T06:42:19.548Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T06:42:19.710Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; ls /tmp/gh-aw/agent/bsf/",
+      "at": "2026-12-10T06:43:30.873Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/api/health/route.ts; cat app/invoices/export/route.test.ts | he…",
+      "at": "2026-12-10T06:43:36.231Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git log --oneline -3 -- app/api/health; …",
+      "at": "2026-12-10T06:43:36.231Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T06:43:36.231Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running echo",
+      "at": "2026-12-10T06:43:36.231Z"
+    },
+    {
+      "kind": "say",
+      "text": "I made no change: the health check already behaves the way the guardrail requires on `main`.",
+      "at": "2026-12-10T06:43:41.237Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T06:43:41.237Z"
+    }
+  ]
+}
