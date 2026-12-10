@@ -1,0 +1,30 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9F9EPKJH2Q05T6D4KFG3S2J",
+  "created_at": "2026-12-10T06:15:07.122Z",
+  "source": {
+    "kind": "issue",
+    "ref": "#273",
+    "actor": "ChampPhil",
+    "via": null
+  },
+  "trigger_class": "request",
+  "pipeline": "product_work",
+  "request_kind": "harden",
+  "title": "[Harden] Add a runtime check that the health reply names the database state",
+  "body": "Add one runtime check to the guardrail list: the health endpoint's JSON reply always has a db field that says up or down. Scope it to the health endpoint part of the product. Do the check yourself in the sandbox before you add it.",
+  "priority": "normal",
+  "fingerprint": "sha256:3e164007f192448c1242dc8443a2087cbcc6264f794552349f64688c77cef5c1",
+  "status": "in_conversation",
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null,
+  "routing": {
+    "by": "table",
+    "reason": "routing_fallback",
+    "at": "2026-12-10T06:15:07.122Z",
+    "detail": "its answer was unusable: no JSON object in the reply"
+  }
+}
