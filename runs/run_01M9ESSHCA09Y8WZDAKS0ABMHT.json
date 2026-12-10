@@ -8,9 +8,9 @@
     "harness": "claude-code"
   },
   "started_at": "2026-12-10T01:41:25.002Z",
-  "ended_at": "2026-12-10T01:49:24.023Z",
-  "duration_sec": 479,
-  "outcome": "draft_pr",
+  "ended_at": "2026-12-10T01:50:42.250Z",
+  "duration_sec": 557,
+  "outcome": "no_action",
   "pr": 260,
   "steps": [
     {
@@ -28,32 +28,7 @@
       "exit": "ok"
     }
   ],
-  "gates": [
-    {
-      "gate": "static",
-      "attempt": 3,
-      "result": "pass",
-      "commit": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0"
-    },
-    {
-      "gate": "verification",
-      "attempt": 3,
-      "result": "pass",
-      "commit": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0"
-    },
-    {
-      "gate": "agent",
-      "attempt": 3,
-      "result": "fail",
-      "commit": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
-      "failures": [
-        {
-          "rule": "fail",
-          "message": "the acceptance judge looked at what was made and said the person who asked would not accept it as finished"
-        }
-      ]
-    }
-  ],
+  "gates": [],
   "cost_usd": 0.1513,
   "escalated": false,
   "phases": [
@@ -70,16 +45,21 @@
     {
       "name": "handing_over",
       "at": "2026-12-10T01:48:27.702Z",
-      "ended_at": "2026-12-10T01:49:24.023Z"
+      "ended_at": "2026-12-10T01:49:23.652Z"
     },
     {
       "name": "waiting_on_checks",
-      "at": "2026-12-10T01:49:24.023Z",
+      "at": "2026-12-10T01:49:23.652Z",
       "ended_at": "2026-12-10T01:50:27.286Z"
     },
     {
       "name": "handing_over",
       "at": "2026-12-10T01:50:27.286Z",
+      "ended_at": "2026-12-10T01:50:42.250Z"
+    },
+    {
+      "name": "done",
+      "at": "2026-12-10T01:50:42.250Z",
       "ended_at": null
     }
   ],
