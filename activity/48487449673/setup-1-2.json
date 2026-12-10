@@ -1,0 +1,130 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48487449673,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 148952786830,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48487449673",
+  "started_at": "2026-12-10T06:33:45.610Z",
+  "ended_at": "2026-12-10T06:36:19.783Z",
+  "finished": "success",
+  "spent_usd": 0.3206797,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/setup/amend.json; ls /tmp/gh-aw/agent/bsf/setup/",
+      "at": "2026-12-10T06:34:46.523Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; find previous | head -50; cat …",
+      "at": "2026-12-10T06:34:51.922Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat lib/stripe.ts lib/stripe-mode.ts; ls -R .factory/sandbox/stubs …",
+      "at": "2026-12-10T06:34:51.922Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls; ls skill 2>/dev/null; grep -rn …",
+      "at": "2026-12-10T06:34:56.929Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; tar xzOf .factory/bin/runner.tgz schema/sandbox.json | python3 …",
+      "at": "2026-12-10T06:34:56.929Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; mkdir -p stubs/stripe context report; R=/home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-10T06:35:22.384Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T06:35:22.384Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; tar xzOf .factory/bin/runner.tgz schema/sandbox.json | python3 …",
+      "at": "2026-12-10T06:35:22.384Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; python3 - <<'EOF'",
+      "at": "2026-12-10T06:35:27.390Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; tar xzOf .factory/bin/runner.tgz schema/pr-report.json | head …",
+      "at": "2026-12-10T06:35:27.390Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; cat > report.json <<'EOF'",
+      "at": "2026-12-10T06:35:42.408Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T06:35:42.408Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; python3 - <<'EOF'",
+      "at": "2026-12-10T06:35:52.853Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; python3 - <<'EOF'",
+      "at": "2026-12-10T06:35:52.853Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; python3 - <<'EOF'",
+      "at": "2026-12-10T06:35:57.859Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T06:36:02.865Z"
+    },
+    {
+      "kind": "say",
+      "text": "I saved the amended recipe, and `bsf setup submit` accepted it.",
+      "at": "2026-12-10T06:36:02.865Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; mkdir -p .factory/sandbox/stubs/stripe && cp /tmp/gh-aw/agent/bsf/setup…",
+      "at": "2026-12-10T06:36:07.871Z"
+    },
+    {
+      "kind": "say",
+      "text": "I fixed the check failure, and `bsf check --role setup` now passes.",
+      "at": "2026-12-10T06:36:12.877Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T06:36:12.877Z"
+    }
+  ]
+}
