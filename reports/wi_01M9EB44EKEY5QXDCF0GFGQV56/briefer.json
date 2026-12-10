@@ -5,33 +5,60 @@
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "The health endpoint now says ok:true when the database is up. It said ok:false.",
-      "Owners require ok:true so hosts and watchers can tell the app is alive.",
-      "Callers see a changed ok value. The 503 path and other fields are unchanged."
+      "Health check now says ok:true when the database is up; the 503 database-down reply is unchanged. One word, plus a test.",
+      "Not part of this change: the verifier found the payment-notice guardrail broken, and the pay-start check could not be judged.",
+      "Callers of GET /api/health now see {\"ok\":true,\"db\":\"up\",...} instead of ok:false."
     ],
     "blocks": [
       {
         "type": "diagram",
         "title": "What GET /api/health does",
-        "mermaid": "flowchart TD\n  A[GET /api/health] --> B[query invoice count]\n  B -->|answers| C[200 ok true, db up]\n  B -->|fails| D[503 ok false, db down]"
+        "mermaid": "flowchart TD\n  A[Caller: host or monitor] --> B[GET in route.ts]\n  B --> C[query count of invoices]\n  C -->|answers| D[200 ok true, db up]\n  C -->|fails| E[503 ok false, db down]"
       },
       {
         "type": "file",
         "file": "@verifier/health.json",
-        "caption": "The live reply from the running app with Postgres up: ok is true, db is up, invoices is 6, telemetry is false. Look at ok, which was false before."
+        "caption": "The verifier's live request to the running app: 200 with ok true, db up, a numeric invoices count and a boolean telemetry. Look at ok, which was false before."
+      },
+      {
+        "type": "file",
+        "file": "@builder/files/health-response.txt",
+        "caption": "The builder's own capture of the same request, with headers. It shows the 200 status line and the same body shape."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/webhook-db.txt",
+        "caption": "Database rows from the payment-notice check, which did not hold. It is not about the health fix; it shows a separate problem a person should know about."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/home.png",
+        "caption": "The home page of the running app: heading starts with Ledgerly and a Sign in link is visible. It shows the app is up and that the home-page guardrail still holds; look at the heading."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/signin.png",
+        "caption": "The page opened by the Sign in link, at /login. It confirms the second half of the home-page check; look that it is a real page, not an error."
       }
     ],
     "focus": [
       {
-        "title": "One-word fix on the success branch",
-        "detail": "Only the ok literal changes. The 503 branch is untouched, and the verifier could not stop the database, so that branch is covered only by the new test.",
+        "title": "Payment-notice guardrail is broken (not caused by this change)",
+        "detail": "The verifier marked it broken: a 100-cent notice paid a 9900-cent invoice, a euro notice paid a dollar invoice, and a draft invoice got a payment row. The request said to change nothing beyond the health fix, so it was left. A person must decide where it gets fixed.",
         "files": [
           "app/api/health/route.ts"
         ]
       },
       {
-        "title": "New unit test",
-        "detail": "Mocks the database for both branches. It also mocks telemetry.",
+        "title": "Send/pay guardrail not fully checked",
+        "detail": "Sending worked once and only from draft. Starting payment could not be judged because the sandbox has no working Stripe checkout.",
+        "files": [
+          "app/api/health/route.ts"
+        ]
+      },
+      {
+        "title": "Database-down reply checked only by test",
+        "detail": "The verifier did not stop the database. The 503 branch is covered by the new unit test and is untouched in the diff.",
         "files": [
           "app/api/health/route.test.ts"
         ]
@@ -40,9 +67,9 @@
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "863510cafaadd446042ce6b54e8d9ec10ae64bc3",
-  "media_prefix": "reports/2026-12-09/wi_01M9EB44EKEY5QXDCF0GFGQV56/briefer-1",
+  "media_commit": "e75030adadd0f0bb90fc4e5a340449bed4e0c702",
+  "media_prefix": "reports/2026-12-10/wi_01M9EB44EKEY5QXDCF0GFGQV56/briefer-1",
   "inline": {},
   "problems": [],
-  "stored_at": "2026-12-09T21:55:01.038Z"
+  "stored_at": "2026-12-10T03:49:14.761Z"
 }
