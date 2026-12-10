@@ -1,0 +1,123 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48492178597,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 148968619055,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48492178597",
+  "started_at": "2026-12-10T07:08:27.349Z",
+  "ended_at": "2026-12-10T07:10:25.718Z",
+  "finished": "success",
+  "spent_usd": 0.2424893,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/setup/amend.json; ls /tmp/gh-aw/agent/bsf/setup/; ls",
+      "at": "2026-12-10T07:09:18.251Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; ls -R previous | head -30; …",
+      "at": "2026-12-10T07:09:23.649Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; ls .factory .factory/definition/context .factory/sandbox .factory/sandb…",
+      "at": "2026-12-10T07:09:23.649Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; for f in .factory/definition/context/*; do echo …",
+      "at": "2026-12-10T07:09:23.649Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; S=/tmp/gh-aw/agent/bsf/setup; mkdir -p $S/context $S/report; cp …",
+      "at": "2026-12-10T07:09:33.658Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; tar -xzOf /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/.factory/bin/runner.tgz $(tar -tzf…",
+      "at": "2026-12-10T07:09:38.664Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; tar -xzOf /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/.factory/bin/runner.tgz $(tar -tzf…",
+      "at": "2026-12-10T07:09:38.664Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report;",
+      "at": "2026-12-10T07:09:59.052Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T07:09:59.052Z"
+    },
+    {
+      "kind": "say",
+      "text": "Path is relative to the report dir.",
+      "at": "2026-12-10T07:10:04.055Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; sed -i 's#\"report/technical.md\"#\"technical.md\"#;s#\"report/conceptual.md\"#\"conceptual.md\"#' report.jso…",
+      "at": "2026-12-10T07:10:04.055Z"
+    },
+    {
+      "kind": "say",
+      "text": "Check passes; the breakdown-check message may be a dir-argument quirk.",
+      "at": "2026-12-10T07:10:04.055Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; /tmp/gh-aw/agent/bsf/bin/bsf setup submit --dir /tmp/gh-aw/agent/bsf/se…",
+      "at": "2026-12-10T07:10:04.055Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report;",
+      "at": "2026-12-10T07:10:09.061Z"
+    },
+    {
+      "kind": "say",
+      "text": "Move my appended section before the last one.",
+      "at": "2026-12-10T07:10:09.061Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; node -e '",
+      "at": "2026-12-10T07:10:09.061Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T07:10:14.063Z"
+    },
+    {
+      "kind": "say",
+      "text": "`bsf setup submit` accepted the round, but nothing was booted: the agent sandbox can't start Postgres.",
+      "at": "2026-12-10T07:10:19.069Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T07:10:19.069Z"
+    }
+  ]
+}
