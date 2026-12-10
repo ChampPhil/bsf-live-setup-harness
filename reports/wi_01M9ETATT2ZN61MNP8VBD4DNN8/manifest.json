@@ -2,19 +2,6 @@
   "schema": "evidence-manifest/1",
   "artifacts": [
     {
-      "id": "check.log",
-      "kind": "log",
-      "file": "check.log",
-      "commit": "",
-      "check": "signed-in 200 / anon 401",
-      "observed": "holds",
-      "route": "/api/build-info",
-      "viewport": null,
-      "line": "Signed in: 200 {\"build\":\"1\"}; anonymous: 401 'sign in first', no redirect; health 200 ok/db up.",
-      "role": "verifier",
-      "surface": "GET /api/build-info"
-    },
-    {
       "id": "files/signed-in.txt",
       "kind": "capture",
       "file": "files/signed-in.txt",
@@ -39,6 +26,32 @@
       "line": "Without a cookie, status 401 with body 'sign in first', no Location header.",
       "role": "builder",
       "surface": "GET /api/build-info"
+    },
+    {
+      "id": "curl.log",
+      "kind": "log",
+      "file": "curl.log",
+      "commit": "",
+      "check": "200 signed in, 401 visitor, other routes unchanged",
+      "observed": "holds",
+      "route": "/api/build-info",
+      "viewport": null,
+      "line": "Signed-in GET returns 200 application/json {\"build\":\"1\"}; other routes still 200 and CSV downloads.",
+      "role": "verifier",
+      "surface": "build-info API"
+    },
+    {
+      "id": "tests.log",
+      "kind": "log",
+      "file": "tests.log",
+      "commit": "",
+      "check": "npm test and lint",
+      "observed": "holds",
+      "route": "n/a",
+      "viewport": null,
+      "line": "9 files pass incl. build-info 2 tests; one pre-existing skipped int test file; lint clean.",
+      "role": "verifier",
+      "surface": "tests and lint"
     }
   ]
 }
