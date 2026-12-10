@@ -77,14 +77,21 @@
           "text": "A public route clashes with one of the guardrails. The fix looks like adding app/api/version/** to the ignores in eslint.config.mjs, which isn't on the protected list, but the guardrail text and GUARDRAILS.md say only health, sign-in and webhook are exempt, and that file is gene…"
         }
       ]
+    },
+    {
+      "at": "2026-12-10T06:12:42Z",
+      "who": "person",
+      "text": "Closed: replaced by two simpler proof requests.",
+      "comment": 7577025304,
+      "login": "ChampPhil"
     }
   ],
   "understood": null,
   "open": [],
   "issue": 269,
-  "state": "waiting",
+  "state": "writing",
   "holder": "48483417781",
-  "heartbeat_at": "2026-12-10T06:12:11.586Z",
-  "last_comment_id": 0,
+  "heartbeat_at": "2026-12-10T06:12:44.041Z",
+  "last_comment_id": 7577025304,
   "spent_usd": 0.227
 }
