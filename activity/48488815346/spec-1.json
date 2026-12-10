@@ -1,0 +1,100 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48488815346,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9F9CYT91PZ7BCSRXK0J6J28",
+  "check_id": 148954996684,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48488815346",
+  "started_at": "2026-12-10T06:38:38.784Z",
+  "ended_at": "2026-12-10T06:40:34.852Z",
+  "finished": "success",
+  "spent_usd": 0.416124,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read factory inputs",
+      "at": "2026-12-10T06:39:31.219Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read work item and code",
+      "at": "2026-12-10T06:39:36.623Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check tests, manifest, lint, picture",
+      "at": "2026-12-10T06:39:41.625Z"
+    },
+    {
+      "kind": "say",
+      "text": "Let me look at an existing route test for the mocking pattern.",
+      "at": "2026-12-10T06:39:41.625Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read test patterns",
+      "at": "2026-12-10T06:39:41.625Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check bsf tool help",
+      "at": "2026-12-10T06:39:46.629Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-10T06:40:01.642Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Validate spec",
+      "at": "2026-12-10T06:40:07.030Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T06:40:07.030Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Locate guardrails file",
+      "at": "2026-12-10T06:40:07.030Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Fix research fields and recheck",
+      "at": "2026-12-10T06:40:12.034Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now post the plan on issue #272.",
+      "at": "2026-12-10T06:40:12.034Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Post plan comment on issue",
+      "at": "2026-12-10T06:40:17.036Z"
+    },
+    {
+      "kind": "say",
+      "text": "I've written the plan to `/tmp/gh-aw/agent/bsf/spec.json` and posted it as a comment on issue #272.",
+      "at": "2026-12-10T06:40:22.041Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T06:40:22.041Z"
+    }
+  ]
+}
