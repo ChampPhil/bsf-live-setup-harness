@@ -1,0 +1,12 @@
+ id | status | amount_cents | currency | paid_cents 
+----+--------+--------------+----------+------------
+  1 | paid   |       125000 | usd      |     125000
+  2 | paid   |        48000 | usd      |           
+  3 | paid   |         9900 | usd      |        100
+  4 | sent   |        32000 | usd      |           
+  5 | void   |        15000 | usd      |           
+  6 | draft  |       210000 | usd      |     210000
+  7 | draft  |       777700 | usd      |           
+  8 | paid   |       777800 | usd      |     777800
+(8 rows)
+
