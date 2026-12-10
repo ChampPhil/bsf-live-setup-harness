@@ -15,8 +15,10 @@
   "body": "Add one runtime check to the guardrail list: the health endpoint's JSON reply always has a db field that says up or down. Scope it to the health endpoint part of the product. Do the check yourself in the sandbox before you add it.",
   "priority": "normal",
   "fingerprint": "sha256:3e164007f192448c1242dc8443a2087cbcc6264f794552349f64688c77cef5c1",
-  "status": "queued",
-  "runs": [],
+  "status": "running",
+  "runs": [
+    "run_01M9FCA7160P93721CYYM1B7E4"
+  ],
   "pr": null,
   "parent": null,
   "related": [],
@@ -44,5 +46,6 @@
       "The separate open item about the existing 'health check says ok' rule (wi_01M9EB44…)"
     ],
     "details": "Code read: app/api/health/route.ts is the only health path. Its success branch returns {ok:true, db:\"up\", invoices, telemetry} with status 200. Its catch branch returns {ok:false, db:\"down\", error} with status 503. Today's code should therefore pass the new check.\n\nWhere it goes: add a new entry to .factory/guardrails/guardrails.yaml with kind: runtime, a suggested id like health-reply-names-db-state, scope [\"health endpoint\"], origin practice, status active, plus steps and must_be_true. Add the matching section to .factory/guardrails/GUARDRAILS.md under \"Checked by using the app, every time the part of the app it covers changes\". That file says the factory writes it, so regenerate it or keep it in step with the yaml. Neither path is protected.\n\nDown case in the sandbox: make the database unreachable, either by stopping Postgres or by starting the app with DATABASE_URL pointing at a closed port, then request /api/health. If the sandbox can't make the database unreachable, the build must say so in the PR. It must not claim that the down step passed.\n\nAGENTS.md rules: nothing here touches money, queries, pages, actions or env settings, so no extra files or notes are needed."
-  }
+  },
+  "last_error": null
 }
