@@ -1,6 +1,5 @@
 {
   "schema": "evidence-manifest/1",
-  "media_prefix": "reports/2026-12-10/wi_01M9F9C2HFEXQMX1GA5VCCE7DJ/builder-1",
   "artifacts": [
     {
       "id": "files/home.html",
