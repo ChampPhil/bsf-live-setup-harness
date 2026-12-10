@@ -9,7 +9,17 @@
     "review": 3.1428,
     "conflict": 5.1461
   },
-  "inflight": [],
+  "inflight": [
+    {
+      "key": "48464521880-1-build-host",
+      "pipeline": "gardening",
+      "role": "builder",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 5.5,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-10T03:29:45.491Z"
+    }
+  ],
   "settled": [
     "46240186762-1-writer",
     "46240228189-1-writer",
@@ -512,7 +522,7 @@
     "48461450446-1-build-host",
     "48463524077-1-build-host"
   ],
-  "updated_at": "2026-12-10T03:26:30.593Z",
+  "updated_at": "2026-12-10T03:29:45.491Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
