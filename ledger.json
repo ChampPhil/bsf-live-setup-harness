@@ -50,8 +50,7 @@
       "priority": "normal",
       "created_at": "2026-12-09T21:25:03.571Z",
       "fingerprint": "sha256:76e32e74083e6fed2ed359f00df98a62c22936d9799387dfdb380e12d9d5e59f",
-      "pr": 260,
-      "last_error": null
+      "pr": 260
     },
     {
       "work_item": "wi_01M9EG1VG47P1HYBCXQ12E2NR6",
