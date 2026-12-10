@@ -1,0 +1,6 @@
+{
+  "step": "builder",
+  "detail": "Could not rebase onto origin/main: it conflicts on dozens of factory and workflow files.",
+  "kind": "incomplete",
+  "at": "2026-12-10T02:06:46.567Z"
+}
