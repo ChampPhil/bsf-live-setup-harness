@@ -1,6 +1,6 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-10T06:48:10.661Z",
+  "updated_at": "2026-12-10T06:48:11.304Z",
   "open": [
     {
       "work_item": "wi_01M9E1X2Z06VVD6TY76M7PHB82",
@@ -35,6 +35,15 @@
       "fingerprint": "sha256:6282ebe8591bd382140f66d58726e4402ac0fea12e28beaf3eeea48a5fe683e2"
     },
     {
+      "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+      "pipeline": "gardening",
+      "status": "escalated",
+      "priority": "normal",
+      "created_at": "2026-12-09T21:25:03.571Z",
+      "fingerprint": "sha256:76e32e74083e6fed2ed359f00df98a62c22936d9799387dfdb380e12d9d5e59f",
+      "pr": 260
+    },
+    {
       "work_item": "wi_01M9EG1VG47P1HYBCXQ12E2NR6",
       "pipeline": "product_work",
       "status": "needs_info",
@@ -66,9 +75,7 @@
       "created_at": "2026-12-10T06:13:41.039Z",
       "fingerprint": "sha256:f0fac2c3a4bb262b68ec4490567b74475055e18806a50d241e611180b13e9174",
       "pr": 274,
-      "source_ref": "#271",
-      "request_kind": "feature",
-      "last_error": null
+      "source_ref": "#271"
     },
     {
       "work_item": "wi_01M9F9CYT91PZ7BCSRXK0J6J28",
@@ -87,16 +94,6 @@
       "created_at": "2026-12-10T06:15:07.122Z",
       "fingerprint": "sha256:3e164007f192448c1242dc8443a2087cbcc6264f794552349f64688c77cef5c1",
       "source_ref": "#273"
-    },
-    {
-      "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
-      "pipeline": "gardening",
-      "status": "escalated",
-      "priority": "normal",
-      "created_at": "2026-12-09T21:25:03.571Z",
-      "fingerprint": "sha256:76e32e74083e6fed2ed359f00df98a62c22936d9799387dfdb380e12d9d5e59f",
-      "pr": 260,
-      "last_error": "the change could not be fully checked, and only you can give what is missing: \"Guardrail check: The home page shows the app name and a working sign-in link. Do: Open the home page of the running app.; Click the sign-in link.. Then this must be true: The page heading starts with the app name Ledgerly.; The sign-in link opens the sign-in page, not an error or a blank page.. (Hint: this check was written for home page. Use that to judge whether the change can affect it.)\": nobody answered it; \"Guar"
     }
   ],
   "recent": [
@@ -138,6 +135,12 @@
       "pr": 254
     },
     {
+      "work_item": "wi_01M9E5K75GAFMKET5MVM77TJF5",
+      "status": "rejected",
+      "fingerprint": "sha256:a0c6060eebb79b0f814876c58215b3333838248cf35649a36643336fe5293c1e",
+      "pr": 256
+    },
+    {
       "work_item": "wi_01M9E9HJA30M3DKWYFNKB2R2KF",
       "status": "merged",
       "merged_at": "2026-12-09T22:59:17.184Z",
@@ -160,18 +163,6 @@
       "work_item": "wi_01M9F8DHQNRS305K8XYFMRVFFH",
       "status": "rejected",
       "fingerprint": "sha256:cbdb352e41449e1fd8b889ad79fa8c9f9cb23da15c9369d6f48d5688a28eb550"
-    },
-    {
-      "work_item": "wi_01M9E5K75GAFMKET5MVM77TJF5",
-      "status": "rejected",
-      "fingerprint": "sha256:a0c6060eebb79b0f814876c58215b3333838248cf35649a36643336fe5293c1e",
-      "pr": 256
-    },
-    {
-      "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
-      "status": "rejected",
-      "fingerprint": "sha256:76e32e74083e6fed2ed359f00df98a62c22936d9799387dfdb380e12d9d5e59f",
-      "pr": 260
     }
   ],
   "merge_queue": []
