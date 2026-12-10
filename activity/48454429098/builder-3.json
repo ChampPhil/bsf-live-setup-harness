@@ -1,0 +1,135 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48454429098,
+  "role": "builder",
+  "attempt": 3,
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "check_id": 148839827800,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48454429098",
+  "started_at": "2026-12-10T02:13:44.149Z",
+  "ended_at": "2026-12-10T02:16:32.691Z",
+  "finished": "success",
+  "spent_usd": 0.149846,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T02:13:50.091Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T02:14:05.707Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T02:14:07.000Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T02:14:07.229Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T02:14:07.410Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; ls /tmp/gh-aw/agent/bsf/; git log --stat -3 …",
+      "at": "2026-12-10T02:15:38.125Z"
+    },
+    {
+      "kind": "say",
+      "text": "The code change is already committed.",
+      "at": "2026-12-10T02:15:38.125Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat gate-failures.json | head -50; cat …",
+      "at": "2026-12-10T02:15:38.125Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; B=/tmp/gh-aw/agent/bsf; for i in $(seq 30); …",
+      "at": "2026-12-10T02:15:43.635Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; B=/tmp/gh-aw/agent/bsf; cd $B/report && $B/bin/bsf evidence …",
+      "at": "2026-12-10T02:15:48.639Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 1 passed",
+      "at": "2026-12-10T02:15:53.641Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now the report.",
+      "at": "2026-12-10T02:15:53.641Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; B=/tmp/gh-aw/agent/bsf",
+      "at": "2026-12-10T02:15:58.642Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; bin/bsf check --role builder 2>&1 | …",
+      "at": "2026-12-10T02:15:58.642Z"
+    },
+    {
+      "kind": "say",
+      "text": "Need longer prose.",
+      "at": "2026-12-10T02:15:58.642Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-10T02:16:14.217Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-10T02:16:19.219Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-10T02:16:19.219Z"
+    },
+    {
+      "kind": "say",
+      "text": "The code is already committed on this branch; nothing new to push except the report (written outside the repo).",
+      "at": "2026-12-10T02:16:19.219Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T02:16:24.225Z"
+    },
+    {
+      "kind": "say",
+      "text": "I made no code changes this time.",
+      "at": "2026-12-10T02:16:24.225Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T02:16:24.225Z"
+    }
+  ]
+}
