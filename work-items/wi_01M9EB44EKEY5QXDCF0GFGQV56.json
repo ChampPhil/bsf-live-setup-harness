@@ -84,6 +84,6 @@
     "When the database does not answer, GET /api/health still replies 503 with ok false and db \"down\", as before.",
     "The health reply keeps its invoices and telemetry fields unchanged."
   ],
-  "reverifies": 1,
+  "reverifies": 0,
   "gate_reruns": 0
 }
