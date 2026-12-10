@@ -1,0 +1,24 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9F9CYT91PZ7BCSRXK0J6J28",
+  "created_at": "2026-12-10T06:14:09.993Z",
+  "source": {
+    "kind": "issue",
+    "ref": "#272",
+    "actor": "ChampPhil",
+    "via": null
+  },
+  "trigger_class": "request",
+  "pipeline": "product_work",
+  "request_kind": "feature",
+  "title": "[Feature] Log the payment event id when a payment notice arrives",
+  "body": "In the handler that receives payment notices from the payment provider, write one log line with the event's id when a notice arrives, before it does anything else. Change nothing else about how the handler behaves.",
+  "priority": "normal",
+  "fingerprint": "sha256:132212d6afdea74dc9bfa6cd6aa6bab4509dfb712a3c2651b9d02e9897c66e32",
+  "status": "in_conversation",
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null
+}
