@@ -14,7 +14,7 @@
   "body": "The owners agreed to a guardrail, a check made by using the running app, and the code does not keep it yet. Bring the code under it.\n\nGuardrail: The health check says ok when the database is up\nWhat it requires: When the database answers, the health endpoint replies 200 with ok set to true.\nWhy it is kept: The host and the person watching use this endpoint to know the app is alive.\n\nWhat is wrong:\n- In \"health endpoint\": GET /api/health returned 200 and db \"up\" but ok:false. app/api/health/route.ts hardcodes ok:false in the success branch; it should be ok:true.\n\nChange nothing beyond what the guardrail requires. In the pull request, say in plain words what now behaves differently, or say that nothing does.\nIf the guardrail can be kept in more than one way and the results differ, do not choose: ask the one question a person must answer, and wait for the answer.\n",
   "priority": "normal",
   "fingerprint": "sha256:76e32e74083e6fed2ed359f00df98a62c22936d9799387dfdb380e12d9d5e59f",
-  "status": "escalated",
+  "status": "rejected",
   "runs": [
     "run_01M9EB5A9FCB3SSH0C643TSH8K",
     "run_01M9ED26MZ4NQG058M68GSG6T0",
@@ -94,5 +94,6 @@
     "The health reply keeps its invoices and telemetry fields unchanged."
   ],
   "reverifies": 0,
-  "gate_reruns": 0
+  "gate_reruns": 0,
+  "closed_at": "2026-12-10T07:13:53.822Z"
 }
