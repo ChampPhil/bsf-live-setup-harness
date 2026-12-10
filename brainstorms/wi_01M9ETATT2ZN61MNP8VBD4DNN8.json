@@ -51,14 +51,21 @@
       "who": "factory",
       "text": "Proposed summary v1:\nA new address, /api/build-info. A signed-in user who opens it gets {\"build\":\"1\"} back. Anyone not signed in is turned away with \"not signed in\" (401), the same way the invoice CSV export does. A unit test covers both cases. Nothing else in the app changes.\nPromises (each must be true when it is done):\n1. A signed-in user who requests GET /api/build-info gets status 200 with exactly the JSON {\"build\":\"1\"}.\n2. A visitor who is not signed in and requests GET /api/build-info gets status 401 with no build info, and is not redirected, matching the CSV export.\n3. A unit test beside the new route covers both cases: signed in gets 200 with {\"build\":\"1\"}, not signed in gets 401.\n4. No other page, route or behaviour of the app changes, and the full test suite and lint still pass.\nDecided: Requires sign-in, checked before anything else, like the other routes.; Returns the fixed value {\"build\":\"1\"}.; Nothing else changes.\nLeft out: The open /api/version work item (no sign-in, {\"version\":\"1\"}) is separate and not part of this.; No real build number, commit hash or environment value; the value is fixed at \"1\".; No link to it from any page.\nDetails: New file app/api/build-info/route.ts with `export const dynamic = \"force-dynamic\"`. It follows app/invoices/export/route.ts: `const session = await getServerSession(authOptions)` is the first statement, which meets the GUARDRAILS.md rule that every route handler except health, sign-in and the Stripe webhook must call requireUser/getServerSession first. If `!session?.user?.orgId` it returns `new Response(\"sign in first\", { status: 401 })`. Otherwise it returns `Response.json({ build: \"1\" })`. It does not use requireUser(), because that redirects to /login, which is wrong for a JSON endpoint. No database access, so the org_id scoping rule doesn't come into play. No new env settings. Test: app/api/build-info/route.test.ts mocks next-auth's getServerSession the way app/invoices/export/route.test.ts does (vi.mock), with one case for null → 401 and one for { user: { orgId: 7 } } → 200 with body {build:\"1\"}. No middleware exists, so this route is the only place the sign-in check happens. Doc comment on GET, as the repo's convention asks.",
       "comment": 7572155413
+    },
+    {
+      "at": "2026-12-10T02:01:10Z",
+      "who": "person",
+      "text": "C:/Program Files/Git/agree",
+      "comment": 7572334688,
+      "login": "ChampPhil"
     }
   ],
   "understood": "A new address, /api/build-info. A signed-in user who opens it gets {\"build\":\"1\"} back. Anyone not signed in is turned away with \"not signed in\" (401), the same way the invoice CSV export does. A unit test covers both cases. Nothing else in the app changes.\nPromises (each must be true when it is done):\n1. A signed-in user who requests GET /api/build-info gets status 200 with exactly the JSON {\"build\":\"1\"}.\n2. A visitor who is not signed in and requests GET /api/build-info gets status 401 with no build info, and is not redirected, matching the CSV export.\n3. A unit test beside the new route covers both cases: signed in gets 200 with {\"build\":\"1\"}, not signed in gets 401.\n4. No other page, route or behaviour of the app changes, and the full test suite and lint still pass.\nDecided: Requires sign-in, checked before anything else, like the other routes.; Returns the fixed value {\"build\":\"1\"}.; Nothing else changes.\nLeft out: The open /api/version work item (no sign-in, {\"version\":\"1\"}) is separate and not part of this.; No real build number, commit hash or environment value; the value is fixed at \"1\".; No link to it from any page.\nDetails: New file app/api/build-info/route.ts with `export const dynamic = \"force-dynamic\"`. It follows app/invoices/export/route.ts: `const session = await getServerSession(authOptions)` is the first statement, which meets the GUARDRAILS.md rule that every route handler except health, sign-in and the Stripe webhook must call requireUser/getServerSession first. If `!session?.user?.orgId` it returns `new Response(\"sign in first\", { status: 401 })`. Otherwise it returns `Response.json({ build: \"1\" })`. It does not use requireUser(), because that redirects to /login, which is wrong for a JSON endpoint. No database access, so the org_id scoping rule doesn't come into play. No new env settings. Test: app/api/build-info/route.test.ts mocks next-auth's getServerSession the way app/invoices/export/route.test.ts does (vi.mock), with one case for null → 401 and one for { user: { orgId: 7 } } → 200 with body {build:\"1\"}. No middleware exists, so this route is the only place the sign-in check happens. Doc comment on GET, as the repo's convention asks.",
   "open": [],
   "issue": 265,
-  "state": "waiting",
+  "state": "writing",
   "holder": "48451701512",
-  "heartbeat_at": "2026-12-10T02:00:45.804Z",
+  "heartbeat_at": "2026-12-10T02:01:14.846Z",
   "summaries": [
     {
       "build": "A new address, /api/build-info. A signed-in user who opens it gets {\"build\":\"1\"} back. Anyone not signed in is turned away with \"not signed in\" (401), the same way the invoice CSV export does. A unit test covers both cases. Nothing else in the app changes.",
@@ -84,6 +91,6 @@
       "comment": 7572155413
     }
   ],
-  "last_comment_id": 0,
+  "last_comment_id": 7572334688,
   "spent_usd": 0.1022
 }
