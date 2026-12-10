@@ -77,12 +77,20 @@
         "source": "ran: ls app/api"
       },
       {
-        "claim": "Repo conventions: never use any; functions carry doc comments; tests sit beside code as *.test.ts. No env, money, SQL or vendor code is involved.",
+        "claim": "Repo conventions: never use any; money, org_id scoping, vendor calls and env settings rules do not apply because the route touches none of them.",
         "source": "AGENTS.md"
       },
       {
         "claim": "Functions carry doc comments, so GET gets a short doc comment.",
-        "source": ".factory/definition/context/fundamentals.md"
+        "source": "ran: bsf picture data/context/fundamentals.md:16 (Functions carry doc comments)"
+      },
+      {
+        "claim": "Tests sit beside their route (app/api/health/route.test.ts next to route.ts), so the new test goes in app/api/build-info/route.test.ts.",
+        "source": "ran: ls app/api/health"
+      },
+      {
+        "claim": "No middleware.ts exists, so the route itself is the only sign-in check.",
+        "source": "ran: ls middleware.ts"
       }
     ]
   },
