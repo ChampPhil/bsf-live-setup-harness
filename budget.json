@@ -18,6 +18,15 @@
       "agent_ceiling_usd": 3,
       "detection_ceiling_usd": 0,
       "started_at": "2026-12-10T01:50:58.259Z"
+    },
+    {
+      "key": "48452060983-1-hardener",
+      "pipeline": "hardening",
+      "role": "hardener",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 7.06,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-10T01:54:50.601Z"
     }
   ],
   "settled": [
@@ -522,7 +531,7 @@
     "48450351409-1-build-host",
     "48450495244-1-spec"
   ],
-  "updated_at": "2026-12-10T01:52:06.168Z",
+  "updated_at": "2026-12-10T01:54:50.601Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
