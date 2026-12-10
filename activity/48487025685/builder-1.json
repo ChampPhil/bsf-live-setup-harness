@@ -1,0 +1,115 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48487025685,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9F9C2HFEXQMX1GA5VCCE7DJ",
+  "check_id": 148952299632,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48487025685",
+  "started_at": "2026-12-10T06:32:40.826Z",
+  "ended_at": "2026-12-10T06:35:47.980Z",
+  "finished": "success",
+  "spent_usd": 0.1554943,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T06:32:47.058Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T06:32:54.985Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T06:32:57.148Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T06:32:57.398Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T06:32:57.635Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; ls /tmp/gh-aw/agent/bsf/",
+      "at": "2026-12-10T06:34:32.580Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/page.tsx lib/brand.ts; ls lib; cat …",
+      "at": "2026-12-10T06:34:32.580Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-10T06:34:38.099Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 9 passed",
+      "at": "2026-12-10T06:34:59.209Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-10T06:35:04.215Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-10T06:35:04.215Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-10T06:35:19.704Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-10T06:35:29.712Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-10T06:35:29.712Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-10T06:35:29.712Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__create_pull_request",
+      "text": "Opening the pull request",
+      "at": "2026-12-10T06:35:34.716Z"
+    },
+    {
+      "kind": "say",
+      "text": "The home page now has a footer reading \"Ledgerly 2026\".",
+      "at": "2026-12-10T06:35:34.716Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T06:35:34.716Z"
+    }
+  ]
+}
