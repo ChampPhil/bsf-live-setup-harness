@@ -1,0 +1,24 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9F9C2HFEXQMX1GA5VCCE7DJ",
+  "created_at": "2026-12-10T06:13:41.039Z",
+  "source": {
+    "kind": "issue",
+    "ref": "#271",
+    "actor": "ChampPhil",
+    "via": null
+  },
+  "trigger_class": "request",
+  "pipeline": "product_work",
+  "request_kind": "feature",
+  "title": "[Feature] Show the current year in the home page footer",
+  "body": "Add a small footer line to the home page that says the app name and the current year, for example 'Ledgerly 2026'. Change nothing else.",
+  "priority": "normal",
+  "fingerprint": "sha256:f0fac2c3a4bb262b68ec4490567b74475055e18806a50d241e611180b13e9174",
+  "status": "in_conversation",
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null
+}
