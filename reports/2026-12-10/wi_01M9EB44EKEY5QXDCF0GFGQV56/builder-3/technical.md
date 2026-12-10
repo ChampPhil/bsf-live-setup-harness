@@ -1,29 +1,32 @@
 ## Start here
 
-Ledgerly has one health endpoint, `GET /api/health`, implemented in `app/api/health/route.ts`. It asks the Postgres database (through `lib/db`) how many invoices exist. If the database answers, it replies 200 with a small JSON body. If the query throws, it replies 503 with `db: "down"`. The host that runs the app and the person watching it read this reply to decide whether the app is alive. The parts involved are: the route file (changed), a new test file beside it (added), and the `lib/db` module that the test replaces with a stand-in.
+This change touches one route and its test. The route is `app/api/health/route.ts`, the HTTP endpoint `GET /api/health`. It asks the database a trivial question (how many invoices exist) through `lib/db`, and replies with a small JSON status document. The test is `app/api/health/route.test.ts`, which sits beside the route and replaces `lib/db` with a stand-in so no real database is needed. The telemetry flag comes from `lib/telemetry` and is not touched.
 
-## What changed, file by file
+The host that runs the app, and the person watching it, use this endpoint to decide whether the app is alive. That is why the `ok` field matters: it is the field a monitor reads first.
 
-### app/api/health/route.ts
+## app/api/health/route.ts
 
-The success branch of `GET` built its reply with the literal `ok: false` next to `db: "up"`. That contradicted itself: the database was up, yet the reply said the app was not ok. The literal is now `ok: true`. Nothing else in the file changed. The status stays 200, `db` stays `"up"`, the `invoices` count is still parsed to a number, and the `telemetry` boolean is still included. The catch branch is untouched: it still returns `ok: false`, `db: "down"` and status 503, so a failing database is still reported as a failure. This is the whole fix because the guardrail only asks that a reachable database produce 200 with `ok` true.
+`GET` has two branches. In the `try` branch the count query succeeded, so the database is reachable. That branch used to return `{ ok: false, db: "up", invoices, telemetry }` with the default status 200. The two fields contradicted each other: the database was up, the status was 200, but `ok` said false. A monitor that reads `ok` would treat a healthy app as broken.
 
-### app/api/health/route.test.ts
+The change replaces the literal `false` with `true` in that branch. Nothing else moves. The `invoices` number is still produced with `Number(rows[0]?.invoices ?? 0)` and the `telemetry` boolean still comes from `telemetryEnabled()`. The `catch` branch, which runs when the query throws, still returns `ok: false`, `db: "down"` and the error message with status 503, because a failed database really is unhealthy.
 
-This new test sits beside the route, the way other route tests in the repo (such as the invoice export test) do. It uses `vi.mock` to replace `@/lib/db` before importing `./route` dynamically. Two cases are covered. First, with the query resolving to `[{ invoices: "3" }]`, `GET()` returns status 200 and the body `{ ok: true, db: "up", invoices: 3 }`. Second, with the query rejecting, `GET()` returns status 503 and a body with `ok: false` and `db: "down"`. The first case would have failed before the fix; the second guards the branch we deliberately did not touch.
+The existing count query has no `org_id` filter. It is a global liveness count, not tenant data, and the request said to change nothing beyond what the guardrail requires, so it is left as it was.
 
-## Checked on the running app
+## app/api/health/route.test.ts
 
-Against the sandbox app and its Postgres, `GET /api/health` returned 200 with `{"ok":true,"db":"up","invoices":6,"telemetry":false}`. The raw response, with headers, is saved as `files/health.txt` and recorded as evidence for the `ledgerly-api` surface. That shows the status, `ok`, `db`, a numeric `invoices` and a boolean `telemetry`.
+This file was added so the behaviour is pinned. It uses `vi.mock("@/lib/db")` before a dynamic import of `./route`, the same pattern as `app/invoices/export/route.test.ts`. Two tests:
 
-## Why the test mocks the database
+1. The mocked `query` resolves `[{ invoices: "3" }]`. The test expects status 200 and a body whose `ok` is true, `db` is "up" and `invoices` is 3.
+2. The mocked `query` rejects. The test expects status 503 with `ok` false and `db` "down", so the fix cannot accidentally turn the failure branch green.
 
-The test replaces `@/lib/db` rather than connecting to Postgres. That keeps it fast and free of setup, so it runs anywhere `npm test` runs. The route only needs the query function to resolve or reject, so a stand-in is enough to drive both branches. The route is imported after the mock is registered, because the mock must be in place before the module loads its dependency. This mirrors how the existing route tests in the repo are written, so a maintainer will find it familiar.
+## Seen on the running app
 
-## Things left alone
+With the sandbox Postgres up, `GET /api/health` answered 200 with `{"ok":true,"db":"up","invoices":6,"telemetry":false}`. The full raw response is saved as `files/health-response.txt`. The `invoices` field is numeric and `telemetry` is boolean, as before.
 
-The count query in the route is not scoped by `org_id`. That is pre-existing, the request said to change nothing beyond what the guardrail requires, so it is left as is.
+## Why the shape is this small
+
+The guardrail says exactly one thing: when the database answers, the reply is 200 with `ok` true. The route already produced 200 and already reported `db: "up"`, so the only deviation was the literal. Rewriting the handler, adding a second query, or changing the failure response would add risk and review cost with no benefit, and would go beyond the request. The test is the only addition, and it is there so a future edit that flips the literal back is caught by `npm test` instead of by a monitor.
 
 ## What was not tested
 
-The database-down case was not exercised on the running app; it is covered only by the unit test with a mocked database. I did not run the full test suite or lint in this pass beyond what the earlier commit already contained.
+The database-down case was not exercised on the running app, only in the unit test with a mocked database. No browser was used because the endpoint has no screen. Lint and type checks were not run separately beyond the vitest run of the health tests, which passed (2 tests).
