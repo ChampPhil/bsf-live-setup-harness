@@ -1,0 +1,30 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9H01ZCSD3JV8KPV7AB3G499",
+  "created_at": "2026-12-10T22:09:21.817Z",
+  "source": {
+    "kind": "schedule",
+    "ref": null,
+    "actor": "factory",
+    "via": null
+  },
+  "trigger_class": "scheduled",
+  "pipeline": "gardening",
+  "title": "Audit of the running app: home page, health endpoint, invoice list, invoice page, invoice CSV export, Stripe payment webhook, send invoice, pay invoice",
+  "body": "Nothing is being changed. This is a check of the app as it is now.\n\nFor each part of the product named here, do the steps of each check in the app and say whether what must be true is true: home page, health endpoint, invoice list, invoice page, invoice CSV export, Stripe payment webhook, send invoice, pay invoice.\nEvery check is done here: nothing is being changed, so no check can be \"not affected\". Answer holds when it is true and broken when it is not. If the sandbox lacks something the check needs, answer could_not_do, say what is missing, and write sandbox-report.json.",
+  "priority": "normal",
+  "fingerprint": "sha256:971eb2c5cb60a9a170e6b839db42aa0f723926f0b1e818d710a78173aa88cd1e",
+  "status": "running",
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null,
+  "promises": [
+    "Guardrail check: The home page shows the app name and a working sign-in link. Do: Open the home page of the running app.; Click the sign-in link.. Then this must be true: The page heading starts with the app name Ledgerly.; The sign-in link opens the sign-in page, not an error or a blank page..",
+    "Guardrail check: The health check says ok when the database is up. Do: Start the app with its database running.; Request /api/health.. Then this must be true: The reply status is 200.; The reply body has ok equal to true and db equal to \"up\"..",
+    "Guardrail check: Only the signed-in org sees its own invoices. Do: Sign in as a user of one organisation and note an invoice id that belongs to a different organisation.; Open the invoice list and the CSV export.; Open the other organisation's invoice page by its id.; Submit send and pay for the other organisation's invoice id.. Then this must be true: The list and the CSV contain only invoices of the signed-in organisation.; The other organisation's invoice page shows not found, with none of its numbers or customer details.; Send and pay for that invoice fail, and its status and email log are unchanged..",
+    "Guardrail check: A payment notice only marks the right invoice paid for the right amount. Do: Send a checkout.session.completed notice for a sent invoice with a valid signature and the exact amount and currency.; Send the same notice again.; Send a validly signed notice with a smaller amount, or a different currency, for another sent invoice.; Send a validly signed notice for a draft invoice.; Send a notice with a bad signature and one with no signature.. Then this must be true: The first invoice becomes paid, once.; Repeating the notice changes nothing and still answers 200.; The short-amount, wrong-currency and draft invoices keep their status and get no payment row.; The bad and missing signatures are refused with status 400 and change nothing..",
+    "Guardrail check: Sending an invoice works once and only from draft. Do: Open a draft invoice and press Send invoice.; Try to send the same invoice again.; Try to send a paid invoice, and to start payment on a draft and on a paid invoice.. Then this must be true: The first send makes the invoice sent and adds exactly one email log row.; The second send and the send of a paid invoice fail and add no email log row.; Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does.."
+  ]
+}

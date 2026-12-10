@@ -1,0 +1,14 @@
+{
+  "work_item": "wi_01M9H01ZCSD3JV8KPV7AB3G499",
+  "commit": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b",
+  "parts": [
+    "home page",
+    "health endpoint",
+    "invoice list",
+    "invoice page",
+    "invoice CSV export",
+    "Stripe payment webhook",
+    "send invoice",
+    "pay invoice"
+  ]
+}
