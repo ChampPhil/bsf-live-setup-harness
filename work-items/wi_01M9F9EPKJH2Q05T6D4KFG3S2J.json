@@ -15,7 +15,7 @@
   "body": "Add one runtime check to the guardrail list: the health endpoint's JSON reply always has a db field that says up or down. Scope it to the health endpoint part of the product. Do the check yourself in the sandbox before you add it.",
   "priority": "normal",
   "fingerprint": "sha256:3e164007f192448c1242dc8443a2087cbcc6264f794552349f64688c77cef5c1",
-  "status": "queued",
+  "status": "rejected",
   "runs": [
     "run_01M9FCA7160P93721CYYM1B7E4"
   ],
@@ -69,5 +69,6 @@
     "action": "Answer the question on the issue",
     "since": "2026-12-10T07:09:39.389Z",
     "ref": "#273"
-  }
+  },
+  "closed_at": "2026-12-10T11:31:36.484Z"
 }
