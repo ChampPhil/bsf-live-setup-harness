@@ -3,7 +3,7 @@
   "month": "2026-12",
   "spent_usd": {
     "setup": 3.2704,
-    "product_work": 57.9803,
+    "product_work": 58.1147,
     "gardening": 8.5945,
     "hardening": 13.5635,
     "review": 3.1428,
@@ -18,19 +18,9 @@
       "agent_ceiling_usd": 21.56,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-10T03:38:18.657Z"
-    },
-    {
-      "key": "48454956296-2-briefer",
-      "pipeline": "product_work",
-      "role": "briefer",
-      "model": "claude-sonnet-5-5",
-      "agent_ceiling_usd": 21.27,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-10T03:39:48.076Z"
     }
   ],
   "settled": [
-    "46240650122-1-writer",
     "46240597418-1-writer",
     "46241211407-1-writer",
     "46890775080-1-writer",
@@ -529,9 +519,10 @@
     "48463524077-1-build-host",
     "48464521880-1-build-host",
     "48454956296-2-agent-verification-host",
-    "48465777548-1-build-host"
+    "48465777548-1-build-host",
+    "48454956296-2-briefer"
   ],
-  "updated_at": "2026-12-10T03:44:12.248Z",
+  "updated_at": "2026-12-10T03:44:12.708Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -959,6 +950,11 @@
       "role": "builder",
       "usd": 0.0782,
       "at": "2026-12-10T03:44:12.248Z"
+    },
+    {
+      "role": "briefer",
+      "usd": 0.1344,
+      "at": "2026-12-10T03:44:12.708Z"
     }
   ]
 }
