@@ -1,0 +1,18 @@
+{
+  "schema": "evidence-manifest/1",
+  "artifacts": [
+    {
+      "id": "check.log",
+      "kind": "log",
+      "file": "check.log",
+      "commit": "",
+      "check": "signed-in 200 / anon 401",
+      "observed": "holds",
+      "route": "/api/build-info",
+      "viewport": null,
+      "line": "Signed in: 200 {\"build\":\"1\"}; anonymous: 401 'sign in first', no redirect; health 200 ok/db up.",
+      "role": "verifier",
+      "surface": "GET /api/build-info"
+    }
+  ]
+}
