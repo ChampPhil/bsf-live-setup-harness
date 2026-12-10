@@ -1,90 +1,55 @@
 {
   "role": "briefer",
   "attempt": 1,
-  "commit": "728ef29fb2072d21257c1212f2a72ac8f210ac80",
+  "commit": "b30f72ff26dd94017a1e5acc66ecd65f8a7d7b25",
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "Not independently verified: no verifier report exists; 3 of 5 acceptance checks were not run.",
-      "The home page gets a footer such as \"Ledgerly 2026\", computed on each request.",
-      "Only the home page changes; the footer sits below the Sign in link."
+      "The home page gets a footer such as \"Ledgerly 2026\", and the page is now built per request.",
+      "Not shown by the verifier: the build route table (ƒ), a test run, and signed-in dashboard pages.",
+      "Seen: footer text in served HTML and a screenshot; /login, /invoices, /billing have no footer."
     ],
     "blocks": [
       {
-        "type": "diagram",
-        "title": "How the footer text is made",
-        "mermaid": "flowchart LR\n  A[Visitor opens /] --> B[Home in app/page.tsx]\n  B --> C[appName]\n  B --> D[new Date]\n  C --> E[footerText]\n  D --> E\n  E --> F[footer element]"
+        "type": "file",
+        "file": "@builder/files/after.png",
+        "caption": "The home page signed out. The last line under the Sign in link reads 'Ledgerly 2026'. Notice the heading and tagline above it are unchanged."
       },
       {
         "type": "file",
-        "file": "@builder/files/home.html",
-        "caption": "The home page HTML the builder fetched from the running app. Near the end, after the Sign in paragraph, it contains footer with Ledgerly 2026. This is a text capture, not a browser picture, and it was taken by the builder alone."
+        "file": "@verifier/home.txt",
+        "caption": "The raw page the verifier fetched. Notice the footer element comes right after the Sign in paragraph and holds only the name and year; the health reply below it is ok."
       }
     ],
     "focus": [
       {
-        "title": "Three of five checks were not run",
-        "detail": "The builder did not click Sign in, did not run npm run build to see whether / is dynamic, and did not open /login, /dashboard, /invoices or /settings/billing. The home-page guardrail (heading starts with Ledgerly, Sign in opens the form) was also not exercised.",
+        "title": "Checks the spec asked for but nobody showed",
+        "detail": "The verifier did not show the build output marking '/' as dynamic, a run of npm test, or the signed-in /dashboard and /settings/billing pages. The code does set force-dynamic, but no output proves the build agrees.",
         "files": [
           "app/page.tsx"
         ]
       },
       {
-        "title": "The page is now rendered per request",
-        "detail": "export const dynamic = \"force-dynamic\" makes the year follow the server clock. Confirm the build lists / as dynamic.",
+        "title": "Page now renders on every request",
+        "detail": "force-dynamic stops the year freezing at build time, at the cost of no static copy of the home page.",
         "files": [
           "app/page.tsx"
         ]
       },
       {
-        "title": "Year uses the server's local time zone",
-        "detail": "getFullYear reads local time, so around New Year the year may differ from UTC.",
+        "title": "Page test hardcodes the app name",
+        "detail": "app/page.test.ts expects 'Ledgerly' while the page uses appName(), which reads NEXT_PUBLIC_APP_NAME. A test run with that variable set to another name would fail.",
         "files": [
-          "lib/brand.ts"
+          "app/page.test.ts"
         ]
       }
     ],
     "technical": "technical.md",
-    "conceptual": "conceptual.md",
-    "answers": [
-      {
-        "promise": "Open http://localhost:3000/ : below the 'Sign in' link there is a footer element whose text is exactly 'Ledgerly' followed by a space and the current four-digit year of the server clock (e.g. 'Ledgerly 2026'), with no other text.",
-        "answer": "holds",
-        "seen": "directly",
-        "evidence": "Builder fetched the running home page and saw footer Ledgerly 2026 after the Sign in paragraph (@builder/files/home.html). Only the builder saw this."
-      },
-      {
-        "promise": "On the same page the heading still starts with 'Ledgerly', the tagline paragraph is unchanged, and clicking 'Sign in' opens /login showing the sign-in form, not an error or blank page.",
-        "answer": "not_checked",
-        "why": "The builder did not click through; the heading, tagline and link code is unchanged in the diff."
-      },
-      {
-        "promise": "Run `npm run build` and confirm the build output lists the '/' route as dynamic (ƒ), not static (○), so the year is computed when the page is requested.",
-        "answer": "not_checked",
-        "why": "Build was not run; the page exports dynamic = force-dynamic."
-      },
-      {
-        "promise": "Open /login, and signed in open /dashboard, /invoices and /settings/billing: none of them shows a footer with the app name and year, and each looks as it did before.",
-        "answer": "not_checked",
-        "why": "The builder did not open those pages; their files are not in the diff."
-      },
-      {
-        "promise": "Run `npm test`: lib/brand.test.ts passes, including footerText('Ledgerly', new Date(2026, 5, 1)) === 'Ledgerly 2026' and footerText('Acme', new Date(2031, 0, 1)) === 'Acme 2031', and all existing tests still pass.",
-        "answer": "holds",
-        "seen": "directly",
-        "evidence": "Builder ran npm test: 9 files passed, 1 skipped, two brand tests passed."
-      },
-      {
-        "promise": "Guardrail check: The home page shows the app name and a working sign-in link",
-        "answer": "could_not_do",
-        "why": "This change edits the home page, so the check applies. No verifier run exists and a briefer cannot run the app.",
-        "missing": "A verifier run of the running app that opens the home page and clicks Sign in"
-      }
-    ]
+    "conceptual": "conceptual.md"
   },
-  "media_commit": "4728eacd19ba953aaf560365ee273acbe1a895f6",
+  "media_commit": "ed1e3df48ace603c12275d334b57547a7c52b537",
   "media_prefix": "reports/2026-12-10/wi_01M9F9C2HFEXQMX1GA5VCCE7DJ/briefer-1",
   "inline": {},
   "problems": [],
-  "stored_at": "2026-12-10T06:44:12.143Z"
+  "stored_at": "2026-12-10T07:07:59.202Z"
 }
