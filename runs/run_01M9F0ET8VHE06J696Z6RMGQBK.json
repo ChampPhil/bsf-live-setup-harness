@@ -1,0 +1,51 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9F0ET8VHE06J696Z6RMGQBK",
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "pipeline": "gardening",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-10T03:37:53.691Z",
+  "ended_at": "2026-12-10T03:45:02.440Z",
+  "duration_sec": 429,
+  "outcome": "draft_pr",
+  "pr": 260,
+  "steps": [
+    {
+      "role": "builder",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 277,
+      "tokens": {
+        "in": 12,
+        "out": 1015,
+        "cached": 137669
+      },
+      "cost_usd": 0.0782,
+      "transcript": null,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.0782,
+  "escalated": false,
+  "phases": [
+    {
+      "name": "starting_up",
+      "at": "2026-12-10T03:37:53.691Z",
+      "ended_at": "2026-12-10T03:38:28.200Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-10T03:38:28.200Z",
+      "ended_at": "2026-12-10T03:44:18.643Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-10T03:44:18.643Z",
+      "ended_at": null
+    }
+  ]
+}
