@@ -1,0 +1,137 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48453176183,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9ETATT2ZN61MNP8VBD4DNN8",
+  "check_id": 148838140319,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48453176183",
+  "started_at": "2026-12-10T02:10:05.993Z",
+  "ended_at": "2026-12-10T02:13:08.770Z",
+  "finished": "success",
+  "spent_usd": 0.2005926,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T02:10:11.239Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T02:10:24.328Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T02:10:25.822Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T02:10:26.082Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T02:10:26.294Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; ls /tmp/gh-aw/agent/bsf/",
+      "at": "2026-12-10T02:11:52.982Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/invoices/export/route.ts app/invoices/export/route.test.ts; cat…",
+      "at": "2026-12-10T02:11:52.982Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; mkdir -p app/api/build-info",
+      "at": "2026-12-10T02:11:58.450Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 9 passed",
+      "at": "2026-12-10T02:12:19.539Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now the signed-in request, using the session cookie without printing it.",
+      "at": "2026-12-10T02:12:19.539Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; U=http://host.docker.internal:8787",
+      "at": "2026-12-10T02:12:24.541Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; B=/tmp/gh-aw/agent/bsf",
+      "at": "2026-12-10T02:12:29.976Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; B=/tmp/gh-aw/agent/bsf; $B/bin/bsf check --role builder 2>&1 …",
+      "at": "2026-12-10T02:12:29.976Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-10T02:12:44.987Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-10T02:12:49.991Z"
+    },
+    {
+      "kind": "say",
+      "text": "Move the extra section before the last one.",
+      "at": "2026-12-10T02:12:49.991Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-10T02:12:49.991Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git checkout -q -b factory/build-info-265 && …",
+      "at": "2026-12-10T02:12:49.991Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-10T02:12:49.991Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__create_pull_request",
+      "text": "Opening the pull request",
+      "at": "2026-12-10T02:12:54.997Z"
+    },
+    {
+      "kind": "say",
+      "text": "I added `GET /api/build-info` and submitted it as a pull request.",
+      "at": "2026-12-10T02:13:00.809Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T02:13:00.809Z"
+    }
+  ]
+}
