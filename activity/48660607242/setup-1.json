@@ -1,0 +1,72 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48660607242,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 149561497675,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48660607242",
+  "started_at": "2026-12-10T22:18:39.315Z",
+  "ended_at": "2026-12-10T22:20:18.576Z",
+  "finished": "success",
+  "spent_usd": 0.1540332,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | head -100; ls …",
+      "at": "2026-12-10T22:19:35.595Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | grep -v '^\\.factory\\|^\\.github'; …",
+      "at": "2026-12-10T22:19:35.595Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; sed -n 60,200p .factory/sandbox/manifest.json; cat compose.yaml …",
+      "at": "2026-12-10T22:19:41.168Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat \"app/invoices/[id]/page.tsx\" app/invoices/export/route.ts app/setti…",
+      "at": "2026-12-10T22:19:41.168Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; grep -n \"toCsv\" -A8 lib/invoices.ts | …",
+      "at": "2026-12-10T22:20:06.189Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T22:20:06.189Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: calling \"tools/call\": Empty arguments are not allowed — this tool is write-once, not a discovery probe. To inspect the schema, use …",
+      "at": "2026-12-10T22:20:06.189Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T22:20:06.189Z"
+    },
+    {
+      "kind": "say",
+      "text": "I saved `research.md` in `/tmp/gh-aw/agent/bsf/setup/`.",
+      "at": "2026-12-10T22:20:11.721Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T22:20:11.721Z"
+    }
+  ]
+}
