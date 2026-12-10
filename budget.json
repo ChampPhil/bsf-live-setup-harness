@@ -9,7 +9,17 @@
     "review": 3.1428,
     "conflict": 5.2243
   },
-  "inflight": [],
+  "inflight": [
+    {
+      "key": "48411849097-2-briefer",
+      "pipeline": "product_work",
+      "role": "briefer",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 21.44,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-10T03:47:12.130Z"
+    }
+  ],
   "settled": [
     "46241211407-1-writer",
     "46890775080-1-writer",
@@ -512,7 +522,7 @@
     "48454956296-2-briefer",
     "48411849097-2-agent-verification-host"
   ],
-  "updated_at": "2026-12-10T03:45:31.605Z",
+  "updated_at": "2026-12-10T03:47:12.130Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
