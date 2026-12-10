@@ -1,0 +1,187 @@
+{
+  "role": "verifier",
+  "attempt": 1,
+  "commit": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Audit of the running app: home, health, org isolation, webhook and send hold; pay-on-sent redirect to Stripe could not be exercised (no Stripe key in sandbox)."
+    ],
+    "answers": [
+      {
+        "promise": "Guardrail check: The home page shows the app name and a working sign-in link. Do: Open the home page of the running app.; Click the sign-in link.. Then this must be true: The page heading starts with the app name Ledgerly.; The sign-in link opens the sign-in page, not an error or a blank page..",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Home heading 'Ledgerly: invoices that get paid'; Sign in link opened /login with the form.",
+        "files": [
+          "home.png",
+          "login.png"
+        ]
+      },
+      {
+        "promise": "Guardrail check: The health check says ok when the database is up. Do: Start the app with its database running.; Request /api/health.. Then this must be true: The reply status is 200.; The reply body has ok equal to true and db equal to \"up\"..",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "GET /api/health returned 200 with {\"ok\":true,\"db\":\"up\",...}."
+      },
+      {
+        "promise": "Guardrail check: Only the signed-in org sees its own invoices. Do: Sign in as a user of one organisation and note an invoice id that belongs to a different organisation.; Open the invoice list and the CSV export.; Open the other organisation's invoice page by its id.; Submit send and pay for the other organisation's invoice id.. Then this must be true: The list and the CSV contain only invoices of the signed-in organisation.; The other organisation's invoice page shows not found, with none of its numbers or customer details.; Send and pay for that invoice fail, and its status and email log are unchanged..",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Created org 2 with invoices 7 (draft) and 9 (sent). List and CSV showed only org 1 invoices; /invoices/7 returned 404 with no secret details; send and pay with forged id 7/9 left statuses and email_log unchanged (the forged field value itself was not independently confirmed).",
+        "files": [
+          "export.csv"
+        ]
+      },
+      {
+        "promise": "Guardrail check: A payment notice only marks the right invoice paid for the right amount. Do: Send a checkout.session.completed notice for a sent invoice with a valid signature and the exact amount and currency.; Send the same notice again.; Send a validly signed notice with a smaller amount, or a different currency, for another sent invoice.; Send a validly signed notice for a draft invoice.; Send a notice with a bad signature and one with no signature.. Then this must be true: The first invoice becomes paid, once.; Repeating the notice changes nothing and still answers 200.; The short-amount, wrong-currency and draft invoices keep their status and get no payment row.; The bad and missing signatures are refused with status 400 and change nothing..",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Signed with sandbox secret: invoice 1 paid with one payment row, repeat 200 no change; short amount (inv 3), EUR-mismatch (inv 8), draft (inv 4) unchanged and no payment rows; bad and missing signatures got 400.",
+        "files": [
+          "webhook.log"
+        ]
+      },
+      {
+        "promise": "Guardrail check: Sending an invoice works once and only from draft. Do: Open a draft invoice and press Send invoice.; Try to send the same invoice again.; Try to send a paid invoice, and to start payment on a draft and on a paid invoice.. Then this must be true: The first send makes the invoice sent and adds exactly one email log row.; The second send and the send of a paid invoice fail and add no email log row.; Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does..",
+        "answer": "could_not_do",
+        "why": "Send of draft 4 made it sent with one email_log row; re-send and send of paid invoice added no rows; pay on draft/paid stayed on the page with no redirect. Pay on sent invoice 3 returned a 500 because the sandbox has no Stripe secret key, so the redirect to Stripe could not be observed.",
+        "missing": "STRIPE_SECRET_KEY test key and egress to api.stripe.com in the sandbox app"
+      },
+      {
+        "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
+        "answer": "holds",
+        "seen": "tests",
+        "evidence": "Audit with no code change; git status shows only .gitignore and .claude/ untouched tests."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "home.png",
+        "caption": "PASS: home page shows Ledgerly and a Sign in link"
+      },
+      {
+        "type": "file",
+        "file": "login.png",
+        "caption": "PASS: Sign in link opens the sign-in page"
+      },
+      {
+        "type": "file",
+        "file": "webhook.log",
+        "caption": "PASS: webhook accepts only valid, matching notices"
+      },
+      {
+        "type": "file",
+        "file": "pay.png",
+        "caption": "FAIL: pay on a sent invoice errors (500) in the sandbox without a Stripe key"
+      },
+      {
+        "type": "diagram",
+        "title": "What each check exercised",
+        "mermaid": "flowchart LR\n  A[Home/Login] --> B[Health]\n  B --> C[Org isolation]\n  C --> D[Webhook]\n  D --> E[Send/Pay]"
+      }
+    ],
+    "problems": []
+  },
+  "media_commit": "2de1d32043850b0625d1b040a18e3ab2e6e5b20d",
+  "media_prefix": "reports/2026-12-10/wi_01M9H01ZCSD3JV8KPV7AB3G499/verifier-1",
+  "inline": {
+    "webhook.log": "1 s1 good \u001b[33m200\u001b[39m {\"received\":true}\n1 s1 good \u001b[33m200\u001b[39m {\"received\":true}\n3 s3 good \u001b[33m200\u001b[39m {\"received\":true}\n8 s8 good \u001b[33m200\u001b[39m {\"received\":true}\n4 s4 good \u001b[33m200\u001b[39m {\"received\":true}\n3 s9 bad \u001b[33m400\u001b[39m bad signature\n3 s9 none \u001b[33m400\u001b[39m missing signature\n1|paid\n2|paid\n3|sent\n4|draft\n5|void\n6|draft\n7|draft\n8|sent\n9|sent\n1|s1|125000\n",
+    "export.csv": "number,customer,status,amount,currency,due_on\nINV-EUR,Northwind Traders,sent,50.00,eur,2026-12-30\nINV-1003,Initech,sent,99.00,usd,2026-11-20\nINV-1002,Globex Corporation,paid,480.00,usd,2026-11-15\nINV-1001,Northwind Traders,sent,1250.00,usd,2026-12-01\n"
+  },
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "home.png",
+        "kind": "screenshot",
+        "file": "home.png",
+        "commit": "",
+        "check": "home page",
+        "observed": "holds",
+        "route": null,
+        "viewport": null,
+        "line": "Home page heading reads 'Ledgerly: invoices that get paid' with a Sign in link; nothing cut off.",
+        "role": "verifier",
+        "surface": "home page"
+      },
+      {
+        "id": "login.png",
+        "kind": "screenshot",
+        "file": "login.png",
+        "commit": "",
+        "check": "sign-in link",
+        "observed": "holds",
+        "route": null,
+        "viewport": null,
+        "line": "Clicking Sign in opened /login showing the email and password form.",
+        "role": "verifier",
+        "surface": "sign-in page"
+      },
+      {
+        "id": "export.csv",
+        "kind": "capture",
+        "file": "export.csv",
+        "commit": "",
+        "check": "org scoping",
+        "observed": "holds",
+        "route": null,
+        "viewport": null,
+        "line": "CSV lists only org 1 sent/paid invoices; OTH-777/778 absent.",
+        "role": "verifier",
+        "surface": "invoice CSV"
+      },
+      {
+        "id": "webhook.log",
+        "kind": "log",
+        "file": "webhook.log",
+        "commit": "",
+        "check": "payment notice",
+        "observed": "holds",
+        "route": null,
+        "viewport": null,
+        "line": "Webhook replies: good+repeat 200, bad/missing signature 400; only invoice 1 became paid with one payment row.",
+        "role": "verifier",
+        "surface": "webhook"
+      },
+      {
+        "id": "send1.png",
+        "kind": "screenshot",
+        "file": "send1.png",
+        "commit": "",
+        "check": "send draft",
+        "observed": "holds",
+        "route": null,
+        "viewport": null,
+        "line": "Invoice 4 after Send invoice: now sent with one email_log row.",
+        "role": "verifier",
+        "surface": "invoice page"
+      },
+      {
+        "id": "pay.png",
+        "kind": "screenshot",
+        "file": "pay.png",
+        "commit": "",
+        "check": "pay sent invoice",
+        "observed": "not_viewed",
+        "route": null,
+        "viewport": null,
+        "line": "Pay on a sent invoice returned a 500 because the sandbox has no Stripe secret key.",
+        "role": "verifier",
+        "surface": "invoice page"
+      }
+    ]
+  },
+  "problems": [],
+  "degraded": [
+    "pay.png: the screenshot is blank (99.3% one colour); check the page rendered before capturing it"
+  ],
+  "weak": [
+    {
+      "file": "pay.png",
+      "why": "pay.png: the screenshot is blank (99.3% one colour); check the page rendered before capturing it"
+    }
+  ],
+  "stored_at": "2026-12-10T22:15:22.214Z"
+}

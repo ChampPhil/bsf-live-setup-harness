@@ -1,0 +1,84 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-10/wi_01M9H01ZCSD3JV8KPV7AB3G499/verifier-1",
+  "artifacts": [
+    {
+      "id": "home.png",
+      "kind": "screenshot",
+      "file": "home.png",
+      "commit": "",
+      "check": "home page",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Home page heading reads 'Ledgerly: invoices that get paid' with a Sign in link; nothing cut off.",
+      "role": "verifier",
+      "surface": "home page"
+    },
+    {
+      "id": "login.png",
+      "kind": "screenshot",
+      "file": "login.png",
+      "commit": "",
+      "check": "sign-in link",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Clicking Sign in opened /login showing the email and password form.",
+      "role": "verifier",
+      "surface": "sign-in page"
+    },
+    {
+      "id": "export.csv",
+      "kind": "capture",
+      "file": "export.csv",
+      "commit": "",
+      "check": "org scoping",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "CSV lists only org 1 sent/paid invoices; OTH-777/778 absent.",
+      "role": "verifier",
+      "surface": "invoice CSV"
+    },
+    {
+      "id": "webhook.log",
+      "kind": "log",
+      "file": "webhook.log",
+      "commit": "",
+      "check": "payment notice",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Webhook replies: good+repeat 200, bad/missing signature 400; only invoice 1 became paid with one payment row.",
+      "role": "verifier",
+      "surface": "webhook"
+    },
+    {
+      "id": "send1.png",
+      "kind": "screenshot",
+      "file": "send1.png",
+      "commit": "",
+      "check": "send draft",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Invoice 4 after Send invoice: now sent with one email_log row.",
+      "role": "verifier",
+      "surface": "invoice page"
+    },
+    {
+      "id": "pay.png",
+      "kind": "screenshot",
+      "file": "pay.png",
+      "commit": "",
+      "check": "pay sent invoice",
+      "observed": "not_viewed",
+      "route": null,
+      "viewport": null,
+      "line": "Pay on a sent invoice returned a 500 because the sandbox has no Stripe secret key.",
+      "role": "verifier",
+      "surface": "invoice page"
+    }
+  ]
+}
