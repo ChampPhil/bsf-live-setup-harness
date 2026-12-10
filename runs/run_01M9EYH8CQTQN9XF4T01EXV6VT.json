@@ -8,9 +8,9 @@
     "harness": "claude-code"
   },
   "started_at": "2026-12-10T03:04:16.535Z",
-  "ended_at": "2026-12-10T03:18:38.807Z",
-  "duration_sec": 862,
-  "outcome": "draft_pr",
+  "ended_at": "2026-12-10T03:18:58.039Z",
+  "duration_sec": 882,
+  "outcome": "escalated",
   "pr": 266,
   "steps": [
     {
@@ -42,9 +42,34 @@
       "exit": "ok"
     }
   ],
-  "gates": [],
+  "gates": [
+    {
+      "gate": "static",
+      "attempt": 1,
+      "result": "pass",
+      "commit": "30ca39729b85f7ea6f0e0f60c9f87ebe4e255936"
+    },
+    {
+      "gate": "verification",
+      "attempt": 1,
+      "result": "pass",
+      "commit": "30ca39729b85f7ea6f0e0f60c9f87ebe4e255936"
+    },
+    {
+      "gate": "agent",
+      "attempt": 1,
+      "result": "fail",
+      "commit": "30ca39729b85f7ea6f0e0f60c9f87ebe4e255936",
+      "failures": [
+        {
+          "rule": "could_not_verify",
+          "message": "the verifier could not check 3 things, and only a person can give what is missing: \"Guardrail check: Only the signed-in org sees its own invoices. Do: Sign in as a user of one organisation and note an invoice id that belongs to a different organisation.; Open the invoice list and the CSV export.; Open the other organisation's invoice page by its id.; Submit send and pay for the other organisation's invoice id.. Then this must be true: The list and the CSV contain only invoices of the signed-in organisation.; The other organisation's invoice page shows not found, with none of its numbers or customer details.; Send and pay for that invoice fail, and its status and email log are unchanged..\": Change adds only an unrelated new route and touches none of this code; I did not drive this journey in the app in this run. (and 2 more)"
+        }
+      ]
+    }
+  ],
   "cost_usd": 0.5591,
-  "escalated": false,
+  "escalated": true,
   "phases": [
     {
       "name": "starting_up",
@@ -69,7 +94,24 @@
     {
       "name": "handing_over",
       "at": "2026-12-10T03:17:51.057Z",
+      "ended_at": "2026-12-10T03:18:58.039Z"
+    },
+    {
+      "name": "waiting_on_person",
+      "at": "2026-12-10T03:18:58.039Z",
       "ended_at": null
     }
-  ]
+  ],
+  "activity": [
+    "activity/48451701512/talk-1.json",
+    "activity/48461450446/builder-1.json",
+    "activity/48461450446/spec-1.json"
+  ],
+  "conversation": {
+    "runs": [
+      "run_01M9ETATAV3JPE339GWDENVTCZ"
+    ],
+    "cost_usd": 0.1676,
+    "duration_sec": 654
+  }
 }
