@@ -1,0 +1,208 @@
+{
+  "schema": "sandbox-trial/1",
+  "claimed": "renders",
+  "reached": "renders",
+  "steps": [
+    {
+      "step": "install",
+      "command": "npm ci",
+      "ok": true,
+      "exit": 0,
+      "seconds": 0,
+      "tail": "skipped: the command and the files it read and wrote are unchanged",
+      "restored": true,
+      "cache_seconds": 1.7
+    },
+    {
+      "step": "build",
+      "command": "npm run build",
+      "ok": true,
+      "exit": 0,
+      "seconds": 0,
+      "tail": "skipped: the command and the files it read and wrote are unchanged",
+      "restored": true,
+      "cache_seconds": 0.4
+    },
+    {
+      "step": "seed",
+      "command": "npm run db:migrate",
+      "ok": true,
+      "exit": 0,
+      "seconds": 0,
+      "tail": "> ledgerly@0.4.2 db:migrate\n> node scripts/migrate.mjs\n\napplied 001_init.sql\napplied 002_payments.sql",
+      "attempts": [
+        {
+          "exit": 0,
+          "seconds": 0.3,
+          "tail": "> ledgerly@0.4.2 db:migrate\n> node scripts/migrate.mjs\n\napplied 001_init.sql\napplied 002_payments.sql",
+          "traced": false
+        }
+      ]
+    },
+    {
+      "step": "seed",
+      "command": "npm run db:seed",
+      "ok": true,
+      "exit": 0,
+      "seconds": 0,
+      "tail": "> ledgerly@0.4.2 db:seed\n> node scripts/seed.mjs\n\nseeded Acme Studio: 3 customers, 6 invoices. Sign in as alice@acme.test / ledgerly-demo-pass",
+      "attempts": [
+        {
+          "exit": 0,
+          "seconds": 0.2,
+          "tail": "> ledgerly@0.4.2 db:seed\n> node scripts/seed.mjs\n\nseeded Acme Studio: 3 customers, 6 invoices. Sign in as alice@acme.test / ledgerly-demo-pass",
+          "traced": false
+        }
+      ]
+    },
+    {
+      "step": "run",
+      "command": "npx next start -H 0.0.0.0 -p 3000",
+      "ok": true,
+      "exit": null,
+      "seconds": 2,
+      "tail": "▲ Next.js 15.5.29\n   - Local:        http://localhost:3000\n   - Network:      http://0.0.0.0:3000\n\n ✓ Starting...\n ✓ Ready in 412ms\n\nthe app answered 200"
+    },
+    {
+      "step": "screenshot",
+      "command": null,
+      "ok": true,
+      "exit": null,
+      "seconds": 0,
+      "tail": "/home/runner/work/_temp/trial/screenshot.png"
+    },
+    {
+      "step": "test",
+      "command": "npm test",
+      "ok": true,
+      "exit": 0,
+      "seconds": 0,
+      "tail": "skipped: the command and the files it read and wrote are unchanged",
+      "restored": true,
+      "cache_seconds": 0
+    },
+    {
+      "step": "control",
+      "command": "npm run build && npm test",
+      "ok": true,
+      "exit": null,
+      "seconds": 0,
+      "tail": "the build and test commands fail in an empty directory: they depend on this repo's code"
+    }
+  ],
+  "app_url": "http://localhost:3000/login",
+  "app_status": 200,
+  "screenshot": "/home/runner/work/_temp/trial/screenshot.png",
+  "summary": "reached renders, as claimed; the app answered 200",
+  "checks": [
+    {
+      "kind": "coverage",
+      "name": "coverage",
+      "ok": true,
+      "detail": "lcov report at coverage/lcov.info: 24 file(s), 32.3% of lines",
+      "total_pct": 32.3
+    }
+  ],
+  "sign_in": {
+    "ok": true,
+    "detail": "minted 1 cookie(s): next-auth.session-token"
+  },
+  "probes": [
+    {
+      "dependency": "Postgres",
+      "path": "/invoices",
+      "signed_in": true,
+      "ok": true,
+      "status": "ok",
+      "detail": "GET /invoices answered 200 with \"INV-1001\""
+    },
+    {
+      "dependency": "Sign-in",
+      "path": "/dashboard",
+      "signed_in": true,
+      "ok": true,
+      "status": "ok",
+      "detail": "GET /dashboard answered 200 with \"Outstanding\""
+    },
+    {
+      "dependency": "Stripe",
+      "path": "/settings/billing",
+      "signed_in": true,
+      "ok": true,
+      "status": "ok",
+      "detail": "GET /settings/billing answered 200 with \"Stripe is connected in test mode\""
+    },
+    {
+      "dependency": "Resend email",
+      "path": "",
+      "signed_in": false,
+      "ok": true,
+      "status": "inert",
+      "detail": "inert: declared not exercised"
+    }
+  ],
+  "phases": [
+    {
+      "name": "read the recipe and check it",
+      "seconds": 0.2
+    },
+    {
+      "name": "services",
+      "seconds": 10.9
+    },
+    {
+      "name": "install (restored from the cache)",
+      "seconds": 1.7
+    },
+    {
+      "name": "build (restored from the cache)",
+      "seconds": 0.4
+    },
+    {
+      "name": "seed",
+      "seconds": 0.3
+    },
+    {
+      "name": "seed",
+      "seconds": 0.2
+    },
+    {
+      "name": "run (waiting for the app to answer)",
+      "seconds": 2.1
+    },
+    {
+      "name": "screenshot",
+      "seconds": 5.1
+    },
+    {
+      "name": "sign-in",
+      "seconds": 0.1
+    },
+    {
+      "name": "probes",
+      "seconds": 0.1
+    },
+    {
+      "name": "test (restored from the cache)",
+      "seconds": 0
+    },
+    {
+      "name": "empty-directory control",
+      "seconds": 0.1
+    },
+    {
+      "name": "seed again, before coverage",
+      "seconds": 0.2
+    },
+    {
+      "name": "coverage",
+      "seconds": 1.8
+    },
+    {
+      "name": "write the report",
+      "seconds": 0
+    }
+  ],
+  "wall_seconds": 23.3,
+  "unattributed_seconds": 0.1
+}
