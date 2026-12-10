@@ -1,0 +1,59 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9ERKFFZXN0TD8R39HAQ46QB",
+  "work_item": "wi_01M9ER7EGK7H7WNWVPX98AMY63",
+  "pipeline": "product_work",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-10T01:20:37.887Z",
+  "ended_at": "2026-12-10T01:26:33.777Z",
+  "duration_sec": 356,
+  "outcome": "duplicate",
+  "pr": null,
+  "steps": [
+    {
+      "role": "triage",
+      "model": "claude-haiku-5-5",
+      "attempt": 1,
+      "duration_sec": 248,
+      "tokens": {
+        "in": 12,
+        "out": 2018,
+        "cached": 142693
+      },
+      "cost_usd": 0.0116,
+      "transcript": null,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.0116,
+  "escalated": false,
+  "phases": [
+    {
+      "name": "starting_up",
+      "at": "2026-12-10T01:20:37.887Z",
+      "ended_at": "2026-12-10T01:21:49.744Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-10T01:21:49.744Z",
+      "ended_at": "2026-12-10T01:25:55.590Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-10T01:25:55.590Z",
+      "ended_at": "2026-12-10T01:26:33.777Z"
+    },
+    {
+      "name": "done",
+      "at": "2026-12-10T01:26:33.777Z",
+      "ended_at": null
+    }
+  ],
+  "activity": [
+    "activity/48447503136/triage-1.json"
+  ]
+}
