@@ -1,10 +1,10 @@
 {
-  "stage": "not-started",
-  "waiting_on": "setup to start",
+  "stage": "recipe",
+  "waiting_on": "the writer, changing the recipe (factory-setup-recipe.yml)",
   "failures": {},
   "last_failure": null,
   "retry": null,
   "request": "{\"reports\":[{\"role\":\"verifier\",\"needs\":\"STRIPE_SECRET_KEY (Stripe test key) in the sandbox app environment and egress to api.stripe.com\",\"paths\":[\"lib/stripe.ts\",\"app/invoices/actions.ts\"],\"why\":\"Pay on a sent invoice calls Stripe to create a checkout session; without the key the action throws a 500, so the redirect to Stripe checkout cannot be observed.\",\"key\":\"60a80e62f1b03e89\",\"work_item\":\"wi_01M9H01ZCSD3JV8KPV7AB3G499\"}]}",
   "pull": null,
-  "updated_at": "2026-12-10T22:16:17.069Z"
+  "updated_at": "2026-12-10T22:16:33.812Z"
 }
