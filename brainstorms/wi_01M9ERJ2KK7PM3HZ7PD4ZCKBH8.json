@@ -1,0 +1,15 @@
+{
+  "schema": "brainstorm/1",
+  "work_item": "wi_01M9ERJ2KK7PM3HZ7PD4ZCKBH8",
+  "turns": [
+    {
+      "at": "2026-12-10T01:31:34.965Z",
+      "who": "factory",
+      "text": "**I stopped before building anything, because I need a decision from you.**\n\nThis repository's own rules ask for something that I am not able to do here. If I built anyway, part of what you agreed to would be left out, and you would only find out afterwards.\n\n`eslint.config.mjs`\n   - This repository asks for it. Its own rule says so in: .factory/guardrails/GUARDRAILS.md: Server actions and routes check the session first\n   - Why I cannot write it: eslint.config.mjs and .factory/guardrails/** are guardrail paths in .factory/definition/policy.yaml; product_work may change only code and tests, and loosening a guardrail requires trusted_human_approval. Without an exemption, ledgerly/session-first fails lint on a GET without requireUser.\n   - If you tell me to go on, I will do this instead: Build only the route and its test. The owner either adds \"app/api/version/**\" to the session-first ignores in eslint.config.mjs and names version among the public routes in .factory/guardrails/guardrails.yaml and GUARDRAILS.md, or decides the endpoint must require sign-in.\n\nReply in a comment with what you want. For example: \"go on with that instead\", or \"leave it out\", or tell me another way to meet the rule. I carry on as soon as you answer, and I will use your answer."
+    }
+  ],
+  "understood": null,
+  "open": [
+    "**I stopped before building anything, because I need a decision from you.**\n\nThis repository's own rules ask for something that I am not able to do here. If I built anyway, part of what you agreed to would be left out, and you would only find out afterwards.\n\n`eslint.config.mjs`\n   - This repository asks for it. Its own rule says so in: .factory/guardrails/GUARDRAILS.md: Server actions and routes check the session first\n   - Why I cannot write it: eslint.config.mjs and .factory/guardrails/** are guardrail paths in .factory/definition/policy.yaml; product_work may change only code and tests, and loosening a guardrail requires trusted_human_approval. Without an exemption, ledgerly/session-first fails lint on a GET without requireUser.\n   - If you tell me to go on, I will do this instead: Build only the route and its test. The owner either adds \"app/api/version/**\" to the session-first ignores in eslint.config.mjs and names version among the public routes in .factory/guardrails/guardrails.yaml and GUARDRAILS.md, or decides the endpoint must require sign-in.\n\nReply in a comment with what you want. For example: \"go on with that instead\", or \"leave it out\", or tell me another way to meet the rule. I carry on as soon as you answer, and I will use your answer."
+  ]
+}
