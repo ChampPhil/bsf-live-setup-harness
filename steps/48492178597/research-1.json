@@ -1,0 +1,14 @@
+{
+  "role": "research",
+  "run_id": "48492178597",
+  "attempt": 1,
+  "at": "2026-12-10T07:07:26.834Z",
+  "cost_usd": 0.1566,
+  "duration_sec": 263,
+  "model": "claude-sonnet-5-5",
+  "tokens": {
+    "in": 14,
+    "out": 5352,
+    "cached": 195161
+  }
+}
