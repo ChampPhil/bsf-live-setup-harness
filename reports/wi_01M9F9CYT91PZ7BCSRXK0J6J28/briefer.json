@@ -5,40 +5,45 @@
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "The Stripe payment-notice handler now logs one line, with only the event id, for each notice whose signature checks out.",
-      "Why: a person reading server logs can now tell that a notice arrived. Replies and payment behaviour are unchanged.",
-      "Gap: the wrong-currency case in the guardrail check was not sent to the running app; the unit test does not cover it either."
+      "The payment-notice handler now logs one line, with only the notice's id, for each notice that passes Stripe's signature check.",
+      "Why: so support can match a notice to Stripe's dashboard.",
+      "Nothing visible to users; replies and invoice behaviour are unchanged."
     ],
     "blocks": [
       {
         "type": "diagram",
-        "title": "Where the new log line sits in the webhook handler",
-        "mermaid": "flowchart TD\n  A[POST /api/webhooks/stripe] --> B{stripe-signature header present?}\n  B -- no --> R1[400 missing signature]\n  B -- yes --> C{constructEvent accepts it?}\n  C -- no --> R2[400 bad signature]\n  C -- yes --> L[console.warn stripe webhook received event.id]\n  L --> D{event.type is checkout.session.completed?}\n  D -- yes --> P[recordPayment]\n  D -- no --> O[nothing]\n  P --> OK[200 received true]\n  O --> OK"
+        "title": "Where the new log line sits",
+        "mermaid": "flowchart LR\n  A[Stripe notice] --> B{stripe-signature header?}\n  B -- no --> X[400 missing signature]\n  B -- yes --> C[constructEvent]\n  C -- throws --> Y[400 bad signature]\n  C -- ok --> L[console.warn event id]\n  L --> D{checkout.session.completed?}\n  D -- yes --> R[recordPayment]\n  D -- no --> Z[200 received]\n  R --> Z"
       },
       {
         "type": "file",
         "file": "@verifier/app.log",
-        "caption": "Server log from the running app after the verifier sent signed and unsigned notices. Five 'stripe webhook received evt_...' lines appear, one per genuine send (evt_ok1 twice, evt_short, evt_draft, evt_other). Notice there is nothing for the bad or missing signature and no email or amount."
+        "caption": "The running app's log. Each valid notice produced one line 'stripe webhook received evt_vN' with only the id; evt_BAD and evt_NOSIG never appear. Note evt_v1 appears twice because the same notice was sent twice on purpose."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/responses.txt",
+        "caption": "Replies and database state after the verifier's requests: 200 {received:true} for valid notices, 400 for bad or missing signature, and only invoice 1 paid with one payment row. Look at the final two tables."
       }
     ],
     "focus": [
       {
-        "title": "Log only after the signature is verified",
-        "detail": "The line sits after constructEvent succeeds, so forged notices write nothing. The request said 'before it does anything else'; the check itself still runs first, which was a deliberate reading of that.",
+        "title": "Log line placement",
+        "detail": "The warn runs after constructEvent succeeds and before the type check, so it fires for every verified notice including other types, and never for rejected ones. It logs only event.id.",
         "files": [
           "app/api/webhooks/stripe/route.ts"
         ]
       },
       {
-        "title": "Wrong-currency case not exercised",
-        "detail": "The verifier ran exact, repeat, short-amount, draft, other-type, bad and missing signature cases. It did not send a wrong-currency notice. The code path for that is unchanged by this diff.",
+        "title": "Payment guardrail still holds",
+        "detail": "The verifier ran the full 'right invoice, right amount' check against the running app; it held. No formal proof covers this file.",
         "files": [
           "app/api/webhooks/stripe/route.ts"
         ]
       },
       {
-        "title": "New test file",
-        "detail": "Four cases with mocked Stripe and invoice storage: log once before recordPayment, once for other types, none for bad or missing signature.",
+        "title": "Unit tests were not seen running",
+        "detail": "The new tests exist, but the verifier's evidence says the gates ran them; no test output is in the evidence.",
         "files": [
           "app/api/webhooks/stripe/route.test.ts"
         ]
@@ -47,9 +52,9 @@
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "faa3ed8b5ffebb7ae8f777a9b2dd47a5471555a2",
+  "media_commit": "f63e7775295839f18bd74a11dc189212c53a5cc2",
   "media_prefix": "reports/2026-12-10/wi_01M9F9CYT91PZ7BCSRXK0J6J28/briefer-1",
   "inline": {},
   "problems": [],
-  "stored_at": "2026-12-10T07:03:07.752Z"
+  "stored_at": "2026-12-10T07:27:26.403Z"
 }
