@@ -14,7 +14,7 @@
   "body": "1 statement from people since the last hardening review. Decide in batch what is a correction, a practice, a repeated complaint or noise; repetition across statements is the evidence. Say what each led to.\n\n- 2026-12-10 human push (run run_01M9EBJ97ENN1ARKAJMR6XA92P) https://github.com/ChampPhil/bsf-live-setup-harness/compare/c53ec342c9b08128b80e251e7d492e64111b83c2...a005fff47a5a997fcc6627d85eea185b4b0f53df: Install the newest factory; hold the version one step behind for the upgrade proof [skip ci]; Upgrade the software factory to 2.0.0 (#264); Add seven guardrails from the finder and fix what already broke them (#254); Health check: ok is true when the database is up (#258); Install the newest factory; budget back to the authorized cap [skip ci]; Install the newest factory [skip ci]; Install the newest factory; put back the repository's own rule pack [skip ci]; Merge branch 'main' into factory/reword-tagline-f165c34825490feb Files changed: .factory/bin/MANIFEST, .factory/bin/VERSION, .factory/bi",
   "priority": "normal",
   "fingerprint": "sha256:e4c797079cde8d6a934de8f06e60bde9358b3a7a796d6bf2d9d3cf77b49d1e94",
-  "status": "running",
+  "status": "queued",
   "runs": [
     "run_01M9ES13KYK5648Z3QTCAQG31A",
     "run_01M9ESTR3H580CHWDY4MYHW6BR"
@@ -26,8 +26,8 @@
   "parent": null,
   "related": [],
   "spec": null,
-  "last_error": null,
-  "requeues": 1,
+  "last_error": "the run ended before the build (skipped)",
+  "requeues": 2,
   "reverifies": 0,
   "gate_reruns": 0
 }
