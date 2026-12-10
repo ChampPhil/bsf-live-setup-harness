@@ -39,5 +39,7 @@ false
 - `{"claim":"Vitest picks up **/*.test.ts with the @ alias at the repo root, so a test beside the route runs under npm test.","source":"vitest.config.ts"}`
 - `{"claim":"The sandbox can sign in with a minted next-auth JWT and run the full npm test suite, so both the 200 and 401 cases can be checked on the running app.","source":".factory/sandbox/manifest.json"}`
 - `{"claim":"No /api/build-info route exists today; app/api has only auth, health and webhooks. The agreed request fixes the value at \"1\" and leaves out /api/version and any link.","source":"ran: ls app/api"}`
-- `{"claim":"Repo conventions: never use any; functions carry doc comments; tests sit beside code as *.test.ts. No env, money, SQL or vendor code is involved.","source":"AGENTS.md"}`
-- `{"claim":"Functions carry doc comments, so GET gets a short doc comment.","source":".factory/definition/context/fundamentals.md"}`
+- `{"claim":"Repo conventions: never use any; money, org_id scoping, vendor calls and env settings rules do not apply because the route touches none of them.","source":"AGENTS.md"}`
+- `{"claim":"Functions carry doc comments, so GET gets a short doc comment.","source":"ran: bsf picture data/context/fundamentals.md:16 (Functions carry doc comments)"}`
+- `{"claim":"Tests sit beside their route (app/api/health/route.test.ts next to route.ts), so the new test goes in app/api/build-info/route.test.ts.","source":"ran: ls app/api/health"}`
+- `{"claim":"No middleware.ts exists, so the route itself is the only sign-in check.","source":"ran: ls middleware.ts"}`
