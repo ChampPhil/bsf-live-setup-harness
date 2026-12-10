@@ -1,0 +1,12 @@
+[bsf] app started
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3000
+   - Network:      http://0.0.0.0:3000
+
+ ✓ Starting...
+ ✓ Ready in 416ms
+stripe webhook received evt_ok1
+stripe webhook received evt_ok1
+stripe webhook received evt_short
+stripe webhook received evt_draft
+stripe webhook received evt_other
