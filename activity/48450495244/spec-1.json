@@ -1,0 +1,101 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48450495244,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9ERZBXG0EJ9RPYWHVTEJQR9",
+  "check_id": 148828001587,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48450495244",
+  "started_at": "2026-12-10T01:47:54.689Z",
+  "ended_at": "2026-12-10T01:49:43.201Z",
+  "finished": "success",
+  "spent_usd": 0.3405908,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls -la; cat repo-prose.md; echo ----; …",
+      "at": "2026-12-10T01:48:55.573Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat work-item.json; ls -R data bin …",
+      "at": "2026-12-10T01:49:01.052Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; ls -a; ls .factory .factory/definition 2>&1; …",
+      "at": "2026-12-10T01:49:01.052Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; B=/tmp/gh-aw/agent/bsf/bin/bsf; $B picture show 2>&1 | …",
+      "at": "2026-12-10T01:49:06.058Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat .factory/definition/roles/spec.yaml .factory/definition/roles/harde…",
+      "at": "2026-12-10T01:49:06.058Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git rev-parse --is-shallow-repository; git cat-file -t …",
+      "at": "2026-12-10T01:49:11.063Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; timeout 40 git fetch --deepen=30 origin …",
+      "at": "2026-12-10T01:49:11.063Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; for c in de62932 0576007 5382d4f …",
+      "at": "2026-12-10T01:49:21.069Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs noop '{\"message\":\"Hardening review of 1 captured statement: …",
+      "at": "2026-12-10T01:49:21.069Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-10T01:49:21.069Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs noop '{\"message\":\"Hardening review of 1 captured statement: …",
+      "at": "2026-12-10T01:49:26.072Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-10T01:49:26.072Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs noop '{\"message\":\"Hardening review of 1 captured statement: …",
+      "at": "2026-12-10T01:49:26.072Z"
+    },
+    {
+      "kind": "say",
+      "text": "I didn't write a spec: the one statement in this review asks for no change, so I closed the run with `noop`.",
+      "at": "2026-12-10T01:49:31.540Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T01:49:31.540Z"
+    }
+  ]
+}
