@@ -2,17 +2,30 @@
   "schema": "evidence-manifest/1",
   "artifacts": [
     {
-      "id": "check.log",
+      "id": "curl.log",
       "kind": "log",
-      "file": "check.log",
+      "file": "curl.log",
       "commit": "",
-      "check": "signed-in 200 / anon 401",
+      "check": "200 signed in, 401 visitor, other routes unchanged",
       "observed": "holds",
       "route": "/api/build-info",
       "viewport": null,
-      "line": "Signed in: 200 {\"build\":\"1\"}; anonymous: 401 'sign in first', no redirect; health 200 ok/db up.",
+      "line": "Signed-in GET returns 200 application/json {\"build\":\"1\"}; other routes still 200 and CSV downloads.",
       "role": "verifier",
-      "surface": "GET /api/build-info"
+      "surface": "build-info API"
+    },
+    {
+      "id": "tests.log",
+      "kind": "log",
+      "file": "tests.log",
+      "commit": "",
+      "check": "npm test and lint",
+      "observed": "holds",
+      "route": "n/a",
+      "viewport": null,
+      "line": "9 files pass incl. build-info 2 tests; one pre-existing skipped int test file; lint clean.",
+      "role": "verifier",
+      "surface": "tests and lint"
     }
   ]
 }

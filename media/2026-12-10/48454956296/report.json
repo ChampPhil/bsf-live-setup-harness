@@ -1,81 +1,93 @@
 {
  "schema": "pr-report/2",
  "summary": [
-  "New /api/build-info verified: 200 {\"build\":\"1\"} signed in, 401 anonymous; tests and lint pass; invoice/webhook/send guardrail journeys not exercised."
+  "Checked /api/build-info signed in (200 {\"build\":\"1\"}) and not signed in (401, no redirect), npm test, lint, and neighbouring routes; org-scoped, webhook, send/pay guardrail checks were not exercised."
  ],
  "answers": [
   {
    "promise": "A signed-in user who requests GET /api/build-info gets status 200 with exactly the JSON {\"build\":\"1\"}.",
    "answer": "holds",
    "seen": "directly",
-   "evidence": "curl with the test session cookie got 200 and body {\"build\":\"1\"}",
+   "evidence": "curl with the minted session cookie: 200, application/json, body {\"build\":\"1\"}",
    "files": [
-    "check.log"
+    "curl.log"
    ]
   },
   {
    "promise": "A visitor who is not signed in and requests GET /api/build-info gets status 401 with no build info, and is not redirected, matching the CSV export.",
    "answer": "holds",
    "seen": "directly",
-   "evidence": "curl without cookie got 401 body \"sign in first\", no redirect",
+   "evidence": "curl without cookie: 401, text 'sign in first', no Location header",
    "files": [
-    "check.log"
+    "curl.log"
    ]
   },
   {
    "promise": "A unit test beside the new route covers both cases: signed in gets 200 with {\"build\":\"1\"}, not signed in gets 401.",
    "answer": "holds",
-   "seen": "tests",
-   "evidence": "route.test.ts has 2 tests (200 and 401); ran vitest, passed"
+   "seen": "directly",
+   "evidence": "Ran npm test; app/api/build-info/route.test.ts has 2 passing tests covering both cases",
+   "files": [
+    "tests.log"
+   ]
   },
   {
    "promise": "No other page, route or behaviour of the app changes, and the full test suite and lint still pass.",
    "answer": "holds",
    "seen": "directly",
-   "evidence": "Diff adds only route.ts and route.test.ts; vitest 20 passed, lint clean"
+   "evidence": "Diff adds only the route and its test; /, /dashboard, /invoices, /invoices/export, /login still 200, CSV downloads; npm test and lint pass",
+   "files": [
+    "curl.log",
+    "tests.log"
+   ]
   },
   {
    "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
    "answer": "holds",
    "seen": "tests",
-   "evidence": "Tests untouched by the commit (only two new files added); skipped tests pre-exist"
+   "evidence": "Diff touches no existing tests or test config; the skipped int test is pre-existing and unchanged."
   },
   {
    "promise": "Guardrail check: The home page shows the app name and a working sign-in link. Do: Open the home page of the running app.; Click the sign-in link.. Then this must be true: The page heading starts with the app name Ledgerly.; The sign-in link opens the sign-in page, not an error or a blank page..",
    "answer": "holds",
    "seen": "directly",
-   "evidence": "Home page h1 starts with Ledgerly, link to /login, /login returns 200"
+   "evidence": "Home HTML has <h1>Ledgerly and href=/login; /login returns 200 (checked via HTTP, not a browser click)"
   },
   {
    "promise": "Guardrail check: The health check says ok when the database is up. Do: Start the app with its database running.; Request /api/health.. Then this must be true: The reply status is 200.; The reply body has ok equal to true and db equal to \"up\"..",
    "answer": "holds",
    "seen": "directly",
-   "evidence": "/api/health returned 200 {\"ok\":true,\"db\":\"up\"}",
+   "evidence": "GET /api/health returned 200 {\"ok\":true,\"db\":\"up\",...}",
    "files": [
-    "check.log"
+    "curl.log"
    ]
   },
   {
    "promise": "Guardrail check: Only the signed-in org sees its own invoices. Do: Sign in as a user of one organisation and note an invoice id that belongs to a different organisation.; Open the invoice list and the CSV export.; Open the other organisation's invoice page by its id.; Submit send and pay for the other organisation's invoice id.. Then this must be true: The list and the CSV contain only invoices of the signed-in organisation.; The other organisation's invoice page shows not found, with none of its numbers or customer details.; Send and pay for that invoice fail, and its status and email log are unchanged..",
    "answer": "not_checked",
-   "why": "Change adds only an unrelated new route and touches none of this code; I did not drive this journey in the app in this run."
+   "why": "Did not set up a second organisation or drive send/pay; only confirmed CSV works and a nonexistent invoice id gives 404. The change does not touch invoices."
   },
   {
    "promise": "Guardrail check: A payment notice only marks the right invoice paid for the right amount. Do: Send a checkout.session.completed notice for a sent invoice with a valid signature and the exact amount and currency.; Send the same notice again.; Send a validly signed notice with a smaller amount, or a different currency, for another sent invoice.; Send a validly signed notice for a draft invoice.; Send a notice with a bad signature and one with no signature.. Then this must be true: The first invoice becomes paid, once.; Repeating the notice changes nothing and still answers 200.; The short-amount, wrong-currency and draft invoices keep their status and get no payment row.; The bad and missing signatures are refused with status 400 and change nothing..",
    "answer": "not_checked",
-   "why": "Change adds only an unrelated new route and touches none of this code; I did not drive this journey in the app in this run."
+   "why": "Needs the webhook signing secret, which I may not read; not exercised."
   },
   {
    "promise": "Guardrail check: Sending an invoice works once and only from draft. Do: Open a draft invoice and press Send invoice.; Try to send the same invoice again.; Try to send a paid invoice, and to start payment on a draft and on a paid invoice.. Then this must be true: The first send makes the invoice sent and adds exactly one email log row.; The second send and the send of a paid invoice fail and add no email log row.; Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does..",
    "answer": "not_checked",
-   "why": "Change adds only an unrelated new route and touches none of this code; I did not drive this journey in the app in this run."
+   "why": "Server-action send/pay journeys were not driven in a browser; the change touches none of that code."
   }
  ],
  "blocks": [
   {
    "type": "file",
-   "file": "check.log",
-   "caption": "PASS: signed-in 200 {\"build\":\"1\"}, anonymous 401, health ok"
+   "file": "curl.log",
+   "caption": "PASS: signed-in 200 {\"build\":\"1\"}, health ok, other routes unchanged"
+  },
+  {
+   "type": "file",
+   "file": "tests.log",
+   "caption": "PASS: npm test and lint pass including the new route tests"
   }
  ],
  "problems": []
