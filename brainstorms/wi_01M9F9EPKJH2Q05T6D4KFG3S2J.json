@@ -1,0 +1,21 @@
+{
+  "schema": "brainstorm/1",
+  "work_item": "wi_01M9F9EPKJH2Q05T6D4KFG3S2J",
+  "turns": [
+    {
+      "at": "2026-12-10T07:00:53Z",
+      "who": "person",
+      "text": "agree. Please go ahead.",
+      "comment": 7578073748,
+      "login": "ChampPhil"
+    }
+  ],
+  "understood": null,
+  "open": [],
+  "issue": 273,
+  "state": "writing",
+  "holder": "48492046018",
+  "heartbeat_at": "2026-12-10T07:01:10.925Z",
+  "last_comment_id": 7578073748,
+  "spent_usd": 0
+}
