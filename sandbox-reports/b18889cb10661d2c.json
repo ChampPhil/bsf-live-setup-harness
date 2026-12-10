@@ -9,5 +9,7 @@
   "last_reported_at": "2026-12-08T13:49:21.889Z",
   "reports": 2,
   "dispatched_at": "2026-12-09T18:51:14.720Z",
-  "attempts": 2
+  "attempts": 2,
+  "escalated_at": "2026-12-10T04:00:51.154Z",
+  "issue": 268
 }
