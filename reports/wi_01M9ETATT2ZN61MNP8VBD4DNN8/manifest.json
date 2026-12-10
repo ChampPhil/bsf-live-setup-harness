@@ -1,0 +1,18 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-10/wi_01M9ETATT2ZN61MNP8VBD4DNN8/builder-1",
+  "artifacts": [
+    {
+      "id": "files/build-info.txt",
+      "kind": "capture",
+      "file": "files/build-info.txt",
+      "commit": "a1b35b3ce918839e6c680869b77800a10d8bd037",
+      "check": null,
+      "observed": "holds",
+      "route": "/api/build-info",
+      "viewport": null,
+      "line": "Without a cookie the route answers 401 'sign in first'; with the test user's session it answers 200 application/json {\"build\":\"1\"}.",
+      "role": "builder"
+    }
+  ]
+}

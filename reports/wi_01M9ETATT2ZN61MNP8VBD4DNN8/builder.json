@@ -1,0 +1,46 @@
+{
+  "role": "builder",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Adds GET /api/build-info returning {\"build\":\"1\"} for signed-in users.",
+      "Why: requested as a minimal sign-in-only build marker.",
+      "Visitors without a session get 401 \"sign in first\"."
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "files/build-info.txt",
+        "caption": "Request without and with the test user's session"
+      }
+    ],
+    "focus": [],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "1dae087ca02c1d98604f8f5481265f8d47bfad3a",
+  "media_prefix": "reports/2026-12-10/wi_01M9ETATT2ZN61MNP8VBD4DNN8/builder-1",
+  "inline": {
+    "files/build-info.txt": "$ curl -si /api/build-info   (no cookie)\nHTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=UTF-8\r\nsign in first\n\n$ curl -si /api/build-info   (test user session)\nHTTP/1.1 200 OK\r\ncontent-type: application/json\r\n{\"build\":\"1\"}\n"
+  },
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "files/build-info.txt",
+        "kind": "capture",
+        "file": "files/build-info.txt",
+        "commit": "a1b35b3ce918839e6c680869b77800a10d8bd037",
+        "check": null,
+        "observed": "holds",
+        "route": "/api/build-info",
+        "viewport": null,
+        "line": "Without a cookie the route answers 401 'sign in first'; with the test user's session it answers 200 application/json {\"build\":\"1\"}.",
+        "role": "builder"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-10T02:13:14.894Z"
+}
