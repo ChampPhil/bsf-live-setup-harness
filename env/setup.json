@@ -1,10 +1,10 @@
 {
-  "stage": "recipe",
-  "waiting_on": "the writer, changing the recipe (factory-setup-recipe.yml)",
+  "stage": "boot",
+  "waiting_on": "the boot of the saved recipe (factory-setup-boot.yml)",
   "failures": {},
   "last_failure": null,
   "retry": null,
   "request": "{\"reports\":[{\"role\":\"verifier\",\"needs\":\"a Stripe test key\",\"paths\":[\"lib/stripe.ts\"],\"why\":\"Checkout redirect for a sent invoice cannot be seen with the dummy key.\",\"key\":\"6272bdd603bbca65\",\"work_item\":\"wi_01M9E2TGQ8JAFTRQ2701D28X37\"},{\"role\":\"verifier\",\"needs\":\"A Stripe test key or stub that creates Checkout sessions\",\"paths\":[\"lib/stripe.ts\"],\"why\":\"Pay-start on sent invoices cannot be exercised\",\"key\":\"cbb7b0b2db085913\",\"work_item\":\"wi_01M9EB44EKEY5QXDCF0GFGQV56\"}]}",
   "pull": null,
-  "updated_at": "2026-12-10T06:49:02.675Z"
+  "updated_at": "2026-12-10T07:01:30.701Z"
 }
