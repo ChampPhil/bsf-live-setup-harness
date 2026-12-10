@@ -8,8 +8,9 @@
   "started_at": "2026-12-10T01:41:25.002Z",
   "actions_run": 48450351409,
   "phase": {
-    "name": "handing_over",
-    "since": "2026-12-10T01:48:27.702Z"
+    "name": "waiting_on_checks",
+    "since": "2026-12-10T01:49:23.652Z",
+    "next": "the checks, run again on the new proof"
   },
   "phases": [
     {
@@ -25,6 +26,11 @@
     {
       "name": "handing_over",
       "at": "2026-12-10T01:48:27.702Z",
+      "ended_at": "2026-12-10T01:49:23.652Z"
+    },
+    {
+      "name": "waiting_on_checks",
+      "at": "2026-12-10T01:49:23.652Z",
       "ended_at": null
     }
   ],
@@ -34,6 +40,6 @@
     "role": "builder"
   },
   "detail": null,
-  "updated_at": "2026-12-10T01:48:27.702Z",
+  "updated_at": "2026-12-10T01:49:23.652Z",
   "cost_usd_so_far": 0.1513
 }
