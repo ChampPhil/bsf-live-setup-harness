@@ -1,4 +1,4 @@
-import { sumCents } from "./money";
+import { plainAmount, sumCents } from "./money";
 
 export type InvoiceStatus = "draft" | "sent" | "paid" | "void";
 
@@ -56,7 +56,7 @@ function csvCell(value: string): string {
 export function toCsv(invoices: readonly Invoice[]): string {
   const rows = [["number", "customer", "status", "amount", "currency", "due_on"]];
   for (const inv of exportable(invoices)) {
-    rows.push([inv.number, inv.customerName, inv.status, (inv.amountCents / 100).toFixed(2), inv.currency, inv.dueOn]);
+    rows.push([inv.number, inv.customerName, inv.status, plainAmount(inv.amountCents), inv.currency, inv.dueOn]);
   }
   return `${rows.map((row) => row.map(csvCell).join(",")).join("\n")}\n`;
 }

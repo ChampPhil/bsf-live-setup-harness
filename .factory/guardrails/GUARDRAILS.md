@@ -22,6 +22,83 @@ Keeps the rule:
 console.error("charge failed", amount);
 ```
 
+### Every database query on org data names the organisation
+
+A SQL statement against invoices, customers, payments or the email log in lib/ and app/ must filter by org_id, unless it is on the short reviewed list in eslint.config.mjs (the payment webhook's recordPayment and the health check).
+
+Why: A query without org_id leaks or changes another organisation's data, and a wrong id is enough to do it.
+Where: lib/**/*.ts, app/**/*.{ts,tsx}
+
+Breaks the rule:
+```
+await query("UPDATE invoices SET status = 'sent' WHERE id = $1", [id]);
+```
+
+Keeps the rule:
+```
+await query("UPDATE invoices SET status = 'sent' WHERE org_id = $1 AND id = $2", [orgId, id]);
+```
+
+### Server actions and routes check the session first
+
+Every exported function in a 'use server' file, and every route handler except health, sign-in and the Stripe webhook, must call requireUser or getServerSession as its first statement, and take the org from the session, never from form data.
+
+Why: A new action that skips the check lets anyone act on invoices, and a hidden org field can be forged.
+Where: app/**/actions.ts, app/**/route.ts
+
+Breaks the rule:
+```
+"use server";
+export async function sendInvoice(form: FormData): Promise<void> {
+  const id = Number(form.get("id"));
+  await markSent(1, id);
+}
+```
+
+Keeps the rule:
+```
+"use server";
+export async function sendInvoice(form: FormData): Promise<void> {
+  const user = await requireUser();
+  await markSent(user.orgId, Number(form.get("id")));
+}
+```
+
+### Money is only whole cents
+
+No parseFloat, toFixed, or multiplication or division by 100 outside lib/money.ts. Database money columns stay integer (reviewers check migrations).
+
+Why: Float dollars give off-by-a-cent totals on invoices and Stripe charges; lib/money.ts is the one place that converts.
+Where: lib/**/*.ts, app/**/*.{ts,tsx}, components/**/*.tsx
+
+Breaks the rule:
+```
+const label = (inv.amountCents / 100).toFixed(2);
+```
+
+Keeps the rule:
+```
+const label = plainAmount(inv.amountCents);
+```
+
+### Only lib/ talks to Stripe and Resend or reads their secrets
+
+Outside lib/, no file in app/ or components/ may import stripe or resend or read STRIPE_SECRET_KEY, RESEND_API_KEY or DATABASE_URL. Go through lib/.
+
+Why: Keeping vendor calls and secrets in lib/ keeps the keys and the test-mode check in one place; the older written rule covered only .tsx pages.
+Where: app/**/*.{ts,tsx}, components/**/*.{ts,tsx}
+
+Breaks the rule:
+```
+import Stripe from "stripe";
+const key = process.env.STRIPE_SECRET_KEY;
+```
+
+Keeps the rule:
+```
+import { createCheckout } from "@/lib/stripe";
+```
+
 ## Proven by a checker on every change that touches the code it covers
 
 ### An invoice number is never given out twice
@@ -63,6 +140,61 @@ Do:
 Must be true:
 - The reply status is 200.
 - The reply body has ok equal to true and db equal to "up".
+
+### Only the signed-in org sees its own invoices
+
+Signed in as a person from one organisation, the invoice list, an invoice page, the CSV export, send and pay never return or change an invoice that belongs to another organisation.
+
+Why: One missed org condition would show one customer's money data to another.
+Where: invoice list, invoice page, invoice CSV export
+
+Do:
+- Sign in as a user of one organisation and note an invoice id that belongs to a different organisation.
+- Open the invoice list and the CSV export.
+- Open the other organisation's invoice page by its id.
+- Submit send and pay for the other organisation's invoice id.
+
+Must be true:
+- The list and the CSV contain only invoices of the signed-in organisation.
+- The other organisation's invoice page shows not found, with none of its numbers or customer details.
+- Send and pay for that invoice fail, and its status and email log are unchanged.
+
+### A payment notice only marks the right invoice paid for the right amount
+
+A Stripe payment notice with a valid signature marks an invoice paid only if the invoice is sent and the paid amount and currency equal the invoice's. A bad or missing signature changes nothing. Repeating the same notice changes nothing more.
+
+Why: Marking an invoice paid on a short or wrong payment closes money the customer still owes.
+Where: Stripe payment webhook
+
+Do:
+- Send a checkout.session.completed notice for a sent invoice with a valid signature and the exact amount and currency.
+- Send the same notice again.
+- Send a validly signed notice with a smaller amount, or a different currency, for another sent invoice.
+- Send a validly signed notice for a draft invoice.
+- Send a notice with a bad signature and one with no signature.
+
+Must be true:
+- The first invoice becomes paid, once.
+- Repeating the notice changes nothing and still answers 200.
+- The short-amount, wrong-currency and draft invoices keep their status and get no payment row.
+- The bad and missing signatures are refused with status 400 and change nothing.
+
+### Sending an invoice works once and only from draft
+
+Sending a draft invoice marks it sent and writes one email log row; sending it again, or one that is paid, fails without sending another email. Paying only starts for a sent invoice.
+
+Why: Without a status check a draft or paid invoice can be sent to checkout and charged twice.
+Where: invoice page, send invoice, pay invoice
+
+Do:
+- Open a draft invoice and press Send invoice.
+- Try to send the same invoice again.
+- Try to send a paid invoice, and to start payment on a draft and on a paid invoice.
+
+Must be true:
+- The first send makes the invoice sent and adds exactly one email log row.
+- The second send and the send of a paid invoice fail and add no email log row.
+- Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does.
 
 ## Rules the code must live by (checked by reading it)
 
