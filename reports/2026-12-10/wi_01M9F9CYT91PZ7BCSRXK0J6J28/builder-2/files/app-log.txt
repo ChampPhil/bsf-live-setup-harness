@@ -1,0 +1,57 @@
+[bsf] app started
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3000
+   - Network:      http://0.0.0.0:3000
+
+ ✓ Starting...
+ ✓ Ready in 315ms
+[bsf] a file changed (app/api/webhooks/stripe/route.test.ts); restarting the app
+[bsf] app started
+
+> ledgerly@0.4.2 build
+> next build
+
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 1862ms
+   Linting and checking validity of types ...
+
+ ⚠ The Next.js plugin was not detected in your ESLint configuration. See https://nextjs.org/docs/app/api-reference/config/eslint#migrating-existing-config
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      141 B         103 kB
+├ ○ /_not-found                            994 B         104 kB
+├ ƒ /api/auth/[...nextauth]                141 B         103 kB
+├ ƒ /api/health                            141 B         103 kB
+├ ƒ /api/webhooks/stripe                   141 B         103 kB
+├ ƒ /dashboard                             299 B         112 kB
+├ ƒ /invoices                              141 B         103 kB
+├ ƒ /invoices/[id]                         141 B         103 kB
+├ ƒ /invoices/export                       141 B         103 kB
+├ ○ /login                                 720 B         112 kB
+└ ƒ /settings/billing                      360 B         103 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-73938ce8a8eac1ad.js       46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          1.91 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3000
+   - Network:      http://0.0.0.0:3000
+
+ ✓ Starting...
+ ✓ Ready in 312ms
+stripe webhook received evt_builder_proof_1
