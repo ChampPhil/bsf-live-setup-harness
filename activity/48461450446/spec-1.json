@@ -1,0 +1,94 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48461450446,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9ETATT2ZN61MNP8VBD4DNN8",
+  "check_id": 148863222769,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48461450446",
+  "started_at": "2026-12-10T03:05:31.200Z",
+  "ended_at": "2026-12-10T03:07:20.925Z",
+  "finished": "success",
+  "spent_usd": 0.3450178,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read factory inputs",
+      "at": "2026-12-10T03:06:42.363Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Inspect work item and guardrails",
+      "at": "2026-12-10T03:06:42.363Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Verify sources cited in draft spec",
+      "at": "2026-12-10T03:06:47.899Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-10T03:06:47.899Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check remaining sources",
+      "at": "2026-12-10T03:06:47.899Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Find doc-comment convention source",
+      "at": "2026-12-10T03:06:47.899Z"
+    },
+    {
+      "kind": "say",
+      "text": "The earlier draft spec in the work item holds up against the code.",
+      "at": "2026-12-10T03:06:52.900Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Write spec.json and run spec check",
+      "at": "2026-12-10T03:06:57.907Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-10T03:06:57.907Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Run spec check from repo root",
+      "at": "2026-12-10T03:06:57.907Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Post plan comment on issue 265",
+      "at": "2026-12-10T03:07:02.909Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Signal completion",
+      "at": "2026-12-10T03:07:07.915Z"
+    },
+    {
+      "kind": "say",
+      "text": "The spec for issue #265 (`GET /api/build-info`) is written to `/tmp/gh-aw/agent/bsf/spec.json`.",
+      "at": "2026-12-10T03:07:12.976Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T03:07:12.976Z"
+    }
+  ]
+}
