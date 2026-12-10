@@ -1,0 +1,104 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48490565536,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9F9CYT91PZ7BCSRXK0J6J28",
+  "check_id": 148973341461,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48490565536",
+  "started_at": "2026-12-10T07:18:25.786Z",
+  "ended_at": "2026-12-10T07:21:01.732Z",
+  "finished": "success",
+  "spent_usd": 0.1957249,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T07:18:33.343Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T07:18:41.181Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T07:18:43.335Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T07:18:43.585Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T07:18:43.820Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat spec.json | head -80; …",
+      "at": "2026-12-10T07:20:14.152Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat /tmp/gh-aw/agent/bsf/app.json; git log --oneline | …",
+      "at": "2026-12-10T07:20:14.152Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git diff HEAD~1 -- app/api/webhooks/stripe/route.ts; cat …",
+      "at": "2026-12-10T07:20:14.152Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-10T07:20:19.584Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-10T07:20:19.584Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running mkdir -p /tmp/gh-aw/agent/bsf/media /tmp/gh-aw/agent/scripts; cat > /tmp/gh-aw/agent/scripts/send.js <<'EOF'",
+      "at": "2026-12-10T07:20:29.596Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; curl -s http://host.docker.internal:8787/ | grep -o …",
+      "at": "2026-12-10T07:20:29.596Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; cat > report.json <<'EOF'",
+      "at": "2026-12-10T07:20:44.613Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T07:20:50.063Z"
+    },
+    {
+      "kind": "say",
+      "text": "All the change's own promises hold in the running app.",
+      "at": "2026-12-10T07:20:50.063Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T07:20:50.063Z"
+    }
+  ]
+}
