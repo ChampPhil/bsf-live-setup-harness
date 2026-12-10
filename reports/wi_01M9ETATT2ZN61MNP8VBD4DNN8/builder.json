@@ -4,43 +4,63 @@
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "Adds GET /api/build-info returning {\"build\":\"1\"} for signed-in users.",
-      "Why: requested as a minimal sign-in-only build marker.",
-      "Visitors without a session get 401 \"sign in first\"."
+      "Adds GET /api/build-info, which returns {\"build\":\"1\"} to signed-in users.",
+      "Why: a simple signed-in endpoint was requested.",
+      "Signed-out requests get 401 \"sign in first\"."
     ],
     "blocks": [
       {
         "type": "file",
-        "file": "files/build-info.txt",
-        "caption": "Request without and with the test user's session"
+        "file": "files/signed-in.txt",
+        "caption": "Signed in as the test user: 200 and {\"build\":\"1\"}"
+      },
+      {
+        "type": "file",
+        "file": "files/signed-out.txt",
+        "caption": "No cookie: 401, no redirect"
       }
     ],
     "focus": [],
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "1dae087ca02c1d98604f8f5481265f8d47bfad3a",
+  "media_commit": "f9a78468d5566dfb60f73ee072b965b56f1692a3",
   "media_prefix": "reports/2026-12-10/wi_01M9ETATT2ZN61MNP8VBD4DNN8/builder-1",
   "inline": {
-    "files/build-info.txt": "$ curl -si /api/build-info   (no cookie)\nHTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=UTF-8\r\nsign in first\n\n$ curl -si /api/build-info   (test user session)\nHTTP/1.1 200 OK\r\ncontent-type: application/json\r\n{\"build\":\"1\"}\n"
+    "files/signed-in.txt": "HTTP/1.1 200 OK\r\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\r\ncontent-type: application/json\r\nDate: Thu, 10 Dec 2026 03:14:15 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n{\"build\":\"1\"}",
+    "files/signed-out.txt": "HTTP/1.1 401 Unauthorized\r\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\r\ncontent-type: text/plain;charset=UTF-8\r\nDate: Thu, 10 Dec 2026 03:14:15 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\nsign in first"
   },
   "manifest": {
     "schema": "evidence-manifest/1",
     "artifacts": [
       {
-        "id": "files/build-info.txt",
+        "id": "files/signed-in.txt",
         "kind": "capture",
-        "file": "files/build-info.txt",
-        "commit": "a1b35b3ce918839e6c680869b77800a10d8bd037",
-        "check": null,
+        "file": "files/signed-in.txt",
+        "commit": "",
+        "check": "Signed in: 200 JSON {\"build\":\"1\"}",
         "observed": "holds",
         "route": "/api/build-info",
         "viewport": null,
-        "line": "Without a cookie the route answers 401 'sign in first'; with the test user's session it answers 200 application/json {\"build\":\"1\"}.",
-        "role": "builder"
+        "line": "Signed in with the minted session, status 200, application/json, body {\"build\":\"1\"}.",
+        "role": "builder",
+        "surface": "GET /api/build-info"
+      },
+      {
+        "id": "files/signed-out.txt",
+        "kind": "capture",
+        "file": "files/signed-out.txt",
+        "commit": "",
+        "check": "No session: 401, no Location, no build",
+        "observed": "holds",
+        "route": "/api/build-info",
+        "viewport": null,
+        "line": "Without a cookie, status 401 with body 'sign in first', no Location header.",
+        "role": "builder",
+        "surface": "GET /api/build-info"
       }
     ]
   },
   "problems": [],
-  "stored_at": "2026-12-10T02:13:14.894Z"
+  "stored_at": "2026-12-10T03:15:21.437Z"
 }

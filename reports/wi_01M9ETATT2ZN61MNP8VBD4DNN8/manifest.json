@@ -2,18 +2,6 @@
   "schema": "evidence-manifest/1",
   "artifacts": [
     {
-      "id": "files/build-info.txt",
-      "kind": "capture",
-      "file": "files/build-info.txt",
-      "commit": "a1b35b3ce918839e6c680869b77800a10d8bd037",
-      "check": null,
-      "observed": "holds",
-      "route": "/api/build-info",
-      "viewport": null,
-      "line": "Without a cookie the route answers 401 'sign in first'; with the test user's session it answers 200 application/json {\"build\":\"1\"}.",
-      "role": "builder"
-    },
-    {
       "id": "check.log",
       "kind": "log",
       "file": "check.log",
@@ -24,6 +12,32 @@
       "viewport": null,
       "line": "Signed in: 200 {\"build\":\"1\"}; anonymous: 401 'sign in first', no redirect; health 200 ok/db up.",
       "role": "verifier",
+      "surface": "GET /api/build-info"
+    },
+    {
+      "id": "files/signed-in.txt",
+      "kind": "capture",
+      "file": "files/signed-in.txt",
+      "commit": "",
+      "check": "Signed in: 200 JSON {\"build\":\"1\"}",
+      "observed": "holds",
+      "route": "/api/build-info",
+      "viewport": null,
+      "line": "Signed in with the minted session, status 200, application/json, body {\"build\":\"1\"}.",
+      "role": "builder",
+      "surface": "GET /api/build-info"
+    },
+    {
+      "id": "files/signed-out.txt",
+      "kind": "capture",
+      "file": "files/signed-out.txt",
+      "commit": "",
+      "check": "No session: 401, no Location, no build",
+      "observed": "holds",
+      "route": "/api/build-info",
+      "viewport": null,
+      "line": "Without a cookie, status 401 with body 'sign in first', no Location header.",
+      "role": "builder",
       "surface": "GET /api/build-info"
     }
   ]
