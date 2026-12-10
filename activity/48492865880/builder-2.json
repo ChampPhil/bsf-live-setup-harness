@@ -1,0 +1,143 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48492865880,
+  "role": "builder",
+  "attempt": 2,
+  "work_item": "wi_01M9F9CYT91PZ7BCSRXK0J6J28",
+  "check_id": 148968778650,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48492865880",
+  "started_at": "2026-12-10T07:08:48.229Z",
+  "ended_at": "2026-12-10T07:11:49.981Z",
+  "finished": "success",
+  "spent_usd": 0.1996865,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T07:08:55.162Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T07:09:10.633Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T07:09:12.097Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T07:09:12.294Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T07:09:12.446Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; git log --stat -3 | head …",
+      "at": "2026-12-10T07:10:32.429Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls; cat app.json; /tmp/gh-aw/agent/bsf/bin/bsf picture show …",
+      "at": "2026-12-10T07:10:37.948Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat /tmp/gh-aw/agent/bsf/gate-failures.json | head -40; ls …",
+      "at": "2026-12-10T07:10:37.948Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; B=/tmp/gh-aw/agent/bsf/bin/bsf; $B picture show --guidance | …",
+      "at": "2026-12-10T07:10:37.948Z"
+    },
+    {
+      "kind": "say",
+      "text": "Post signed notices to the running app and capture responses (the failure-path ones don't change data; the other-type one changes nothing).",
+      "at": "2026-12-10T07:10:47.957Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p report/files; U=http://host.docker.internal:8787/api/webhooks/stripe",
+      "at": "2026-12-10T07:10:47.957Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now the app log, tests, and evidence.",
+      "at": "2026-12-10T07:10:47.957Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; B=/tmp/gh-aw/agent/bsf/bin/bsf; R=/tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-10T07:10:52.959Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 10 passed",
+      "at": "2026-12-10T07:10:52.959Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; B=/tmp/gh-aw/agent/bsf/bin/bsf; R=/tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-10T07:11:04.068Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; /tmp/gh-aw/agent/bsf/bin/bsf check --role builder 2>&1 | …",
+      "at": "2026-12-10T07:11:04.068Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; /tmp/gh-aw/agent/bsf/bin/bsf report guide 2>&1 | head …",
+      "at": "2026-12-10T07:11:09.586Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; R=/tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-10T07:11:29.599Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; R=/tmp/gh-aw/agent/bsf/report",
+      "at": "2026-12-10T07:11:34.605Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git branch --show-current; git log --oneline …",
+      "at": "2026-12-10T07:11:34.605Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T07:11:40.119Z"
+    },
+    {
+      "kind": "say",
+      "text": "The change was already on the branch, so I added no new commit.",
+      "at": "2026-12-10T07:11:40.119Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T07:11:40.119Z"
+    }
+  ]
+}
