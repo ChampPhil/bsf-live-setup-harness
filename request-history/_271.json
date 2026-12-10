@@ -1,0 +1,32 @@
+{
+  "schema": "request-history/1",
+  "request": "_271",
+  "entries": [
+    {
+      "at": "2026-12-10T06:47:28.788Z",
+      "work_item": "wi_01M9F9C2HFEXQMX1GA5VCCE7DJ",
+      "kind": "attempt_failed",
+      "attempt": 1,
+      "head_sha": "728ef29fb2072d21257c1212f2a72ac8f210ac80",
+      "gates": [
+        {
+          "check": "factory/pr-report",
+          "title": "The PR does not show its proof"
+        },
+        {
+          "check": "factory/gates",
+          "title": "A planned gate did not pass"
+        },
+        {
+          "check": "factory/gate-coverage",
+          "title": "Coverage failed"
+        },
+        {
+          "check": "factory/pr-report",
+          "title": "Waiting for the gates and the verifier"
+        }
+      ],
+      "findings": []
+    }
+  ]
+}

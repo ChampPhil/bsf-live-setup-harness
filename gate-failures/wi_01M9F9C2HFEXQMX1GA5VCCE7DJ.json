@@ -1,0 +1,31 @@
+{
+  "head_sha": "728ef29fb2072d21257c1212f2a72ac8f210ac80",
+  "attempt": 1,
+  "recorded_at": "2026-12-10T06:47:28.788Z",
+  "items": [
+    {
+      "check": "factory/pr-report",
+      "conclusion": "failure",
+      "title": "The PR does not show its proof",
+      "summary": "What is missing:\n\n- there are no key things to focus on\n\nWorth knowing, and not a reason to hold the PR:\n\n- this change touches the UI, and no role recorded a video of it working. A video may be attached; its absence does not fail this check."
+    },
+    {
+      "check": "factory/gates",
+      "conclusion": "failure",
+      "title": "A planned gate did not pass",
+      "summary": "static: planned, success\nformal: not planned, skipped\nverification: planned, failure — FAILED\nagent: planned, skipped — FAILED"
+    },
+    {
+      "check": "factory/gate-coverage",
+      "conclusion": "failure",
+      "title": "Coverage failed",
+      "summary": "| | measured | required |\n| --- | --- | --- |\n| diff coverage | 50% | 80% |\n| total coverage | 32.8% | 28.8% floor |\n| skipped tests | 0 | 10 cap |\n\n- diff coverage 50% is below the minimum 80%. No test runs these changed lines: app/page.tsx lines 1, 3, 13"
+    },
+    {
+      "check": "factory/pr-report",
+      "conclusion": null,
+      "title": "Waiting for the gates and the verifier",
+      "summary": "Nothing is wrong yet: the gates and the verifier has not finished on this commit, and the proof it produces is part of this PR. This check is judged again as soon as factory/gates reports."
+    }
+  ]
+}
