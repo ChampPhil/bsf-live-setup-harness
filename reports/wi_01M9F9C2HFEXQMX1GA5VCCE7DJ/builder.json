@@ -1,0 +1,76 @@
+{
+  "role": "builder",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "The home page now ends with a small footer such as \"Ledgerly 2026\".",
+      "Why: requested in issue 271.",
+      "Visible only on the home page, below the Sign in link."
+    ],
+    "blocks": [
+      {
+        "type": "file",
+        "file": "files/home.html",
+        "caption": "Home page HTML from the running app showing the footer"
+      }
+    ],
+    "focus": [],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md",
+    "answers": [
+      {
+        "promise": "Open http://localhost:3000/ : below the 'Sign in' link there is a footer element whose text is exactly 'Ledgerly' followed by a space and the current four-digit year of the server clock (e.g. 'Ledgerly 2026'), with no other text.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Fetched the running app's home page; it contained <footer>Ledgerly 2026</footer> after the Sign in paragraph."
+      },
+      {
+        "promise": "On the same page the heading still starts with 'Ledgerly', the tagline paragraph is unchanged, and clicking 'Sign in' opens /login showing the sign-in form, not an error or blank page.",
+        "answer": "not_checked",
+        "why": "Code for those elements is unchanged; I did not click through in a browser."
+      },
+      {
+        "promise": "Run `npm run build` and confirm the build output lists the '/' route as dynamic (ƒ), not static (○), so the year is computed when the page is requested.",
+        "answer": "not_checked",
+        "why": "I did not run the build; the page exports dynamic = force-dynamic."
+      },
+      {
+        "promise": "Open /login, and signed in open /dashboard, /invoices and /settings/billing: none of them shows a footer with the app name and year, and each looks as it did before.",
+        "answer": "not_checked",
+        "why": "Those files were not edited; I did not open the pages."
+      },
+      {
+        "promise": "Run `npm test`: lib/brand.test.ts passes, including footerText('Ledgerly', new Date(2026, 5, 1)) === 'Ledgerly 2026' and footerText('Acme', new Date(2031, 0, 1)) === 'Acme 2031', and all existing tests still pass.",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "npm test: 9 files passed, 1 skipped; brand tests 2 passed."
+      }
+    ]
+  },
+  "media_commit": "189d42866d62757fe15123e60ccdc3d4ca7d110d",
+  "media_prefix": "reports/2026-12-10/wi_01M9F9C2HFEXQMX1GA5VCCE7DJ/builder-1",
+  "inline": {
+    "files/home.html": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-30b9dd9193356b11.js\"/><script src=\"/_next/static/chunks/4bd1b696-c023c6e3521b1417.js\" async=\"\"></script><script src=\"/_next/static/chunks/255-73938ce8a8eac1ad.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-a786e64ca68c2a69.js\" async=\"\"></script><title>Ledgerly</title><meta name=\"description\" content=\"Invoices and payments for small studios\"/><script src=\"/_next/static/chunks/polyfills-42372ed130431b0a.js\" noModule=\"\"></script></head><body style=\"font-family:system-ui, sans-serif;margin:0;color:#111\"><div hidden=\"\"><!--$--><!--/$--></div><header style=\"display:flex;gap:16px;align-items:center;padding:12px 24px;border-bottom:1px solid #ddd\"><a href=\"/\" style=\"font-weight:700;text-decoration:none;color:inherit\">Ledgerly</a><nav style=\"display:flex;gap:12px\"><a href=\"/dashboard\">Dashboard</a><a href=\"/invoices\">Invoices</a><a href=\"/settings/billing\">Billing</a></nav></header><main style=\"padding:24px;max-width:960px\"><section><h1>Ledgerly<!-- -->: invoices that get paid</h1><p>Send invoices, take card payments through Stripe, and see what is still owed at a glance.</p><p><a href=\"/login\">Sign in</a></p><footer>Ledgerly 2026</footer></section><!--$--><!--/$--></main><script src=\"/_next/static/chunks/webpack-30b9dd9193356b11.js\" id=\"_R_\" async=\"\"></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,\"1:\\\"$Sreact.fragment\\\"\\n2:I[9766,[],\\\"\\\"]\\n3:I[8924,[],\\\"\\\"]\\n4:I[4431,[],\\\"OutletBoundary\\\"]\\n6:I[5278,[],\\\"AsyncMetadataOutlet\\\"]\\n8:I[4431,[],\\\"ViewportBoundary\\\"]\\na:I[4431,[],\\\"MetadataBoundary\\\"]\\nb:\\\"$Sreact.suspense\\\"\\nd:I[7150,[],\\\"\\\"]\\n\"])</script><script>self.__next_f.push([1,\"0:{\\\"P\\\":null,\\\"b\\\":\\\"0P6GCXbXGnrgGrYLR341S\\\",\\\"p\\\":\\\"\\\",\\\"c\\\":[\\\"\\\",\\\"\\\"],\\\"i\\\":false,\\\"f\\\":[[[\\\"\\\",{\\\"children\\\":[\\\"__PAGE__\\\",{}]},\\\"$undefined\\\",\\\"$undefined\\\",true],[\\\"\\\",[\\\"$\\\",\\\"$1\\\",\\\"c\\\",{\\\"children\\\":[null,[\\\"$\\\",\\\"html\\\",null,{\\\"lang\\\":\\\"en\\\",\\\"children\\\":[\\\"$\\\",\\\"body\\\",null,{\\\"style\\\":{\\\"fontFamily\\\":\\\"system-ui, sans-serif\\\",\\\"margin\\\":0,\\\"color\\\":\\\"#111\\\"},\\\"children\\\":[[\\\"$\\\",\\\"header\\\",null,{\\\"style\\\":{\\\"display\\\":\\\"flex\\\",\\\"gap\\\":16,\\\"alignItems\\\":\\\"center\\\",\\\"padding\\\":\\\"12px 24px\\\",\\\"borderBottom\\\":\\\"1px solid #ddd\\\"},\\\"children\\\":[[\\\"$\\\",\\\"a\\\",null,{\\\"href\\\":\\\"/\\\",\\\"style\\\":{\\\"fontWeight\\\":700,\\\"textDecoration\\\":\\\"none\\\",\\\"color\\\":\\\"inherit\\\"},\\\"children\\\":\\\"Ledgerly\\\"}],[\\\"$\\\",\\\"nav\\\",null,{\\\"style\\\":{\\\"display\\\":\\\"flex\\\",\\\"gap\\\":12},\\\"children\\\":[[\\\"$\\\",\\\"a\\\",null,{\\\"href\\\":\\\"/dashboard\\\",\\\"children\\\":\\\"Dashboard\\\"}],[\\\"$\\\",\\\"a\\\",null,{\\\"href\\\":\\\"/invoices\\\",\\\"children\\\":\\\"Invoices\\\"}],[\\\"$\\\",\\\"a\\\",null,{\\\"href\\\":\\\"/settings/billing\\\",\\\"children\\\":\\\"Billing\\\"}]]}]]}],[\\\"$\\\",\\\"main\\\",null,{\\\"style\\\":{\\\"padding\\\":24,\\\"maxWidth\\\":960},\\\"children\\\":[\\\"$\\\",\\\"$L2\\\",null,{\\\"parallelRouterKey\\\":\\\"children\\\",\\\"error\\\":\\\"$undefined\\\",\\\"errorStyles\\\":\\\"$undefined\\\",\\\"errorScripts\\\":\\\"$undefined\\\",\\\"template\\\":[\\\"$\\\",\\\"$L3\\\",null,{}],\\\"templateStyles\\\":\\\"$undefined\\\",\\\"templateScripts\\\":\\\"$undefined\\\",\\\"notFound\\\":[[[\\\"$\\\",\\\"title\\\",null,{\\\"children\\\":\\\"404: This page could not be found.\\\"}],[\\\"$\\\",\\\"div\\\",null,{\\\"style\\\":{\\\"fontFamily\\\":\\\"system-ui,\\\\\\\"Segoe UI\\\\\\\",Roboto,Helvetica,Arial,sans-serif,\\\\\\\"Apple Color Emoji\\\\\\\",\\\\\\\"Segoe UI Emoji\\\\\\\"\\\",\\\"height\\\":\\\"100vh\\\",\\\"textAlign\\\":\\\"center\\\",\\\"display\\\":\\\"flex\\\",\\\"flexDirection\\\":\\\"column\\\",\\\"alignItems\\\":\\\"center\\\",\\\"justifyContent\\\":\\\"center\\\"},\\\"children\\\":[\\\"$\\\",\\\"div\\\",null,{\\\"children\\\":[[\\\"$\\\",\\\"style\\\",null,{\\\"dangerouslySetInnerHTML\\\":{\\\"__html\\\":\\\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\\\"}}],[\\\"$\\\",\\\"h1\\\",null,{\\\"className\\\":\\"
+  },
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": [
+      {
+        "id": "files/home.html",
+        "kind": "capture",
+        "file": "files/home.html",
+        "commit": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b",
+        "check": "footer shows app name and year",
+        "observed": "holds",
+        "route": "/",
+        "viewport": null,
+        "line": "Served home page HTML contains <footer>Ledgerly 2026</footer>.",
+        "role": "builder",
+        "surface": "Home page"
+      }
+    ]
+  },
+  "problems": [],
+  "stored_at": "2026-12-10T06:35:54.325Z"
+}

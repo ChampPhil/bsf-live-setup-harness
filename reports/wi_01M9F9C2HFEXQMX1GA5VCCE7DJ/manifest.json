@@ -1,0 +1,19 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-10/wi_01M9F9C2HFEXQMX1GA5VCCE7DJ/builder-1",
+  "artifacts": [
+    {
+      "id": "files/home.html",
+      "kind": "capture",
+      "file": "files/home.html",
+      "commit": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b",
+      "check": "footer shows app name and year",
+      "observed": "holds",
+      "route": "/",
+      "viewport": null,
+      "line": "Served home page HTML contains <footer>Ledgerly 2026</footer>.",
+      "role": "builder",
+      "surface": "Home page"
+    }
+  ]
+}
