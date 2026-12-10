@@ -1,0 +1,49 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48447522626,
+  "role": "triage",
+  "attempt": 1,
+  "work_item": "wi_01M9ERJ2KK7PM3HZ7PD4ZCKBH8",
+  "check_id": 148816790529,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48447522626",
+  "started_at": "2026-12-10T01:24:00.973Z",
+  "ended_at": "2026-12-10T01:25:25.547Z",
+  "finished": "success",
+  "spent_usd": 0.00320147,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read work item, conversation, and repo context",
+      "at": "2026-12-10T01:25:08.182Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Check existing API routes, middleware, and version history",
+      "at": "2026-12-10T01:25:13.729Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Write triage decision file and validate JSON",
+      "at": "2026-12-10T01:25:13.729Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T01:25:18.734Z"
+    },
+    {
+      "kind": "say",
+      "text": "I decided to proceed with this request.",
+      "at": "2026-12-10T01:25:18.734Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T01:25:18.734Z"
+    }
+  ]
+}
