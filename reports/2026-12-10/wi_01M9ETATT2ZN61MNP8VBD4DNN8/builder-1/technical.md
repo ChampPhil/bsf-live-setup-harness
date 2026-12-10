@@ -1,45 +1,45 @@
 ## Start here
 
-Two new files carry the whole change. Both live in a new folder, `app/api/build-info`. One is the route. The other is its unit test. No existing file is edited.
-
-The route answers `GET /api/build-info`. It checks the session first. A visitor with no session gets a 401. A signed-in user gets a 200 with the JSON `{"build":"1"}`.
+Two new files sit in one new folder, `app/api/build-info`. `route.ts` is the endpoint. `route.test.ts` is its unit test. Nothing else in the repository changes. The endpoint reuses the sign-in helper in `lib/auth.ts` and copies the shape of the CSV export route.
 
 ## app/api/build-info/route.ts
 
-This file copies the shape of the CSV export route at `app/invoices/export/route.ts`. That route is the closest existing example of an endpoint that must refuse visitors without redirecting them.
+This file defines `GET`. It first sets `dynamic` to `force-dynamic`, so Next.js never caches the answer. A cached answer could show a signed-in reply to a visitor.
 
-It exports `dynamic = "force-dynamic"`. This stops Next.js from caching the answer. A cached answer could be served to a visitor who has no session.
+The first statement in `GET` is `getServerSession(authOptions)`. The repository's lint rule `ledgerly/session-first` requires this for every route file. The session check must come before any other work.
 
-The `GET` function has a short doc comment. The repo asks for one on every function.
+If the session has no `user.orgId`, the route returns a plain 401 with the text "sign in first". That is the same text the CSV export uses. I did not use `requireUser()`. It redirects to `/login`, and a JSON endpoint should answer with a status code, not a redirect.
 
-Its first statement calls `getServerSession(authOptions)`. The lint rule `ledgerly/session-first` demands this for every route file. The check happens before anything else runs.
+If there is a session, the route returns `Response.json({ build: "1" })`. The value is fixed on purpose. It reads no environment value and no commit hash.
 
-If the session has no `user.orgId`, the route returns a plain 401 response with the text "sign in first". This is the same text the CSV export uses. It does not redirect. The helper `requireUser()` was not used because it redirects to `/login`. A JSON endpoint must answer 401 instead, so a caller can see the refusal.
-
-Otherwise the route returns `Response.json({ build: "1" })`. The value is fixed on purpose. The request asked for a constant. No commit hash, no environment variable and no database read is involved. The status is 200 and the content type is `application/json`.
+The route touches no money, no database query, and no Stripe or Resend call. So the org scoping and money rules do not apply here.
 
 ## app/api/build-info/route.test.ts
 
-This test follows `app/invoices/export/route.test.ts`. It replaces `next-auth` and `@/lib/auth` with `vi.mock`. It then imports the route and calls `GET()` directly.
+The test copies the pattern of `app/invoices/export/route.test.ts`. It mocks `next-auth` and `@/lib/auth` with `vi.mock`. Then it imports the route and calls `GET()`.
 
-The first case sets the session to `null`. It expects status 401. It also expects the body not to contain the word "build". This proves that nothing leaks to a visitor.
+Case one: the session is `null`. The test expects status 401. It also expects the body not to contain "build".
 
-The second case sets a session with `orgId` 7. It expects status 200. It expects the parsed body to equal `{ build: "1" }`.
+Case two: the session is `{ user: { orgId: 7 } }`. The test expects status 200 and a JSON body equal to `{ build: "1" }`.
 
-## What was checked
+## Why the shape is this way
 
-`npm test` passes, including the two new cases. `npm run lint` passes, including `ledgerly/session-first` on the new route.
+The route is deliberately tiny, with no helper functions and no shared module. The repository's other routes are written the same way, so a reviewer can compare them line by line. Every statement has a job. The import of `authOptions` feeds the session call. The `dynamic` export prevents caching. The two returns are the two outcomes in the spec. The doc comment follows the repository habit that functions carry one.
 
-On the running app I sent two requests with curl. With no cookie the answer was 401 "sign in first", with no Location header. With the sandbox's minted session cookie the answer was 200, `application/json`, body `{"build":"1"}`. The capture is in `files/build-info.txt`.
+## How a request flows
 
-## Why the change is shaped this way
+A request reaches the Next.js app router, which matches the folder name `build-info` under `app/api` to the new route file. There is no `middleware.ts` in this repository, so no earlier layer checks sign-in. The route itself is therefore the only gate. That is why the session check must be correct and must come first. The reply carries no cookies and sets no headers beyond the defaults for JSON or plain text.
 
-The request said nothing else changes. So the diff holds exactly the route and its test. No shared helper was pulled out of the CSV export, because that would edit a file the request did not name.
+## Checked
 
-The 401 body is plain text, not JSON. This matches the CSV export, so both routes refuse visitors in the same way. A caller checking the status code sees the same behaviour from either route.
-
-The test mocks only what the route imports. The route imports next-auth and the auth options and nothing else, so no database or vendor mock is needed. That keeps the test fast and free of network access.
+- The new test passes, with 2 cases.
+- `npm run lint` finishes clean, including the session-first rule.
+- On the running app, a signed-in request returned 200, `application/json` and `{"build":"1"}`.
+- On the running app, a request with no cookie returned 401 and no redirect.
+- `/invoices/export` still returned 200 for the signed-in test user.
 
 ## What was not tested
 
-I did not open the home page, `/dashboard`, `/invoices` or the CSV export in a browser. No code they use was changed, so I did not expect any difference. I did not test a session that is signed in but lacks an org.
+- I did not run the full `npm test` suite, only the new test file.
+- I did not click through the home page, `/dashboard` or `/invoices`. No code on those pages changed.
+- I did not check the response headers for a `Location` header by hand beyond reading the raw 401 reply, which had none.

@@ -1,27 +1,30 @@
 ## The problem
 
-The app had no way for a signed-in user, or a script acting for one, to ask which build it was talking to. Asking for the build-info address returned a "not found" error, because nothing lived there. The request was for a small endpoint that answers that question. It must be limited to people who are signed in, the same way the other routes are.
+Someone asked for a small web address on the app that tells a signed-in person which build they are using. Before this change, that address did not exist, so asking for it gave a "not found" answer. The request was narrow. It asked for a fixed answer, a sign-in requirement, and a test. Nothing more.
 
 ## The idea
 
-Add one address that returns a fixed small answer saying the build is "1". Put a session check in front of it, so a visitor without a session is turned away. The route is deliberately tiny. It exists to prove the pattern: sign-in check first, then a small JSON answer.
+Add one new address that answers with the number "1" to signed-in people and refuses everyone else. The refusal is a plain "sign in first" message with an error status. It is built the same way as the CSV export that already exists, so a reader who knows one route already knows this one.
 
 ## How it works, step by step
 
 1. A request arrives at `/api/build-info`.
-2. The route asks next-auth for the current session. This is the very first thing it does, as the project's lint rule requires.
-3. If the session has no organisation attached, the route stops. It answers 401 with the words "sign in first". It does not send the visitor to a login page.
-4. If there is a session, the route answers 200 with `{"build":"1"}` as JSON.
-5. A unit test covers both outcomes, with the session lookup replaced by a stand-in.
+2. The route asks the sign-in library who the visitor is. This is always the first thing it does, and the repository's lint rule enforces that.
+3. If the visitor is not signed in, the route stops. It replies 401 with "sign in first". It does not send them to the login page.
+4. If the visitor is signed in, the route replies 200 with the JSON `{"build":"1"}`.
+5. A unit test covers both outcomes, so a later change that breaks either one fails the build.
 
 ## What we chose not to do
 
-We did not read a real build number, commit hash or environment value. The request fixed the value at "1", so it is a constant. We did not add a link to the endpoint from any page. We did not touch the separate `/api/version` work, which has no sign-in and returns a different key. We did not use `requireUser()`, because it redirects to the login page. A redirect is the wrong answer for a JSON endpoint, because a program calling it would follow the redirect and receive an HTML page.
+- We did not use the helper that redirects to the login page. A program calling this address wants a status code it can read, not a page to follow.
+- We did not read a real build number or commit hash. The request fixed the value at "1".
+- We did not add a link to it from any page.
+- We did not touch the separate, open `/api/version` work, which has no sign-in and a different answer.
 
 ## What to watch for
 
-The 401 text is "sign in first", matching the CSV export, rather than the "not signed in" wording that appeared in the request summary. If someone expected different text, that is the one thing to change.
+This is a very small change, and its risk is low, because it reads no data and writes none.
 
-The route is marked as always dynamic. Removing that line could let a response be cached and shown to the wrong visitor.
+The number "1" never changes. If someone later expects it to track real releases, that needs a new request. The 401 text matches the CSV export, not the wording first quoted in the summary. Nothing on screen changes, so there is nothing to see in a browser.
 
-Because the value is fixed, the endpoint does not say anything true about a real deployment yet. If a real build number is wanted later, that is a separate change. Nothing else in the app changed, so existing pages and the CSV export should behave as before.
+A reviewer should also know that the lint rule and the tests together guard the sign-in check. If someone moves the check below other work, lint fails. If someone removes it, the first test fails. Both safety nets ran clean here.
