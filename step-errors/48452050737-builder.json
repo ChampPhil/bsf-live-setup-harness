@@ -1,0 +1,6 @@
+{
+  "step": "builder",
+  "detail": "No change needed: app/api/health/route.ts on main already returns ok:true with the database up, with a test beside it. The running app replied 200 {ok:true, db:\"up\"}, and I recorded that response.",
+  "kind": "nothing",
+  "at": "2026-12-10T01:57:24.632Z"
+}
