@@ -27,6 +27,15 @@
       "agent_ceiling_usd": 20.52,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-10T06:56:28.112Z"
+    },
+    {
+      "key": "48491224764-1-agent-verification-host",
+      "pipeline": "product_work",
+      "role": "verifier",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 20.35,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-10T06:58:05.312Z"
     }
   ],
   "settled": [
@@ -531,7 +540,7 @@
     "48490423407-1-research",
     "48490246851-1-build-host"
   ],
-  "updated_at": "2026-12-10T06:56:28.112Z",
+  "updated_at": "2026-12-10T06:58:05.312Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
