@@ -1,0 +1,6 @@
+{
+  "step": "builder",
+  "detail": "The fix (ok:true in the health success branch, plus tests) was already committed on this branch. This attempt captured the live GET /api/health reply (200, ok:true, db up) as evidence and wrote the PR report; no new code commit was needed.",
+  "kind": "nothing",
+  "at": "2026-12-10T03:32:57.634Z"
+}
