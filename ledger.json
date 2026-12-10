@@ -1,6 +1,6 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-10T07:15:31.284Z",
+  "updated_at": "2026-12-10T07:16:24.245Z",
   "open": [
     {
       "work_item": "wi_01M9E1X2Z06VVD6TY76M7PHB82",
@@ -76,9 +76,7 @@
       "created_at": "2026-12-10T06:14:09.993Z",
       "fingerprint": "sha256:132212d6afdea74dc9bfa6cd6aa6bab4509dfb712a3c2651b9d02e9897c66e32",
       "pr": 275,
-      "source_ref": "#272",
-      "request_kind": "feature",
-      "last_error": null
+      "source_ref": "#272"
     },
     {
       "work_item": "wi_01M9F9EPKJH2Q05T6D4KFG3S2J",
@@ -142,6 +140,12 @@
       "pr": 258
     },
     {
+      "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+      "status": "rejected",
+      "fingerprint": "sha256:76e32e74083e6fed2ed359f00df98a62c22936d9799387dfdb380e12d9d5e59f",
+      "pr": 260
+    },
+    {
       "work_item": "wi_01M9EB5EZKJ8PRMRE0QFQQDC56",
       "status": "rejected",
       "fingerprint": "sha256:6f513bf595d7ee607fe74760fafe26611389aeeb84617930e310f30fb497cefb",
@@ -157,12 +161,6 @@
       "work_item": "wi_01M9F8DHQNRS305K8XYFMRVFFH",
       "status": "rejected",
       "fingerprint": "sha256:cbdb352e41449e1fd8b889ad79fa8c9f9cb23da15c9369d6f48d5688a28eb550"
-    },
-    {
-      "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
-      "status": "rejected",
-      "fingerprint": "sha256:76e32e74083e6fed2ed359f00df98a62c22936d9799387dfdb380e12d9d5e59f",
-      "pr": 260
     }
   ],
   "merge_queue": []
