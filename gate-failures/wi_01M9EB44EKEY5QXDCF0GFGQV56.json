@@ -1,43 +1,25 @@
 {
   "head_sha": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
   "attempt": 1,
-  "recorded_at": "2026-12-10T03:27:29.653Z",
+  "recorded_at": "2026-12-10T06:47:22.208Z",
   "verifier": {
-    "verdict": "fail",
+    "verdict": "could_not_verify",
     "findings": []
   },
-  "acceptance": {
-    "attempt": 1,
-    "note": "The person who asked for this looked at what the change made, and would not accept it. Each item says what is wrong and names the capture it was seen in; that file is copied into `files_dir` (its `file`). Open it and look. Fix the cause in the change, then capture it again and look at the new capture. An item marked `still_there` was named on an earlier attempt and has not been fixed.",
-    "files_dir": "/tmp/gh-aw/agent/bsf/gate-failures/files",
-    "items": [
-      {
-        "surface": "ledgerly-api",
-        "where": "ledgerly-api",
-        "what": "Nothing was captured of this service response, so nobody has looked at what the change made."
-      }
-    ]
-  },
-  "repeated_failures": [
-    {
-      "check": "ledgerly-api: Nothing was captured of this service response, so nobody has looked at what the change made.",
-      "route": "ledgerly-api",
-      "observed": "Nothing was captured of this service response, so nobody has looked at what the change made."
-    }
-  ],
-  "repeated_note": "These already failed in an earlier attempt, for the same reason. The same change will fail the same way: change the approach.",
+  "final_attempt": true,
+  "note": "This is the last attempt before a person takes over. Patching the same approach again has not worked: read `history`, and if the same check failed before, change the approach rather than the details.",
   "items": [
+    {
+      "check": "factory/gates",
+      "conclusion": "failure",
+      "title": "A planned gate did not pass",
+      "summary": "static: not planned, skipped\nformal: not planned, skipped\nverification: not planned, skipped\nagent: planned, failure — FAILED\nagent: the verifier judged this commit and rejected it (2 findings)"
+    },
     {
       "check": "factory/pr-report",
       "conclusion": "failure",
       "title": "The PR does not show its proof",
       "summary": "What is missing:\n\n- there are no key things to focus on"
-    },
-    {
-      "check": "factory/gates",
-      "conclusion": "failure",
-      "title": "A planned gate did not pass",
-      "summary": "static: planned, success\nformal: not planned, skipped\nverification: planned, success\nagent: planned, failure — FAILED\nagent: the acceptance judge looked at what was made and said the person who asked would not accept it as finished"
     }
   ]
 }
