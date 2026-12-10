@@ -1,6 +1,5 @@
 {
   "schema": "evidence-manifest/1",
-  "media_prefix": "reports/2026-12-10/wi_01M9ETATT2ZN61MNP8VBD4DNN8/builder-1",
   "artifacts": [
     {
       "id": "files/build-info.txt",
@@ -13,6 +12,19 @@
       "viewport": null,
       "line": "Without a cookie the route answers 401 'sign in first'; with the test user's session it answers 200 application/json {\"build\":\"1\"}.",
       "role": "builder"
+    },
+    {
+      "id": "check.log",
+      "kind": "log",
+      "file": "check.log",
+      "commit": "",
+      "check": "signed-in 200 / anon 401",
+      "observed": "holds",
+      "route": "/api/build-info",
+      "viewport": null,
+      "line": "Signed in: 200 {\"build\":\"1\"}; anonymous: 401 'sign in first', no redirect; health 200 ok/db up.",
+      "role": "verifier",
+      "surface": "GET /api/build-info"
     }
   ]
 }
