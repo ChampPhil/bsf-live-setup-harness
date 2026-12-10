@@ -1,0 +1,55 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48448557024,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9ERZBXG0EJ9RPYWHVTEJQR9",
+  "check_id": 148822323609,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48448557024",
+  "started_at": "2026-12-10T01:35:34.395Z",
+  "ended_at": "2026-12-10T01:37:11.964Z",
+  "finished": "success",
+  "spent_usd": 0.2233774,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls; cat repo-prose.md; echo ---; cat …",
+      "at": "2026-12-10T01:36:45.065Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat work-item.json; echo; find data; bin/bsf …",
+      "at": "2026-12-10T01:36:50.478Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; /tmp/gh-aw/agent/bsf/bin/bsf --help 2>&1 | head -40; …",
+      "at": "2026-12-10T01:36:50.478Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; /tmp/gh-aw/agent/bsf/bin/bsf --help 2>&1 | grep -n …",
+      "at": "2026-12-10T01:36:55.479Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T01:37:00.484Z"
+    },
+    {
+      "kind": "say",
+      "text": "I didn't write a spec for this item because there's nothing to build.",
+      "at": "2026-12-10T01:37:05.487Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T01:37:05.487Z"
+    }
+  ]
+}
