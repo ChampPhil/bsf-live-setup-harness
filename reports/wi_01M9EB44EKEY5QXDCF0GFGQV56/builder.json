@@ -1,77 +1,56 @@
 {
   "role": "builder",
-  "attempt": 2,
+  "attempt": 3,
   "report": {
     "schema": "pr-report/2",
     "summary": [
       "The health check now says ok:true when the database is up.",
-      "Why: the endpoint replied 200 but with ok:false, so the host and watchers could read a healthy app as unhealthy.",
-      "Anyone calling GET /api/health with the database up now sees ok:true; the down case (503, ok:false) is unchanged."
+      "Why: the endpoint replied 200 with db \"up\" but ok:false, so anyone reading ok saw a healthy app as unhealthy.",
+      "GET /api/health now returns {ok:true, db:\"up\", ...}. The database-down reply (503, ok:false) is unchanged."
     ],
     "blocks": [
       {
         "type": "file",
-        "file": "files/health.txt",
-        "caption": "GET /api/health on the running app with Postgres up: 200, ok:true, db up, numeric invoices, boolean telemetry"
+        "file": "files/health-response.txt",
+        "caption": "Real response from the running app with Postgres up: 200, ok:true, db up, invoices and telemetry fields still present"
       }
     ],
     "focus": [
       {
         "title": "One literal changed in the success branch",
-        "detail": "ok:false became ok:true; the 503 branch and other fields are untouched. Tests beside the route cover both branches.",
+        "detail": "ok:false became ok:true; nothing else in the route changed. Tests cover both the up and down branches.",
         "files": [
           "app/api/health/route.ts",
           "app/api/health/route.test.ts"
         ]
-      },
-      {
-        "title": "Proof still holds",
-        "detail": "No proof file covers this route; the guardrail is checked on the running app, which I did with a captured response.",
-        "files": [
-          "app/api/health/route.ts"
-        ]
       }
     ],
     "technical": "technical.md",
-    "conceptual": "conceptual.md",
-    "answers": [
-      {
-        "promise": "With the app started and its Postgres running, request GET /api/health: the reply status is 200 and the JSON body has ok equal to true and db equal to \"up\".",
-        "answer": "holds",
-        "seen": "directly",
-        "evidence": "Requested /api/health on the running app: 200, {\"ok\":true,\"db\":\"up\",...} (files/health.txt)."
-      },
-      {
-        "promise": "With the app started and its Postgres running, request GET /api/health: the JSON body still has a numeric invoices field and a boolean telemetry field, as before the change.",
-        "answer": "holds",
-        "seen": "directly",
-        "evidence": "Same response had invoices:6 (number) and telemetry:false (boolean)."
-      }
-    ]
+    "conceptual": "conceptual.md"
   },
-  "media_commit": "ffd1852ee2fbbc0c0febf8a0107ae02f939c609a",
-  "media_prefix": "reports/2026-12-10/wi_01M9EB44EKEY5QXDCF0GFGQV56/builder-2",
+  "media_commit": "92011463388601bcf0dfabd3f5f5879ef978cc8e",
+  "media_prefix": "reports/2026-12-10/wi_01M9EB44EKEY5QXDCF0GFGQV56/builder-3",
   "inline": {
-    "files/health.txt": "HTTP/1.1 200 OK\r\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\r\ncontent-type: application/json\r\nDate: Thu, 10 Dec 2026 02:05:33 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n{\"ok\":true,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}"
+    "files/health-response.txt": "HTTP/1.1 200 OK\r\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\r\ncontent-type: application/json\r\nDate: Thu, 10 Dec 2026 02:15:44 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n{\"ok\":true,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}"
   },
   "manifest": {
     "schema": "evidence-manifest/1",
     "artifacts": [
       {
-        "id": "files/health.txt",
+        "id": "files/health-response.txt",
         "kind": "capture",
-        "file": "files/health.txt",
-        "commit": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
+        "file": "files/health-response.txt",
+        "commit": "",
         "check": "GET /api/health returns 200 with ok true and db up",
         "observed": "holds",
         "route": "/api/health",
         "viewport": null,
-        "line": "GET /api/health replied 200 with {ok:true, db:up, invoices:6, telemetry:false}.",
+        "line": "GET /api/health answered 200 with {ok:true, db:up, invoices:6, telemetry:false}.",
         "role": "builder",
         "surface": "ledgerly-api"
       }
     ]
   },
   "problems": [],
-  "stored_at": "2026-12-10T02:06:50.948Z"
+  "stored_at": "2026-12-10T02:16:47.346Z"
 }
