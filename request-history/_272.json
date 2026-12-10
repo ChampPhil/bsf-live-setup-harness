@@ -25,6 +25,13 @@
           "observed": "Nothing was captured of this service response, so nobody has looked at what the change made."
         }
       ]
+    },
+    {
+      "at": "2026-12-10T23:44:16.934Z",
+      "work_item": "wi_01M9F9CYT91PZ7BCSRXK0J6J28",
+      "kind": "pr_closed",
+      "pr": 275,
+      "note": "closed by ChampPhil"
     }
   ]
 }

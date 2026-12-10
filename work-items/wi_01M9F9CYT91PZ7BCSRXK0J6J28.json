@@ -15,7 +15,7 @@
   "body": "In the handler that receives payment notices from the payment provider, write one log line with the event's id when a notice arrives, before it does anything else. Change nothing else about how the handler behaves.",
   "priority": "normal",
   "fingerprint": "sha256:132212d6afdea74dc9bfa6cd6aa6bab4509dfb712a3c2651b9d02e9897c66e32",
-  "status": "in_review",
+  "status": "rejected",
   "runs": [
     "run_01M9FAQPNCV74WJ32375SV9G0B",
     "run_01M9FCDYYN9QF3TFZEVXNBYANP"
@@ -108,5 +108,6 @@
   },
   "last_error": null,
   "reverifies": 1,
-  "gate_reruns": 0
+  "gate_reruns": 0,
+  "closed_at": "2026-12-10T23:44:16.934Z"
 }
