@@ -15,10 +15,13 @@
   "body": "Add GET /api/version. It returns JSON {\"version\":\"1\"} with status 200 and needs no sign-in. Add a unit test for it. Nothing else changes.",
   "priority": "normal",
   "fingerprint": "sha256:2e710b2ea67e39538cc58faa3ab8fab1211e3a362198da0f5374808268bc908a",
-  "status": "queued",
-  "runs": [],
+  "status": "running",
+  "runs": [
+    "run_01M9ERKFFZXN0TD8R39HAQ46QB"
+  ],
   "pr": null,
   "parent": null,
   "related": [],
-  "spec": null
+  "spec": null,
+  "last_error": null
 }
