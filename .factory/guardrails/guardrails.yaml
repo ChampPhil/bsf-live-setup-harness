@@ -218,3 +218,31 @@ guardrails:
       - The first send makes the invoice sent and adds exactly one email log row.
       - The second send and the send of a paid invoice fail and add no email log row.
       - Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does.
+  - id: health-reply-names-database
+    kind: runtime
+    title: The health reply names the database state
+    rule: The health endpoint's reply always has a db field saying up or down.
+    scope:
+      - "health endpoint"
+    why: Whoever watches the endpoint needs to know which part is down, not only that something is.
+    origin: hardening
+    status: active
+    steps:
+      - Request /api/health.
+    must_be_true:
+      - The JSON reply has a db field.
+      - The db field is the word up or the word down.
+  - id: phone-gets-alert-in-hand
+    kind: runtime
+    title: A person's physical phone buzzes when an invoice is paid
+    rule: When an invoice is paid, the owner's own phone, held in hand, vibrates within five seconds.
+    scope:
+      - "health endpoint"
+    why: The owner wants to feel the payment arrive.
+    origin: hardening
+    status: active
+    steps:
+      - Pay an invoice in the running app.
+      - Hold a physical phone and feel whether it vibrates.
+    must_be_true:
+      - The phone vibrates within five seconds.
