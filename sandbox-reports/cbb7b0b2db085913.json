@@ -1,0 +1,12 @@
+{
+  "role": "verifier",
+  "needs": "A Stripe test key or stub that creates Checkout sessions",
+  "paths": [
+    "lib/stripe.ts"
+  ],
+  "why": "Pay-start on sent invoices cannot be exercised",
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "reported_at": "2026-12-10T03:42:57.714Z",
+  "last_reported_at": "2026-12-10T03:42:57.714Z",
+  "reports": 1
+}
