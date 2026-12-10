@@ -1,0 +1,24 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9F8DHQNRS305K8XYFMRVFFH",
+  "created_at": "2026-12-10T05:57:00.789Z",
+  "source": {
+    "kind": "issue",
+    "ref": "#269",
+    "actor": "ChampPhil",
+    "via": null
+  },
+  "trigger_class": "request",
+  "pipeline": "product_work",
+  "request_kind": "feature",
+  "title": "[Feature] Add a /api/version route",
+  "body": "Add a small public route at /api/version that answers 200 with a JSON body holding the app's version from package.json. It changes nothing else.",
+  "priority": "normal",
+  "fingerprint": "sha256:cbdb352e41449e1fd8b889ad79fa8c9f9cb23da15c9369d6f48d5688a28eb550",
+  "status": "in_conversation",
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null
+}

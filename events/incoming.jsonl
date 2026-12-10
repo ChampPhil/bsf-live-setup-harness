@@ -1,1 +1,0 @@
-{"id":1796882220789660,"kind":"issue_opened","at":"2026-12-10T05:57:00.789Z","actor":"ChampPhil","actor_association":"OWNER","actor_is_bot":false,"title":"[Feature] Add a /api/version route","body":"Add a small public route at /api/version that answers 200 with a JSON body holding the app's version from package.json. It changes nothing else.","ref":"#269","labels":[]}
