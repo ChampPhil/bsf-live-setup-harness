@@ -1,6 +1,6 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-10T01:52:32.144Z",
+  "updated_at": "2026-12-10T01:53:00.335Z",
   "open": [
     {
       "work_item": "wi_01M9E1X2Z06VVD6TY76M7PHB82",
@@ -74,18 +74,15 @@
       "status": "queued",
       "priority": "normal",
       "created_at": "2026-12-10T01:27:07.440Z",
-      "fingerprint": "sha256:e4c797079cde8d6a934de8f06e60bde9358b3a7a796d6bf2d9d3cf77b49d1e94",
-      "requeues": 2,
-      "last_error": "the run ended before the build (skipped)"
+      "fingerprint": "sha256:e4c797079cde8d6a934de8f06e60bde9358b3a7a796d6bf2d9d3cf77b49d1e94"
     },
     {
       "work_item": "wi_01M9ETATT2ZN61MNP8VBD4DNN8",
       "pipeline": "product_work",
-      "request_kind": "feature",
       "status": "in_conversation",
-      "fingerprint": "sha256:910fcf34c1cba0650490182f317b64bebba12a96364add24f0a7388c9517de3c",
       "priority": "normal",
       "created_at": "2026-12-10T01:50:51.714Z",
+      "fingerprint": "sha256:910fcf34c1cba0650490182f317b64bebba12a96364add24f0a7388c9517de3c",
       "source_ref": "#265"
     }
   ],
