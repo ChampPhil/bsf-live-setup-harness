@@ -15,8 +15,10 @@
   "body": "Add GET /api/build-info. It returns JSON {\"build\":\"1\"} with status 200. It requires a signed-in user, the same way the other routes do (check the session first). Add a unit test for it. Nothing else changes.",
   "priority": "normal",
   "fingerprint": "sha256:910fcf34c1cba0650490182f317b64bebba12a96364add24f0a7388c9517de3c",
-  "status": "queued",
-  "runs": [],
+  "status": "running",
+  "runs": [
+    "run_01M9ETZM06W0TNMCSWVYXN1M6P"
+  ],
   "pr": null,
   "parent": null,
   "related": [],
@@ -41,5 +43,6 @@
       "No link to it from any page."
     ],
     "details": "New file app/api/build-info/route.ts with `export const dynamic = \"force-dynamic\"`. It follows app/invoices/export/route.ts: `const session = await getServerSession(authOptions)` is the first statement, which meets the GUARDRAILS.md rule that every route handler except health, sign-in and the Stripe webhook must call requireUser/getServerSession first. If `!session?.user?.orgId` it returns `new Response(\"sign in first\", { status: 401 })`. Otherwise it returns `Response.json({ build: \"1\" })`. It does not use requireUser(), because that redirects to /login, which is wrong for a JSON endpoint. No database access, so the org_id scoping rule doesn't come into play. No new env settings. Test: app/api/build-info/route.test.ts mocks next-auth's getServerSession the way app/invoices/export/route.test.ts does (vi.mock), with one case for null → 401 and one for { user: { orgId: 7 } } → 200 with body {build:\"1\"}. No middleware exists, so this route is the only place the sign-in check happens. Doc comment on GET, as the repo's convention asks."
-  }
+  },
+  "last_error": null
 }
