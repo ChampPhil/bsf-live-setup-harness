@@ -1,37 +1,33 @@
 ## The problem
 
-The app had no way to ask "which build is this?" over the web. Someone who asks for that address today gets a "not found" reply. The request was for a small answer, available only to people who are signed in.
+Ledgerly is an invoicing app. Someone watching a deployment may want a quick way to ask the app which build is running. Before this change there was nowhere to ask. Asking the app for its build address got "not found".
 
-Other data addresses in this app already refuse visitors who are not signed in. A new one that forgot to do that would be a gap.
+The new answer must not be public. Every other data route in the app only answers people who are signed in. A build marker that anyone on the internet could read would break that habit.
 
 ## The idea
 
-Think of a door with a guard. The guard checks your badge first. No badge, and you hear "sign in first". With a badge, you get a small card that reads build 1.
+Think of a front desk with a visitor book. The desk will say one fixed phrase, "build 1", but only to someone who is signed in. Anyone else is told "sign in first" and gets nothing more.
 
-The card is fixed. It does not read any setting or file.
+The new address works like that desk. It checks who is asking before it does anything else. Then it answers with the fixed phrase or with the refusal.
 
 ## How it works, step by step
 
-1. A browser asks the app for the address `/api/build-info`. This is a route, meaning a web address that answers with data instead of a page.
-2. The route function `GET` first asks the login library, `getServerSession`, who the visitor is. That answer is the session.
-3. If the session has no organisation id (`orgId`), the route replies with status 401 and the text "sign in first". It does not redirect to a login page. A data endpoint should say "no", not send the caller elsewhere.
-4. If there is an `orgId`, the route replies with status 200 and the JSON `{"build":"1"}`.
-5. Two unit tests, in `route.test.ts`, pretend to be each visitor. They replace the login library with a fake, so they need no real login.
-
-The verifier saw both outcomes on the running app. It saw a signed-in 200 with `{"build":"1"}` and an anonymous 401 with no redirect.
+1. A browser or script sends a GET request to `/api/build-info`. A GET request only asks for information.
+2. The route (`app/api/build-info/route.ts`) asks the login library, `getServerSession`, who is calling. This is the first thing it does. The repo's lint rule `ledgerly/session-first` demands this.
+3. If the session has no organisation id (`orgId`), the route replies with status 401, which means "not allowed", and the text "sign in first". There is no redirect. The text does not contain the word "build".
+4. If there is an `orgId`, the route replies with status 200 and the JSON `{"build":"1"}`. The value is fixed in the code.
+5. A test file beside the route (`route.test.ts`) fakes the login library. It checks the no-session case gives 401 and the signed-in case gives 200 with `{"build":"1"}`.
 
 ## What we chose not to do
 
-We did not use `requireUser()`. It redirects to the login page, which is wrong for a data endpoint.
-
-The request said "not signed in" in one place. The CSV export and the agreed details use "sign in first", so that text was used.
-
-The build value is fixed at "1". There is no `/api/version` route and no link to the endpoint. Nothing else changes.
+- We did not use `requireUser()`. It sends a visitor to the login page. A data endpoint should answer 401, so scripts can tell they are refused.
+- We did not read the build from a setting or from git. The request fixed the value at "1".
+- We did not add `/api/version` or any link to the new route. The request said nothing else changes.
+- The request text said "not signed in" for the refusal. The CSV export and the agreed plan use "sign in first", so the route copies the export.
 
 ## What to watch for
 
-The value "1" is a constant. If someone later expects it to follow real releases, it will need a source.
-
-A lint rule, `ledgerly/session-first`, requires the session check to be the first statement in each route. Keep it first.
-
-Not seen in the app: the org-scoped invoice journeys, the payment webhook and send/pay. The CSV export and `/dashboard` were not opened either. The diff touches none of that code, but that is reasoning, not observation.
+- The value "1" is a constant. If someone wants a real build number later, they must change the route and its test together.
+- The route stays behind the sign-in check. The lint rule enforces that, and lint passed.
+- Some factory checks were not run. These were: org isolation of invoices, the Stripe payment notice, and send and pay. The verifier marked them `not_checked`. The change touches none of that code, since it adds only two new files, but nobody exercised those paths.
+- The verifier's own log shows the signed-in 200 only. The 401 case was captured by the builder, and the unit test also covers it. The verifier's report says it saw the 401 directly.
