@@ -85,5 +85,14 @@
     "activity/48410252249/spec-1.json",
     "activity/48410252249/triage-1.json",
     "activity/48437415982/briefer-1.json"
+  ],
+  "human_corrections": [
+    {
+      "at": "2026-12-10T00:11:16.341Z",
+      "by": "ChampPhil",
+      "kind": "human_push",
+      "text": "Install the newest factory; hold the version one step behind for the upgrade proof [skip ci]; Upgrade the software factory to 2.0.0 (#264); Add seven guardrails from the finder and fix what already broke them (#254); Health check: ok is true when the database is up (#258); Install the newest factory; budget back to the authorized cap [skip ci]; Install the newest factory [skip ci]; Install the newest factory; put back the repository's own rule pack [skip ci]; Merge branch 'main' into factory/reword-tagline-f165c34825490feb\nFiles changed: .factory/bin/MANIFEST, .factory/bin/VERSION, .factory/bi",
+      "url": "https://github.com/ChampPhil/bsf-live-setup-harness/compare/c53ec342c9b08128b80e251e7d492e64111b83c2...a005fff47a5a997fcc6627d85eea185b4b0f53df"
+    }
   ]
 }

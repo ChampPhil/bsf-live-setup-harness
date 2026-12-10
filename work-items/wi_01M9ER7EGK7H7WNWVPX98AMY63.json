@@ -1,0 +1,24 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9ER7EGK7H7WNWVPX98AMY63",
+  "created_at": "2026-12-10T01:14:03.667Z",
+  "source": {
+    "kind": "dashboard",
+    "ref": null,
+    "actor": "ChampPhil",
+    "via": null
+  },
+  "trigger_class": "request",
+  "pipeline": "product_work",
+  "request_kind": "feature",
+  "title": "[Feature] Add a version endpoint",
+  "body": "Add GET /api/version. It returns JSON {\"version\":\"1\"} with status 200 and needs no sign-in. Add a unit test for it. Nothing else changes.",
+  "priority": "normal",
+  "fingerprint": "sha256:2e710b2ea67e39538cc58faa3ab8fab1211e3a362198da0f5374808268bc908a",
+  "status": "queued",
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null
+}
