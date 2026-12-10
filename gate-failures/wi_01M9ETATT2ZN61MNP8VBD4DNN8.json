@@ -1,0 +1,31 @@
+{
+  "head_sha": "30ca39729b85f7ea6f0e0f60c9f87ebe4e255936",
+  "attempt": 1,
+  "recorded_at": "2026-12-10T02:32:29.252Z",
+  "verifier": {
+    "verdict": "could_not_verify",
+    "findings": []
+  },
+  "final_attempt": true,
+  "note": "This is the last attempt before a person takes over. Patching the same approach again has not worked: read `history`, and if the same check failed before, change the approach rather than the details.",
+  "items": [
+    {
+      "check": "factory/pr-report",
+      "conclusion": "failure",
+      "title": "The PR does not show its proof",
+      "summary": "What is missing:\n\n- there are no key things to focus on\n\nWorth knowing, and not a reason to hold the PR:\n\n- this change touches the UI, and no role recorded a video of it working. A video may be attached; its absence does not fail this check."
+    },
+    {
+      "check": "factory/gates",
+      "conclusion": "failure",
+      "title": "A planned gate did not pass",
+      "summary": "static: planned, success\nformal: not planned, skipped\nverification: planned, success\nagent: planned, failure — FAILED\nagent: the verifier could not check 3 things, and only a person can give what is missing: \"Guardrail check: Only the signed-in org sees its own invoices. Do: Sign in as a user of one organisation and note an invoice id that belongs to a different organisation.; Open the invoice list and the CSV export.; Open the other organisation's invoice page by its id.; Submit send and pay for the other organisation's invoice id.. Then this must be true: The list and the CSV contain only invoices of the signed-in organisation.; The other organisation's invoice page shows not found, with none of its numbers or customer details.; Send and pay for that invoice fail, and its status and email log are unchanged..\": Change adds only an unrelated new route and touches none of this code; I did not drive this journey in the app in this run. (and 2 more)"
+    },
+    {
+      "check": "factory/pr-report",
+      "conclusion": null,
+      "title": "Waiting for the gates and the verifier",
+      "summary": "Nothing is wrong yet: the gates and the verifier has not finished on this commit, and the proof it produces is part of this PR. This check is judged again as soon as factory/gates reports."
+    }
+  ]
+}
