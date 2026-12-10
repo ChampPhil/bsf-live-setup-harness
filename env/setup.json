@@ -1,6 +1,6 @@
 {
-  "stage": "pr",
-  "waiting_on": "the pull request being opened (factory-setup-pr.yml)",
+  "stage": "done",
+  "waiting_on": "you: review and merge pull request #279",
   "failures": {},
   "last_failure": {
     "step": "boot",
@@ -11,6 +11,6 @@
   },
   "retry": null,
   "request": "{\"reports\":[{\"role\":\"verifier\",\"needs\":\"STRIPE_SECRET_KEY (Stripe test key) in the sandbox app environment and egress to api.stripe.com\",\"paths\":[\"lib/stripe.ts\",\"app/invoices/actions.ts\"],\"why\":\"Pay on a sent invoice calls Stripe to create a checkout session; without the key the action throws a 500, so the redirect to Stripe checkout cannot be observed.\",\"key\":\"60a80e62f1b03e89\",\"work_item\":\"wi_01M9H01ZCSD3JV8KPV7AB3G499\"}]}",
-  "pull": null,
-  "updated_at": "2026-12-10T22:41:22.640Z"
+  "pull": 279,
+  "updated_at": "2026-12-10T22:43:15.539Z"
 }
