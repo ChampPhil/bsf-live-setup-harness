@@ -7,7 +7,7 @@
     "gardening": 8.0182,
     "hardening": 13.3094,
     "review": 3.1428,
-    "conflict": 4.9497
+    "conflict": 5.0316
   },
   "inflight": [
     {
@@ -18,19 +18,9 @@
       "agent_ceiling_usd": 3,
       "detection_ceiling_usd": 0,
       "started_at": "2026-12-10T01:50:58.259Z"
-    },
-    {
-      "key": "48452050737-1-build-host",
-      "pipeline": "conflict",
-      "role": "builder",
-      "model": "claude-sonnet-5-5",
-      "agent_ceiling_usd": 33.35,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-10T01:55:01.103Z"
     }
   ],
   "settled": [
-    "46235280635-1-writer",
     "refusal-probe-1795934595976",
     "46235315247-1-writer",
     "46235606559-1-writer",
@@ -529,9 +519,10 @@
     "48450495244-1-hardener",
     "48450351409-1-build-host",
     "48450495244-1-spec",
-    "48452060983-1-hardener"
+    "48452060983-1-hardener",
+    "48452050737-1-build-host"
   ],
-  "updated_at": "2026-12-10T01:58:32.149Z",
+  "updated_at": "2026-12-10T01:59:24.113Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -884,6 +875,11 @@
       "role": "hardener",
       "usd": 0.0905,
       "at": "2026-12-10T01:58:32.149Z"
+    },
+    {
+      "role": "builder",
+      "usd": 0.0819,
+      "at": "2026-12-10T01:59:24.113Z"
     }
   ]
 }
