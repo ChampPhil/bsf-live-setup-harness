@@ -1,0 +1,1 @@
+{"id":1796883221039676,"kind":"issue_opened","at":"2026-12-10T06:13:41.039Z","actor":"ChampPhil","actor_association":"OWNER","actor_is_bot":false,"title":"[Feature] Show the current year in the home page footer","body":"Add a small footer line to the home page that says the app name and the current year, for example 'Ledgerly 2026'. Change nothing else.","ref":"#271","labels":[]}
