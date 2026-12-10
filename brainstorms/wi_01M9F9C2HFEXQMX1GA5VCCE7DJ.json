@@ -63,9 +63,7 @@
   "understood": "A small footer line at the bottom of the home page showing the app name and the current year, for example \"Ledgerly 2026\". Nothing else on the home page or any other page changes.\nPromises (each must be true when it is done):\n1. The home page shows a footer line below the sign-in link that reads the app name followed by the current year, e.g. \"Ledgerly 2026\".\n2. The footer's year is the year on the day the page is viewed, not the year the app was built, so it rolls over on its own in a new year.\n3. The footer uses the same app name as the home page heading, so a deployment that renames the app shows its own name in the footer.\n4. The footer appears only on the home page; the dashboard, invoices, billing and sign-in pages look exactly as before.\n5. The rest of the home page (heading, tagline, sign-in link) is unchanged and the sign-in link still leads to the sign-in page.\nDecided: Footer goes on the home page only, not on every page.; Text is exactly app name, a space, and the four-digit year; nothing else.\nLeft out: A site-wide footer in the shared layout.; Copyright symbol, links, or any other footer text.; The home page tagline changes requested in other open work.\nDetails: Edit app/page.tsx only: add a <footer> after the sign-in paragraph inside the home section, rendering `{appName()} {new Date().getFullYear()}`, using appName() from lib/brand.ts. The home page is currently statically prerendered (no `dynamic` export), so add `export const dynamic = \"force-dynamic\"` to app/page.tsx so the year is computed per request, matching how other pages in the repo opt into request-time rendering. The year comes from the server clock (UTC in a typical deployment); around midnight on New Year's Eve it may differ from the visitor's local year, which is acceptable for a footer. Optionally factor a tiny pure helper (e.g. footerText(name, date)) into lib/ with a sibling .test.ts per repo taste; not required. Keeps the guardrail 'The home page shows the app name and a working sign-in link'. No env settings, no queries, no Stripe/Resend. Other open items (two tagline changes) touch line 7 of the same file; no overlap in content.",
   "open": [],
   "issue": 271,
-  "state": "writing",
-  "holder": "48485533822",
-  "heartbeat_at": "2026-12-10T06:23:31.071Z",
+  "state": "agreed",
   "summaries": [
     {
       "build": "A small footer line at the bottom of the home page showing the app name and the current year, for example \"Ledgerly 2026\". Nothing else on the home page or any other page changes.",
@@ -92,5 +90,11 @@
     }
   ],
   "last_comment_id": 7577306183,
-  "spent_usd": 0.079
+  "spent_usd": 0.079,
+  "agreed": {
+    "version": 1,
+    "by": "ChampPhil",
+    "at": "2026-12-10T06:23:40.135Z"
+  },
+  "closed_at": "2026-12-10T06:23:40.135Z"
 }
