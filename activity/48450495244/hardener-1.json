@@ -1,0 +1,62 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48450495244,
+  "role": "hardener",
+  "attempt": 1,
+  "work_item": "wi_01M9ERZBXG0EJ9RPYWHVTEJQR9",
+  "check_id": 148825690369,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48450495244",
+  "started_at": "2026-12-10T01:42:54.552Z",
+  "ended_at": "2026-12-10T01:44:24.815Z",
+  "finished": "success",
+  "spent_usd": 0.0776936,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T01:42:58.976Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T01:43:12.266Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T01:43:14.001Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T01:43:14.270Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T01:43:14.459Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && ls && head -c 3000 …",
+      "at": "2026-12-10T01:44:13.362Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T01:44:13.362Z"
+    },
+    {
+      "kind": "say",
+      "text": "I made no changes.",
+      "at": "2026-12-10T01:44:18.723Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T01:44:18.723Z"
+    }
+  ]
+}
