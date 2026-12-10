@@ -1,0 +1,114 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48464521880,
+  "role": "builder",
+  "attempt": 2,
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "check_id": 148873968108,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48464521880",
+  "started_at": "2026-12-10T03:29:52.086Z",
+  "ended_at": "2026-12-10T03:32:51.431Z",
+  "finished": "success",
+  "spent_usd": 0.1808405,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T03:29:59.905Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T03:30:07.673Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T03:30:09.876Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T03:30:10.119Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T03:30:10.344Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; git log --stat -3 | head …",
+      "at": "2026-12-10T03:31:51.551Z"
+    },
+    {
+      "kind": "say",
+      "text": "The code change is already committed.",
+      "at": "2026-12-10T03:31:51.551Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat app.json | head -30; cat …",
+      "at": "2026-12-10T03:31:51.551Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; for i in $(seq 30); do …",
+      "at": "2026-12-10T03:31:51.551Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; B=/tmp/gh-aw/agent/bsf/bin/bsf; $B picture show --guidance | …",
+      "at": "2026-12-10T03:32:07.110Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now the report.",
+      "at": "2026-12-10T03:32:07.110Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; cat > report.json <<'E'",
+      "at": "2026-12-10T03:32:12.113Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; /tmp/gh-aw/agent/bsf/bin/bsf check --role builder 2>&1 | …",
+      "at": "2026-12-10T03:32:12.113Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; cat > technical.md <<'E'",
+      "at": "2026-12-10T03:32:27.643Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/report; python3 - <<'E'",
+      "at": "2026-12-10T03:32:37.653Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T03:32:37.653Z"
+    },
+    {
+      "kind": "say",
+      "text": "The health fix was already committed on this branch, so this attempt added no code.",
+      "at": "2026-12-10T03:32:42.654Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T03:32:42.654Z"
+    }
+  ]
+}
