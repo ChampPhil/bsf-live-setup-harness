@@ -1,16 +1,10 @@
 {
-  "stage": "done",
-  "waiting_on": "you: review and merge pull request #255",
+  "stage": "not-started",
+  "waiting_on": "setup to start",
   "failures": {},
-  "last_failure": {
-    "step": "boot",
-    "code": "boot-missed",
-    "detail": "reached static: build failed (npm run build)\nThe recipe claimed \"renders\" and the boot reached \"static\".\n\nThe build step failed (exit 1): npm run build\n> ledgerly@0.4.2 build\n> next build\n\n   ▲ Next.js 15.5.29\n\n   Creating an optimized production build ...\n ✓ Compiled successfully in 2.7s\n   Linting and checking validity of types ...\n\n\n ⚠ The Next.js plugin was not detected in your ESLint configuration. See https://nextjs.org/docs/app/api-reference/config/eslint#migrating-existing-config\n\nFailed to compile.\n\n./app/dashboard/page.tsx\n5:8  Error: 'Stripe' is defined but never used.  @typescript-eslint/no-unused-vars\n\ninfo  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules",
-    "at": "2026-12-09T19:02:04.335Z",
-    "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48380397056"
-  },
+  "last_failure": null,
   "retry": null,
-  "request": "{\"reports\":[{\"role\":\"picture\",\"needs\":\"The sandbox starts \\\"npx next dev -H 127.0.0.1 -p 3000 (against local Postgres, after db:reset)\\\" (the ledgerly-web surface)\",\"paths\":[\".factory/sandbox/manifest.json\"],\"why\":\"The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Next.js App Router pages: landing (app/page.tsx), /login, /dashboard, /invoices, /invoices/[id], /settings/billing. Server-rendered, auth via requireUser() in lib/auth.ts. No breakpoints or device sizes in the repo.\",\"key\":\"652dcaa70d8231a0\"},{\"role\":\"picture\",\"needs\":\"The sandbox starts \\\"npx next dev -H 127.0.0.1 -p 3000\\\" (the ledgerly-api surface)\",\"paths\":[\".factory/sandbox/manifest.json\"],\"why\":\"The picture agent started it by hand and it answered, but the sandbox's manifest does not run it. Evidence: Route handlers: GET /api/health (db count), POST /api/webhooks/stripe (signature-checked, records payment), next-auth at /api/auth/*, GET /invoices/export (CSV, 401 without session).\",\"key\":\"b18889cb10661d2c\"}]}",
-  "pull": 255,
-  "updated_at": "2026-12-09T19:13:52.298Z"
+  "request": "{\"reports\":[{\"role\":\"verifier\",\"needs\":\"a Stripe test key\",\"paths\":[\"lib/stripe.ts\"],\"why\":\"Checkout redirect for a sent invoice cannot be seen with the dummy key.\",\"key\":\"6272bdd603bbca65\",\"work_item\":\"wi_01M9E2TGQ8JAFTRQ2701D28X37\"},{\"role\":\"verifier\",\"needs\":\"A Stripe test key or stub that creates Checkout sessions\",\"paths\":[\"lib/stripe.ts\"],\"why\":\"Pay-start on sent invoices cannot be exercised\",\"key\":\"cbb7b0b2db085913\",\"work_item\":\"wi_01M9EB44EKEY5QXDCF0GFGQV56\"}]}",
+  "pull": null,
+  "updated_at": "2026-12-10T06:14:08.758Z"
 }
