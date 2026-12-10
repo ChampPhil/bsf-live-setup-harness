@@ -1,26 +1,24 @@
 ## The problem
 
-The app has a health address meant for programs. The host that runs the app and the person watching it use that address to learn whether the app is alive. When the database was working, the endpoint answered with a success status and said the database was up, but it also said the overall result was false. The two halves of the answer disagreed. Anyone or anything that reads the overall result would conclude the app was unhealthy when it was fine.
+The app exposes a status address that other programs and people use to learn one thing: is the app alive? The hosting platform polls it, and a person watching the app glances at it. The reply is a small piece of JSON with a yes-or-no health field. When the database was working, the reply said the database was up and carried a normal success status. Yet the health field said no. The reply contradicted itself. A tool that reads that field would decide a healthy app was broken, and a person would have to know to ignore it.
 
 ## The idea
 
-The owners agreed on a rule: when the database answers, the health endpoint replies with success and an overall result of true. The code did not keep that rule because the success branch had the wrong value written into it. The fix is to make the value match the rule.
+The owners agreed a rule: when the database answers, the health address replies with success and a health field of yes. The code simply did not keep it. The fix is to make the code say what the rule says, by flipping the single wrong value from no to yes. Nothing about how health is measured changes; only the label it reports.
 
 ## How it works, step by step
 
 1. Someone requests `GET /api/health`.
-2. The handler asks the database for the number of invoices.
-3. If the database answers, the handler replies with status 200 and a body saying `ok: true`, `db: "up"`, the invoice count, and whether telemetry is on. Before this change that first field said `false`.
-4. If the database does not answer, the handler replies with status 503 and `ok: false`, `db: "down"`, and the error message. This part is the same as before.
+2. The route asks the database for a count of invoices. This doubles as the check that the database is reachable.
+3. If the database answers, the route replies 200 with `ok: true`, `db: "up"`, the invoice count and whether telemetry is enabled. Before, step 3 said `ok: false`.
+4. If the database does not answer, the route replies 503 with `ok: false`, `db: "down"` and the error message. This is unchanged.
 
-I confirmed step 3 on the running app and kept the response as evidence. Tests beside the route check both outcomes with the database simulated.
+A small test beside the route checks both replies using a stand-in for the database, so the rule stays kept in future changes.
 
 ## What we chose not to do
 
-We did not change how health is decided, add new fields, or rework the route. The count query is not limited to one organisation. The repository's rules would normally require that. It was already so. It is outside this request, so we left it. We did not touch documentation, because it already says the endpoint answers 200 when the database is reachable.
+We did not touch the failure reply, the invoice count, or the telemetry flag. We did not rework the count query. Other queries in this app are scoped to an organisation. This one is a whole-app liveness probe. Changing it was not asked for. We did not add new fields or change status codes. There was only one way to keep the rule, so there was no choice to put to a person.
 
 ## What to watch for
 
-This section is short on purpose, because the change is small and easy to review in one glance.
-
-The only visible difference is the one value, `ok`, flipping from false to true when the database is up. Anything that was written to treat `ok: false` on a 200 as normal would now behave differently, though that would be an odd thing to depend on. The down case is unchanged, so alerts based on the 503 status keep working. Nothing on screen changes, since this is an interface for programs.
+A caller might have read `ok: false` from a healthy app and worked around it. That caller now sees `ok: true`. This is the intended behaviour. A caller that depended on the wrong value would change. Nothing else visible changes: no screens, no settings, no data. I confirmed the live reply is `200 {"ok":true,"db":"up","invoices":6,"telemetry":false}`. The database-down path was not exercised on the live app.
