@@ -59,16 +59,6 @@
       "fingerprint": "sha256:e4c797079cde8d6a934de8f06e60bde9358b3a7a796d6bf2d9d3cf77b49d1e94"
     },
     {
-      "work_item": "wi_01M9F9C2HFEXQMX1GA5VCCE7DJ",
-      "pipeline": "product_work",
-      "status": "in_review",
-      "priority": "normal",
-      "created_at": "2026-12-10T06:13:41.039Z",
-      "fingerprint": "sha256:f0fac2c3a4bb262b68ec4490567b74475055e18806a50d241e611180b13e9174",
-      "pr": 274,
-      "source_ref": "#271"
-    },
-    {
       "work_item": "wi_01M9F9CYT91PZ7BCSRXK0J6J28",
       "pipeline": "product_work",
       "status": "in_review",
@@ -161,6 +151,12 @@
       "work_item": "wi_01M9F8DHQNRS305K8XYFMRVFFH",
       "status": "rejected",
       "fingerprint": "sha256:cbdb352e41449e1fd8b889ad79fa8c9f9cb23da15c9369d6f48d5688a28eb550"
+    },
+    {
+      "work_item": "wi_01M9F9C2HFEXQMX1GA5VCCE7DJ",
+      "status": "rejected",
+      "fingerprint": "sha256:f0fac2c3a4bb262b68ec4490567b74475055e18806a50d241e611180b13e9174",
+      "pr": 274
     }
   ],
   "merge_queue": []

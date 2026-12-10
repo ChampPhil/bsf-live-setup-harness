@@ -15,7 +15,7 @@
   "body": "Add a small footer line to the home page that says the app name and the current year, for example 'Ledgerly 2026'. Change nothing else.",
   "priority": "normal",
   "fingerprint": "sha256:f0fac2c3a4bb262b68ec4490567b74475055e18806a50d241e611180b13e9174",
-  "status": "in_review",
+  "status": "rejected",
   "runs": [
     "run_01M9F9ZHA295A828C498TMZBCZ",
     "run_01M9FBB7N5XWY1G8K75ZXQC2PA"
@@ -111,5 +111,6 @@
   },
   "last_error": null,
   "reverifies": 0,
-  "gate_reruns": 0
+  "gate_reruns": 0,
+  "closed_at": "2026-12-10T11:31:34.895Z"
 }
