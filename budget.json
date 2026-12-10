@@ -18,6 +18,15 @@
       "agent_ceiling_usd": 7.04,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-10T02:00:01.254Z"
+    },
+    {
+      "key": "48453000624-1-build-host",
+      "pipeline": "gardening",
+      "role": "builder",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 5.15,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-10T02:03:14.361Z"
     }
   ],
   "settled": [
@@ -522,7 +531,7 @@
     "48452050737-1-build-host",
     "48451701512-1-talk"
   ],
-  "updated_at": "2026-12-10T02:01:45.380Z",
+  "updated_at": "2026-12-10T02:03:14.361Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
