@@ -19,11 +19,11 @@
       "kind": "capture",
       "file": "files/health.txt",
       "commit": "",
-      "check": "GET /api/health returns 200 with ok true, db up, numeric invoices, boolean telemetry",
+      "check": "GET /api/health with db up returns 200 ok:true db:up, numeric invoices, boolean telemetry",
       "observed": "holds",
       "route": "/api/health",
       "viewport": null,
-      "line": "Live response is 200 with {ok:true, db:up, invoices:6, telemetry:false}.",
+      "line": "GET /api/health returned 200 with {ok:true, db:up, invoices:6, telemetry:false}.",
       "role": "builder",
       "surface": "ledgerly-api"
     }
