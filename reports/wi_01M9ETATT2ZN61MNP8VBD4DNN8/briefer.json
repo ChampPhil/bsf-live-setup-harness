@@ -5,57 +5,62 @@
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "Not fully verified: three guardrail journeys (org-scoped invoices, payment webhook, send/pay) were not exercised; the CSV export and /dashboard were not opened.",
-      "Adds GET /api/build-info: 200 {\"build\":\"1\"} for a signed-in user, 401 \"sign in first\" otherwise, plus a two-case unit test.",
-      "Nothing visible changes in the app's pages; this is a new, unlinked endpoint."
+      "Adds GET /api/build-info: 200 {\"build\":\"1\"} for signed-in users, 401 \"sign in first\" otherwise. Plus a unit test.",
+      "Unchecked: org isolation, Stripe webhook, send/pay guardrail checks (verifier: not_checked); code untouched.",
+      "Users see nothing new; the URL was a 404 before."
     ],
     "blocks": [
       {
         "type": "diagram",
-        "title": "What happens when /api/build-info is requested",
-        "mermaid": "flowchart LR\n  A[Request GET /api/build-info] --> B[GET in route.ts]\n  B --> C[getServerSession authOptions]\n  C -->|no session.user.orgId| D[401 sign in first]\n  C -->|orgId present| E[200 build 1]"
+        "title": "How a request to /api/build-info is answered",
+        "mermaid": "flowchart LR\n  A[Caller] --> B[GET in route.ts]\n  B --> C[getServerSession]\n  C -->|no orgId| D[401 sign in first]\n  C -->|has orgId| E[200 build 1]"
       },
       {
         "type": "file",
-        "file": "@verifier/check.log",
-        "caption": "The verifier's live requests: signed in gets 200 with {\"build\":\"1\"}, anonymous gets 401 \"sign in first\", and the health check still answers ok. Look at the two status codes in brackets."
+        "file": "@builder/files/signed-out.txt",
+        "caption": "A request with no cookie: status 401, plain text 'sign in first', no Location header. Look for the missing redirect and for the word build being absent."
       },
       {
         "type": "file",
-        "file": "@builder/files/build-info.txt",
-        "caption": "The builder's raw curl output with headers. It shows the 200 reply is application/json and the 401 reply is plain text with no Location header, so there is no redirect."
+        "file": "@verifier/curl.log",
+        "caption": "The verifier's signed-in request: 200, application/json, body {\"build\":\"1\"}. It then shows the other pages, still 200, and the CSV still downloading."
+      },
+      {
+        "type": "file",
+        "file": "@verifier/tests.log",
+        "caption": "Test run: app/api/build-info/route.test.ts passes with 2 tests, and lint ends with no errors. The skipped integration file was already skipped."
       }
     ],
     "focus": [
       {
-        "title": "Unverified guardrail journeys",
-        "detail": "The verifier marked the org-scoped invoices, payment webhook and send/pay journeys not_checked. The diff touches none of that code, but nobody drove them in the app.",
+        "title": "Some guardrail checks were not run",
+        "detail": "Org isolation, the Stripe payment notice and send/pay were not_checked. The change adds only two files, but nobody exercised them.",
         "files": [
           "app/api/build-info/route.ts"
         ]
       },
       {
-        "title": "Acceptance check 5 only partly seen",
-        "detail": "The home page and sign-in link were checked. /dashboard, /invoices and the CSV export were not shown opened; the verifier relied on the diff adding only two files.",
+        "title": "Session check comes first",
+        "detail": "The route must keep getServerSession as its first statement and return 401 without a redirect. The lint rule and the tests guard this.",
         "files": [
           "app/api/build-info/route.ts",
           "app/api/build-info/route.test.ts"
         ]
       },
       {
-        "title": "Signed-in means an org id",
-        "detail": "The route returns 401 unless the session has user.orgId, the same test the CSV export uses. A session without an org is refused.",
+        "title": "The 401 proof is the builder's",
+        "detail": "The verifier's saved log shows only the signed-in 200. The 401 capture is the builder's, and the unit test also covers it.",
         "files": [
-          "app/api/build-info/route.ts"
+          "app/api/build-info/route.test.ts"
         ]
       }
     ],
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "7c5cca147e1f444391f09ef4775966477ecf1e40",
+  "media_commit": "d33480c7262403ae195322e620606f14dffbbfcb",
   "media_prefix": "reports/2026-12-10/wi_01M9ETATT2ZN61MNP8VBD4DNN8/briefer-1",
   "inline": {},
   "problems": [],
-  "stored_at": "2026-12-10T02:29:13.422Z"
+  "stored_at": "2026-12-10T03:41:44.254Z"
 }
