@@ -1,0 +1,13 @@
+{
+  "role": "verifier",
+  "needs": "STRIPE_SECRET_KEY (Stripe test key) in the sandbox app environment and egress to api.stripe.com",
+  "paths": [
+    "lib/stripe.ts",
+    "app/invoices/actions.ts"
+  ],
+  "why": "Pay on a sent invoice calls Stripe to create a checkout session; without the key the action throws a 500, so the redirect to Stripe checkout cannot be observed.",
+  "work_item": "wi_01M9H01ZCSD3JV8KPV7AB3G499",
+  "reported_at": "2026-12-10T22:15:43.583Z",
+  "last_reported_at": "2026-12-10T22:15:43.583Z",
+  "reports": 1
+}
