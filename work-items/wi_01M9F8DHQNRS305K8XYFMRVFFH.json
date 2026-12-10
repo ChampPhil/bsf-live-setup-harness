@@ -15,10 +15,11 @@
   "body": "Add a small public route at /api/version that answers 200 with a JSON body holding the app's version from package.json. It changes nothing else.",
   "priority": "normal",
   "fingerprint": "sha256:cbdb352e41449e1fd8b889ad79fa8c9f9cb23da15c9369d6f48d5688a28eb550",
-  "status": "in_conversation",
+  "status": "rejected",
   "runs": [],
   "pr": null,
   "parent": null,
   "related": [],
-  "spec": null
+  "spec": null,
+  "closed_at": "2026-12-10T06:12:54.481Z"
 }
