@@ -1,0 +1,37 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9F8DR2KFSMKH8T75WB83KM6",
+  "work_item": "wi_01M9F8DHQNRS305K8XYFMRVFFH",
+  "pipeline": "product_work",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-10T05:57:07.283Z",
+  "ended_at": "2026-12-10T06:13:16.848Z",
+  "duration_sec": 970,
+  "outcome": "rejected",
+  "summary": "I'm closing this request since two simpler ones replace it, and nothing was built.",
+  "activity": [
+    "activity/48483417781/talk-1.json"
+  ],
+  "pr": null,
+  "steps": [
+    {
+      "role": "talk",
+      "model": "claude-opus-5-5",
+      "attempt": 1,
+      "duration_sec": 970,
+      "tokens": {
+        "in": 65734,
+        "out": 2854,
+        "cached": 124662
+      },
+      "cost_usd": 0.4107,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.4107,
+  "escalated": false
+}
