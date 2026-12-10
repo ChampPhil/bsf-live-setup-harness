@@ -1,0 +1,80 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48465777548,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "check_id": 148878230234,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48465777548",
+  "started_at": "2026-12-10T03:39:40.326Z",
+  "ended_at": "2026-12-10T03:41:49.155Z",
+  "finished": "success",
+  "spent_usd": 0.0717509,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T03:39:45.211Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T03:39:59.013Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T03:40:00.538Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T03:40:00.825Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T03:40:01.049Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; ls /tmp/gh-aw/agent/bsf/",
+      "at": "2026-12-10T03:41:31.836Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/api/health/route.ts; cat app/invoices/export/route.test.ts | he…",
+      "at": "2026-12-10T03:41:31.836Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git status --short; git log --oneline …",
+      "at": "2026-12-10T03:41:37.388Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T03:41:37.388Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-10T03:41:37.388Z"
+    },
+    {
+      "kind": "say",
+      "text": "I made no change.",
+      "at": "2026-12-10T03:41:42.388Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T03:41:42.388Z"
+    }
+  ]
+}
