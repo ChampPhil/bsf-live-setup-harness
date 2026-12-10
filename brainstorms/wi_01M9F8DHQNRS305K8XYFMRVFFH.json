@@ -101,9 +101,7 @@
   "understood": null,
   "open": [],
   "issue": 269,
-  "state": "waiting",
-  "holder": "48483417781",
-  "heartbeat_at": "2026-12-10T06:12:54.984Z",
+  "state": "stopped",
   "last_comment_id": 7577025304,
   "spent_usd": 0.4107
 }
