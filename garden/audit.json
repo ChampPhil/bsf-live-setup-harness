@@ -33,13 +33,18 @@
     }
   },
   "parts": {
-    "home page": "9dbc29e4748129d2f8372e654f78c6bd0c2cb631"
+    "home page": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b",
+    "health endpoint": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b",
+    "invoice list": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b",
+    "invoice CSV export": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b",
+    "Stripe payment webhook": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b"
   },
   "audited_at": "2026-12-10T22:09:21.817Z",
   "last_run": {
-    "at": "2026-12-10T22:09:21.817Z",
+    "at": "2026-12-10T22:18:39.745Z",
     "found": 0,
     "filed": 0,
-    "waiting": 0
+    "waiting": 3,
+    "note": "3 parts of the product could not be fully checked by using the app. They go first next run."
   }
 }
