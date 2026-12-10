@@ -1,5 +1,5 @@
 ## 1. What the product is
-- Ledgerly: a Next.js 15 web app (next-auth, Postgres, Stripe). Staff of a small business sign in, see invoices, send drafts by email, and customers pay by card on Stripe Checkout. Seen in package.json, app/, README.md.
+Ledgerly is a web app (Next.js 15, React 19, next-auth, Postgres, Stripe, Resend) for small studios to send invoices and get paid. Staff of one org sign in at /login and use /dashboard, /invoices, /invoices/<id>, /settings/billing. Customers pay on Stripe Checkout. (package.json, app/)
 
 ## 2. How it is started today
 - `docker compose up -d db` starts Postgres 16 (postgres:16-alpine, port 5432, user/pass/db all "ledgerly"). Found in compose.yaml. Changes: pulls an image, starts a container, binds host port 5432.
@@ -12,26 +12,27 @@
 
 ## 3. How it is checked today
 - Unit tests (vitest, `npm test`): lib/*.test.ts, app/api/health/route.test.ts, app/invoices/export/route.test.ts. Config in vitest.config.ts.
-verdict: adopt. They run with no outside service.
+verdict: adopt. They run as they are.
 - Repository test lib/invoice-repo.int.test.ts. Needs DATABASE_URL and migrated tables.
-verdict: adopt. Works once the sandbox Postgres is up and migrated.
+verdict: adopt. Works once the sandbox Postgres is migrated.
 - Coverage: `npx vitest run --coverage` writes coverage/lcov.info (vitest.config.ts).
-verdict: adopt. Needs no service beyond the tests.
+verdict: adopt. Config is already there.
 - Seed data: scripts/seed.mjs, described above.
-verdict: adopt. Idempotent and gives every journey its data.
+verdict: adopt. Repeatable and covers every journey.
 - Test sign-in: the form on /login with alice@acme.test / ledgerly-demo-pass (credentials provider, lib/auth.ts). The sandbox also has .factory/sandbox/stubs/sign-in/mint.mjs that mints a next-auth JWT cookie from NEXTAUTH_SECRET.
-verdict: adopt. The minted cookie matches the jwt callback (userId, orgId).
+verdict: adopt. Both work with the seed and a known NEXTAUTH_SECRET.
 - CI job .github/workflows/ci.yml: Postgres service, typecheck, lint, db:reset, test, build, then a curl smoke test (landing text, login by csrf and credentials callback, dashboard greeting, CSV export, billing text, 401 when signed out).
-verdict: adopt. Its steps run as they are. It uses a placeholder publishable key and no Stripe secret key.
+verdict: adopt. The install, build, test and start steps are reused; the checks stay in CI.
 - No end-to-end browser tests exist in the repo.
-verdict: build new. The sandbox drives the journeys in section 6 itself.
+verdict: build new. The sandbox walks the journeys itself.
 - No test that covers the Stripe checkout call or the webhook (lib/stripe.ts, app/api/webhooks/stripe/route.ts).
-verdict: build new. The sandbox needs a Stripe test key for checkout, and a locally signed event for the webhook.
+verdict: build new. Needs a Stripe test key, egress to api.stripe.com, and a locally signed webhook post.
 
 ## 4. What it needs from outside
 - Postgres: all data. No test mode needed, a throwaway container is used. Without it every page fails and /api/health gives 503. Setting: DATABASE_URL.
 - next-auth: session cookie signing, no outside call. Settings: NEXTAUTH_SECRET, NEXTAUTH_URL (also the base for Stripe return URLs, default http://localhost:3000). Without NEXTAUTH_SECRET sign-in fails.
 - Stripe: creates a Checkout session (lib/stripe.ts, called from payInvoice in app/invoices/actions.ts) and verifies webhook signatures (app/api/webhooks/stripe/route.ts). It has a test mode: keys starting sk_test_ and pk_test_. The client is built on first use. Without STRIPE_SECRET_KEY, "Pay with card" throws an error (500) and no redirect happens. The webhook route needs only the signing secret and a signature header. The billing page reads the build-time publishable key; pk_live_ shows live, missing shows missing, anything else shows test (lib/stripe-mode.ts). Settings: STRIPE_SECRET_KEY, NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY, STRIPE_WEBHOOK_SECRET. Needs egress to api.stripe.com (the redirect goes to checkout.stripe.com).
+- Stripe, what the sandbox lacks today (repair request from the verifier, paths lib/stripe.ts and app/invoices/actions.ts): .factory/sandbox/manifest.json lists "egress": [], so no host is allowed. The app needs api.stripe.com on HTTPS 443 from the server (stripe 17.5.0 SDK default host). The sandbox env already lists STRIPE_SECRET_KEY as test_mode from a secret of the same name; the value was not read, so whether it is set is unknown. The sandbox is expected to allow api.stripe.com, and the key must be an sk_test_ key. The browser only needs to reach the checkout.stripe.com redirect; the app server does not call it.
 - Stripe webhook secret can be a fake local value: any value works if the test event is signed with the same one. Real Stripe cannot reach the sandbox.
 - Resend: sends invoice email by POST to api.resend.com/emails (lib/email.ts). Without a key and with EMAIL_TRANSPORT=log, the email is printed with console.warn and nothing is sent. If the transport is not "log" (default is resend) and no key, it throws. Settings: EMAIL_TRANSPORT, RESEND_API_KEY, EMAIL_FROM. RESEND_API_KEY can be a fake when the log transport is on.
 - Sentry: optional. Nothing is sent from the code, it only reports on/off in /api/health. Setting: SENTRY_DSN (empty is off).
@@ -49,16 +50,14 @@ verdict: build new. The sandbox needs a Stripe test key for checkout, and a loca
 - The seed hashes the password with a random salt, so the stored hash differs per run. Sign-in is unaffected.
 
 ## 6. Where each main journey really lives
-- Sign in: /login (app/login/page.tsx), posts to /api/auth/[...nextauth] (credentials). A wrong password returns to /login with an error.
-- Dashboard: /dashboard (app/dashboard/page.tsx). CI expects "Welcome back, Alice Moreno"; the manifest probe expects "Outstanding".
-- Invoice list and CSV: /invoices (app/invoices/page.tsx) and GET /invoices/export (app/invoices/export/route.ts), 401 when signed out. Whether the CSV holds only sent and paid invoices lives in toCsv in lib/invoices.ts. The export route itself just calls toCsv on listInvoices.
-- Send a draft: /invoices/<id>, button "Send invoice" runs sendInvoice (app/invoices/actions.ts). It marks the invoice sent, prints the email in the log transport, writes email_log, redirects to ?sent=1. Seeded drafts: INV-1004 and INV-1006.
-- Pay by card: /invoices/<id>, button "Pay with card" runs payInvoice, which calls createCheckout and redirects to Stripe. Success returns to ?paid=1. Seeded sent invoices: INV-1001 and INV-1003. The webhook is POST /api/webhooks/stripe.
-- Billing check: /settings/billing (app/settings/billing/page.tsx, PublishableKey.tsx). Text "Stripe is connected in test mode" is expected by the manifest probe.
-- Landing page: / (app/page.tsx). CI expects "invoices that get paid".
+- Sign in: /login (app/login/page.tsx), credentials callback at /api/auth/callback/credentials (lib/auth.ts).
+- Dashboard: /dashboard (app/dashboard/page.tsx).
+- Invoices and CSV: /invoices (app/invoices/page.tsx); export at /invoices/export (route.ts, 401 when signed out).
+- Send a draft: /invoices/<id> form calling sendInvoice in app/invoices/actions.ts; writes email_log.
+- Pay by card: /invoices/<id> form calling payInvoice in app/invoices/actions.ts, then lib/stripe.ts createCheckout; webhook at /api/webhooks/stripe.
+- Billing: /settings/billing (app/settings/billing/page.tsx, PublishableKey.tsx).
 
 ## 7. What it could not find
-- I did not start the product. I only read files. The repair request (amend.json) is for STRIPE_SECRET_KEY as a Stripe test key in the sandbox app environment, plus egress to api.stripe.com. The repo cannot supply that key. The existing manifest has "egress": [] and no api.stripe.com entry, and the name is in .factory/sandbox/manifest.json as kind test_mode. The sandbox builder must add egress for api.stripe.com and checkout.stripe.com, and the key must come from the person's secret store.
-- amend.json says RESEND_API_KEY and STRIPE_WEBHOOK_SECRET may be fakes. This matches the code (see section 4). DATABASE_URL and NEXTAUTH_URL must use sandbox addresses with loopback ports 5432 and 3000.
-- No Stripe test-mode docs were read from the web. I did not check whether Stripe Checkout needs further egress (js.stripe.com is for the browser page only).
-- No end-to-end tests, no Dockerfile for the app, no scheduled jobs found. I searched all tracked files outside .factory and .github.
+- This is a cloud repair: the product was not started, and no value of any setting was read. Whether STRIPE_SECRET_KEY and NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY exist in the sandbox secret is unknown.
+- The earlier research.md was not on disk, so this file was rewritten from the code, the amend request and the sandbox manifest. I checked each item in sections 2 to 5 against compose.yaml, ci.yml, package.json, lib/ and app/.
+- Not checked: the exact egress list format the sandbox accepts. I only saw `"egress": []` in the manifest.

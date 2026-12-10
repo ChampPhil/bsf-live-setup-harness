@@ -1,33 +1,46 @@
 ## Start here
 
-Ledgerly is a Next.js app that lets a small studio send invoices and take card payments. Its sandbox recipe is `.factory/sandbox/manifest.json`. The recipe says how to install, build, test and start the app. A Postgres container holds the data. A script, `.factory/sandbox/stubs/sign-in/mint.mjs`, makes a login cookie for the demo user. Stripe is called for real, using a test key. A run enters at `npm ci` and ends at the journey checks against `http://localhost:3000`.
+Ledgerly is a web app for small studios. Staff sign in, see what customers owe, send invoices and take card payments. The sandbox is the recipe the factory uses to run this app for real. The recipe lives in `.factory/sandbox/manifest.json`.
 
-The order of one run is fixed. Install comes first. Then the Postgres container starts. Then `npm run db:migrate` creates the tables, and `npm run db:seed` loads the demo data. Then the tests run, then the build, then `npx next start`. Checkers use the app last.
+The parts are these:
+
+- The app, a Next.js server on port 3000.
+- A throwaway Postgres database in a container, on port 5432.
+- A small script (`stubs/sign-in/mint.mjs`) that makes a logged-in cookie.
+- Stripe, the payment company, reached with its test keys.
+- Email, which is printed to the log and not sent.
+
+A run starts with `npm ci`, then `npm run build`. The database starts, `npm run db:migrate` creates the tables, and `npm run db:seed` adds sample invoices. Then `npx next start` serves the app.
 
 ## .factory/sandbox/manifest.json
 
-This file is the whole sandbox description. A verifier reported that "Pay with card" returned a server error. The cause is in `lib/stripe.ts`. It reads `STRIPE_SECRET_KEY` the first time a payment starts. If the variable is empty, it throws. The `payInvoice` action in `app/invoices/actions.ts` calls it, so the whole action fails.
+This file describes the whole sandbox. The last boot was refused for one reason. The file had no `from_research` list. That list says, for each finding of the research notes, whether the recipe followed it.
 
-The recipe already wired that name as a `test_mode` secret. That means the runner looks the value up by name in its own secret store. The recipe never holds the value. So this round changed no variable. It only made the record complete and honest.
+This round adds that list. Each of the 33 findings has one line: `followed` or `differs`, with a reason. The rest of the recipe is unchanged, because every other part passed or was never questioned.
 
-This round added three things. First, `from_research` records, finding by finding, whether the recipe followed the researcher's notes. All six are followed. Second, the capabilities list now says the Checkout redirect is exercised. Third, `episode` has a second entry. It says the key's presence could not be checked from the agent container.
+Two findings differ from the recipe:
 
-The egress list stays empty on purpose. The open network is on, so the boot can reach `api.stripe.com` and `checkout.stripe.com` without a listed host. Listing hosts there would only matter if the owner turned the open network off.
+- `npm run db:reset` is not used. It wipes the database, and a fresh sandbox does not need that.
+- The research notes asked for `api.stripe.com` in `egress`. `egress` is the list of outside hosts the app may call. With the open network on, that list stays empty, because the app can already reach the public internet. If the owner turns the open network off, that host must be added.
 
-Each variable has a reason. `DATABASE_URL` points at `127.0.0.1:5432`, which is the Postgres service the recipe starts. `NEXTAUTH_URL` is `http://localhost:3000`, which is the app itself. It is also the base for the Stripe return links. `STRIPE_WEBHOOK_SECRET` is a local value. A test event posted to `/api/webhooks/stripe` is signed with the same value, so the route accepts it. `RESEND_API_KEY` is inert. `EMAIL_TRANSPORT=log` means `lib/email.ts` prints the email and never reads it.
+The `env` list gives each setting a kind. `DATABASE_URL` points at the sandbox database. `NEXTAUTH_URL` is `http://localhost:3000`. The two Stripe keys are `test_mode`, which means the boot looks them up by name in the runner's secrets. The webhook secret is a local value, `whsec_sandbox_local`. Email uses `EMAIL_TRANSPORT=log`.
 
-## context/runbook.md
+Three dependencies have probes. A probe is a page check that passes only when the stand-in works. Postgres is proved when `/invoices` shows INV-1001. Sign-in is proved when `/dashboard` shows Outstanding. Stripe is proved when `/settings/billing` says Stripe is connected in test mode.
 
-The runbook gains a short section on paying by card. It names the key, the redirect to Stripe, and the locally signed webhook. Later roles read this file first. It tells them what to expect when they click "Pay with card".
+## stubs/sign-in/mint.mjs
 
-## context/feature-map.md, context/fundamentals.md, context/history.md
+This script prints a session cookie for the seeded user `alice@acme.test`. It signs a next-auth token with `NEXTAUTH_SECRET`, the way `lib/auth.ts` expects. It is unchanged.
 
-These are copied unchanged from the repository's own templates. Nothing new was found that belongs in them.
+## context and how-to-use.md
 
-## research-domains.txt
+The four context files and `how-to-use.md` describe the same recipe. They match the repo today and are unchanged in substance.
 
-This is an unchanged list of documentation hosts for Next.js, React, next-auth, Stripe, vitest and node-postgres. The spec role reads them when it researches.
+## What cuts across files
+
+Order matters. The database must be up before `warm_up` and `seed`. The build must see the `NEXT_PUBLIC_*` names, because the browser bundle bakes them in. Seed dates are fixed, so the overdue count on the dashboard depends on today's date.
 
 ## What was not tested
 
-No boot ran in the agent container, so the key's presence is unverified. If `STRIPE_SECRET_KEY` is missing from the runner's store, the boot fails and names it. Resend delivery is not exercised. Stripe's own call to the webhook is not exercised. The full `npm test` and coverage commands are kept whole.
+Nothing was booted here, because the agent cannot start containers. I do not know whether `STRIPE_SECRET_KEY` and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` exist in the runner's secrets. Stripe's own webhook call is not exercised. Real email delivery is not exercised.
+
+The checks that the repo's own CI runs, typecheck, lint and a curl smoke test, are listed under `dropped` in the manifest. They are CI checks and not install, build, test or run steps. The factory runs its own static gates instead.

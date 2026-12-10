@@ -30,7 +30,3 @@ Repository tests (`lib/invoice-repo.int.test.ts`) need `DATABASE_URL` and migrat
 ## Verify
 
 `/api/health` returns 200 when the database is reachable. Sandbox sessions come from `.factory/sandbox/stubs/sign-in/mint.mjs`, which signs a next-auth JWT with `NEXTAUTH_SECRET`.
-
-## Paying by card in the sandbox
-
-"Pay with card" calls Stripe with `STRIPE_SECRET_KEY` (a test key supplied from the runner's secret store) and redirects to checkout.stripe.com. The webhook is posted locally to `/api/webhooks/stripe`, signed with `STRIPE_WEBHOOK_SECRET`.
