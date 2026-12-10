@@ -1,11 +1,62 @@
 {
   "schema": "brainstorm/1",
   "work_item": "wi_01M9F9CYT91PZ7BCSRXK0J6J28",
-  "turns": [],
+  "turns": [
+    {
+      "at": "2026-12-10T06:14:43.394Z",
+      "who": "factory",
+      "text": "I read the payment notice handler (the Stripe webhook at `/api/webhooks/stripe`). It's the only place in the app that receives payment notices. What you're asking for is usually called request or audit logging: one line per incoming webhook event so you can trace it later. Two things in the code affect what you'll see, so I need your call on each:\n\n1. **When should the line be written?** The event id only becomes trustworthy once the handler has checked Stripe's signature. Before that check, the id is whatever the sender put in the body, so anyone could fake it. I recommend writing the line right after the signature check passes and before the handler does anything with the event. A notice that fails the check would then not be logged and would still be rejected exactly as it is today. The alternative is to log every notice that arrives, including rejected ones. Those lines would carry an id nobody has verified, so they'd need to be marked \"unverified\".\n\n2. **What kind of log line should it be?** This repository has an agreed rule that app code must not use plain `console.log`. Only warning and error lines are allowed, and the lint check fails anything else. I see two options:\n   - (a) Write it as a warning line with a clear label, something like `stripe webhook received evt_…`. This keeps the rule as it is. The downside is that it shows up as a warning in your logs.\n   - (b) Change the rule to also allow informational lines. That's a change to a rule your team agreed on, so it's your decision.\n\n   I recommend (a), because it leaves the rule alone. Choose (b) if the warning label would set off alerts on your host.\n\nEither way, the handler's replies and what it records won't change, and the line will contain only the event id, not amounts or customer details. One thing about checking the work: the sandbox can post signed test notices to the running app, but I'm not sure it can read the server's log output. So the promise that the line gets written will most likely be checked by an automated test only.",
+      "comment": 7577035981,
+      "activity": [
+        {
+          "kind": "thought",
+          "text": "I'm opening the webhook handler and AGENTS.md to see how the endpoint is set up and what conventions the repo follows."
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `app/api/webhooks/stripe/route.ts`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `AGENTS.md`"
+        },
+        {
+          "kind": "tool",
+          "text": "Searching for `webhook|constructEvent|console\\.(log|info)`"
+        },
+        {
+          "kind": "thought",
+          "text": "I'm weighing whether I can log the event before signature verification, since the event id only becomes reliable after that check. Parsing the body to grab the id would mean logging unverified data. Then there's the logging rule: console.log is out and console.warn or console.er…"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `.factory/guardrails/GUARDRAILS.md`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `eslint.config.mjs`"
+        },
+        {
+          "kind": "tool",
+          "text": "Searching for `webhook` in `app`"
+        },
+        {
+          "kind": "tool",
+          "text": "Reading `.factory/guardrails/GUARDRAILS.md`"
+        },
+        {
+          "kind": "thought",
+          "text": "I'm weighing two choices that change what gets logged. The event id can only be trusted once the signature has been checked, so I'd act on it right after verification, not literally before anything else, since that would mean logging unverified data; the other option is logging …"
+        }
+      ]
+    }
+  ],
   "understood": null,
   "open": [],
   "issue": 272,
-  "state": "writing",
+  "state": "waiting",
   "holder": "48485538101",
-  "heartbeat_at": "2026-12-10T06:14:38.990Z"
+  "heartbeat_at": "2026-12-10T06:14:47.361Z",
+  "last_comment_id": 0,
+  "spent_usd": 0.0802
 }
