@@ -1,0 +1,37 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9ETATAV3JPE339GWDENVTCZ",
+  "work_item": "wi_01M9ETATT2ZN61MNP8VBD4DNN8",
+  "pipeline": "product_work",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-10T01:50:51.227Z",
+  "ended_at": "2026-12-10T02:01:45.380Z",
+  "duration_sec": 654,
+  "outcome": "talked",
+  "summary": "proposed v1: A new address, /api/build-info. A signed-in user who opens it gets {\"build\":\"1\"} back. Anyone not signed in is turned away with \"not signed in\" (401), the same way the invoice CSV export does. A unit test covers both cases. Nothing else in the app changes.",
+  "activity": [
+    "activity/48451701512/talk-1.json"
+  ],
+  "pr": null,
+  "steps": [
+    {
+      "role": "talk",
+      "model": "claude-opus-5-5",
+      "attempt": 1,
+      "duration_sec": 654,
+      "tokens": {
+        "in": 25182,
+        "out": 1774,
+        "cached": 31021
+      },
+      "cost_usd": 0.1676,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.1676,
+  "escalated": false
+}
