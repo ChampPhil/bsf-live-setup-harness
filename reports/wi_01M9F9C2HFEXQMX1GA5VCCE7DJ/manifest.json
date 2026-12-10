@@ -1,18 +1,19 @@
 {
   "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-10/wi_01M9F9C2HFEXQMX1GA5VCCE7DJ/builder-2",
   "artifacts": [
     {
-      "id": "files/home.html",
-      "kind": "capture",
-      "file": "files/home.html",
-      "commit": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b",
-      "check": "footer shows app name and year",
+      "id": "files/after.png",
+      "kind": "screenshot",
+      "file": "files/after.png",
+      "commit": "",
+      "check": "footer reads Ledgerly plus year",
       "observed": "holds",
       "route": "/",
-      "viewport": null,
-      "line": "Served home page HTML contains <footer>Ledgerly 2026</footer>.",
+      "viewport": "1280x720",
+      "line": "Home page shows 'Ledgerly 2026' under the Sign in link; heading and tagline unchanged.",
       "role": "builder",
-      "surface": "Home page"
+      "surface": "ledgerly-web"
     }
   ]
 }
