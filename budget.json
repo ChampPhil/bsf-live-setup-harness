@@ -3,25 +3,14 @@
   "month": "2026-12",
   "spent_usd": {
     "setup": 3.2704,
-    "product_work": 55.881,
+    "product_work": 55.888,
     "gardening": 7.8669,
     "hardening": 12.4806,
     "review": 3.1428,
     "conflict": 4.8627
   },
-  "inflight": [
-    {
-      "key": "48447522626-1-triage",
-      "pipeline": "product_work",
-      "role": "triage",
-      "model": "claude-haiku-5-5",
-      "agent_ceiling_usd": 22.27,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-10T01:23:56.458Z"
-    }
-  ],
+  "inflight": [],
   "settled": [
-    "46227248648-1-writer",
     "46227251038-1-writer",
     "46227908573-1-writer",
     "46228576249-1-writer",
@@ -520,9 +509,10 @@
     "48430533041-1-briefer",
     "48434182362-1-briefer",
     "48437415982-1-briefer",
-    "48447503136-1-triage"
+    "48447503136-1-triage",
+    "48447522626-1-triage"
   ],
-  "updated_at": "2026-12-10T01:25:50.418Z",
+  "updated_at": "2026-12-10T01:28:03.399Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -830,6 +820,11 @@
       "role": "triage",
       "usd": 0.0116,
       "at": "2026-12-10T01:25:50.418Z"
+    },
+    {
+      "role": "triage",
+      "usd": 0.007,
+      "at": "2026-12-10T01:28:03.399Z"
     }
   ]
 }
