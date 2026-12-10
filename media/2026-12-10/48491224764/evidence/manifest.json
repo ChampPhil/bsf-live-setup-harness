@@ -1,0 +1,18 @@
+{
+  "schema": "evidence-manifest/1",
+  "artifacts": [
+    {
+      "id": "home.txt",
+      "kind": "capture",
+      "file": "home.txt",
+      "commit": "",
+      "check": "footer and health",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Home HTML shows heading, tagline, Sign in link, then footer 'Ledgerly 2026'; health returns ok true db up.",
+      "role": "verifier",
+      "surface": "home page"
+    }
+  ]
+}

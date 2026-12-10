@@ -1,0 +1,100 @@
+{
+ "schema": "pr-report/2",
+ "summary": [
+  "Home page footer 'Ledgerly 2026' verified in the running app; other pages unchanged; health ok; unrelated guardrails not affected."
+ ],
+ "answers": [
+  {
+   "promise": "The home page shows a footer line below the sign-in link that reads the app name followed by the current year, e.g. \"Ledgerly 2026\".",
+   "answer": "holds",
+   "seen": "directly",
+   "evidence": "Fetched / ; footer 'Ledgerly 2026' follows the Sign in paragraph; system year is 2026",
+   "files": [
+    "home.txt"
+   ]
+  },
+  {
+   "promise": "The footer's year is the year on the day the page is viewed, not the year the app was built, so it rolls over on its own in a new year.",
+   "answer": "holds",
+   "seen": "directly",
+   "evidence": "Page is force-dynamic in code and the footer uses new Date() at request; served page shows current year 2026",
+   "files": [
+    "home.txt"
+   ]
+  },
+  {
+   "promise": "The footer uses the same app name as the home page heading, so a deployment that renames the app shows its own name in the footer.",
+   "answer": "holds",
+   "seen": "directly",
+   "evidence": "Footer uses appName(), same as heading/header; heading shows Ledgerly",
+   "files": [
+    "home.txt"
+   ]
+  },
+  {
+   "promise": "The footer appears only on the home page; the dashboard, invoices, billing and sign-in pages look exactly as before.",
+   "answer": "holds",
+   "seen": "directly",
+   "evidence": "Fetched /login, /invoices, /billing: no footer element; diff only touches app/page.tsx",
+   "files": [
+    "home.txt"
+   ]
+  },
+  {
+   "promise": "The rest of the home page (heading, tagline, sign-in link) is unchanged and the sign-in link still leads to the sign-in page.",
+   "answer": "holds",
+   "seen": "directly",
+   "evidence": "Heading, tagline and /login link present unchanged; /login returns 200",
+   "files": [
+    "home.txt"
+   ]
+  },
+  {
+   "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
+   "answer": "holds",
+   "seen": "tests",
+   "evidence": "Diff adds two test files only; no tests removed or skipped, no config changes"
+  },
+  {
+   "promise": "Guardrail check: The home page shows the app name and a working sign-in link. Do: Open the home page of the running app.; Click the sign-in link.. Then this must be true: The page heading starts with the app name Ledgerly.; The sign-in link opens the sign-in page, not an error or a blank page.. (Hint: this check was written for home page. Use that to judge whether the change can affect it.)",
+   "answer": "holds",
+   "seen": "directly",
+   "evidence": "Home heading starts with Ledgerly; Sign in link href /login, /login returns 200",
+   "files": [
+    "home.txt"
+   ]
+  },
+  {
+   "promise": "Guardrail check: The health check says ok when the database is up. Do: Start the app with its database running.; Request /api/health.. Then this must be true: The reply status is 200.; The reply body has ok equal to true and db equal to \"up\".. (Hint: this check was written for health endpoint. Use that to judge whether the change can affect it.)",
+   "answer": "holds",
+   "seen": "directly",
+   "evidence": "/api/health returned 200 {ok:true,db:up}",
+   "files": [
+    "home.txt"
+   ]
+  },
+  {
+   "promise": "Guardrail check: Only the signed-in org sees its own invoices. Do: Sign in as a user of one organisation and note an invoice id that belongs to a different organisation.; Open the invoice list and the CSV export.; Open the other organisation's invoice page by its id.; Submit send and pay for the other organisation's invoice id.. Then this must be true: The list and the CSV contain only invoices of the signed-in organisation.; The other organisation's invoice page shows not found, with none of its numbers or customer details.; Send and pay for that invoice fail, and its status and email log are unchanged.. (Hint: this check was written for invoice list, invoice page, invoice CSV export. Use that to judge whether the change can affect it.)",
+   "answer": "not_affected",
+   "why": "Change only adds a footer element and year helper to the home page (app/page.tsx, lib/brand.ts); it touches no queries, invoice, webhook or send/pay code, so it cannot reach this check."
+  },
+  {
+   "promise": "Guardrail check: A payment notice only marks the right invoice paid for the right amount. Do: Send a checkout.session.completed notice for a sent invoice with a valid signature and the exact amount and currency.; Send the same notice again.; Send a validly signed notice with a smaller amount, or a different currency, for another sent invoice.; Send a validly signed notice for a draft invoice.; Send a notice with a bad signature and one with no signature.. Then this must be true: The first invoice becomes paid, once.; Repeating the notice changes nothing and still answers 200.; The short-amount, wrong-currency and draft invoices keep their status and get no payment row.; The bad and missing signatures are refused with status 400 and change nothing.. (Hint: this check was written for Stripe payment webhook. Use that to judge whether the change can affect it.)",
+   "answer": "not_affected",
+   "why": "Change only adds a footer element and year helper to the home page (app/page.tsx, lib/brand.ts); it touches no queries, invoice, webhook or send/pay code, so it cannot reach this check."
+  },
+  {
+   "promise": "Guardrail check: Sending an invoice works once and only from draft. Do: Open a draft invoice and press Send invoice.; Try to send the same invoice again.; Try to send a paid invoice, and to start payment on a draft and on a paid invoice.. Then this must be true: The first send makes the invoice sent and adds exactly one email log row.; The second send and the send of a paid invoice fail and add no email log row.; Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does.. (Hint: this check was written for invoice page, send invoice, pay invoice. Use that to judge whether the change can affect it.)",
+   "answer": "not_affected",
+   "why": "Change only adds a footer element and year helper to the home page (app/page.tsx, lib/brand.ts); it touches no queries, invoice, webhook or send/pay code, so it cannot reach this check."
+  }
+ ],
+ "blocks": [
+  {
+   "type": "file",
+   "file": "home.txt",
+   "caption": "PASS: home page footer follows the sign-in link and reads 'Ledgerly 2026'; health ok"
+  }
+ ],
+ "problems": []
+}
