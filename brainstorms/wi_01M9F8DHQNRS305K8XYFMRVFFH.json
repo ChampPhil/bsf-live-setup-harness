@@ -84,14 +84,26 @@
       "text": "Closed: replaced by two simpler proof requests.",
       "comment": 7577025304,
       "login": "ChampPhil"
+    },
+    {
+      "at": "2026-12-10T06:12:54.481Z",
+      "who": "factory",
+      "text": "I'm closing this request since two simpler ones replace it, and nothing was built.",
+      "comment": 7577025655,
+      "activity": [
+        {
+          "kind": "thought",
+          "text": "I'm weighing whether \"Closed: replaced by two simpler proof requests\" refers to this issue, #269, which would mean it's no longer wanted, or to the other work item, which was a single request. The wording doesn't make it clear. I'm still torn on whether \"replaced by two simpler …"
+        }
+      ]
     }
   ],
   "understood": null,
   "open": [],
   "issue": 269,
-  "state": "writing",
+  "state": "waiting",
   "holder": "48483417781",
-  "heartbeat_at": "2026-12-10T06:12:47.027Z",
+  "heartbeat_at": "2026-12-10T06:12:54.984Z",
   "last_comment_id": 7577025304,
-  "spent_usd": 0.227
+  "spent_usd": 0.4107
 }
