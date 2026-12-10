@@ -21,13 +21,19 @@
       "attempt": 1,
       "surfaces": [
         {
-          "surface": "GET /api/build-info",
+          "surface": "build-info API",
           "kind": "other",
           "accept": true,
           "problems": []
         },
         {
-          "surface": "what this change shows",
+          "surface": "tests and lint",
+          "kind": "other",
+          "accept": true,
+          "problems": []
+        },
+        {
+          "surface": "GET /api/build-info",
           "kind": "other",
           "accept": true,
           "problems": []
@@ -38,23 +44,39 @@
     "earlier_asked": [],
     "captures": [
       {
-        "surface": "GET /api/build-info",
+        "surface": "build-info API",
         "role": "verifier",
-        "file": "check.log",
+        "file": "curl.log",
         "route": "/api/build-info",
-        "media_commit": "a3f1fbd6a03acd4b9ea2b55af5e1bed94ae66314",
+        "media_commit": "5a4706439a58f63c78fb6d60d016f92474be287e",
         "media_prefix": "reports/2026-12-10/wi_01M9ETATT2ZN61MNP8VBD4DNN8/verifier-1"
       },
       {
-        "surface": "what this change shows",
+        "surface": "tests and lint",
+        "role": "verifier",
+        "file": "tests.log",
+        "route": "n/a",
+        "media_commit": "5a4706439a58f63c78fb6d60d016f92474be287e",
+        "media_prefix": "reports/2026-12-10/wi_01M9ETATT2ZN61MNP8VBD4DNN8/verifier-1"
+      },
+      {
+        "surface": "GET /api/build-info",
         "role": "builder",
-        "file": "files/build-info.txt",
+        "file": "files/signed-in.txt",
         "route": "/api/build-info",
-        "media_commit": "1dae087ca02c1d98604f8f5481265f8d47bfad3a",
+        "media_commit": "f9a78468d5566dfb60f73ee072b965b56f1692a3",
+        "media_prefix": "reports/2026-12-10/wi_01M9ETATT2ZN61MNP8VBD4DNN8/builder-1"
+      },
+      {
+        "surface": "GET /api/build-info",
+        "role": "builder",
+        "file": "files/signed-out.txt",
+        "route": "/api/build-info",
+        "media_commit": "f9a78468d5566dfb60f73ee072b965b56f1692a3",
         "media_prefix": "reports/2026-12-10/wi_01M9ETATT2ZN61MNP8VBD4DNN8/builder-1"
       }
     ],
-    "cost_usd": 0.00577
+    "cost_usd": 0.008962
   },
-  "stored_at": "2026-12-10T02:25:29.325Z"
+  "stored_at": "2026-12-10T03:38:34.181Z"
 }
