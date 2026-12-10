@@ -1,24 +1,24 @@
 {
   "role": "builder",
-  "attempt": 3,
+  "attempt": 2,
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "The health check now says ok:true when the database is up.",
-      "Why: the endpoint replied 200 with db \"up\" but ok:false, so anyone reading ok saw a healthy app as unhealthy.",
-      "GET /api/health now returns {ok:true, db:\"up\", ...}. The database-down reply (503, ok:false) is unchanged."
+      "The health check now reports ok:true when the database is up.",
+      "Why: it said ok:false even with a working database, so the host and anyone watching could read a healthy app as failing.",
+      "Anyone calling GET /api/health sees {\"ok\":true,\"db\":\"up\",...}; the database-down reply (503, ok:false) is unchanged."
     ],
     "blocks": [
       {
         "type": "file",
         "file": "files/health-response.txt",
-        "caption": "Real response from the running app with Postgres up: 200, ok:true, db up, invoices and telemetry fields still present"
+        "caption": "Live GET /api/health with Postgres up: 200, ok:true, db up, invoices 6, telemetry false"
       }
     ],
     "focus": [
       {
-        "title": "One literal changed in the success branch",
-        "detail": "ok:false became ok:true; nothing else in the route changed. Tests cover both the up and down branches.",
+        "title": "Proof still holds",
+        "detail": "Guardrail 'The health check says ok when the database is up' is a running-app check; the one-word fix makes it hold, and a unit test covers both the up and down replies.",
         "files": [
           "app/api/health/route.ts",
           "app/api/health/route.test.ts"
@@ -28,10 +28,10 @@
     "technical": "technical.md",
     "conceptual": "conceptual.md"
   },
-  "media_commit": "92011463388601bcf0dfabd3f5f5879ef978cc8e",
-  "media_prefix": "reports/2026-12-10/wi_01M9EB44EKEY5QXDCF0GFGQV56/builder-3",
+  "media_commit": "49a23c4d8c54f29dd60e56ec77d36dd3b3fcf25a",
+  "media_prefix": "reports/2026-12-10/wi_01M9EB44EKEY5QXDCF0GFGQV56/builder-2",
   "inline": {
-    "files/health-response.txt": "HTTP/1.1 200 OK\r\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\r\ncontent-type: application/json\r\nDate: Thu, 10 Dec 2026 02:15:44 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n{\"ok\":true,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}"
+    "files/health-response.txt": "HTTP/1.1 200 OK\r\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\r\ncontent-type: application/json\r\nDate: Thu, 10 Dec 2026 03:32:01 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n{\"ok\":true,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}"
   },
   "manifest": {
     "schema": "evidence-manifest/1",
@@ -40,17 +40,17 @@
         "id": "files/health-response.txt",
         "kind": "capture",
         "file": "files/health-response.txt",
-        "commit": "",
-        "check": "GET /api/health returns 200 with ok true and db up",
+        "commit": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
+        "check": "GET /api/health returns 200 with ok true, db up",
         "observed": "holds",
         "route": "/api/health",
         "viewport": null,
-        "line": "GET /api/health answered 200 with {ok:true, db:up, invoices:6, telemetry:false}.",
+        "line": "Live GET /api/health returned 200 with {ok:true, db:up, invoices:6, telemetry:false}.",
         "role": "builder",
         "surface": "ledgerly-api"
       }
     ]
   },
   "problems": [],
-  "stored_at": "2026-12-10T02:16:47.346Z"
+  "stored_at": "2026-12-10T03:33:02.215Z"
 }
