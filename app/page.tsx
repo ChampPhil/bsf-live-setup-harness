@@ -1,4 +1,6 @@
-import { appName } from "@/lib/brand";
+import { appName, footerText } from "@/lib/brand";
+
+export const dynamic = "force-dynamic";
 
 export default function Home() {
   return (
@@ -8,6 +10,7 @@ export default function Home() {
       <p>
         <a href="/login">Sign in</a>
       </p>
+      <footer>{footerText(appName(), new Date())}</footer>
     </section>
   );
 }
