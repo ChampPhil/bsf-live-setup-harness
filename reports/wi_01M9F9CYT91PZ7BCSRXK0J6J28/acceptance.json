@@ -5,17 +5,7 @@
   "report": {
     "schema": "pr-report/2",
     "summary": [],
-    "blocks": [],
-    "problems": [
-      {
-        "what": "ledgerly-api: Nothing was captured of this service response, so nobody has looked at what the change made.",
-        "where": "ledgerly-api",
-        "expected": "the person who asked would accept it as finished",
-        "observed": "Nothing was captured of this service response, so nobody has looked at what the change made.",
-        "blocks": true,
-        "next": "retry"
-      }
-    ]
+    "blocks": []
   },
   "media_commit": null,
   "media_prefix": "",
@@ -33,56 +23,84 @@
         {
           "surface": "ledgerly-api",
           "kind": "api_only",
-          "accept": false,
-          "problems": [
-            {
-              "what": "Nothing was captured of this service response, so nobody has looked at what the change made.",
-              "where": "ledgerly-api"
-            }
-          ]
+          "accept": true,
+          "problems": []
         }
       ],
       "earlier": []
     },
     "earlier_asked": [],
-    "captures": [],
-    "cost_usd": null,
+    "captures": [
+      {
+        "surface": "ledgerly-api",
+        "role": "verifier",
+        "file": "responses.txt",
+        "route": null,
+        "media_commit": "0bc60d946efaa8a5fab8da2d25fd5f270852a00f",
+        "media_prefix": "reports/2026-12-10/wi_01M9F9CYT91PZ7BCSRXK0J6J28/verifier-1"
+      },
+      {
+        "surface": "ledgerly-api",
+        "role": "verifier",
+        "file": "app.log",
+        "route": null,
+        "media_commit": "0bc60d946efaa8a5fab8da2d25fd5f270852a00f",
+        "media_prefix": "reports/2026-12-10/wi_01M9F9CYT91PZ7BCSRXK0J6J28/verifier-1"
+      },
+      {
+        "surface": "ledgerly-api",
+        "role": "builder",
+        "file": "files/responses.txt",
+        "route": null,
+        "media_commit": "79e619ef36add893fa0ef6474e0e7fb98e97a85f",
+        "media_prefix": "reports/2026-12-10/wi_01M9F9CYT91PZ7BCSRXK0J6J28/builder-2"
+      },
+      {
+        "surface": "ledgerly-api",
+        "role": "builder",
+        "file": "files/app-log.txt",
+        "route": null,
+        "media_commit": "79e619ef36add893fa0ef6474e0e7fb98e97a85f",
+        "media_prefix": "reports/2026-12-10/wi_01M9F9CYT91PZ7BCSRXK0J6J28/builder-2"
+      }
+    ],
+    "cost_usd": 0.01168,
     "second_reader": {
       "status": "read",
       "asked": [
         {
           "check": "The home page shows the app name and a working sign-in link",
-          "why": "Change only adds a log line in the Stripe webhook route; the home page and sign-in do not call it. Also confirmed h1 'Ledgerly' and /login 200."
+          "why": "The change adds one log line in the Stripe webhook route only; the home page does not call it. Home heading 'Ledgerly' and /login 200 observed anyway."
         },
         {
           "check": "Only the signed-in org sees its own invoices",
-          "why": "Change adds one console.warn in the Stripe webhook route and a test; it touches no invoice list, page, CSV, send or pay code or any query."
+          "why": "The change only adds a console.warn in the webhook route; list, page, CSV, send and pay code are untouched and the log line reads no data."
         },
         {
           "check": "Sending an invoice works once and only from draft",
-          "why": "Change only adds a log line in the Stripe webhook route; send and pay server actions and the email log are not called by or changed with it."
+          "why": "Send and pay actions are untouched; the change only adds a log line in the Stripe webhook route, which neither action calls."
         }
       ],
       "opinions": [
         {
           "check": "The home page shows the app name and a working sign-in link",
           "could_affect": false,
-          "sentence": "The change only adds a log line to the Stripe webhook handler and a test file, neither of which the home page or sign-in link uses."
+          "sentence": "The change only adds a log line inside the Stripe webhook handler and a test file, neither of which the home page or sign-in link uses."
         },
         {
           "check": "Only the signed-in org sees its own invoices",
           "could_affect": false,
-          "sentence": "Invoice visibility depends on listing and query code, none of which was changed; the webhook only gains a console.warn line."
+          "sentence": "Invoice visibility depends on listing and access code that the change leaves alone, and the new log line only prints the Stripe event id without reading or changing invoice data."
         },
         {
           "check": "Sending an invoice works once and only from draft",
           "could_affect": false,
-          "sentence": "Sending an invoice goes through its own send action and status rules, which the added webhook log line and test do not touch."
+          "sentence": "The send action's logic is untouched, and the added log line runs only when Stripe calls the webhook, which the send action does not do."
         }
       ],
       "flags": [],
-      "cost_usd": 0.007326
+      "cost_usd": 0.007498
     }
   },
-  "stored_at": "2026-12-10T06:59:45.138Z"
+  "stored_at": "2026-12-10T07:23:39.339Z"
 }
