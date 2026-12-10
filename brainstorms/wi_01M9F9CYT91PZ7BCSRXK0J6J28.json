@@ -49,14 +49,21 @@
           "text": "I'm weighing two choices that change what gets logged. The event id can only be trusted once the signature has been checked, so I'd act on it right after verification, not literally before anything else, since that would mean logging unverified data; the other option is logging …"
         }
       ]
+    },
+    {
+      "at": "2026-12-10T06:23:23Z",
+      "who": "person",
+      "text": "Write the line right after the signature check passes, as a warning line with a clear label (option a). /agree",
+      "comment": 7577306831,
+      "login": "ChampPhil"
     }
   ],
   "understood": null,
   "open": [],
   "issue": 272,
-  "state": "waiting",
+  "state": "writing",
   "holder": "48485538101",
-  "heartbeat_at": "2026-12-10T06:23:00.113Z",
-  "last_comment_id": 0,
+  "heartbeat_at": "2026-12-10T06:23:28.161Z",
+  "last_comment_id": 7577306831,
   "spent_usd": 0.0802
 }
