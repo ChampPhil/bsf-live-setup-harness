@@ -1,0 +1,61 @@
+{
+  "role": "briefer",
+  "attempt": 1,
+  "commit": "30ca39729b85f7ea6f0e0f60c9f87ebe4e255936",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "Not fully verified: three guardrail journeys (org-scoped invoices, payment webhook, send/pay) were not exercised; the CSV export and /dashboard were not opened.",
+      "Adds GET /api/build-info: 200 {\"build\":\"1\"} for a signed-in user, 401 \"sign in first\" otherwise, plus a two-case unit test.",
+      "Nothing visible changes in the app's pages; this is a new, unlinked endpoint."
+    ],
+    "blocks": [
+      {
+        "type": "diagram",
+        "title": "What happens when /api/build-info is requested",
+        "mermaid": "flowchart LR\n  A[Request GET /api/build-info] --> B[GET in route.ts]\n  B --> C[getServerSession authOptions]\n  C -->|no session.user.orgId| D[401 sign in first]\n  C -->|orgId present| E[200 build 1]"
+      },
+      {
+        "type": "file",
+        "file": "@verifier/check.log",
+        "caption": "The verifier's live requests: signed in gets 200 with {\"build\":\"1\"}, anonymous gets 401 \"sign in first\", and the health check still answers ok. Look at the two status codes in brackets."
+      },
+      {
+        "type": "file",
+        "file": "@builder/files/build-info.txt",
+        "caption": "The builder's raw curl output with headers. It shows the 200 reply is application/json and the 401 reply is plain text with no Location header, so there is no redirect."
+      }
+    ],
+    "focus": [
+      {
+        "title": "Unverified guardrail journeys",
+        "detail": "The verifier marked the org-scoped invoices, payment webhook and send/pay journeys not_checked. The diff touches none of that code, but nobody drove them in the app.",
+        "files": [
+          "app/api/build-info/route.ts"
+        ]
+      },
+      {
+        "title": "Acceptance check 5 only partly seen",
+        "detail": "The home page and sign-in link were checked. /dashboard, /invoices and the CSV export were not shown opened; the verifier relied on the diff adding only two files.",
+        "files": [
+          "app/api/build-info/route.ts",
+          "app/api/build-info/route.test.ts"
+        ]
+      },
+      {
+        "title": "Signed-in means an org id",
+        "detail": "The route returns 401 unless the session has user.orgId, the same test the CSV export uses. A session without an org is refused.",
+        "files": [
+          "app/api/build-info/route.ts"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "7c5cca147e1f444391f09ef4775966477ecf1e40",
+  "media_prefix": "reports/2026-12-10/wi_01M9ETATT2ZN61MNP8VBD4DNN8/briefer-1",
+  "inline": {},
+  "problems": [],
+  "stored_at": "2026-12-10T02:29:13.422Z"
+}
