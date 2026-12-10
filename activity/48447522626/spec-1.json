@@ -1,0 +1,91 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48447522626,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9ERJ2KK7PM3HZ7PD4ZCKBH8",
+  "check_id": 148819385855,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48447522626",
+  "started_at": "2026-12-10T01:29:27.131Z",
+  "ended_at": "2026-12-10T01:31:28.211Z",
+  "finished": "success",
+  "spent_usd": 0.3929772,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls; cat repo-prose.md; cat guardrails.md; cat …",
+      "at": "2026-12-10T01:30:30.943Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat work-item.json; ls data; ./bin/bsf picture …",
+      "at": "2026-12-10T01:30:36.414Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running ls -R /tmp/gh-aw/agent/bsf/data | head; git ls-files | …",
+      "at": "2026-12-10T01:30:41.416Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running git ls-files | grep -v '^\\.factory\\|^\\.github'; cat .factory/definition/policy.yaml; …",
+      "at": "2026-12-10T01:30:41.416Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat eslint.config.mjs; grep -n -i \"route\\|session\\|health\\|allow\" .factory/guardrails/eslint/ledgerly-plugin.mjs | …",
+      "at": "2026-12-10T01:30:41.416Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running grep -n -B2 -A25 -i \"session first\" .factory/guardrails/guardrails.yaml …",
+      "at": "2026-12-10T01:30:51.426Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-10T01:31:06.833Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && ./bin/bsf check --role spec; echo …",
+      "at": "2026-12-10T01:31:06.833Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running /tmp/gh-aw/agent/bsf/bin/bsf check --role spec; echo EXIT $?",
+      "at": "2026-12-10T01:31:11.840Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && sed -i 's/\"finding\":/\"claim\":/' spec.json && …",
+      "at": "2026-12-10T01:31:11.840Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs noop '{\"message\":\"Spec written to spec.json and bsf …",
+      "at": "2026-12-10T01:31:16.845Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote the spec to `/tmp/gh-aw/agent/bsf/spec.json` and `bsf check --role spec` passes.",
+      "at": "2026-12-10T01:31:21.846Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T01:31:21.846Z"
+    }
+  ]
+}
