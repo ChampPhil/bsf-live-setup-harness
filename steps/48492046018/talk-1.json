@@ -1,0 +1,14 @@
+{
+  "role": "talk",
+  "run_id": "48492046018",
+  "attempt": 1,
+  "at": "2026-12-10T07:04:44.973Z",
+  "cost_usd": 0.1714,
+  "duration_sec": 211,
+  "model": "claude-opus-5-5",
+  "tokens": {
+    "in": 18889,
+    "out": 3130,
+    "cached": 71760
+  }
+}
