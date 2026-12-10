@@ -1,0 +1,67 @@
+{
+  "schema": "run/1",
+  "id": "run_01M9FCA7160P93721CYYM1B7E4",
+  "work_item": "wi_01M9F9EPKJH2Q05T6D4KFG3S2J",
+  "pipeline": "product_work",
+  "actor": {
+    "kind": "agent",
+    "harness": "claude-code"
+  },
+  "started_at": "2026-12-10T07:05:05.830Z",
+  "ended_at": "2026-12-10T07:13:00.188Z",
+  "duration_sec": 474,
+  "outcome": "no_action",
+  "pr": null,
+  "steps": [
+    {
+      "role": "spec",
+      "model": "claude-opus-5-5",
+      "attempt": 1,
+      "duration_sec": 382,
+      "tokens": {
+        "in": 41,
+        "out": 14185,
+        "cached": 1079966
+      },
+      "cost_usd": 0.8523,
+      "transcript": null,
+      "exit": "ok"
+    }
+  ],
+  "gates": [],
+  "cost_usd": 0.8523,
+  "escalated": false,
+  "phases": [
+    {
+      "name": "starting_up",
+      "at": "2026-12-10T07:05:05.830Z",
+      "ended_at": "2026-12-10T07:06:08.034Z"
+    },
+    {
+      "name": "working",
+      "at": "2026-12-10T07:06:08.034Z",
+      "ended_at": "2026-12-10T07:12:30.477Z"
+    },
+    {
+      "name": "handing_over",
+      "at": "2026-12-10T07:12:30.477Z",
+      "ended_at": "2026-12-10T07:13:00.188Z"
+    },
+    {
+      "name": "done",
+      "at": "2026-12-10T07:13:00.188Z",
+      "ended_at": null
+    }
+  ],
+  "activity": [
+    "activity/48492046018/talk-1.json",
+    "activity/48492571532/spec-1.json"
+  ],
+  "conversation": {
+    "runs": [
+      "run_01M9FC2V5KT7X1Q4TEFB28FCZ1"
+    ],
+    "cost_usd": 0.1714,
+    "duration_sec": 221
+  }
+}
