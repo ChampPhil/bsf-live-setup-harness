@@ -5,14 +5,14 @@
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "Health endpoint in running app returns 200 ok:true db:up with invoices and telemetry intact; home page and sign-in link work; db-down branch unchanged in code and covered by a new test."
+      "Health fix works (200, ok:true, db up). Payment-notice guardrail fails: short amount and wrong currency still mark paid. Pay-start not checkable."
     ],
     "answers": [
       {
         "promise": "When the database answers, GET /api/health replies with status 200 and a JSON body whose ok is true and db is \"up\".",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "curl returned 200 {\"ok\":true,\"db\":\"up\",...}",
+        "evidence": "curl /api/health on running app: 200 {ok:true,db:up,invoices:6,telemetry:false}",
         "files": [
           "health.json"
         ]
@@ -21,13 +21,13 @@
         "promise": "When the database does not answer, GET /api/health still replies 503 with ok false and db \"down\", as before.",
         "answer": "holds",
         "seen": "tests",
-        "evidence": "Could not stop the sandbox db; diff touches only the success branch and the catch branch is unchanged; new test covers 503."
+        "evidence": "Did not stop the sandbox database; the added route test (rejected query gives 503, ok false, db down) passes, and the catch branch is unchanged in the diff."
       },
       {
         "promise": "The health reply keeps its invoices and telemetry fields unchanged.",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "Body has invoices:6 and telemetry:false.",
+        "evidence": "Body has numeric invoices 6 and boolean telemetry false.",
         "files": [
           "health.json"
         ]
@@ -36,37 +36,88 @@
         "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
         "answer": "holds",
         "seen": "tests",
-        "evidence": "Commit only changes route.ts (1 line) and adds route.test.ts; no config or test removed."
+        "evidence": "The commit only adds app/api/health/route.test.ts and changes one literal; no test or runner config touched."
       },
       {
         "promise": "Guardrail check: The home page shows the app name and a working sign-in link. Do: Open the home page of the running app.; Click the sign-in link.. Then this must be true: The page heading starts with the app name Ledgerly.; The sign-in link opens the sign-in page, not an error or a blank page..",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "Home page h1 'Ledgerly', link href=/login 'Sign in'; /login returned 200 (checked over HTTP, not a browser click)."
+        "evidence": "Heading 'Ledgerly: invoices that get paid'; Sign in link opened /login.",
+        "files": [
+          "home.png",
+          "signin.png"
+        ]
       },
       {
         "promise": "Guardrail check: The health check says ok when the database is up. Do: Start the app with its database running.; Request /api/health.. Then this must be true: The reply status is 200.; The reply body has ok equal to true and db equal to \"up\"..",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "200 with ok:true, db:up.",
+        "evidence": "200 with ok true and db up.",
         "files": [
           "health.json"
         ]
+      },
+      {
+        "promise": "Guardrail check: Only the signed-in org sees its own invoices. Do: Sign in as a user of one organisation and note an invoice id that belongs to a different organisation.; Open the invoice list and the CSV export.; Open the other organisation's invoice page by its id.; Submit send and pay for the other organisation's invoice id.. Then this must be true: The list and the CSV contain only invoices of the signed-in organisation.; The other organisation's invoice page shows not found, with none of its numbers or customer details.; Send and pay for that invoice fail, and its status and email log are unchanged..",
+        "answer": "holds",
+        "seen": "directly",
+        "evidence": "Created org 2 with invoices 7,8. List and CSV omit them; /invoices/7 is 404; injected-form send and pay for id 7 left it draft with no email log row (the browser did not show the failure page, so the submissions' effect is inferred from unchanged DB).",
+        "files": [
+          "other-org.png"
+        ]
+      },
+      {
+        "promise": "Guardrail check: A payment notice only marks the right invoice paid for the right amount. Do: Send a checkout.session.completed notice for a sent invoice with a valid signature and the exact amount and currency.; Send the same notice again.; Send a validly signed notice with a smaller amount, or a different currency, for another sent invoice.; Send a validly signed notice for a draft invoice.; Send a notice with a bad signature and one with no signature.. Then this must be true: The first invoice becomes paid, once.; Repeating the notice changes nothing and still answers 200.; The short-amount, wrong-currency and draft invoices keep their status and get no payment row.; The bad and missing signatures are refused with status 400 and change nothing..",
+        "answer": "broken",
+        "why": "POST /api/webhooks/stripe with valid signatures: exact notice paid invoice 1 once and repeat gave 200 with no change; bad/missing signature gave 400. But a 100-cent notice for sent invoice 3 (9900 usd) marked it paid with a 100-cent payment row; a eur notice for usd sent invoice 8 marked it paid; a notice for draft invoice 6 created a payment row (status stayed draft). The webhook route and recordPayment never compare amount or currency to the invoice or check status sent. Not caused by this change, but the guardrail is not kept.",
+        "files": [
+          "webhook-db.txt"
+        ]
+      },
+      {
+        "promise": "Guardrail check: Sending an invoice works once and only from draft. Do: Open a draft invoice and press Send invoice.; Try to send the same invoice again.; Try to send a paid invoice, and to start payment on a draft and on a paid invoice.. Then this must be true: The first send makes the invoice sent and adds exactly one email log row.; The second send and the send of a paid invoice fail and add no email log row.; Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does..",
+        "answer": "not_checked",
+        "why": "First send via UI worked: invoice 4 became sent with one email log row, and the repeat and paid sends added no rows. Start-payment could not be judged: the sandbox has no working Stripe checkout, so pay on a sent invoice cannot redirect either, and the pay action has no status check in app/invoices/actions.ts, so a real Stripe key would likely let a draft redirect."
       }
     ],
     "blocks": [
       {
         "type": "file",
-        "file": "health.json",
-        "caption": "PASS: /api/health returns ok:true, db up"
+        "file": "home.png",
+        "caption": "PASS: home page heading starts with Ledgerly and has a Sign in link"
+      },
+      {
+        "type": "file",
+        "file": "other-org.png",
+        "caption": "PASS: another organisation's invoice shows 404"
+      },
+      {
+        "type": "file",
+        "file": "webhook-db.txt",
+        "caption": "FAIL: short-amount and wrong-currency notices marked invoices paid; draft got a payment row"
       }
     ],
-    "problems": []
+    "problems": [
+      {
+        "what": "Payment notices with a short amount or wrong currency mark invoices paid, and a draft invoice gets a payment row",
+        "where": "/api/webhooks/stripe",
+        "expected": "those invoices keep status and get no payment row",
+        "observed": "invoice 3 and 8 became paid; draft 6 got a payment row",
+        "promise": "Guardrail check: A payment notice only marks the right invoice paid for the right amount. Do: Send a checkout.session.completed notice for a sent invoice with a valid signature and the exact amount and currency.; Send the same notice again.; Send a validly signed notice with a smaller amount, or a different currency, for another sent invoice.; Send a validly signed notice for a draft invoice.; Send a notice with a bad signature and one with no signature.. Then this must be true: The first invoice becomes paid, once.; Repeating the notice changes nothing and still answers 200.; The short-amount, wrong-currency and draft invoices keep their status and get no payment row.; The bad and missing signatures are refused with status 400 and change nothing..",
+        "files": [
+          "webhook-db.txt"
+        ],
+        "blocks": true,
+        "next": "needs_person",
+        "need": "Decide whether to fix the webhook amount/currency/status checks and pay-status check in this health-check change or in a separate change; the request said change nothing beyond the health fix."
+      }
+    ]
   },
-  "media_commit": "759bec0c68eff263f4e7c059d40a0f169fd6fd48",
-  "media_prefix": "reports/2026-12-09/wi_01M9EB44EKEY5QXDCF0GFGQV56/verifier-1",
+  "media_commit": "078b2c5ffc2904545a1382cd7aa9a794650f0a4c",
+  "media_prefix": "reports/2026-12-10/wi_01M9EB44EKEY5QXDCF0GFGQV56/verifier-1",
   "inline": {
-    "health.json": "{\"ok\":true,\"db\":\"up\",\"invoices\":6,\"telemetry\":false}"
+    "webhook-db.txt": " id | status | amount_cents | currency | paid_cents \n----+--------+--------------+----------+------------\n  1 | paid   |       125000 | usd      |     125000\n  2 | paid   |        48000 | usd      |           \n  3 | paid   |         9900 | usd      |        100\n  4 | sent   |        32000 | usd      |           \n  5 | void   |        15000 | usd      |           \n  6 | draft  |       210000 | usd      |     210000\n  7 | draft  |       777700 | usd      |           \n  8 | paid   |       777800 | usd      |     777800\n(8 rows)\n\n",
+    "health.json": "{\"ok\":true,\"db\":\"up\",\"invoices\":8,\"telemetry\":false}"
   },
   "manifest": {
     "schema": "evidence-manifest/1",
@@ -76,16 +127,77 @@
         "kind": "capture",
         "file": "health.json",
         "commit": "",
-        "check": "ok true when db up",
+        "check": "health ok",
         "observed": "holds",
         "route": "/api/health",
         "viewport": null,
-        "line": "Reply 200 body {ok:true,db:up,invoices:6,telemetry:false}.",
+        "line": "200 with ok:true, db up, invoices 6, telemetry false.",
         "role": "verifier",
         "surface": "GET /api/health"
+      },
+      {
+        "id": "home.png",
+        "kind": "screenshot",
+        "file": "home.png",
+        "commit": "",
+        "check": "home page",
+        "observed": "holds",
+        "route": "/",
+        "viewport": "1280x720",
+        "line": "Heading Ledgerly: invoices that get paid and Sign in link.",
+        "role": "verifier",
+        "surface": "home"
+      },
+      {
+        "id": "signin.png",
+        "kind": "screenshot",
+        "file": "signin.png",
+        "commit": "",
+        "check": "sign-in link",
+        "observed": "holds",
+        "route": "/login",
+        "viewport": "1280x720",
+        "line": "Sign-in link opened /login.",
+        "role": "verifier",
+        "surface": "sign-in"
+      },
+      {
+        "id": "other-org.png",
+        "kind": "screenshot",
+        "file": "other-org.png",
+        "commit": "",
+        "check": "other org invoice 404",
+        "observed": "holds",
+        "route": "/invoices/7",
+        "viewport": "1280x720",
+        "line": "404 page, no invoice data.",
+        "role": "verifier",
+        "surface": "other org invoice"
+      },
+      {
+        "id": "webhook-db.txt",
+        "kind": "query_result",
+        "file": "webhook-db.txt",
+        "commit": "",
+        "check": "payment notice amount/currency checks",
+        "observed": "does_not_hold",
+        "route": null,
+        "viewport": null,
+        "line": "Invoice 3 (9900 usd) paid by 100-cent notice; invoice 8 (usd) paid by eur notice; draft 6 got a payment row.",
+        "role": "verifier",
+        "surface": "webhook db"
       }
     ]
   },
   "problems": [],
-  "stored_at": "2026-12-09T21:48:15.338Z"
+  "degraded": [
+    "other-org.png: the screenshot is blank (99.4% one colour); check the page rendered before capturing it"
+  ],
+  "weak": [
+    {
+      "file": "other-org.png",
+      "why": "other-org.png: the screenshot is blank (99.4% one colour); check the page rendered before capturing it"
+    }
+  ],
+  "stored_at": "2026-12-10T03:42:37.872Z"
 }

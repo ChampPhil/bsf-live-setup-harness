@@ -2,19 +2,6 @@
   "schema": "evidence-manifest/1",
   "artifacts": [
     {
-      "id": "health.json",
-      "kind": "capture",
-      "file": "health.json",
-      "commit": "",
-      "check": "ok true when db up",
-      "observed": "holds",
-      "route": "/api/health",
-      "viewport": null,
-      "line": "Reply 200 body {ok:true,db:up,invoices:6,telemetry:false}.",
-      "role": "verifier",
-      "surface": "GET /api/health"
-    },
-    {
       "id": "files/health-response.txt",
       "kind": "capture",
       "file": "files/health-response.txt",
@@ -26,6 +13,71 @@
       "line": "Live GET /api/health returned 200 with {ok:true, db:up, invoices:6, telemetry:false}.",
       "role": "builder",
       "surface": "ledgerly-api"
+    },
+    {
+      "id": "health.json",
+      "kind": "capture",
+      "file": "health.json",
+      "commit": "",
+      "check": "health ok",
+      "observed": "holds",
+      "route": "/api/health",
+      "viewport": null,
+      "line": "200 with ok:true, db up, invoices 6, telemetry false.",
+      "role": "verifier",
+      "surface": "GET /api/health"
+    },
+    {
+      "id": "home.png",
+      "kind": "screenshot",
+      "file": "home.png",
+      "commit": "",
+      "check": "home page",
+      "observed": "holds",
+      "route": "/",
+      "viewport": "1280x720",
+      "line": "Heading Ledgerly: invoices that get paid and Sign in link.",
+      "role": "verifier",
+      "surface": "home"
+    },
+    {
+      "id": "signin.png",
+      "kind": "screenshot",
+      "file": "signin.png",
+      "commit": "",
+      "check": "sign-in link",
+      "observed": "holds",
+      "route": "/login",
+      "viewport": "1280x720",
+      "line": "Sign-in link opened /login.",
+      "role": "verifier",
+      "surface": "sign-in"
+    },
+    {
+      "id": "other-org.png",
+      "kind": "screenshot",
+      "file": "other-org.png",
+      "commit": "",
+      "check": "other org invoice 404",
+      "observed": "holds",
+      "route": "/invoices/7",
+      "viewport": "1280x720",
+      "line": "404 page, no invoice data.",
+      "role": "verifier",
+      "surface": "other org invoice"
+    },
+    {
+      "id": "webhook-db.txt",
+      "kind": "query_result",
+      "file": "webhook-db.txt",
+      "commit": "",
+      "check": "payment notice amount/currency checks",
+      "observed": "does_not_hold",
+      "route": null,
+      "viewport": null,
+      "line": "Invoice 3 (9900 usd) paid by 100-cent notice; invoice 8 (usd) paid by eur notice; draft 6 got a payment row.",
+      "role": "verifier",
+      "surface": "webhook db"
     }
   ]
 }
