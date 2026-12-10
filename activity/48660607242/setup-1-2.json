@@ -1,0 +1,90 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48660607242,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 149564674521,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48660607242",
+  "started_at": "2026-12-10T22:23:44.493Z",
+  "ended_at": "2026-12-10T22:25:48.553Z",
+  "finished": "success",
+  "spent_usd": 0.2222393,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/setup/amend.json; ls /tmp/gh-aw/agent/bsf/setup/",
+      "at": "2026-12-10T22:24:45.512Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | head -80",
+      "at": "2026-12-10T22:24:45.512Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat .factory/sandbox/manifest.json; cat .env.example; cat lib/stripe.ts…",
+      "at": "2026-12-10T22:24:45.512Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat /tmp/gh-aw/agent/bsf/setup/research.md; ls -R /tmp/gh-aw/agent/bsf/…",
+      "at": "2026-12-10T22:24:50.981Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ./bin/bsf report guide | head -120; …",
+      "at": "2026-12-10T22:24:50.981Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; tar -xzOf /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/.factory/bin/runner.tgz --wildcards '*pr…",
+      "at": "2026-12-10T22:24:50.981Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; S=/tmp/gh-aw/agent/bsf/setup; mkdir -p $S/context $S/report",
+      "at": "2026-12-10T22:25:00.991Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report;",
+      "at": "2026-12-10T22:25:15.999Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T22:25:15.999Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report",
+      "at": "2026-12-10T22:25:31.515Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T22:25:31.515Z"
+    },
+    {
+      "kind": "say",
+      "text": "The amended sandbox files are saved and `bsf setup submit` accepted them.",
+      "at": "2026-12-10T22:25:36.521Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T22:25:41.525Z"
+    }
+  ]
+}
