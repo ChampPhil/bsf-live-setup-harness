@@ -1,0 +1,229 @@
+{
+  "schema": "sandbox/1",
+  "tier": "renders",
+  "tier_reason": null,
+  "commands": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "run": "npx next start -H 0.0.0.0 -p 3000",
+    "test": "npm test",
+    "warm_up": "npm run db:migrate",
+    "seed": "npm run db:seed",
+    "coverage": "npx vitest run --coverage"
+  },
+  "coverage_report": {
+    "path": "coverage/lcov.info",
+    "format": "lcov"
+  },
+  "app_url": "http://localhost:3000/login",
+  "env": [
+    {
+      "name": "DATABASE_URL",
+      "kind": "service",
+      "value": "postgres://ledgerly:ledgerly@127.0.0.1:5432/ledgerly",
+      "why": "Points at the throwaway Postgres the sandbox starts."
+    },
+    {
+      "name": "NEXTAUTH_URL",
+      "kind": "self",
+      "value": "http://localhost:3000",
+      "why": "The app's own origin; also the base for Stripe return URLs."
+    },
+    {
+      "name": "NEXTAUTH_SECRET",
+      "kind": "self",
+      "value": "sandbox-only-nextauth-secret",
+      "why": "Signs the JWT session; the sign-in script uses the same value."
+    },
+    {
+      "name": "NEXT_PUBLIC_APP_NAME",
+      "kind": "self",
+      "value": "Ledgerly",
+      "why": "Brand shown in header; read by the browser bundle at build."
+    },
+    {
+      "name": "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY",
+      "kind": "test_mode",
+      "secret": "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY",
+      "why": "Stripe test publishable key, baked into the bundle at build; drives the billing page."
+    },
+    {
+      "name": "STRIPE_SECRET_KEY",
+      "kind": "test_mode",
+      "secret": "STRIPE_SECRET_KEY",
+      "why": "Stripe test secret key used to create Checkout sessions."
+    },
+    {
+      "name": "STRIPE_WEBHOOK_SECRET",
+      "kind": "self",
+      "value": "whsec_sandbox_local",
+      "why": "Local signing secret so the webhook route can verify signed test events; the real one belongs to a Stripe endpoint that cannot reach the sandbox."
+    },
+    {
+      "name": "EMAIL_TRANSPORT",
+      "kind": "self",
+      "value": "log",
+      "why": "The repo's own log transport prints invoice emails instead of sending."
+    },
+    {
+      "name": "RESEND_API_KEY",
+      "kind": "inert",
+      "value": "unused",
+      "why": "Only read when EMAIL_TRANSPORT is not log."
+    },
+    {
+      "name": "EMAIL_FROM",
+      "kind": "self",
+      "value": "billing@ledgerly.test",
+      "why": "From address for emails."
+    },
+    {
+      "name": "SENTRY_DSN",
+      "kind": "self",
+      "value": "",
+      "why": "Empty turns error reporting off, as the repo documents."
+    }
+  ],
+  "services": [
+    {
+      "name": "db",
+      "image": "postgres:16-alpine",
+      "port": 5432,
+      "env": {
+        "POSTGRES_USER": "ledgerly",
+        "POSTGRES_PASSWORD": "ledgerly",
+        "POSTGRES_DB": "ledgerly"
+      },
+      "ready": "port",
+      "ready_command": "pg_isready -U ledgerly",
+      "why": "Same Postgres 16 the repo's compose.yaml and CI use."
+    }
+  ],
+  "egress": [],
+  "stubs": [],
+  "dropped": [
+    {
+      "from": ".github/workflows/ci.yml",
+      "what": "typecheck, lint and the curl smoke test steps",
+      "why": "They are CI checks, not install, build, test or run; the factory runs its own static gates."
+    }
+  ],
+  "capabilities": {
+    "exercised": [
+      "Sign in with a minted next-auth JWT session",
+      "Dashboard, invoice list, CSV export and send-draft against real Postgres",
+      "Billing settings page with the real Stripe test publishable key",
+      "Full npm test suite including database repository tests",
+      "Pay with card creates a real Stripe Checkout session with the test secret key and redirects to checkout.stripe.com"
+    ],
+    "not_exercised": [
+      {
+        "what": "Resend email delivery",
+        "why": "The repo's EMAIL_TRANSPORT=log transport is used; no Resend key was wired, so the HTTPS call to api.resend.com is not made."
+      },
+      {
+        "what": "Stripe webhook from Stripe itself",
+        "why": "Stripe cannot call the sandbox; signed events can be posted locally with the sandbox's own webhook secret.",
+        "paths": [
+          "app/api/webhooks/stripe/route.ts"
+        ]
+      }
+    ]
+  },
+  "dependencies": [
+    {
+      "name": "Postgres",
+      "kind": "database",
+      "stand_in": "service",
+      "probe": {
+        "path": "/invoices",
+        "signed_in": true,
+        "expect_text": "INV-1001"
+      },
+      "why": "Invoice pages read the seeded invoices from it."
+    },
+    {
+      "name": "Sign-in",
+      "kind": "sign_in",
+      "stand_in": "session",
+      "probe": {
+        "path": "/dashboard",
+        "signed_in": true,
+        "expect_text": "Outstanding"
+      },
+      "why": "Pages behind sign-in redirect to /login without a session."
+    },
+    {
+      "name": "Stripe",
+      "kind": "payments",
+      "stand_in": "test_mode",
+      "probe": {
+        "path": "/settings/billing",
+        "signed_in": true,
+        "expect_text": "Stripe is connected in test mode"
+      },
+      "why": "Checkout uses Stripe test keys; the billing page reflects the build-time publishable key."
+    },
+    {
+      "name": "Resend email",
+      "kind": "email",
+      "stand_in": "inert",
+      "probe": null,
+      "why": "Log transport prints emails; no outside call is made."
+    }
+  ],
+  "sign_in": {
+    "command": "node .factory/sandbox/stubs/sign-in/mint.mjs",
+    "why": "Encodes a next-auth JWT for the seeded demo user with the sandbox's NEXTAUTH_SECRET, as the jwt callback in lib/auth.ts expects."
+  },
+  "episode": [
+    {
+      "attempt": 1,
+      "tried": "Read package.json, compose.yaml, ci.yml, lib/ and scripts/ and designed the recipe from them; could not start Postgres here.",
+      "observed": "No boot was run in the agent sandbox. Names STRIPE_SECRET_KEY and NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY are assumed to be in FACTORY_SANDBOX_ENV and could not be checked.",
+      "changed": null
+    },
+    {
+      "attempt": 2,
+      "tried": "Amendment for the verifier report: Pay on a sent invoice threw a 500 for lack of STRIPE_SECRET_KEY. Checked that the recipe already wires STRIPE_SECRET_KEY as test_mode and keeps egress empty (open network).",
+      "observed": "No boot was run in the agent sandbox. The name STRIPE_SECRET_KEY must exist in FACTORY_SANDBOX_ENV; it could not be checked.",
+      "changed": "Recorded from_research and the Checkout capability; no new secret or host."
+    }
+  ],
+  "frozen_at": "2026-12-09T00:00:00Z",
+  "ui_paths": [
+    "**"
+  ],
+  "from_research": [
+    {
+      "finding": "Postgres 16 container from compose.yaml, migrate then seed",
+      "status": "followed",
+      "why": "services[] runs postgres:16-alpine; warm_up is db:migrate, seed is db:seed."
+    },
+    {
+      "finding": "npm ci, npm run build, npx next start -H 0.0.0.0 -p 3000",
+      "status": "followed",
+      "why": "Same commands in commands."
+    },
+    {
+      "finding": "Tests: npm test and vitest coverage, repository test needs migrated DB",
+      "status": "followed",
+      "why": "test and coverage are whole; warm_up migrates before them."
+    },
+    {
+      "finding": "Stripe needs STRIPE_SECRET_KEY test key and egress to api.stripe.com",
+      "status": "followed",
+      "why": "STRIPE_SECRET_KEY and the publishable key are test_mode secrets. egress stays empty because the open network is on, so the boot reaches api.stripe.com."
+    },
+    {
+      "finding": "Webhook secret and Resend key can be fakes",
+      "status": "followed",
+      "why": "STRIPE_WEBHOOK_SECRET is a local self value; RESEND_API_KEY is inert behind EMAIL_TRANSPORT=log."
+    },
+    {
+      "finding": "DATABASE_URL and NEXTAUTH_URL must use sandbox addresses on ports 5432 and 3000",
+      "status": "followed",
+      "why": "Both point at 127.0.0.1:5432 and localhost:3000, ports the recipe starts."
+    }
+  ]
+}
