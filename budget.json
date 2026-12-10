@@ -9,7 +9,17 @@
     "review": 3.1428,
     "conflict": 5.2979
   },
-  "inflight": [],
+  "inflight": [
+    {
+      "key": "48659097911-1-runtime-audit-host",
+      "pipeline": "gardening",
+      "role": "verifier",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 5.46,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-10T22:11:26.100Z"
+    }
+  ],
   "settled": [
     "47275514830-1-brainstorm",
     "47325763313-1-spec",
@@ -512,7 +522,7 @@
     "48490565536-2-agent-verification-host",
     "48490565536-2-briefer"
   ],
-  "updated_at": "2026-12-10T07:30:03.610Z",
+  "updated_at": "2026-12-10T22:11:26.100Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
