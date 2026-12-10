@@ -15,7 +15,7 @@
   "body": "Add one runtime check to the guardrail list: the health endpoint's JSON reply always has a db field that says up or down. Scope it to the health endpoint part of the product. Do the check yourself in the sandbox before you add it.",
   "priority": "normal",
   "fingerprint": "sha256:3e164007f192448c1242dc8443a2087cbcc6264f794552349f64688c77cef5c1",
-  "status": "running",
+  "status": "queued",
   "runs": [
     "run_01M9FCA7160P93721CYYM1B7E4"
   ],
@@ -47,5 +47,27 @@
     ],
     "details": "Code read: app/api/health/route.ts is the only health path. Its success branch returns {ok:true, db:\"up\", invoices, telemetry} with status 200. Its catch branch returns {ok:false, db:\"down\", error} with status 503. Today's code should therefore pass the new check.\n\nWhere it goes: add a new entry to .factory/guardrails/guardrails.yaml with kind: runtime, a suggested id like health-reply-names-db-state, scope [\"health endpoint\"], origin practice, status active, plus steps and must_be_true. Add the matching section to .factory/guardrails/GUARDRAILS.md under \"Checked by using the app, every time the part of the app it covers changes\". That file says the factory writes it, so regenerate it or keep it in step with the yaml. Neither path is protected.\n\nDown case in the sandbox: make the database unreachable, either by stopping Postgres or by starting the app with DATABASE_URL pointing at a closed port, then request /api/health. If the sandbox can't make the database unreachable, the build must say so in the PR. It must not claim that the down step passed.\n\nAGENTS.md rules: nothing here touches money, queries, pages, actions or env settings, so no extra files or notes are needed."
   },
-  "last_error": null
+  "last_error": null,
+  "conflicts_raised": [
+    {
+      "file": ".factory/guardrails/guardrails.yaml",
+      "rule": "AGENTS.md, 'This repository has a software factory' (follow .factory/guardrails/GUARDRAILS.md); the request itself is a new entry in this list",
+      "limit": ".factory/definition/policy.yaml pipelines.product_work.may_change is [code, tests]; .factory/guardrails/** is a guardrails path, so the factory/policy check fails a product_work PR with guardrail_change_not_allowed. Only hardening (guardrails:tighten, label factory:harden) may add guardrails.",
+      "instead": "Change nothing in this pipeline. Re-route the item to hardening, where the same plan adds the entry: id health-reply-names-db-state, kind runtime, origin practice, status active, scope [health endpoint], steps and must_be_true from the promises."
+    },
+    {
+      "file": ".factory/guardrails/GUARDRAILS.md",
+      "rule": ".factory/guardrails/GUARDRAILS.md, 'What this repository's code must keep' (written by the factory from guardrails.yaml; bsf guardrails check fails when it is out of date)",
+      "limit": "Same path rule: .factory/guardrails/** may not be changed by the product_work pipeline (policy.yaml pipelines.product_work.may_change).",
+      "instead": "Under hardening, regenerate it with bsf guardrails brief in the same PR so the new section appears under 'Checked by using the app, every time the part of the app it covers changes'."
+    }
+  ],
+  "blocked": {
+    "kind": "person",
+    "who": "you",
+    "reason": "the repository's own rules ask for files the factory cannot write: .factory/guardrails/guardrails.yaml, .factory/guardrails/GUARDRAILS.md",
+    "action": "Answer the question on the issue",
+    "since": "2026-12-10T07:09:39.389Z",
+    "ref": "#273"
+  }
 }
