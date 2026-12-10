@@ -1,0 +1,61 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48452060983,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9ERZBXG0EJ9RPYWHVTEJQR9",
+  "check_id": 148833525092,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48452060983",
+  "started_at": "2026-12-10T02:00:07.976Z",
+  "ended_at": "2026-12-10T02:01:32.503Z",
+  "finished": "success",
+  "spent_usd": 0.2502194,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read factory inputs",
+      "at": "2026-12-10T02:01:05.946Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Inspect bsf CLI and data",
+      "at": "2026-12-10T02:01:11.328Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Look at run plan for hardening",
+      "at": "2026-12-10T02:01:11.328Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Inspect recent history",
+      "at": "2026-12-10T02:01:16.333Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read spec role and hardening rubric",
+      "at": "2026-12-10T02:01:16.333Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Signal no-op outcome via safe outputs",
+      "at": "2026-12-10T02:01:21.334Z"
+    },
+    {
+      "kind": "say",
+      "text": "I didn't write a spec for this item because there was nothing to plan.",
+      "at": "2026-12-10T02:01:26.339Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T02:01:26.339Z"
+    }
+  ]
+}
