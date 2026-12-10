@@ -18,6 +18,15 @@
       "agent_ceiling_usd": 5.76,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-10T01:42:46.154Z"
+    },
+    {
+      "key": "48450495244-1-spec",
+      "pipeline": "hardening",
+      "role": "spec",
+      "model": "claude-opus-5-5",
+      "agent_ceiling_usd": 5.62,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-10T01:47:50.411Z"
     }
   ],
   "settled": [
@@ -522,7 +531,7 @@
     "48448557024-1-spec",
     "48450495244-1-hardener"
   ],
-  "updated_at": "2026-12-10T01:46:34.939Z",
+  "updated_at": "2026-12-10T01:47:50.411Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
