@@ -1,6 +1,6 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-10T02:16:40.727Z",
+  "updated_at": "2026-12-10T02:17:30.164Z",
   "open": [
     {
       "work_item": "wi_01M9E1X2Z06VVD6TY76M7PHB82",
@@ -83,10 +83,8 @@
       "priority": "normal",
       "created_at": "2026-12-10T01:50:51.714Z",
       "fingerprint": "sha256:910fcf34c1cba0650490182f317b64bebba12a96364add24f0a7388c9517de3c",
-      "source_ref": "#265",
       "pr": 266,
-      "request_kind": "feature",
-      "last_error": null
+      "source_ref": "#265"
     }
   ],
   "recent": [
