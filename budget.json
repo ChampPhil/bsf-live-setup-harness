@@ -36,6 +36,15 @@
       "agent_ceiling_usd": 20.3,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-10T07:01:06.334Z"
+    },
+    {
+      "key": "48492046018-1-talk",
+      "pipeline": "product_work",
+      "role": "talk",
+      "model": "claude-opus-5-5",
+      "agent_ceiling_usd": 3,
+      "detection_ceiling_usd": 0,
+      "started_at": "2026-12-10T07:01:13.721Z"
     }
   ],
   "settled": [
@@ -540,7 +549,7 @@
     "48490246851-1-build-host",
     "48490565536-1-agent-verification-host"
   ],
-  "updated_at": "2026-12-10T07:01:06.334Z",
+  "updated_at": "2026-12-10T07:01:13.721Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
