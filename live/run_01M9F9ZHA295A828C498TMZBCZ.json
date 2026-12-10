@@ -1,0 +1,21 @@
+{
+  "schema": "live/1",
+  "run": "run_01M9F9ZHA295A828C498TMZBCZ",
+  "work_item": "wi_01M9F9C2HFEXQMX1GA5VCCE7DJ",
+  "pipeline": "product_work",
+  "step": "spec",
+  "attempt": 1,
+  "started_at": "2026-12-10T06:24:18.754Z",
+  "actions_run": 48487025685,
+  "phase": {
+    "name": "starting_up",
+    "since": "2026-12-10T06:24:18.754Z"
+  },
+  "phases": [
+    {
+      "name": "starting_up",
+      "at": "2026-12-10T06:24:18.754Z",
+      "ended_at": null
+    }
+  ]
+}

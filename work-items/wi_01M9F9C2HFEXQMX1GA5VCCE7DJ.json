@@ -15,8 +15,10 @@
   "body": "Add a small footer line to the home page that says the app name and the current year, for example 'Ledgerly 2026'. Change nothing else.",
   "priority": "normal",
   "fingerprint": "sha256:f0fac2c3a4bb262b68ec4490567b74475055e18806a50d241e611180b13e9174",
-  "status": "queued",
-  "runs": [],
+  "status": "running",
+  "runs": [
+    "run_01M9F9ZHA295A828C498TMZBCZ"
+  ],
   "pr": null,
   "parent": null,
   "related": [],
@@ -41,5 +43,6 @@
       "The home page tagline changes requested in other open work."
     ],
     "details": "Edit app/page.tsx only: add a <footer> after the sign-in paragraph inside the home section, rendering `{appName()} {new Date().getFullYear()}`, using appName() from lib/brand.ts. The home page is currently statically prerendered (no `dynamic` export), so add `export const dynamic = \"force-dynamic\"` to app/page.tsx so the year is computed per request, matching how other pages in the repo opt into request-time rendering. The year comes from the server clock (UTC in a typical deployment); around midnight on New Year's Eve it may differ from the visitor's local year, which is acceptable for a footer. Optionally factor a tiny pure helper (e.g. footerText(name, date)) into lib/ with a sibling .test.ts per repo taste; not required. Keeps the guardrail 'The home page shows the app name and a working sign-in link'. No env settings, no queries, no Stripe/Resend. Other open items (two tagline changes) touch line 7 of the same file; no overlap in content."
-  }
+  },
+  "last_error": null
 }
