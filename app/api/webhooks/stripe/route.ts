@@ -14,6 +14,7 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return new Response("bad signature", { status: 400 });
   }
+  console.warn(`stripe webhook received ${event.id}`);
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
     if (session.client_reference_id && session.amount_total !== null) {
