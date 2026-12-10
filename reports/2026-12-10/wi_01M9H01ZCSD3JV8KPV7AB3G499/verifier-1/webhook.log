@@ -1,0 +1,17 @@
+1 s1 good [33m200[39m {"received":true}
+1 s1 good [33m200[39m {"received":true}
+3 s3 good [33m200[39m {"received":true}
+8 s8 good [33m200[39m {"received":true}
+4 s4 good [33m200[39m {"received":true}
+3 s9 bad [33m400[39m bad signature
+3 s9 none [33m400[39m missing signature
+1|paid
+2|paid
+3|sent
+4|draft
+5|void
+6|draft
+7|draft
+8|sent
+9|sent
+1|s1|125000

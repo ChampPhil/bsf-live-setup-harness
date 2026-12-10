@@ -1,0 +1,5 @@
+number,customer,status,amount,currency,due_on
+INV-EUR,Northwind Traders,sent,50.00,eur,2026-12-30
+INV-1003,Initech,sent,99.00,usd,2026-11-20
+INV-1002,Globex Corporation,paid,480.00,usd,2026-11-15
+INV-1001,Northwind Traders,sent,1250.00,usd,2026-12-01
