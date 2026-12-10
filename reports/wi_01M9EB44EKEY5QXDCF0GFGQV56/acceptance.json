@@ -5,17 +5,7 @@
   "report": {
     "schema": "pr-report/2",
     "summary": [],
-    "blocks": [],
-    "problems": [
-      {
-        "what": "ledgerly-api: Nothing was captured of this service response, so nobody has looked at what the change made.",
-        "where": "ledgerly-api",
-        "expected": "the person who asked would accept it as finished",
-        "observed": "Nothing was captured of this service response, so nobody has looked at what the change made.",
-        "blocks": true,
-        "next": "retry"
-      }
-    ]
+    "blocks": []
   },
   "media_commit": null,
   "media_prefix": "",
@@ -33,20 +23,24 @@
         {
           "surface": "ledgerly-api",
           "kind": "api_only",
-          "accept": false,
-          "problems": [
-            {
-              "what": "Nothing was captured of this service response, so nobody has looked at what the change made.",
-              "where": "ledgerly-api"
-            }
-          ]
+          "accept": true,
+          "problems": []
         }
       ],
       "earlier": []
     },
     "earlier_asked": [],
-    "captures": [],
-    "cost_usd": null
+    "captures": [
+      {
+        "surface": "ledgerly-api",
+        "role": "builder",
+        "file": "files/health-response.txt",
+        "route": "/api/health",
+        "media_commit": "49a23c4d8c54f29dd60e56ec77d36dd3b3fcf25a",
+        "media_prefix": "reports/2026-12-10/wi_01M9EB44EKEY5QXDCF0GFGQV56/builder-2"
+      }
+    ],
+    "cost_usd": 0.00486
   },
-  "stored_at": "2026-12-09T21:51:06.504Z"
+  "stored_at": "2026-12-10T03:45:50.976Z"
 }
