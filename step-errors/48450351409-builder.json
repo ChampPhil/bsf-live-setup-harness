@@ -1,0 +1,6 @@
+{
+  "step": "builder",
+  "detail": "Code fix (ok:true in app/api/health/route.ts plus test) was already committed on this branch; this attempt added the missing capture of GET /api/health (200, ok:true, db up) as evidence and wrote the PR report. No new commits needed.",
+  "kind": "nothing",
+  "at": "2026-12-10T01:45:55.975Z"
+}
