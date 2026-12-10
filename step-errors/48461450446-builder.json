@@ -1,0 +1,6 @@
+{
+  "step": "builder",
+  "detail": "The change (GET /api/build-info plus its test) was already committed on the factory branch. I confirmed it on the running app: signed in gives 200 {\"build\":\"1\"}, and no cookie gives 401. The new test and lint pass. The report is written and passes bsf check; there were no new commits to push.",
+  "kind": "nothing",
+  "at": "2026-12-10T03:15:17.422Z"
+}
