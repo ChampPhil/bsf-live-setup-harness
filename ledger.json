@@ -67,6 +67,14 @@
       "priority": "normal",
       "created_at": "2026-12-10T01:19:51.923Z",
       "fingerprint": "sha256:2e710b2ea67e39538cc58faa3ab8fab1211e3a362198da0f5374808268bc908a"
+    },
+    {
+      "work_item": "wi_01M9ERZBXG0EJ9RPYWHVTEJQR9",
+      "pipeline": "hardening",
+      "status": "queued",
+      "priority": "normal",
+      "created_at": "2026-12-10T01:27:07.440Z",
+      "fingerprint": "sha256:e4c797079cde8d6a934de8f06e60bde9358b3a7a796d6bf2d9d3cf77b49d1e94"
     }
   ],
   "recent": [
