@@ -1,0 +1,103 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48454956296,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9ETATT2ZN61MNP8VBD4DNN8",
+  "check_id": 148842534054,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48454956296",
+  "started_at": "2026-12-10T02:19:29.697Z",
+  "ended_at": "2026-12-10T02:21:54.186Z",
+  "finished": "success",
+  "spent_usd": 0.1035193,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T02:19:34.767Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T02:19:43.585Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T02:19:45.788Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T02:19:46.053Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T02:19:46.304Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat spec.json | head -c 3000; …",
+      "at": "2026-12-10T02:21:22.180Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git log --oneline | head -5; …",
+      "at": "2026-12-10T02:21:22.180Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/api/build-info/route.ts; python3 -I -c \"",
+      "at": "2026-12-10T02:21:22.180Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; U=http://host.docker.internal:8787; curl -s $U/ | grep …",
+      "at": "2026-12-10T02:21:27.613Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 9 passed",
+      "at": "2026-12-10T02:21:32.617Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; python3 -I -c \"",
+      "at": "2026-12-10T02:21:32.617Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p media; U=http://host.docker.internal:8787",
+      "at": "2026-12-10T02:21:42.627Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T02:21:42.627Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-10T02:21:42.627Z"
+    },
+    {
+      "kind": "say",
+      "text": "The noop call already went through, so there's nothing more to submit.",
+      "at": "2026-12-10T02:21:47.633Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T02:21:47.633Z"
+    }
+  ]
+}
