@@ -1,6 +1,5 @@
 {
   "schema": "evidence-manifest/1",
-  "media_prefix": "reports/2026-12-10/wi_01M9F9CYT91PZ7BCSRXK0J6J28/verifier-1",
   "artifacts": [
     {
       "id": "app.log",

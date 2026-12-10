@@ -1,0 +1,55 @@
+{
+  "role": "briefer",
+  "attempt": 1,
+  "commit": "355ba4e2a291d354b007d8bdbc4e1322c459bafe",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "The Stripe payment-notice handler now logs one line, with only the event id, for each notice whose signature checks out.",
+      "Why: a person reading server logs can now tell that a notice arrived. Replies and payment behaviour are unchanged.",
+      "Gap: the wrong-currency case in the guardrail check was not sent to the running app; the unit test does not cover it either."
+    ],
+    "blocks": [
+      {
+        "type": "diagram",
+        "title": "Where the new log line sits in the webhook handler",
+        "mermaid": "flowchart TD\n  A[POST /api/webhooks/stripe] --> B{stripe-signature header present?}\n  B -- no --> R1[400 missing signature]\n  B -- yes --> C{constructEvent accepts it?}\n  C -- no --> R2[400 bad signature]\n  C -- yes --> L[console.warn stripe webhook received event.id]\n  L --> D{event.type is checkout.session.completed?}\n  D -- yes --> P[recordPayment]\n  D -- no --> O[nothing]\n  P --> OK[200 received true]\n  O --> OK"
+      },
+      {
+        "type": "file",
+        "file": "@verifier/app.log",
+        "caption": "Server log from the running app after the verifier sent signed and unsigned notices. Five 'stripe webhook received evt_...' lines appear, one per genuine send (evt_ok1 twice, evt_short, evt_draft, evt_other). Notice there is nothing for the bad or missing signature and no email or amount."
+      }
+    ],
+    "focus": [
+      {
+        "title": "Log only after the signature is verified",
+        "detail": "The line sits after constructEvent succeeds, so forged notices write nothing. The request said 'before it does anything else'; the check itself still runs first, which was a deliberate reading of that.",
+        "files": [
+          "app/api/webhooks/stripe/route.ts"
+        ]
+      },
+      {
+        "title": "Wrong-currency case not exercised",
+        "detail": "The verifier ran exact, repeat, short-amount, draft, other-type, bad and missing signature cases. It did not send a wrong-currency notice. The code path for that is unchanged by this diff.",
+        "files": [
+          "app/api/webhooks/stripe/route.ts"
+        ]
+      },
+      {
+        "title": "New test file",
+        "detail": "Four cases with mocked Stripe and invoice storage: log once before recordPayment, once for other types, none for bad or missing signature.",
+        "files": [
+          "app/api/webhooks/stripe/route.test.ts"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md"
+  },
+  "media_commit": "faa3ed8b5ffebb7ae8f777a9b2dd47a5471555a2",
+  "media_prefix": "reports/2026-12-10/wi_01M9F9CYT91PZ7BCSRXK0J6J28/briefer-1",
+  "inline": {},
+  "problems": [],
+  "stored_at": "2026-12-10T07:03:07.752Z"
+}
