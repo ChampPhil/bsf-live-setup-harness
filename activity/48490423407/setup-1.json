@@ -1,0 +1,61 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48490423407,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 148960342279,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48490423407",
+  "started_at": "2026-12-10T06:50:32.030Z",
+  "ended_at": "2026-12-10T06:52:20.652Z",
+  "finished": "success",
+  "spent_usd": 0.1457516,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | head -100; cat …",
+      "at": "2026-12-10T06:51:33.188Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | grep -v '^\\.factory/\\|^\\.github/' …",
+      "at": "2026-12-10T06:51:33.188Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat lib/stripe.ts lib/stripe-mode.ts lib/email.ts app/api/webhooks/stri…",
+      "at": "2026-12-10T06:51:38.632Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat lib/auth.ts | head -50; cat …",
+      "at": "2026-12-10T06:51:38.632Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: setup/research.md",
+      "at": "2026-12-10T06:52:09.179Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T06:52:09.179Z"
+    },
+    {
+      "kind": "say",
+      "text": "I saved `research.md` at `/tmp/gh-aw/agent/bsf/setup/research.md` with all seven sections.",
+      "at": "2026-12-10T06:52:14.185Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T06:52:14.185Z"
+    }
+  ]
+}
