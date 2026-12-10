@@ -15,7 +15,7 @@
   "body": "In the handler that receives payment notices from the payment provider, write one log line with the event's id when a notice arrives, before it does anything else. Change nothing else about how the handler behaves.",
   "priority": "normal",
   "fingerprint": "sha256:132212d6afdea74dc9bfa6cd6aa6bab4509dfb712a3c2651b9d02e9897c66e32",
-  "status": "in_review",
+  "status": "running",
   "runs": [
     "run_01M9FAQPNCV74WJ32375SV9G0B"
   ],
@@ -105,5 +105,7 @@
     ],
     "details": "Only path: app/api/webhooks/stripe/route.ts POST (the single place payment notices are received; search found no other webhook handler). Insert `console.warn(\\`stripe webhook received ${event.id}\\`)` (exact label wording up to the builder) immediately after constructEvent succeeds, before the `event.type` check. Bad or missing signature keeps returning 400 with today's body; all other replies unchanged. Add a sibling test (app/api/webhooks/stripe/route.test.ts) that mocks lib/stripe's constructEvent and recordPayment, spies on console.warn, and asserts: one call with the id on a valid event, no call on a bad or missing signature, and replies and recordPayment calls unchanged. ESLint no-console (allow warn, error) stays unchanged and lint passes. The existing guardrail \"A payment notice only marks the right invoice paid for the right amount\" must still hold. Checking: replies and payment behaviour can be checked on the running app by posting locally signed notices; whether the log entry is written and what it contains is checked by the unit test only, because reading server log output in the sandbox is not assured."
   },
-  "last_error": null
+  "last_error": null,
+  "reverifies": 0,
+  "gate_reruns": 0
 }

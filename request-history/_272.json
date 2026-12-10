@@ -1,0 +1,30 @@
+{
+  "schema": "request-history/1",
+  "request": "_272",
+  "entries": [
+    {
+      "at": "2026-12-10T07:06:33.353Z",
+      "work_item": "wi_01M9F9CYT91PZ7BCSRXK0J6J28",
+      "kind": "attempt_failed",
+      "attempt": 1,
+      "head_sha": "355ba4e2a291d354b007d8bdbc4e1322c459bafe",
+      "gates": [
+        {
+          "check": "factory/gates",
+          "title": "A planned gate did not pass"
+        },
+        {
+          "check": "factory/pr-report",
+          "title": "Waiting for the gates and the verifier"
+        }
+      ],
+      "findings": [
+        {
+          "check": "ledgerly-api: Nothing was captured of this service response, so nobody has looked at what the change made.",
+          "route": "ledgerly-api",
+          "observed": "Nothing was captured of this service response, so nobody has looked at what the change made."
+        }
+      ]
+    }
+  ]
+}

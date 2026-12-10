@@ -1,0 +1,35 @@
+{
+  "head_sha": "355ba4e2a291d354b007d8bdbc4e1322c459bafe",
+  "attempt": 1,
+  "recorded_at": "2026-12-10T07:06:33.353Z",
+  "verifier": {
+    "verdict": "fail",
+    "findings": []
+  },
+  "acceptance": {
+    "attempt": 1,
+    "note": "The person who asked for this looked at what the change made, and would not accept it. Each item says what is wrong and names the capture it was seen in; that file is copied into `files_dir` (its `file`). Open it and look. Fix the cause in the change, then capture it again and look at the new capture. An item marked `still_there` was named on an earlier attempt and has not been fixed.",
+    "files_dir": "/tmp/gh-aw/agent/bsf/gate-failures/files",
+    "items": [
+      {
+        "surface": "ledgerly-api",
+        "where": "ledgerly-api",
+        "what": "Nothing was captured of this service response, so nobody has looked at what the change made."
+      }
+    ]
+  },
+  "items": [
+    {
+      "check": "factory/gates",
+      "conclusion": "failure",
+      "title": "A planned gate did not pass",
+      "summary": "static: planned, success\nformal: not planned, skipped\nverification: planned, success\nagent: planned, failure — FAILED\nagent: the acceptance judge looked at what was made and said the person who asked would not accept it as finished"
+    },
+    {
+      "check": "factory/pr-report",
+      "conclusion": null,
+      "title": "Waiting for the gates and the verifier",
+      "summary": "Nothing is wrong yet: the gates and the verifier has not finished on this commit, and the proof it produces is part of this PR. This check is judged again as soon as factory/gates reports."
+    }
+  ]
+}

@@ -8,9 +8,9 @@
     "harness": "claude-code"
   },
   "started_at": "2026-12-10T06:37:30.668Z",
-  "ended_at": "2026-12-10T06:51:21.230Z",
-  "duration_sec": 831,
-  "outcome": "draft_pr",
+  "ended_at": "2026-12-10T07:06:34.166Z",
+  "duration_sec": 1743,
+  "outcome": "failed",
   "pr": 275,
   "steps": [
     {
@@ -40,46 +40,88 @@
       "cost_usd": 0.1493,
       "transcript": null,
       "exit": "ok"
+    },
+    {
+      "role": "verifier",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 335,
+      "tokens": {
+        "in": 27,
+        "out": 6460,
+        "cached": 480920
+      },
+      "cost_usd": 0.1893,
+      "transcript": null,
+      "exit": "ok"
+    },
+    {
+      "role": "briefer",
+      "model": "claude-sonnet-5-5",
+      "attempt": 1,
+      "duration_sec": 278,
+      "tokens": {
+        "in": 16,
+        "out": 5033,
+        "cached": 234859
+      },
+      "cost_usd": 0.1505,
+      "transcript": null,
+      "exit": "ok"
     }
   ],
-  "gates": [],
-  "cost_usd": 0.5694,
+  "gates": [
+    {
+      "gate": "static",
+      "attempt": 1,
+      "result": "pass",
+      "commit": "355ba4e2a291d354b007d8bdbc4e1322c459bafe"
+    },
+    {
+      "gate": "verification",
+      "attempt": 1,
+      "result": "pass",
+      "commit": "355ba4e2a291d354b007d8bdbc4e1322c459bafe"
+    },
+    {
+      "gate": "agent",
+      "attempt": 1,
+      "result": "fail",
+      "commit": "355ba4e2a291d354b007d8bdbc4e1322c459bafe",
+      "failures": [
+        {
+          "rule": "fail",
+          "message": "the acceptance judge looked at what was made and said the person who asked would not accept it as finished"
+        }
+      ]
+    }
+  ],
+  "cost_usd": 0.9092,
   "escalated": false,
   "phases": [
     {
-      "name": "starting_up",
-      "at": "2026-12-10T06:37:30.668Z",
-      "ended_at": "2026-12-10T06:38:42.575Z"
-    },
-    {
-      "name": "working",
-      "at": "2026-12-10T06:38:42.575Z",
-      "ended_at": "2026-12-10T06:43:04.386Z"
-    },
-    {
-      "name": "handing_over",
-      "at": "2026-12-10T06:43:04.386Z",
-      "ended_at": "2026-12-10T06:45:07.824Z"
-    },
-    {
-      "name": "working",
-      "at": "2026-12-10T06:45:07.824Z",
-      "ended_at": "2026-12-10T06:50:48.647Z"
-    },
-    {
-      "name": "handing_over",
-      "at": "2026-12-10T06:50:48.647Z",
-      "ended_at": "2026-12-10T06:51:29.198Z"
-    },
-    {
-      "name": "waiting_on_checks",
-      "at": "2026-12-10T06:51:29.198Z",
-      "ended_at": "2026-12-10T07:06:11.748Z"
-    },
-    {
       "name": "handing_over",
       "at": "2026-12-10T07:06:11.748Z",
+      "ended_at": "2026-12-10T07:06:34.166Z"
+    },
+    {
+      "name": "done",
+      "at": "2026-12-10T07:06:34.166Z",
       "ended_at": null
     }
-  ]
+  ],
+  "activity": [
+    "activity/48485538101/talk-1.json",
+    "activity/48488815346/builder-1.json",
+    "activity/48488815346/spec-1.json",
+    "activity/48490565536/briefer-1.json",
+    "activity/48490565536/verifier-1.json"
+  ],
+  "conversation": {
+    "runs": [
+      "run_01M9F9AYMSZDZCS1ZHXK10MDMM"
+    ],
+    "cost_usd": 0.2954,
+    "duration_sec": 1448
+  }
 }
