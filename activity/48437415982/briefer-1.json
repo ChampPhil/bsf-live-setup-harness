@@ -1,0 +1,14 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48437415982,
+  "role": "briefer",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 148783692340,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48437415982",
+  "started_at": "2026-12-10T00:18:26.118Z",
+  "ended_at": "2026-12-10T00:18:36.235Z",
+  "finished": "neutral",
+  "spent_usd": null,
+  "lines": []
+}
