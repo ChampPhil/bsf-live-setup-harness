@@ -1,6 +1,5 @@
 {
   "schema": "evidence-manifest/1",
-  "media_prefix": "reports/2026-12-10/wi_01M9F9C2HFEXQMX1GA5VCCE7DJ/builder-2",
   "artifacts": [
     {
       "id": "files/after.png",
@@ -14,6 +13,19 @@
       "line": "Home page shows 'Ledgerly 2026' under the Sign in link; heading and tagline unchanged.",
       "role": "builder",
       "surface": "ledgerly-web"
+    },
+    {
+      "id": "home.txt",
+      "kind": "capture",
+      "file": "home.txt",
+      "commit": "",
+      "check": "footer and health",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Home HTML shows heading, tagline, Sign in link, then footer 'Ledgerly 2026'; health returns ok true db up.",
+      "role": "verifier",
+      "surface": "home page"
     }
   ]
 }
