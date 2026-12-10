@@ -1,0 +1,6 @@
+{
+  "step": "briefer",
+  "detail": "Briefing is written but `bsf check --role briefer` still fails on one item: a sandbox-report.json for the could_not_do guardrail answer.",
+  "kind": "incomplete",
+  "at": "2026-12-10T06:44:07.499Z"
+}
