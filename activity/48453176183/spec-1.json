@@ -1,0 +1,117 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48453176183,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9ETATT2ZN61MNP8VBD4DNN8",
+  "check_id": 148835127931,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48453176183",
+  "started_at": "2026-12-10T02:03:31.267Z",
+  "ended_at": "2026-12-10T02:05:19.398Z",
+  "finished": "success",
+  "spent_usd": 0.3166934,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls; cat repo-prose.md; echo ---; cat …",
+      "at": "2026-12-10T02:04:26.269Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat work-item.json; cd -; cat app/invoices/export/route.ts …",
+      "at": "2026-12-10T02:04:31.702Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat app/api/health/route.ts; grep -n -i \"doc comment\\|jsdoc\\|/\\*\\*\" .factory/definition/context/*.md …",
+      "at": "2026-12-10T02:04:36.707Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running ls .factory/guardrails/eslint; sed -n 1,80p .factory/guardrails/eslint/*session* 2>/dev/null || …",
+      "at": "2026-12-10T02:04:36.707Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running grep -n -A40 \"session-first\" .factory/guardrails/eslint/ledgerly-plugin.mjs | head -70; …",
+      "at": "2026-12-10T02:04:36.707Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running grep -n -B2 -A25 \"const sessionFirst\" .factory/guardrails/eslint/ledgerly-plugin.mjs; cat …",
+      "at": "2026-12-10T02:04:41.713Z"
+    },
+    {
+      "kind": "say",
+      "text": "Research is done: the plan agreed in the conversation matches the code.",
+      "at": "2026-12-10T02:04:41.713Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-10T02:04:56.729Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running ls vitest.config.*; sed -n 57,62p lib/auth.ts; /tmp/gh-aw/agent/bsf/bin/bsf check …",
+      "at": "2026-12-10T02:04:56.729Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T02:04:56.729Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && sed -i 's/\"finding\":/\"claim\":/' spec.json && …",
+      "at": "2026-12-10T02:04:56.729Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-10T02:04:56.729Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running /tmp/gh-aw/agent/bsf/bin/bsf check --role spec",
+      "at": "2026-12-10T02:05:02.131Z"
+    },
+    {
+      "kind": "say",
+      "text": "The spec check passes.",
+      "at": "2026-12-10T02:05:02.131Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs add_comment '{\"item_number\":265,\"body\":\"### Plan for `GET /api/build-info`\\n\\nThis adds …",
+      "at": "2026-12-10T02:05:07.137Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs noop '{\"message\":\"Spec for issue #265 (GET /api/build-info, …",
+      "at": "2026-12-10T02:05:07.137Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote the spec for issue #265 (`GET /api/build-info`) and posted the plan as a comment on the issue.",
+      "at": "2026-12-10T02:05:12.143Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T02:05:12.143Z"
+    }
+  ]
+}
