@@ -1,0 +1,187 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48485757370,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 148947103186,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48485757370",
+  "started_at": "2026-12-10T06:21:13.780Z",
+  "ended_at": "2026-12-10T06:23:57.544Z",
+  "finished": "success",
+  "spent_usd": 0.3827007,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/setup/amend.json; ls /tmp/gh-aw/agent/bsf/setup/; ls",
+      "at": "2026-12-10T06:22:09.819Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; ls -R previous | head -30; …",
+      "at": "2026-12-10T06:22:09.819Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat lib/stripe.ts lib/stripe-mode.ts; grep -n -B3 -A25 payInvoice …",
+      "at": "2026-12-10T06:22:15.209Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ./bin/bsf sandbox check --help 2>&1 | …",
+      "at": "2026-12-10T06:22:20.211Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat .factory/definition/context/{feature-map,fundamentals,history}.md; …",
+      "at": "2026-12-10T06:22:20.211Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls bin; tar tzf /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/.factory/bin/runner.tgz 2>/dev/nul…",
+      "at": "2026-12-10T06:22:25.217Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p /tmp/gh-aw/agent/x && tar xzf …",
+      "at": "2026-12-10T06:22:25.217Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; mkdir -p stubs/stripe context report",
+      "at": "2026-12-10T06:22:45.629Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T06:22:45.629Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; python3 -I -c \"",
+      "at": "2026-12-10T06:22:50.635Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running grep -o '\"probe\".\\{0,900\\}' /tmp/gh-aw/agent/x/schema/sandbox.json | head -c 1500",
+      "at": "2026-12-10T06:22:50.635Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running python3 -I -c \"",
+      "at": "2026-12-10T06:22:55.641Z"
+    },
+    {
+      "kind": "say",
+      "text": "Add `signed_in:false`, then write the report and submit.",
+      "at": "2026-12-10T06:22:55.641Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; python3 -I - <<'EOF'",
+      "at": "2026-12-10T06:23:00.643Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; cat > conceptual.md <<'EOF'",
+      "at": "2026-12-10T06:23:15.995Z"
+    },
+    {
+      "kind": "say",
+      "text": "Technical paths are probably relative to report/.",
+      "at": "2026-12-10T06:23:15.995Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; sed -i 's#\"report/technical.md\"#\"technical.md\"#;s#\"report/conceptual.md\"#\"conceptual.md\"#' report/report.jso…",
+      "at": "2026-12-10T06:23:15.995Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; python3 -I - <<'EOF'",
+      "at": "2026-12-10T06:23:21.001Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report; python3 -I - <<'EOF'",
+      "at": "2026-12-10T06:23:26.003Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T06:23:26.003Z"
+    },
+    {
+      "kind": "say",
+      "text": "The Stripe amendment is saved and `bsf setup submit` accepted it.",
+      "at": "2026-12-10T06:23:31.007Z"
+    },
+    {
+      "kind": "say",
+      "text": "The stub `path` should point to the file itself, not the directory.",
+      "at": "2026-12-10T06:23:31.007Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; sed -i 's#\"path\": \".factory/sandbox/stubs/stripe\"#\"path\": \".factory/sandbox/stubs/stripe/server.mjs\"#' manif…",
+      "at": "2026-12-10T06:23:31.007Z"
+    },
+    {
+      "kind": "say",
+      "text": "Fixed: the stub's `path` in `manifest.json` now points at `.factory/sandbox/stubs/stripe/server.mjs`.",
+      "at": "2026-12-10T06:23:36.011Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; ls -R stubs; grep -n '\"path\"' …",
+      "at": "2026-12-10T06:23:36.011Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; for p in \"stubs/stripe/server.mjs\" \"stubs/stripe\"; do …",
+      "at": "2026-12-10T06:23:41.013Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; M=/tmp/gh-aw/agent/bsf/setup/manifest.json; for p in \".factory/sandbox/…",
+      "at": "2026-12-10T06:23:41.013Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; M=/tmp/gh-aw/agent/bsf/setup/manifest.json; sed -i '107s#\"path\": \".*\"#\"…",
+      "at": "2026-12-10T06:23:46.372Z"
+    },
+    {
+      "kind": "say",
+      "text": "The stop-hook check now passes and `bsf setup submit` returned accepted.",
+      "at": "2026-12-10T06:23:51.373Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T06:23:51.373Z"
+    }
+  ]
+}
