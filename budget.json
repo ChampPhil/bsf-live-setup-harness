@@ -2,7 +2,7 @@
   "schema": "budget/2",
   "month": "2026-12",
   "spent_usd": {
-    "setup": 4.0596,
+    "setup": 4.3855,
     "product_work": 60.2981,
     "gardening": 8.5945,
     "hardening": 13.5635,
@@ -10,15 +10,6 @@
     "conflict": 5.2243
   },
   "inflight": [
-    {
-      "key": "48487449673-1-writer",
-      "pipeline": "setup",
-      "role": "setup",
-      "model": "claude-sonnet-5-5",
-      "agent_ceiling_usd": 25.35,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-10T06:33:39.100Z"
-    },
     {
       "key": "48488815346-1-spec",
       "pipeline": "product_work",
@@ -30,7 +21,6 @@
     }
   ],
   "settled": [
-    "46909625498-1-build-host",
     "46912228793-1-build-host",
     "46914005354-1-writer",
     "47050893776-1-gardener",
@@ -529,9 +519,10 @@
     "48487025685-1-spec",
     "48487449673-1-research",
     "48485538101-1-talk",
-    "48487025685-1-build-host"
+    "48487025685-1-build-host",
+    "48487449673-1-writer"
   ],
-  "updated_at": "2026-12-10T06:38:32.538Z",
+  "updated_at": "2026-12-10T06:39:10.357Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -1014,6 +1005,11 @@
       "role": "builder",
       "usd": 0.162,
       "at": "2026-12-10T06:38:17.335Z"
+    },
+    {
+      "role": "setup",
+      "usd": 0.3259,
+      "at": "2026-12-10T06:39:10.357Z"
     }
   ]
 }
