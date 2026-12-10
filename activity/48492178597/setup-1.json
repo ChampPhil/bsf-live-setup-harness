@@ -1,0 +1,66 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48492178597,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 148966113390,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48492178597",
+  "started_at": "2026-12-10T07:03:12.122Z",
+  "ended_at": "2026-12-10T07:04:50.412Z",
+  "finished": "success",
+  "spent_usd": 0.1529441,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | head -100; ls …",
+      "at": "2026-12-10T07:04:08.237Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; ls; cat package.json compose.yaml .env.example .factory/sandbox/manifes…",
+      "at": "2026-12-10T07:04:08.237Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/api/webhooks/stripe/route.ts app/api/health/route.ts app/invoic…",
+      "at": "2026-12-10T07:04:13.621Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now write the file.",
+      "at": "2026-12-10T07:04:13.621Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: setup/research.md",
+      "at": "2026-12-10T07:04:33.641Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-10T07:04:33.641Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T07:04:38.647Z"
+    },
+    {
+      "kind": "say",
+      "text": "I saved `research.md` to `/tmp/gh-aw/agent/bsf/setup/` with the seven headings in order, and I called `noop` once to record it.",
+      "at": "2026-12-10T07:04:43.966Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T07:04:43.966Z"
+    }
+  ]
+}
