@@ -1,0 +1,82 @@
+{
+  "role": "acceptance",
+  "attempt": 1,
+  "commit": "b30f72ff26dd94017a1e5acc66ecd65f8a7d7b25",
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [],
+    "blocks": []
+  },
+  "media_commit": null,
+  "media_prefix": "",
+  "inline": {},
+  "problems": [],
+  "acceptance": {
+    "status": "judged",
+    "commit": "b30f72ff26dd94017a1e5acc66ecd65f8a7d7b25",
+    "attempt": 1,
+    "result": {
+      "schema": "acceptance/1",
+      "commit": "b30f72ff26dd94017a1e5acc66ecd65f8a7d7b25",
+      "attempt": 1,
+      "surfaces": [
+        {
+          "surface": "ledgerly-web",
+          "kind": "web_page",
+          "accept": true,
+          "problems": []
+        }
+      ],
+      "earlier": []
+    },
+    "earlier_asked": [],
+    "captures": [
+      {
+        "surface": "ledgerly-web",
+        "role": "builder",
+        "file": "files/after.png",
+        "route": "/",
+        "media_commit": "e63e61abdc098e8d172a90c43eac160bc14a838b",
+        "media_prefix": "reports/2026-12-10/wi_01M9F9C2HFEXQMX1GA5VCCE7DJ/builder-2"
+      }
+    ],
+    "cost_usd": 0.007064,
+    "second_reader": {
+      "status": "read",
+      "asked": [
+        {
+          "check": "Only the signed-in org sees its own invoices",
+          "why": "Change only adds a footer element and year helper to the home page (app/page.tsx, lib/brand.ts); it touches no queries, invoice, webhook or send/pay code, so it cannot reach this check."
+        },
+        {
+          "check": "A payment notice only marks the right invoice paid for the right amount",
+          "why": "Change only adds a footer element and year helper to the home page (app/page.tsx, lib/brand.ts); it touches no queries, invoice, webhook or send/pay code, so it cannot reach this check."
+        },
+        {
+          "check": "Sending an invoice works once and only from draft",
+          "why": "Change only adds a footer element and year helper to the home page (app/page.tsx, lib/brand.ts); it touches no queries, invoice, webhook or send/pay code, so it cannot reach this check."
+        }
+      ],
+      "opinions": [
+        {
+          "check": "Only the signed-in org sees its own invoices",
+          "could_affect": false,
+          "sentence": "The change only adds a footer and a year-formatting helper to the public home page, and does not touch how invoices are loaded or which organisation can see them."
+        },
+        {
+          "check": "A payment notice only marks the right invoice paid for the right amount",
+          "could_affect": false,
+          "sentence": "The change adds a footer line and a text helper to the home page, and does not touch payment notices, invoice status, or amount matching."
+        },
+        {
+          "check": "Sending an invoice works once and only from draft",
+          "could_affect": false,
+          "sentence": "The change only affects the home page footer and a brand text helper, so invoice sending and its draft-only rule are not touched."
+        }
+      ],
+      "flags": [],
+      "cost_usd": 0.006622
+    }
+  },
+  "stored_at": "2026-12-10T07:03:35.355Z"
+}
