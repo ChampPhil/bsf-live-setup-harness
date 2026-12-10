@@ -27,6 +27,15 @@
       "agent_ceiling_usd": 33.48,
       "detection_ceiling_usd": 0.5,
       "started_at": "2026-12-10T06:21:10.386Z"
+    },
+    {
+      "key": "48487025685-1-spec",
+      "pipeline": "product_work",
+      "role": "spec",
+      "model": "claude-opus-5-5",
+      "agent_ceiling_usd": 23.1,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-10T06:25:13.672Z"
     }
   ],
   "settled": [
@@ -531,7 +540,7 @@
     "48485757370-1-research",
     "48485533822-1-talk"
   ],
-  "updated_at": "2026-12-10T06:24:01.517Z",
+  "updated_at": "2026-12-10T06:25:13.672Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
