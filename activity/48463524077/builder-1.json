@@ -1,0 +1,85 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48463524077,
+  "role": "builder",
+  "attempt": 1,
+  "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+  "check_id": 148870509945,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48463524077",
+  "started_at": "2026-12-10T03:21:58.863Z",
+  "ended_at": "2026-12-10T03:24:15.179Z",
+  "finished": "success",
+  "spent_usd": 0.1082682,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T03:22:07.180Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T03:22:15.324Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T03:22:17.060Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T03:22:17.304Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T03:22:17.548Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/work-item.json; ls /tmp/gh-aw/agent/bsf/",
+      "at": "2026-12-10T03:23:51.933Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/api/health/route.ts; cat app/invoices/export/route.test.ts | he…",
+      "at": "2026-12-10T03:23:57.471Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git status --short; git diff HEAD …",
+      "at": "2026-12-10T03:23:57.471Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files app/api/health; npx vitest run …",
+      "at": "2026-12-10T03:23:57.471Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 1 passed",
+      "at": "2026-12-10T03:24:02.475Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T03:24:02.475Z"
+    },
+    {
+      "kind": "say",
+      "text": "I made no change.",
+      "at": "2026-12-10T03:24:02.475Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T03:24:07.482Z"
+    }
+  ]
+}
