@@ -35,15 +35,6 @@
       "fingerprint": "sha256:6282ebe8591bd382140f66d58726e4402ac0fea12e28beaf3eeea48a5fe683e2"
     },
     {
-      "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
-      "pipeline": "gardening",
-      "status": "in_review",
-      "priority": "normal",
-      "created_at": "2026-12-09T21:25:03.571Z",
-      "fingerprint": "sha256:76e32e74083e6fed2ed359f00df98a62c22936d9799387dfdb380e12d9d5e59f",
-      "pr": 260
-    },
-    {
       "work_item": "wi_01M9EG1VG47P1HYBCXQ12E2NR6",
       "pipeline": "product_work",
       "status": "needs_info",
@@ -163,6 +154,12 @@
       "status": "rejected",
       "fingerprint": "sha256:a0c6060eebb79b0f814876c58215b3333838248cf35649a36643336fe5293c1e",
       "pr": 256
+    },
+    {
+      "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+      "status": "rejected",
+      "fingerprint": "sha256:76e32e74083e6fed2ed359f00df98a62c22936d9799387dfdb380e12d9d5e59f",
+      "pr": 260
     }
   ],
   "merge_queue": []

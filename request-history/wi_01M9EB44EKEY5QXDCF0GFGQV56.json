@@ -29,6 +29,13 @@
           "observed": "Nothing was captured of this service response, so nobody has looked at what the change made."
         }
       ]
+    },
+    {
+      "at": "2026-12-10T06:40:16.962Z",
+      "work_item": "wi_01M9EB44EKEY5QXDCF0GFGQV56",
+      "kind": "pr_closed",
+      "pr": 260,
+      "note": "closed by ChampPhil, who wrote: Closed: this was a live-proof test, and the proof is finished."
     }
   ]
 }
