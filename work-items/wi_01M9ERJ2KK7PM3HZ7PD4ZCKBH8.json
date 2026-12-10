@@ -15,7 +15,7 @@
   "body": "Add GET /api/version. It returns JSON {\"version\":\"1\"} with status 200 and needs no sign-in. Add a unit test for it. Nothing else changes.",
   "priority": "normal",
   "fingerprint": "sha256:2e710b2ea67e39538cc58faa3ab8fab1211e3a362198da0f5374808268bc908a",
-  "status": "running",
+  "status": "queued",
   "runs": [
     "run_01M9ERKS8QDXEWWGEVQBQZWATP"
   ],
@@ -23,5 +23,21 @@
   "parent": null,
   "related": [],
   "spec": null,
-  "last_error": null
+  "last_error": null,
+  "conflicts_raised": [
+    {
+      "file": "eslint.config.mjs",
+      "rule": ".factory/guardrails/GUARDRAILS.md: Server actions and routes check the session first",
+      "limit": "eslint.config.mjs and .factory/guardrails/** are guardrail paths in .factory/definition/policy.yaml; product_work may change only code and tests, and loosening a guardrail requires trusted_human_approval. Without an exemption, ledgerly/session-first fails lint on a GET without requireUser.",
+      "instead": "Build only the route and its test. The owner either adds \"app/api/version/**\" to the session-first ignores in eslint.config.mjs and names version among the public routes in .factory/guardrails/guardrails.yaml and GUARDRAILS.md, or decides the endpoint must require sign-in."
+    }
+  ],
+  "blocked": {
+    "kind": "person",
+    "who": "you",
+    "reason": "the repository's own rules ask for a file the factory cannot write: eslint.config.mjs",
+    "action": "Answer the question on the issue",
+    "since": "2026-12-10T01:31:34.965Z",
+    "ref": null
+  }
 }
