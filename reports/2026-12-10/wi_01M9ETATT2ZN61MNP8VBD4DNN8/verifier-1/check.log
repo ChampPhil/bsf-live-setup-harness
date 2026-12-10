@@ -1,0 +1,6 @@
+signed in:
+{"build":"1"} [200]
+anon:
+sign in first [401]
+health:
+{"ok":true,"db":"up","invoices":6,"telemetry":false} [200]
