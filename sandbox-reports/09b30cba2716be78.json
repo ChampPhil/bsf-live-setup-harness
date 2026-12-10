@@ -1,0 +1,10 @@
+{
+  "role": "verifier",
+  "needs": "STRIPE_SECRET_KEY test key and egress to api.stripe.com in the sandbox app",
+  "paths": [],
+  "why": "the nightly audit could not do the check \"invoice-sends-once-and-pays-only-when-sent\": Send of draft 4 made it sent with one email_log row; re-send and send of paid invoice added no rows; pay on draft/paid stayed on the page with no redirect. Pay on sent invoice 3 returned a 500 because the sandbox has no Stripe secret key, so the redirect to Stripe could not be observed.",
+  "work_item": "wi_01M9H01ZCSD3JV8KPV7AB3G499",
+  "reported_at": "2026-12-10T22:18:39.745Z",
+  "last_reported_at": "2026-12-10T22:18:39.745Z",
+  "reports": 1
+}
