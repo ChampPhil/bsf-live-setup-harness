@@ -15,7 +15,7 @@
   "body": "Add GET /api/build-info. It returns JSON {\"build\":\"1\"} with status 200. It requires a signed-in user, the same way the other routes do (check the session first). Add a unit test for it. Nothing else changes.",
   "priority": "normal",
   "fingerprint": "sha256:910fcf34c1cba0650490182f317b64bebba12a96364add24f0a7388c9517de3c",
-  "status": "in_review",
+  "status": "rejected",
   "runs": [
     "run_01M9ETZM06W0TNMCSWVYXN1M6P",
     "run_01M9EYH8CQTQN9XF4T01EXV6VT"
@@ -117,5 +117,6 @@
   },
   "last_error": null,
   "reverifies": 0,
-  "gate_reruns": 0
+  "gate_reruns": 0,
+  "closed_at": "2026-12-10T04:01:12.645Z"
 }
