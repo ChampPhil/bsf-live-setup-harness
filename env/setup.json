@@ -1,6 +1,6 @@
 {
-  "stage": "recipe",
-  "waiting_on": "factory-setup-recipe.yml, started again and given the reason for the last failure",
+  "stage": "stopped",
+  "waiting_on": "you. Setup stopped. The issue \"Setup stopped\" has the reason.",
   "failures": {
     "recipe": [
       {
@@ -9,6 +9,13 @@
         "detail": "manifest.json stub \"stripe\" points to missing file \".factory/sandbox/stubs/stripe/server.mjs\"",
         "at": "2026-12-10T06:27:00.695Z",
         "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48485757370"
+      },
+      {
+        "step": "recipe",
+        "code": "shape",
+        "detail": "manifest.json stub \"stripe\" points to missing file \".factory/sandbox/stubs/stripe/server.mjs\"",
+        "at": "2026-12-10T06:39:17.751Z",
+        "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48487449673"
       }
     ]
   },
@@ -16,20 +23,11 @@
     "step": "recipe",
     "code": "shape",
     "detail": "manifest.json stub \"stripe\" points to missing file \".factory/sandbox/stubs/stripe/server.mjs\"",
-    "at": "2026-12-10T06:27:00.695Z",
-    "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48485757370"
+    "at": "2026-12-10T06:39:17.751Z",
+    "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48487449673"
   },
-  "retry": {
-    "workflow": "factory-setup-recipe.yml",
-    "because": {
-      "step": "recipe",
-      "code": "shape",
-      "detail": "manifest.json stub \"stripe\" points to missing file \".factory/sandbox/stubs/stripe/server.mjs\"",
-      "at": "2026-12-10T06:27:00.695Z",
-      "run": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48485757370"
-    }
-  },
+  "retry": null,
   "request": "{\"reports\":[{\"role\":\"verifier\",\"needs\":\"a Stripe test key\",\"paths\":[\"lib/stripe.ts\"],\"why\":\"Checkout redirect for a sent invoice cannot be seen with the dummy key.\",\"key\":\"6272bdd603bbca65\",\"work_item\":\"wi_01M9E2TGQ8JAFTRQ2701D28X37\"},{\"role\":\"verifier\",\"needs\":\"A Stripe test key or stub that creates Checkout sessions\",\"paths\":[\"lib/stripe.ts\"],\"why\":\"Pay-start on sent invoices cannot be exercised\",\"key\":\"cbb7b0b2db085913\",\"work_item\":\"wi_01M9EB44EKEY5QXDCF0GFGQV56\"}]}",
   "pull": null,
-  "updated_at": "2026-12-10T06:27:00.695Z"
+  "updated_at": "2026-12-10T06:39:17.751Z"
 }
