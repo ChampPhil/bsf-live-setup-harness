@@ -1,0 +1,211 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48492571532,
+  "role": "spec",
+  "attempt": 1,
+  "work_item": "wi_01M9F9EPKJH2Q05T6D4KFG3S2J",
+  "check_id": 148967504605,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48492571532",
+  "started_at": "2026-12-10T07:06:05.891Z",
+  "ended_at": "2026-12-10T07:09:32.035Z",
+  "finished": "success",
+  "spent_usd": 0.8483072,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls -la; cat repo-prose.md; cat brainstorm.txt …",
+      "at": "2026-12-10T07:07:26.539Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat work-item.json; ls -R data | …",
+      "at": "2026-12-10T07:07:26.539Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; B=/tmp/gh-aw/agent/bsf/bin/bsf; $B --help 2>&1 | head …",
+      "at": "2026-12-10T07:07:32.479Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/bin; ls; file bsf | head -2; …",
+      "at": "2026-12-10T07:07:37.482Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running mkdir -p /tmp/gh-aw/agent/rt && cd /tmp/gh-aw/agent/rt && tar …",
+      "at": "2026-12-10T07:07:37.482Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/rt; sed -n 22610,22760p bsf.mjs; grep -n …",
+      "at": "2026-12-10T07:07:42.488Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/rt; sed -n 38700,38800p bsf.mjs; grep -n …",
+      "at": "2026-12-10T07:07:42.488Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/rt; grep -n \"bsf guardrails\\|guardrails render\\|guardrails md\\|GUARDRAILS.md\" …",
+      "at": "2026-12-10T07:07:52.530Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/rt; grep -n '\"practice\"' bsf.mjs | head …",
+      "at": "2026-12-10T07:07:57.534Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; grep -n \"product_work:\\|may_change\\|guardrails:$\\|.factory/guardrails/\\…",
+      "at": "2026-12-10T07:08:02.913Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: spec.json",
+      "at": "2026-12-10T07:08:18.837Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; /tmp/gh-aw/agent/bsf/bin/bsf check --role spec 2>&1 | …",
+      "at": "2026-12-10T07:08:18.837Z"
+    },
+    {
+      "kind": "say",
+      "text": "The spec check passes.",
+      "at": "2026-12-10T07:08:23.844Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs add_comment '{\"item_number\":273,\"body\":\"### Spec: runtime check that the …",
+      "at": "2026-12-10T07:08:28.847Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-10T07:08:28.847Z"
+    },
+    {
+      "kind": "say",
+      "text": "The comment failed because of unescaped apostrophes in the shell argument.",
+      "at": "2026-12-10T07:08:28.847Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs add_comment '{\"item_number\":273,\"body\":\"### Spec: runtime check that the …",
+      "at": "2026-12-10T07:08:34.238Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 2",
+      "at": "2026-12-10T07:08:34.238Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs add_comment '{\"item_number\":273,\"body\":\"### Spec: runtime check that the …",
+      "at": "2026-12-10T07:08:39.244Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T07:08:39.244Z"
+    },
+    {
+      "kind": "say",
+      "text": "The last `'health check says ok'` closed the shell quote.",
+      "at": "2026-12-10T07:08:44.248Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs add_comment '{\"item_number\":273,\"body\":\"### Spec: runtime check that the …",
+      "at": "2026-12-10T07:08:49.248Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T07:08:49.248Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs add_comment '{\"item_number\":273,\"body\":\"### Spec: runtime check that the …",
+      "at": "2026-12-10T07:08:54.254Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T07:08:54.254Z"
+    },
+    {
+      "kind": "say",
+      "text": "I resent the same apostrophes twice without changing them.",
+      "at": "2026-12-10T07:08:54.254Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs add_comment '{\"item_number\":273,\"body\":\"### Spec: runtime check that the …",
+      "at": "2026-12-10T07:08:59.258Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T07:08:59.258Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs add_comment '{\"item_number\":273,\"body\":\"### Spec: runtime check that the …",
+      "at": "2026-12-10T07:09:04.639Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-10T07:09:04.639Z"
+    },
+    {
+      "kind": "say",
+      "text": "I keep producing a literal apostrophe there.",
+      "at": "2026-12-10T07:09:09.644Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs add_comment '{\"item_number\":273,\"body\":\"### Spec: runtime check that the …",
+      "at": "2026-12-10T07:09:14.646Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running safeoutputs noop '{\"message\":\"Spec written to /tmp/gh-aw/agent/bsf/spec.json and passes …",
+      "at": "2026-12-10T07:09:14.646Z"
+    },
+    {
+      "kind": "say",
+      "text": "The spec is written, but the build can't start until the owner moves this item to the hardening pipeline.",
+      "at": "2026-12-10T07:09:24.652Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T07:09:24.652Z"
+    }
+  ]
+}
