@@ -3,22 +3,13 @@
   "month": "2026-12",
   "spent_usd": {
     "setup": 3.47,
-    "product_work": 59.0628,
+    "product_work": 59.2124,
     "gardening": 8.5945,
     "hardening": 13.5635,
     "review": 3.1428,
     "conflict": 5.2243
   },
   "inflight": [
-    {
-      "key": "48485533822-1-talk",
-      "pipeline": "product_work",
-      "role": "talk",
-      "model": "claude-opus-5-5",
-      "agent_ceiling_usd": 3,
-      "detection_ceiling_usd": 0,
-      "started_at": "2026-12-10T06:13:05.536Z"
-    },
     {
       "key": "48485538101-1-talk",
       "pipeline": "product_work",
@@ -39,7 +30,6 @@
     }
   ],
   "settled": [
-    "46894761160-1-writer",
     "46896933628-1-writer",
     "route-wi_01M8VJSKDDBRQBET40RTZZVW9R-1",
     "46904213749-1-triage",
@@ -538,9 +528,10 @@
     "48411849097-2-briefer",
     "48483417781-1-talk",
     "48485588849-1-route-wi_01M9F9EPKJH2Q05T6D4KFG3S2J-1",
-    "48485757370-1-research"
+    "48485757370-1-research",
+    "48485533822-1-talk"
   ],
-  "updated_at": "2026-12-10T06:21:10.386Z",
+  "updated_at": "2026-12-10T06:24:01.517Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -993,6 +984,11 @@
       "role": "setup",
       "usd": 0.1996,
       "at": "2026-12-10T06:20:10.811Z"
+    },
+    {
+      "role": "talk",
+      "usd": 0.1496,
+      "at": "2026-12-10T06:24:01.517Z"
     }
   ]
 }
