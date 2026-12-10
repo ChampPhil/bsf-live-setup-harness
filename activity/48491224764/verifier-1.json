@@ -1,0 +1,91 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48491224764,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9F9C2HFEXQMX1GA5VCCE7DJ",
+  "check_id": 148963762038,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48491224764",
+  "started_at": "2026-12-10T06:58:10.100Z",
+  "ended_at": "2026-12-10T07:00:26.477Z",
+  "finished": "success",
+  "spent_usd": 0.0919369,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T06:58:17.499Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T06:58:32.054Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T06:58:33.841Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T06:58:34.340Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T06:58:34.527Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat spec.json | head -c 4000; …",
+      "at": "2026-12-10T06:59:59.160Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat /tmp/gh-aw/agent/bsf/app.json; git diff 69731fe HEAD …",
+      "at": "2026-12-10T06:59:59.160Z"
+    },
+    {
+      "kind": "say",
+      "text": "Tests only added.",
+      "at": "2026-12-10T07:00:04.661Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; mkdir -p media; B=http://host.docker.internal:8787; curl -s …",
+      "at": "2026-12-10T07:00:04.661Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; python3 -c \"",
+      "at": "2026-12-10T07:00:09.668Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; python3 - <<'E'",
+      "at": "2026-12-10T07:00:14.670Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T07:00:14.670Z"
+    },
+    {
+      "kind": "say",
+      "text": "The home page footer change holds up in the running app.",
+      "at": "2026-12-10T07:00:19.676Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T07:00:19.676Z"
+    }
+  ]
+}
