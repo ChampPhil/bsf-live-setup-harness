@@ -5,14 +5,14 @@
   "report": {
     "schema": "pr-report/2",
     "summary": [
-      "Sent signed and unsigned notices to the running app: one id-only warning per genuine notice, none for rejected ones, responses and payment behaviour unchanged."
+      "Sent signed and unsigned notices to the running webhook: one warning log per verified notice with only the id, none for rejected ones, replies and payment behaviour unchanged."
     ],
     "answers": [
       {
         "promise": "When a genuine Stripe payment notice arrives, the app writes one labelled warning entry to the server log with the notice's ID, before acting on it.",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "Sent signed notices evt_ok1 (twice), evt_short, evt_draft, evt_other; log has one 'stripe webhook received <id>' line each; unit test also checks order before recordPayment.",
+        "evidence": "Six validly signed notices produced six 'stripe webhook received evt_vN' lines in the app log; the line sits before the event handling in the code.",
         "files": [
           "app.log"
         ]
@@ -21,7 +21,7 @@
         "promise": "That entry shows only the label and the notice's ID: no amounts, customer details or secrets.",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "Log lines contain only label and id; the customer email in the payload does not appear in the log.",
+        "evidence": "Log lines contain only the label and event id despite notices carrying amount and email.",
         "files": [
           "app.log"
         ]
@@ -30,8 +30,9 @@
         "promise": "A notice that fails Stripe's authenticity check writes no entry and is still turned away exactly as today.",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "Bad signature got 400 'bad signature', missing got 400 'missing signature'; no log lines for evt_bad/evt_none.",
+        "evidence": "Bad signature gave 400 'bad signature', missing gave 400 'missing signature'; evt_BAD and evt_NOSIG absent from the log.",
         "files": [
+          "responses.txt",
           "app.log"
         ]
       },
@@ -39,98 +40,119 @@
         "promise": "Stripe gets the same answer to every notice as before.",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "Genuine notices all returned 200 {\"received\":true}; rejected ones 400.",
+        "evidence": "All valid notices replied 200 {received:true}; the diff adds only one console.warn line.",
         "files": [
-          "app.log"
+          "responses.txt"
         ]
       },
       {
         "promise": "Paying an invoice still marks it paid exactly as today, and repeated or other kinds of notices behave as before.",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "Invoice 1 became paid with one payment row; repeat added nothing (200); other event type changed nothing.",
+        "evidence": "Exact notice made invoice 1 paid with one payment row; repeat, short amount, wrong currency, draft and other type changed nothing.",
         "files": [
-          "app.log"
+          "responses.txt"
         ]
       },
       {
         "promise": "The repository's code checks still pass, and its rule allowing only warning and error log entries stays as it is.",
         "answer": "holds",
-        "seen": "directly",
-        "evidence": "npm test (22 passed, 2 skipped pre-existing), lint and typecheck clean; diff touches only the route and a new test; console.warn used.",
-        "files": []
+        "seen": "tests",
+        "evidence": "Diff touches only route.ts (one console.warn), a new test file and .gitignore; no eslint config change. Gates ran the checks."
       },
       {
         "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
         "answer": "holds",
         "seen": "tests",
-        "evidence": "Diff only adds route.test.ts and one line in route.ts; no config or existing test changed.",
-        "files": []
+        "evidence": "Diff against the previous commit only adds a new test file; no test or test config changed."
       },
       {
         "promise": "Guardrail check: The home page shows the app name and a working sign-in link. Do: Open the home page of the running app.; Click the sign-in link.. Then this must be true: The page heading starts with the app name Ledgerly.; The sign-in link opens the sign-in page, not an error or a blank page.. (Hint: this check was written for home page. Use that to judge whether the change can affect it.)",
         "answer": "not_affected",
-        "why": "Change only adds a log line in the Stripe webhook route; the home page and sign-in do not call it. Also confirmed h1 'Ledgerly' and /login 200."
+        "why": "The change adds one log line in the Stripe webhook route only; the home page does not call it. Home heading 'Ledgerly' and /login 200 observed anyway."
       },
       {
         "promise": "Guardrail check: The health check says ok when the database is up. Do: Start the app with its database running.; Request /api/health.. Then this must be true: The reply status is 200.; The reply body has ok equal to true and db equal to \"up\".. (Hint: this check was written for health endpoint. Use that to judge whether the change can affect it.)",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "GET /api/health returned 200 {ok:true,db:up}.",
-        "files": []
+        "evidence": "GET /api/health returned 200 {\"ok\":true,\"db\":\"up\",...}."
       },
       {
         "promise": "Guardrail check: Only the signed-in org sees its own invoices. Do: Sign in as a user of one organisation and note an invoice id that belongs to a different organisation.; Open the invoice list and the CSV export.; Open the other organisation's invoice page by its id.; Submit send and pay for the other organisation's invoice id.. Then this must be true: The list and the CSV contain only invoices of the signed-in organisation.; The other organisation's invoice page shows not found, with none of its numbers or customer details.; Send and pay for that invoice fail, and its status and email log are unchanged.. (Hint: this check was written for invoice list, invoice page, invoice CSV export. Use that to judge whether the change can affect it.)",
         "answer": "not_affected",
-        "why": "Change adds one console.warn in the Stripe webhook route and a test; it touches no invoice list, page, CSV, send or pay code or any query."
+        "why": "The change only adds a console.warn in the webhook route; list, page, CSV, send and pay code are untouched and the log line reads no data."
       },
       {
         "promise": "Guardrail check: A payment notice only marks the right invoice paid for the right amount. Do: Send a checkout.session.completed notice for a sent invoice with a valid signature and the exact amount and currency.; Send the same notice again.; Send a validly signed notice with a smaller amount, or a different currency, for another sent invoice.; Send a validly signed notice for a draft invoice.; Send a notice with a bad signature and one with no signature.. Then this must be true: The first invoice becomes paid, once.; Repeating the notice changes nothing and still answers 200.; The short-amount, wrong-currency and draft invoices keep their status and get no payment row.; The bad and missing signatures are refused with status 400 and change nothing.. (Hint: this check was written for Stripe payment webhook. Use that to judge whether the change can affect it.)",
         "answer": "holds",
         "seen": "directly",
-        "evidence": "Exact notice paid invoice 1 once; repeat 200 no change; short amount (invoice 3) and draft (invoice 4) stayed sent/draft with no payment row; bad and missing signature gave 400. Wrong currency not separately sent.",
+        "evidence": "Did every step; invoice 1 paid once with one payment row, repeat 200 no change, invoice 3 (short, wrong currency) stayed sent, draft 4 stayed draft, bad/missing sig 400.",
         "files": [
-          "app.log"
+          "responses.txt"
         ]
       },
       {
         "promise": "Guardrail check: Sending an invoice works once and only from draft. Do: Open a draft invoice and press Send invoice.; Try to send the same invoice again.; Try to send a paid invoice, and to start payment on a draft and on a paid invoice.. Then this must be true: The first send makes the invoice sent and adds exactly one email log row.; The second send and the send of a paid invoice fail and add no email log row.; Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does.. (Hint: this check was written for invoice page, send invoice, pay invoice. Use that to judge whether the change can affect it.)",
         "answer": "not_affected",
-        "why": "Change only adds a log line in the Stripe webhook route; send and pay server actions and the email log are not called by or changed with it."
+        "why": "Send and pay actions are untouched; the change only adds a log line in the Stripe webhook route, which neither action calls."
       }
     ],
     "blocks": [
       {
         "type": "file",
+        "file": "responses.txt",
+        "caption": "PASS: webhook replies and resulting invoice/payment state unchanged by the change"
+      },
+      {
+        "type": "file",
         "file": "app.log",
-        "caption": "PASS: one id-only warning per genuine notice; none for bad or missing signatures"
+        "caption": "PASS: one id-only warning per verified notice, none for bad or missing signatures"
+      },
+      {
+        "type": "diagram",
+        "title": "What was exercised",
+        "mermaid": "flowchart LR\n  A[Signed notice] --> B[constructEvent] --> C[console.warn id] --> D[recordPayment] --> E[200]\n  F[Bad or no signature] --> G[400 no log]"
       }
     ],
     "problems": []
   },
-  "media_commit": "9b6d8b1277a7d87245cef517fd6948aeccab2311",
+  "media_commit": "0bc60d946efaa8a5fab8da2d25fd5f270852a00f",
   "media_prefix": "reports/2026-12-10/wi_01M9F9CYT91PZ7BCSRXK0J6J28/verifier-1",
   "inline": {
-    "app.log": "[bsf] app started\n   ▲ Next.js 15.5.29\n   - Local:        http://localhost:3000\n   - Network:      http://0.0.0.0:3000\n\n ✓ Starting...\n ✓ Ready in 416ms\nstripe webhook received evt_ok1\nstripe webhook received evt_ok1\nstripe webhook received evt_short\nstripe webhook received evt_draft\nstripe webhook received evt_other\n"
+    "responses.txt": "exact inv1 \u001b[33m200\u001b[39m {\"received\":true}\nrepeat inv1 \u001b[33m200\u001b[39m {\"received\":true}\nshort inv3 \u001b[33m200\u001b[39m {\"received\":true}\nwrongcur inv3 \u001b[33m200\u001b[39m {\"received\":true}\ndraft inv4 \u001b[33m200\u001b[39m {\"received\":true}\nother type \u001b[33m200\u001b[39m {\"received\":true}\nbad sig \u001b[33m400\u001b[39m bad signature\nno sig \u001b[33m400\u001b[39m missing signature\n id | status \n----+--------\n  1 | paid\n  2 | paid\n  3 | sent\n  4 | draft\n  5 | void\n  6 | draft\n(6 rows)\n\n invoice_id | stripe_session_id | amount_cents \n------------+-------------------+--------------\n          1 | cs_v1             |       125000\n(1 row)\n\n",
+    "app.log": "[bsf] app started\n   ▲ Next.js 15.5.29\n   - Local:        http://localhost:3000\n   - Network:      http://0.0.0.0:3000\n\n ✓ Starting...\n ✓ Ready in 541ms\nstripe webhook received evt_v1\nstripe webhook received evt_v1\nstripe webhook received evt_v2\nstripe webhook received evt_v3\nstripe webhook received evt_v4\nstripe webhook received evt_v5\n"
   },
   "manifest": {
     "schema": "evidence-manifest/1",
     "artifacts": [
       {
-        "id": "app.log",
-        "kind": "log",
-        "file": "app.log",
-        "commit": "",
-        "check": "one warning with event id per genuine notice, none for bad/missing signature, no amounts or emails",
+        "id": "responses.txt",
+        "kind": "capture",
+        "file": "responses.txt",
+        "commit": "355ba4e2a291d354b007d8bdbc4e1322c459bafe",
+        "check": "webhook replies and DB state",
         "observed": "holds",
         "route": null,
         "viewport": null,
-        "line": "Log shows one 'stripe webhook received evt_...' line per signed notice (5 lines for 5 genuine sends), none for bad or missing signature, and no customer email.",
+        "line": "Signed notices all got 200 {received:true} or 400 for bad/missing signature; only invoice 1 became paid with one payment row.",
         "role": "verifier",
-        "surface": "server log"
+        "surface": "ledgerly-api"
+      },
+      {
+        "id": "app.log",
+        "kind": "log",
+        "file": "app.log",
+        "commit": "355ba4e2a291d354b007d8bdbc4e1322c459bafe",
+        "check": "log entries",
+        "observed": "holds",
+        "route": null,
+        "viewport": null,
+        "line": "App log has one 'stripe webhook received evt_..' line per verified notice (6) and none for the bad/missing signature ones, no amounts or emails.",
+        "role": "verifier",
+        "surface": "ledgerly-api"
       }
     ]
   },
   "problems": [],
-  "stored_at": "2026-12-10T06:56:50.555Z"
+  "stored_at": "2026-12-10T07:21:09.032Z"
 }
