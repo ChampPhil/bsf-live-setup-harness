@@ -58,7 +58,7 @@
   "issue": 265,
   "state": "waiting",
   "holder": "48451701512",
-  "heartbeat_at": "2026-12-10T01:51:35.868Z",
+  "heartbeat_at": "2026-12-10T01:52:39.922Z",
   "summaries": [
     {
       "build": "A new address, /api/build-info. A signed-in user who opens it gets {\"build\":\"1\"} back. Anyone not signed in is turned away with \"not signed in\" (401), the same way the invoice CSV export does. A unit test covers both cases. Nothing else in the app changes.",
