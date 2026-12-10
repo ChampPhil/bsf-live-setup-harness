@@ -1,58 +1,47 @@
 ## Start here
 
-Stripe calls the app when a payment event happens. The app has one place that receives these calls: `app/api/webhooks/stripe/route.ts`. Its `POST` function is the entry point.
+A payment notice from Stripe enters at the `POST` function in `app/api/webhooks/stripe/route.ts`. That function checks the signature, then records the payment through `recordPayment` in `lib/invoice-repo`, then replies. The new test file, `app/api/webhooks/stripe/route.test.ts`, sits beside it and checks the handler with fake Stripe and fake storage.
 
-The handler uses `stripe()` from `lib/stripe.ts` to verify the call, and `recordPayment` from `lib/invoice-repo` to mark an invoice paid. It ends by returning a response.
-
-The change adds one log line in the handler and a test file beside it. The request enters at `POST` and ends at a JSON reply or a 400.
+The change adds one line to the handler and one test file. Nothing else moves.
 
 ## app/api/webhooks/stripe/route.ts
 
-This file receives Stripe notices. Before, it checked the secret and signature header (400 "missing signature" if absent), called `constructEvent` inside try/catch (400 "bad signature" on failure), then branched on `event.type`.
+This file is the only place the app receives Stripe notices. Before, it logged nothing. Now it calls `console.warn(`stripe webhook received ${event.id}`)` right after `constructEvent` succeeds. That call sits after the try/catch that returns "bad signature". It sits before the `event.type === "checkout.session.completed"` check.
 
-Now, directly after the try/catch and before the `event.type` check, it runs `console.warn(\`stripe webhook received ${event.id}\`)`. `event.id` is Stripe's identifier for the notice, such as `evt_ok1`.
-
-It uses `console.warn` because ESLint's `no-console` rule allows only `warn` and `error`, and the repo bans `console.log`. The log is placed after verification so forged requests write nothing. Nothing else in the file changed: the replies, the `recordPayment` call and the `{received:true}` reply are the same.
+So every verified notice logs once, whatever its type. Rejected notices return earlier and never reach the line. The replies and the `recordPayment` call are untouched. `console.warn` is used because the ESLint `no-console` rule in `eslint.config.mjs` allows only warn and error; that file is unchanged.
 
 ## app/api/webhooks/stripe/route.test.ts
 
-This new file tests the route. It mocks `@/lib/stripe` so `constructEvent` is a controllable fake, and mocks `@/lib/invoice-repo` so `recordPayment` is a fake. It sets `STRIPE_WEBHOOK_SECRET` with `vi.stubEnv` and spies on `console.warn`.
+This new file tests the handler. It replaces `@/lib/stripe` with a fake whose `constructEvent` the test controls. It replaces `@/lib/invoice-repo` with a fake `recordPayment`. It sets `STRIPE_WEBHOOK_SECRET` with `vi.stubEnv` and spies on `console.warn`.
 
 Four cases:
-
-- A valid `checkout.session.completed`: one warn containing `evt_123`, not containing `4200`, the email or the secret. The warn happens before `recordPayment`, checked with `invocationCallOrder`. `recordPayment` is called with `(5, "cs_1", 4200, "usd")`. The reply is 200 `{received:true}`.
-- A valid `payment_intent.created`: one warn, no `recordPayment`, 200.
+- A valid checkout notice: one warn containing `evt_123`, not `4200`, not the email, not the secret. The warn runs before `recordPayment`. `recordPayment` gets `(5, "cs_1", 4200, "usd")`. Reply is 200 `{received:true}`.
+- A valid notice of another type: one warn, no `recordPayment`, reply 200.
 - `constructEvent` throws: 400 "bad signature", no warn, no `recordPayment`.
 - No signature header: 400 "missing signature", no warn, `constructEvent` not called.
 
-## Across the files
+## Why a warning and not a plain log
 
-Order of events: header check, signature verification, log line, type branch, optional payment record, reply. The log never runs for rejected requests.
+JavaScript offers several log calls, such as `console.log`, `console.warn` and `console.error`. This repository's lint rule, `no-console`, rejects all except warn and error. Using `console.log` would fail the lint gate. Using `console.error` would suggest a fault, which a normal notice is not. So `console.warn` is the least misleading call that passes.
 
-No data is added or changed. No new setting is needed. The route still reads `STRIPE_WEBHOOK_SECRET` as before and never sends it to the log.
+## What the log line is for
 
-## Reading the handler line by line
+A support person can search the server log for the id they see in Stripe's dashboard. If the line is there, the notice arrived and passed the signature check. If it is missing, either it never arrived or it was rejected. The line gives no reason for a rejection; the 400 reply carries that.
 
-The handler is an `async` function named `POST`. In Next.js, a file called `route.ts` under `app/` turns its exported `POST` function into an endpoint that answers HTTP POST requests.
+## Across files
 
-The function takes a standard `Request`. It reads the raw body and the `stripe-signature` header. It must use the raw body, because the signature is computed over the exact bytes Stripe sent.
+Order: signature header check, signature verification, log, type check, record, reply. No data is added or stored. The handler's own replies are the same strings and status codes as before: 200 with `{"received":true}`, 400 with `bad signature`, and 400 with `missing signature`. The test file does not touch the real database or the real Stripe library, so it runs anywhere. No setting changes; the handler already reads `STRIPE_WEBHOOK_SECRET`.
 
-The `try` block calls `constructEvent` with the body, the header and the secret. That call both checks the signature and parses the body into an event object. If the signature is wrong it throws, and the `catch` returns the 400 reply. The new line runs only when no throw happened, so `event` is a trusted, parsed value there.
+## How the tests were set up
 
-The template string reads `event.id` only. It does not read `event.data`, where the amounts and customer emails live. That is how the line stays free of money values and personal data, and it matches the rule that money is handled only as whole cents in controlled places.
+The test file imports the handler with a top-level `await import("./route")`, placed after the two `vi.mock` calls. The order matters. Vitest replaces the modules only if the mocks are declared before the handler loads. The sibling file `app/invoices/export/route.test.ts` uses the same pattern.
 
-## Why the unit test is built the way it is
+Each test builds a `Request` with a small helper, `req`. The helper adds the `stripe-signature` header only when given a value. That lets one helper cover both the signed and the unsigned cases. A `beforeEach` block resets the fakes and the warn spy, so no case sees another's calls.
 
-The test cannot call Stripe, so it replaces `constructEvent` with a fake that returns a fixed event or throws. This lets each case control exactly what the handler sees.
-
-The ordering check matters because the request said to log before acting. `invocationCallOrder` is a number Vitest gives each mock call in global order. Comparing the warn's number with `recordPayment`'s proves the warn came first.
-
-The test also checks what the line must not contain. It looks for the amount `4200`, the email `a@n.test` and the secret. If a later edit put the whole event in the log, these checks would fail.
-
-The `warn` spy is replaced with an empty function so test output stays clean. `mockClear` runs before each case so counts do not leak between cases. The route is imported with a top-level `await import("./route")` after the mocks are declared, so the route picks up the fakes.
+The "before recording" claim is checked with `invocationCallOrder`, a number Vitest gives every mock call. The warn call's number is lower than the `recordPayment` call's number, so the log came first.
 
 ## What was not tested
 
-Seen directly by the verifier against the running app: the log showed five lines for five genuine notices and none for bad or missing signatures. The exact notice paid invoice 1 once, a repeat changed nothing, and the short-amount and draft invoices stayed unchanged. The health check returned 200 with db up. The verifier also reported `npm test` (22 passed, 2 skipped, as before), lint and typecheck as clean.
+The verifier ran the running app with a sandbox secret and sent signed and unsigned notices. Replies, the one-line-per-verified-notice log, and the database state all matched the spec (exact amount paid once; repeat, short amount, wrong currency, draft, other type and bad or missing signatures changed nothing). The "right invoice, right amount" guardrail held.
 
-Not exercised: a wrong-currency notice against the running app, and no unit test covers it. The home-page, invoice-isolation and send/pay guardrail checks were judged not affected, and the verifier did not run them as a full flow. No formal proof covers this file.
+Not seen by the verifier: the unit tests passing, lint and typecheck. It says the gates ran them. Its report also mentions a `.gitignore` change that does not appear in the diff supplied here. No test covers log volume or what happens if the log destination is unavailable.
