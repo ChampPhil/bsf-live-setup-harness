@@ -1,6 +1,6 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-10T06:36:58.647Z",
+  "updated_at": "2026-12-10T06:37:30.668Z",
   "open": [
     {
       "work_item": "wi_01M9E1X2Z06VVD6TY76M7PHB82",
@@ -91,11 +91,12 @@
       "work_item": "wi_01M9F9CYT91PZ7BCSRXK0J6J28",
       "pipeline": "product_work",
       "request_kind": "feature",
-      "status": "queued",
+      "status": "running",
       "fingerprint": "sha256:132212d6afdea74dc9bfa6cd6aa6bab4509dfb712a3c2651b9d02e9897c66e32",
       "priority": "normal",
       "created_at": "2026-12-10T06:14:09.993Z",
-      "source_ref": "#272"
+      "source_ref": "#272",
+      "last_error": null
     },
     {
       "work_item": "wi_01M9F9EPKJH2Q05T6D4KFG3S2J",
