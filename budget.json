@@ -9,7 +9,17 @@
     "review": 3.1428,
     "conflict": 5.2979
   },
-  "inflight": [],
+  "inflight": [
+    {
+      "key": "48490565536-2-agent-verification-host",
+      "pipeline": "product_work",
+      "role": "verifier",
+      "model": "claude-sonnet-5-5",
+      "agent_ceiling_usd": 20.1,
+      "detection_ceiling_usd": 0.5,
+      "started_at": "2026-12-10T07:18:21.770Z"
+    }
+  ],
   "settled": [
     "47272122390-1-spec",
     "47274544324-1-build-host",
@@ -512,7 +522,7 @@
     "48492178597-1-writer",
     "48492865880-1-build-host"
   ],
-  "updated_at": "2026-12-10T07:14:28.715Z",
+  "updated_at": "2026-12-10T07:18:21.770Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
