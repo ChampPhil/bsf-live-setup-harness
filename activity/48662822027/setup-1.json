@@ -1,0 +1,61 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48662822027,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 149568799659,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48662822027",
+  "started_at": "2026-12-10T22:30:22.275Z",
+  "ended_at": "2026-12-10T22:32:06.755Z",
+  "finished": "success",
+  "spent_usd": 0.1787623,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | head -100; cat …",
+      "at": "2026-12-10T22:31:28.738Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat .env.example .factory/sandbox/research-domains.txt compose.yaml; ca…",
+      "at": "2026-12-10T22:31:34.250Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/invoices/actions.ts app/api/webhooks/stripe/route.ts app/api/he…",
+      "at": "2026-12-10T22:31:34.250Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running mkdir -p /tmp/gh-aw/agent/bsf/setup; cat > /tmp/gh-aw/agent/bsf/setup/research.md <<'EOF'",
+      "at": "2026-12-10T22:31:54.264Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-10T22:31:54.264Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T22:31:54.264Z"
+    },
+    {
+      "kind": "say",
+      "text": "I saved `research.md` to `/tmp/gh-aw/agent/bsf/setup/` and called `noop` to record it.",
+      "at": "2026-12-10T22:31:59.270Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T22:31:59.270Z"
+    }
+  ]
+}
