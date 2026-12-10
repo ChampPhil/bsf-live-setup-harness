@@ -1,0 +1,143 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48490565536,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9F9CYT91PZ7BCSRXK0J6J28",
+  "check_id": 148961889475,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48490565536",
+  "started_at": "2026-12-10T06:53:58.834Z",
+  "ended_at": "2026-12-10T06:56:44.447Z",
+  "finished": "success",
+  "spent_usd": 0.184991,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T06:54:07.520Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T06:54:22.857Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T06:54:24.540Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T06:54:24.807Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T06:54:24.993Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat spec.json | head -c …",
+      "at": "2026-12-10T06:55:46.781Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git diff origin/main...HEAD --stat; git diff …",
+      "at": "2026-12-10T06:55:52.202Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git log --oneline -3; git show …",
+      "at": "2026-12-10T06:55:52.202Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git show HEAD -- app/api/webhooks/stripe/route.ts; cat …",
+      "at": "2026-12-10T06:55:52.202Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env >/dev/null 2>&1; …",
+      "at": "2026-12-10T06:55:57.208Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env >/dev/null 2>&1; …",
+      "at": "2026-12-10T06:55:57.208Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env >/dev/null 2>&1; …",
+      "at": "2026-12-10T06:55:57.208Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now send signed notices.",
+      "at": "2026-12-10T06:55:57.208Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running mkdir -p /tmp/gh-aw/agent/bsf/media /tmp/gh-aw/agent/s; cat > /tmp/gh-aw/agent/s/send.mjs <<'EOF'",
+      "at": "2026-12-10T06:56:02.214Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; curl -s http://host.docker.internal:8787/ | grep -o …",
+      "at": "2026-12-10T06:56:07.220Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 9 passed",
+      "at": "2026-12-10T06:56:12.226Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; B=/tmp/gh-aw/agent/bsf/bin/bsf",
+      "at": "2026-12-10T06:56:27.640Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/media; /tmp/gh-aw/agent/bsf/bin/bsf check --role verifier 2>&1 | …",
+      "at": "2026-12-10T06:56:27.640Z"
+    },
+    {
+      "kind": "say",
+      "text": "I need the exact promise text for the last one.",
+      "at": "2026-12-10T06:56:32.642Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; node -e '",
+      "at": "2026-12-10T06:56:32.642Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T06:56:32.642Z"
+    },
+    {
+      "kind": "say",
+      "text": "All the change's own promises hold, and so do the health and payment-webhook guardrail checks.",
+      "at": "2026-12-10T06:56:37.652Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T06:56:37.652Z"
+    }
+  ]
+}
