@@ -3,22 +3,13 @@
   "month": "2026-12",
   "spent_usd": {
     "setup": 3.2704,
-    "product_work": 55.888,
+    "product_work": 56.2847,
     "gardening": 7.8669,
     "hardening": 12.5641,
     "review": 3.1428,
     "conflict": 4.8627
   },
   "inflight": [
-    {
-      "key": "48447522626-1-spec",
-      "pipeline": "product_work",
-      "role": "spec",
-      "model": "claude-opus-5-5",
-      "agent_ceiling_usd": 22.39,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-10T01:29:22.957Z"
-    },
     {
       "key": "48448515868-1-build-host",
       "pipeline": "conflict",
@@ -30,7 +21,6 @@
     }
   ],
   "settled": [
-    "46227908573-1-writer",
     "46228576249-1-writer",
     "46230059906-1-writer",
     "46230061774-1-writer",
@@ -529,9 +519,10 @@
     "48437415982-1-briefer",
     "48447503136-1-triage",
     "48447522626-1-triage",
-    "48448557024-1-hardener"
+    "48448557024-1-hardener",
+    "48447522626-1-spec"
   ],
-  "updated_at": "2026-12-10T01:33:47.377Z",
+  "updated_at": "2026-12-10T01:33:48.115Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -849,6 +840,11 @@
       "role": "hardener",
       "usd": 0.0835,
       "at": "2026-12-10T01:33:47.377Z"
+    },
+    {
+      "role": "spec",
+      "usd": 0.3967,
+      "at": "2026-12-10T01:33:48.115Z"
     }
   ]
 }
