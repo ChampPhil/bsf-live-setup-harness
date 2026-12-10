@@ -1,0 +1,23 @@
+exact inv1 [33m200[39m {"received":true}
+repeat inv1 [33m200[39m {"received":true}
+short inv3 [33m200[39m {"received":true}
+wrongcur inv3 [33m200[39m {"received":true}
+draft inv4 [33m200[39m {"received":true}
+other type [33m200[39m {"received":true}
+bad sig [33m400[39m bad signature
+no sig [33m400[39m missing signature
+ id | status 
+----+--------
+  1 | paid
+  2 | paid
+  3 | sent
+  4 | draft
+  5 | void
+  6 | draft
+(6 rows)
+
+ invoice_id | stripe_session_id | amount_cents 
+------------+-------------------+--------------
+          1 | cs_v1             |       125000
+(1 row)
+
