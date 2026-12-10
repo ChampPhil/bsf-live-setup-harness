@@ -1,0 +1,34 @@
+{
+  "role": "builder",
+  "attempt": 1,
+  "report": {
+    "schema": "pr-report/2",
+    "summary": [
+      "The payment-notice handler now logs one line with the event id for every verified notice.",
+      "Why: a person can now tell whether Stripe's notice arrived.",
+      "Nothing visible changes in the app; replies and payments behave as before."
+    ],
+    "blocks": [],
+    "focus": [
+      {
+        "title": "One log line, id only",
+        "detail": "Placed after signature verification and before the type check; rejected notices log nothing.",
+        "files": [
+          "app/api/webhooks/stripe/route.ts"
+        ]
+      }
+    ],
+    "technical": "technical.md",
+    "conceptual": "conceptual.md",
+    "problems": []
+  },
+  "media_commit": "4a0cfe24021586155d084d84e31232a415f90259",
+  "media_prefix": "reports/2026-12-10/wi_01M9F9CYT91PZ7BCSRXK0J6J28/builder-1",
+  "inline": {},
+  "manifest": {
+    "schema": "evidence-manifest/1",
+    "artifacts": []
+  },
+  "problems": [],
+  "stored_at": "2026-12-10T06:48:07.554Z"
+}
