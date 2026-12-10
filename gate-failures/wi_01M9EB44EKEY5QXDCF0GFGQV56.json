@@ -1,7 +1,7 @@
 {
   "head_sha": "e43e49f18c8e3e2da3a8dcb6d68b28460527e5d0",
-  "attempt": 2,
-  "recorded_at": "2026-12-10T02:10:55.299Z",
+  "attempt": 1,
+  "recorded_at": "2026-12-10T03:27:29.653Z",
   "verifier": {
     "verdict": "fail",
     "findings": []
@@ -26,8 +26,6 @@
     }
   ],
   "repeated_note": "These already failed in an earlier attempt, for the same reason. The same change will fail the same way: change the approach.",
-  "final_attempt": true,
-  "note": "This is the last attempt before a person takes over. Patching the same approach again has not worked: read `history`, and if the same check failed before, change the approach rather than the details.",
   "items": [
     {
       "check": "factory/pr-report",
