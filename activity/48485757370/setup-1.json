@@ -1,0 +1,67 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48485757370,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 148944656443,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48485757370",
+  "started_at": "2026-12-10T06:15:44.228Z",
+  "ended_at": "2026-12-10T06:17:33.884Z",
+  "finished": "success",
+  "spent_usd": 0.1943887,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | head -100; cat …",
+      "at": "2026-12-10T06:16:45.952Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git ls-files | grep -v '^\\.factory\\|^\\.github' …",
+      "at": "2026-12-10T06:16:51.468Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat lib/stripe.ts lib/stripe-mode.ts lib/email.ts app/api/webhooks/stri…",
+      "at": "2026-12-10T06:16:51.468Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat scripts/migrate.mjs | head -40; cat …",
+      "at": "2026-12-10T06:16:51.468Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running mkdir -p /tmp/gh-aw/agent/bsf/setup; cat > /tmp/gh-aw/agent/bsf/setup/research.md <<'EOF'",
+      "at": "2026-12-10T06:17:22.014Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "ToolSearch",
+      "text": "Using ToolSearch",
+      "at": "2026-12-10T06:17:22.014Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T06:17:22.014Z"
+    },
+    {
+      "kind": "say",
+      "text": "I saved `research.md` to `/tmp/gh-aw/agent/bsf/setup/`.",
+      "at": "2026-12-10T06:17:27.022Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T06:17:27.022Z"
+    }
+  ]
+}
