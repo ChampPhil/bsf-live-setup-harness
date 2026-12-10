@@ -1,0 +1,90 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48662822027,
+  "role": "setup",
+  "attempt": 1,
+  "work_item": null,
+  "check_id": 149572015754,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48662822027",
+  "started_at": "2026-12-10T22:35:47.259Z",
+  "ended_at": "2026-12-10T22:38:12.066Z",
+  "finished": "success",
+  "spent_usd": 0.254776,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cat /tmp/gh-aw/agent/bsf/setup/amend.json | head -c 3000",
+      "at": "2026-12-10T22:37:03.643Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; ls -R . | head -50; …",
+      "at": "2026-12-10T22:37:03.643Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; python3 -c \"",
+      "at": "2026-12-10T22:37:03.643Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/.factory/definition/context; cat feature-map.md runbook.md fundamentals.…",
+      "at": "2026-12-10T22:37:09.146Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; ls; tar xzf /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/.factory/bin/runner.tgz -O schema/pr-r…",
+      "at": "2026-12-10T22:37:09.146Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup; R=/home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness",
+      "at": "2026-12-10T22:37:34.167Z"
+    },
+    {
+      "kind": "say",
+      "text": "Now the report.",
+      "at": "2026-12-10T22:37:34.167Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report",
+      "at": "2026-12-10T22:37:49.665Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running /tmp/gh-aw/agent/bsf/bin/bsf setup submit --dir /tmp/gh-aw/agent/bsf/setup 2>&1 | tail …",
+      "at": "2026-12-10T22:37:54.671Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf/setup/report",
+      "at": "2026-12-10T22:37:59.674Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T22:37:59.674Z"
+    },
+    {
+      "kind": "say",
+      "text": "The amendment is saved and `bsf setup submit` accepted it, after one retry on the two report breakdowns.",
+      "at": "2026-12-10T22:38:04.680Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T22:38:04.680Z"
+    }
+  ]
+}
