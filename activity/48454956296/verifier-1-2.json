@@ -1,0 +1,114 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48454956296,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9ETATT2ZN61MNP8VBD4DNN8",
+  "check_id": 148875434287,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48454956296",
+  "started_at": "2026-12-10T03:33:09.825Z",
+  "ended_at": "2026-12-10T03:35:44.829Z",
+  "finished": "success",
+  "spent_usd": 0.1448313,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-10T03:33:15.530Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-10T03:33:23.347Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-10T03:33:25.513Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-10T03:33:25.765Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-10T03:33:26.005Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat spec.json | head -80; ls; …",
+      "at": "2026-12-10T03:34:57.561Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; git status --short; git log --oneline …",
+      "at": "2026-12-10T03:34:57.561Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; U=http://host.docker.internal:8787; C=$(python3 -c \"",
+      "at": "2026-12-10T03:35:02.979Z"
+    },
+    {
+      "kind": "result",
+      "text": "tests: 9 passed",
+      "at": "2026-12-10T03:35:07.984Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; U=http://host.docker.internal:8787; curl -s $U/ | grep …",
+      "at": "2026-12-10T03:35:12.986Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; B=bin/bsf; $B evidence add --role verifier …",
+      "at": "2026-12-10T03:35:22.996Z"
+    },
+    {
+      "kind": "say",
+      "text": "Paths should be relative to the media dir.",
+      "at": "2026-12-10T03:35:28.001Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; B=bin/bsf; $B evidence add --role verifier …",
+      "at": "2026-12-10T03:35:28.001Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; bin/bsf check --role verifier 2>&1 | …",
+      "at": "2026-12-10T03:35:28.001Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; python3 - <<'E'",
+      "at": "2026-12-10T03:35:33.428Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-10T03:35:33.428Z"
+    },
+    {
+      "kind": "say",
+      "text": "I checked the change in the running app: `GET /api/build-info` works for both signed-in and signed-out requests.",
+      "at": "2026-12-10T03:35:38.431Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-10T03:35:38.431Z"
+    }
+  ]
+}
