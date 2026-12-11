@@ -1,0 +1,80 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48688039628,
+  "role": "hardener",
+  "attempt": 1,
+  "work_item": "wi_01M9HAE80J32B5ZM1R7R6R3WVE",
+  "check_id": 149657716889,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48688039628",
+  "started_at": "2026-12-11T01:15:03.349Z",
+  "ended_at": "2026-12-11T01:16:47.111Z",
+  "finished": "success",
+  "spent_usd": 0.055562,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-11T01:15:11.969Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-11T01:15:19.737Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-11T01:15:21.326Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-11T01:15:21.566Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-11T01:15:21.798Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && ls && head -c 6000 …",
+      "at": "2026-12-11T01:16:20.089Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && python3 -c \"",
+      "at": "2026-12-11T01:16:25.573Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && ls -R data | head …",
+      "at": "2026-12-11T01:16:25.573Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && grep -n -i -B2 -A5 …",
+      "at": "2026-12-11T01:16:25.573Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__report_incomplete",
+      "text": "Reporting it could not finish",
+      "at": "2026-12-11T01:16:35.581Z"
+    },
+    {
+      "kind": "say",
+      "text": "I made no change.",
+      "at": "2026-12-11T01:16:35.581Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-11T01:16:35.581Z"
+    }
+  ]
+}
