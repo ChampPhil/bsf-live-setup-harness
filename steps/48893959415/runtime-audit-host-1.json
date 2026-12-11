@@ -1,0 +1,14 @@
+{
+  "role": "runtime-audit-host",
+  "run_id": "48893959415",
+  "attempt": 1,
+  "at": "2026-12-11T23:08:22.938Z",
+  "cost_usd": 0.254,
+  "duration_sec": 341,
+  "model": "claude-sonnet-5-5",
+  "tokens": {
+    "in": 35,
+    "out": 6723,
+    "cached": 644953
+  }
+}
