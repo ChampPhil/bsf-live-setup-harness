@@ -1,0 +1,71 @@
+{
+  "schema": "evidence-manifest/1",
+  "media_prefix": "reports/2026-12-11/wi_01M9KNCJ4ACKS0Y0812HMF3T33/verifier-1",
+  "artifacts": [
+    {
+      "id": "@verifier/recordings/journey.pr.mp4",
+      "kind": "recording",
+      "file": "recordings/journey.pr.mp4",
+      "commit": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b",
+      "check": null,
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Recording of the signed-in browser journey (list, other-org pages).",
+      "role": "verifier",
+      "poster": "recordings/journey.pr.gif"
+    },
+    {
+      "id": "list.png",
+      "kind": "screenshot",
+      "file": "list.png",
+      "commit": "",
+      "check": "list shows only own org",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "List shows six Acme invoices, none of Other Co's OTH-9001/9002.",
+      "role": "verifier",
+      "surface": "Invoice list"
+    },
+    {
+      "id": "other-org.png",
+      "kind": "screenshot",
+      "file": "other-org.png",
+      "commit": "",
+      "check": "other org invoice not found",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Other org invoice id 8 shows 404 not found, no numbers or customer.",
+      "role": "verifier",
+      "surface": "Invoice page"
+    },
+    {
+      "id": "sent-4.png",
+      "kind": "screenshot",
+      "file": "sent-4.png",
+      "commit": "",
+      "check": "send once",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Invoice 4 now shows sent after first send.",
+      "role": "verifier",
+      "surface": "Invoice page"
+    },
+    {
+      "id": "journey.webm",
+      "kind": "recording",
+      "file": "journey.webm",
+      "commit": "",
+      "check": "journey",
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Recording of list and other-org page visits.",
+      "role": "verifier",
+      "surface": "Invoice pages"
+    }
+  ]
+}
