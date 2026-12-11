@@ -14,7 +14,7 @@
   "body": "overclaimed is something a check can catch, which is cheaper and permanent\n\nRuns:\n- run_01M9FAQPNCV74WJ32375SV9G0B\n- run_01M9FCDYYN9QF3TFZEVXNBYANP",
   "priority": "normal",
   "fingerprint": "sha256:c7f4ad0177120c9af81ec561b380beb50752c44da94c42c8dda1bc7ce0ed8a7b",
-  "status": "running",
+  "status": "queued",
   "found_in": [
     "run_01M9FAQPNCV74WJ32375SV9G0B",
     "run_01M9FCDYYN9QF3TFZEVXNBYANP"
@@ -26,5 +26,8 @@
   "parent": null,
   "related": [],
   "spec": null,
-  "last_error": null
+  "last_error": "the hardener agent could not finish: The correction names only a label (\"overclaimed\" in app/api/webhooks/stripe, 2 runs). It does not say which claim was wrong, so I made no change.",
+  "requeues": 1,
+  "reverifies": 0,
+  "gate_reruns": 0
 }
