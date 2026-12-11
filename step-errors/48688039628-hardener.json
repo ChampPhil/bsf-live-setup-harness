@@ -1,0 +1,6 @@
+{
+  "step": "hardener",
+  "detail": "The correction names only a label (\"overclaimed\" in app/api/webhooks/stripe, 2 runs). It does not say which claim was wrong, so I made no change.",
+  "kind": "incomplete",
+  "at": "2026-12-11T01:16:53.840Z"
+}
