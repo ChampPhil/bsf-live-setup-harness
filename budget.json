@@ -6,19 +6,10 @@
     "product_work": 63.5975,
     "gardening": 8.8778,
     "hardening": 13.5635,
-    "review": 3.1428,
+    "review": 3.2832,
     "conflict": 5.2979
   },
   "inflight": [
-    {
-      "key": "48686926551-1-score",
-      "pipeline": "review",
-      "role": "scorer",
-      "model": "claude-haiku-5-5",
-      "agent_ceiling_usd": 5.27,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-11T01:05:08.370Z"
-    },
     {
       "key": "48688019457-1-hardener",
       "pipeline": "hardening",
@@ -30,7 +21,6 @@
     }
   ],
   "settled": [
-    "47325778496-1-brainstorm",
     "47325768859-1-build-host",
     "47327061932-1-build-host",
     "47325778496-1-spec",
@@ -529,9 +519,10 @@
     "48660607242-1-research",
     "48660607242-1-writer",
     "48662822027-1-research",
-    "48662822027-1-writer"
+    "48662822027-1-writer",
+    "48686926551-1-score"
   ],
-  "updated_at": "2026-12-11T01:12:36.385Z",
+  "updated_at": "2026-12-11T01:13:31.495Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -545,36 +536,6 @@
     "48354257520-1-writer"
   ],
   "recent": [
-    {
-      "role": "triage",
-      "usd": 0.0117,
-      "at": "2026-12-09T22:57:58.478Z"
-    },
-    {
-      "role": "builder",
-      "usd": 0.128,
-      "at": "2026-12-09T23:06:07.803Z"
-    },
-    {
-      "role": "builder",
-      "usd": 0.1808,
-      "at": "2026-12-09T23:18:14.135Z"
-    },
-    {
-      "role": "briefer",
-      "usd": 0.0054,
-      "at": "2026-12-09T23:37:22.584Z"
-    },
-    {
-      "role": "briefer",
-      "usd": 0.0054,
-      "at": "2026-12-09T23:59:58.920Z"
-    },
-    {
-      "role": "briefer",
-      "usd": 0.0055,
-      "at": "2026-12-10T00:20:36.285Z"
-    },
     {
       "role": "triage",
       "usd": 0.0116,
@@ -874,6 +835,11 @@
       "role": "setup",
       "usd": 0.2614,
       "at": "2026-12-10T22:40:29.040Z"
+    },
+    {
+      "role": "scorer",
+      "usd": 0.1404,
+      "at": "2026-12-11T01:13:31.495Z"
     }
   ]
 }
