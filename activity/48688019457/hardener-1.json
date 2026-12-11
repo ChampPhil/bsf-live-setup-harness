@@ -1,0 +1,74 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48688019457,
+  "role": "hardener",
+  "attempt": 1,
+  "work_item": "wi_01M9HAE80JR8AV9CT6PVFJFGTZ",
+  "check_id": 149656578130,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48688019457",
+  "started_at": "2026-12-11T01:12:40.648Z",
+  "ended_at": "2026-12-11T01:14:15.651Z",
+  "finished": "success",
+  "spent_usd": 0.0971458,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-11T01:12:46.709Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-11T01:12:56.676Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-11T01:12:58.207Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-11T01:12:58.432Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-11T01:12:58.643Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && ls && head -c 4000 …",
+      "at": "2026-12-11T01:13:58.580Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && python3 -I -c \"",
+      "at": "2026-12-11T01:13:58.580Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && ls -R data | head …",
+      "at": "2026-12-11T01:13:58.580Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__report_incomplete",
+      "text": "Reporting it could not finish",
+      "at": "2026-12-11T01:14:04.095Z"
+    },
+    {
+      "kind": "say",
+      "text": "I didn't build a guardrail, because the correction doesn't say what was overclaimed.",
+      "at": "2026-12-11T01:14:09.102Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-11T01:14:09.102Z"
+    }
+  ]
+}
