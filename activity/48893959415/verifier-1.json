@@ -1,0 +1,162 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48893959415,
+  "role": "verifier",
+  "attempt": 1,
+  "work_item": "wi_01M9KNCJ4ACKS0Y0812HMF3T33",
+  "check_id": 150369129534,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48893959415",
+  "started_at": "2026-12-11T23:02:45.872Z",
+  "ended_at": "2026-12-11T23:05:22.304Z",
+  "finished": "success",
+  "spent_usd": 0.2480903,
+  "lines": [
+    {
+      "kind": "phase",
+      "text": "Sandbox: starting db",
+      "at": "2026-12-11T23:02:51.836Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: installing dependencies",
+      "at": "2026-12-11T23:03:07.035Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: warming up",
+      "at": "2026-12-11T23:03:08.259Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: loading the seed data",
+      "at": "2026-12-11T23:03:08.470Z"
+    },
+    {
+      "kind": "phase",
+      "text": "Sandbox: ready (renders)",
+      "at": "2026-12-11T23:03:08.636Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf && cat spec.json | head -c …",
+      "at": "2026-12-11T23:04:14.259Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat /tmp/gh-aw/agent/bsf/app.json; cat .factory/sandbox/how-to-use.md; …",
+      "at": "2026-12-11T23:04:14.259Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; sed 's/\\(cookie[^,]*\\)/\\1/' /tmp/gh-aw/agent/bsf/session.json | head -c…",
+      "at": "2026-12-11T23:04:19.699Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; cat app/invoices/actions.ts; ls app/invoices/*; cat scripts/seed.mjs …",
+      "at": "2026-12-11T23:04:19.699Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-11T23:04:19.699Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-11T23:04:24.702Z"
+    },
+    {
+      "kind": "say",
+      "text": "Create other org with a draft and a sent invoice.",
+      "at": "2026-12-11T23:04:24.702Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness; set -a; source .factory/sandbox/.agent.env; set +a; …",
+      "at": "2026-12-11T23:04:24.702Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; playwright-cli --help | grep -iE \"state|cookie|record|video|screenshot\"; …",
+      "at": "2026-12-11T23:04:29.708Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; M=media; mkdir -p $M; playwright-cli state-load …",
+      "at": "2026-12-11T23:04:29.708Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; playwright-cli screenshot --filename=media/list.png | tail -1; …",
+      "at": "2026-12-11T23:04:34.713Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; playwright-cli goto http://host.docker.internal:8787/invoices/4 >/dev/null; playwright-cli eval …",
+      "at": "2026-12-11T23:04:39.719Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; set -a; source /home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/.factory/sandbox/.agent.env; set +a",
+      "at": "2026-12-11T23:04:50.201Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; bin/bsf sandbox app-log --out /tmp/gh-aw/agent/applog.txt >/dev/null …",
+      "at": "2026-12-11T23:04:50.201Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; grep -c \"not payable\" /tmp/gh-aw/agent/applog.txt; grep …",
+      "at": "2026-12-11T23:04:55.202Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; cat > media/report.json <<'E'",
+      "at": "2026-12-11T23:05:05.211Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-11T23:05:05.211Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Running cd /tmp/gh-aw/agent/bsf; node -e '",
+      "at": "2026-12-11T23:05:10.217Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "mcp__safeoutputs__noop",
+      "text": "Finishing up",
+      "at": "2026-12-11T23:05:10.217Z"
+    },
+    {
+      "kind": "say",
+      "text": "I ran the audit in the running app.",
+      "at": "2026-12-11T23:05:15.221Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-11T23:05:15.221Z"
+    }
+  ]
+}
