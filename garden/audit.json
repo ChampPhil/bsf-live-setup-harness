@@ -41,9 +41,10 @@
   },
   "audited_at": "2026-12-11T23:00:37.642Z",
   "last_run": {
-    "at": "2026-12-11T23:00:37.642Z",
+    "at": "2026-12-11T23:08:41.701Z",
     "found": 0,
     "filed": 0,
-    "waiting": 0
+    "waiting": 3,
+    "note": "3 parts of the product could not be fully checked by using the app. They go first next run."
   }
 }
