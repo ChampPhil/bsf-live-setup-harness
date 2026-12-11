@@ -1,18 +1,18 @@
 {
   "schema": "index/1",
-  "updated_at": "2026-12-10T23:44:03.446Z",
+  "updated_at": "2026-12-11T01:18:09.596Z",
   "factory": {
     "runner": "2.0.4 source",
     "harness": "claude-code"
   },
   "metrics": {
     "window_days": 30,
-    "runs": 66,
+    "runs": 67,
     "merged": 1,
     "escalated": 10,
     "human_interactions_per_pr": null,
     "revert_rate": 0,
-    "spend_usd": 23.18,
+    "spend_usd": 23.28,
     "cycle_time_p50_sec": 7311,
     "cycle_time_p90_sec": 12253,
     "by_pipeline": {
@@ -29,19 +29,20 @@
         "revert_rate": 0
       },
       "hardening": {
-        "runs": 4,
+        "runs": 5,
         "merged": 1,
-        "spend_usd": 2.41,
+        "spend_usd": 2.51,
         "revert_rate": 0
       }
     },
     "hardening_breaker": {
       "tripped": true,
-      "streak": 3,
+      "streak": 4,
       "limit": 3
     }
   },
   "recent_runs": [
+    "run_01M9HAFC5VZS4FMS8ESTHFXJ8J",
     "run_01M9FCDYYN9QF3TFZEVXNBYANP",
     "run_01M9FCA7160P93721CYYM1B7E4",
     "run_01M9FBB7N5XWY1G8K75ZXQC2PA",
@@ -60,8 +61,7 @@
     "run_01M9EVHMW1DCN1RC9882B35T7A",
     "run_01M9ETXSWZ1DTA6QB855KT3BZE",
     "run_01M9ETG6KKHR11SMP3209PV67Y",
-    "run_01M9ETATAV3JPE339GWDENVTCZ",
-    "run_01M9ETFT2S0XNEMMB4D9FD6SDT"
+    "run_01M9ETATAV3JPE339GWDENVTCZ"
   ],
   "guardrails": {
     "rules": 0,
@@ -71,6 +71,7 @@
   },
   "health": {
     "sandbox_profile": "docker",
+    "last_review": "rev_20261211",
     "enforcement": "branch_protection",
     "gardening_schedule_active": true
   }
