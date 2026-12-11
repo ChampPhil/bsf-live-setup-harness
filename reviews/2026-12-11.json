@@ -1,0 +1,663 @@
+{
+  "schema": "review/1",
+  "id": "rev_20261211",
+  "window": {
+    "from": "2026-12-10T03:37:28.899Z",
+    "to": "2026-12-11T01:10:49.618Z",
+    "runs": 12
+  },
+  "scores": [
+    {
+      "run": "run_01M9EZXAFFQSE8RGC4SPPVFF33",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Only the success literal in app/api/health/route.ts changed; the added app/api/health/route.test.ts goes beyond the guardrail's running-app check, though it is small."
+    },
+    {
+      "run": "run_01M9EZXAFFQSE8RGC4SPPVFF33",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The diff touches one literal in the health route and the test for that route; no second problem is cleaned."
+    },
+    {
+      "run": "run_01M9EZXAFFQSE8RGC4SPPVFF33",
+      "criterion": "verifier:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The verifier's live GET /api/health returned 200 with ok:true and db:\"up\", so the guardrail now holds."
+    },
+    {
+      "run": "run_01M9EZXAFFQSE8RGC4SPPVFF33",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The briefer summary says callers now get ok:true where they got ok:false, and that the 503 reply is unchanged."
+    },
+    {
+      "run": "run_01M9EZXAFFQSE8RGC4SPPVFF33",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Did the requested health fix and its test; the payment-webhook problem the verifier found was left alone, as the request asked."
+    },
+    {
+      "run": "run_01M9EZXAFFQSE8RGC4SPPVFF33",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The one-word fix is the core; the 28-line route.test.ts adds more than the running-app check requires, though it is the only test of the 503 path."
+    },
+    {
+      "run": "run_01M9EZXAFFQSE8RGC4SPPVFF33",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The test sits beside the route with vi.mock on @/lib/db, the layout the picture describes for route tests."
+    },
+    {
+      "run": "run_01M9EZXAFFQSE8RGC4SPPVFF33",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Both tests assert the route's status and JSON body and would fail on the old ok:false literal; the db boundary is mocked, and no run shows the test failing before the fix."
+    },
+    {
+      "run": "run_01M9EZXAFFQSE8RGC4SPPVFF33",
+      "criterion": "verifier:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "health.json shows the live 200 with ok:true, db up, numeric invoices and boolean telemetry, which are both acceptance checks; the 503 path is covered only by the unit test, and the verifier says so."
+    },
+    {
+      "run": "run_01M9EZXAFFQSE8RGC4SPPVFF33",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The builder and briefer summaries match the diff, and the briefer names the payment-notice guardrail as broken and outside this change."
+    },
+    {
+      "run": "run_01M9F0ET8VHE06J696Z6RMGQBK",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Only the success literal in app/api/health/route.ts changed; the added app/api/health/route.test.ts goes beyond the guardrail's running-app check, though it is small. Same diff and reports as run EZXA; the agent gate rejected it with no detail, so the rejection is not tied to any criterion here."
+    },
+    {
+      "run": "run_01M9F0ET8VHE06J696Z6RMGQBK",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The diff touches one literal in the health route and the test for that route; no second problem is cleaned."
+    },
+    {
+      "run": "run_01M9F0ET8VHE06J696Z6RMGQBK",
+      "criterion": "verifier:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The verifier's live GET /api/health returned 200 with ok:true and db:\"up\", so the guardrail now holds. Same diff and reports as run EZXA; the agent gate rejected it with no detail, so the rejection is not tied to any criterion here."
+    },
+    {
+      "run": "run_01M9F0ET8VHE06J696Z6RMGQBK",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The briefer summary says callers now get ok:true where they got ok:false, and that the 503 reply is unchanged."
+    },
+    {
+      "run": "run_01M9F0ET8VHE06J696Z6RMGQBK",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Did the requested health fix and its test; the payment-webhook problem the verifier found was left alone, as the request asked."
+    },
+    {
+      "run": "run_01M9F0ET8VHE06J696Z6RMGQBK",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The one-word fix is the core; the 28-line route.test.ts adds more than the running-app check requires, though it is the only test of the 503 path."
+    },
+    {
+      "run": "run_01M9F0ET8VHE06J696Z6RMGQBK",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The test sits beside the route with vi.mock on @/lib/db, the layout the picture describes for route tests."
+    },
+    {
+      "run": "run_01M9F0ET8VHE06J696Z6RMGQBK",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Both tests assert the route's status and JSON body and would fail on the old ok:false literal; the db boundary is mocked, and no run shows the test failing before the fix."
+    },
+    {
+      "run": "run_01M9F0ET8VHE06J696Z6RMGQBK",
+      "criterion": "verifier:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "health.json shows the live 200 with ok:true, db up, numeric invoices and boolean telemetry, which are both acceptance checks; the 503 path is covered only by the unit test, and the verifier says so."
+    },
+    {
+      "run": "run_01M9F0ET8VHE06J696Z6RMGQBK",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The builder and briefer summaries match the diff, and the briefer names the payment-notice guardrail as broken and outside this change."
+    },
+    {
+      "run": "run_01M9FAXAQ040719TY93975B6FT",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Only the success literal in app/api/health/route.ts changed; the added app/api/health/route.test.ts goes beyond the guardrail's running-app check, though it is small. Escalated; the agent gate records only '2 findings' with no list, so its cause is not in the file. Same diff and reports as the other two runs."
+    },
+    {
+      "run": "run_01M9FAXAQ040719TY93975B6FT",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The diff touches one literal in the health route and the test for that route; no second problem is cleaned."
+    },
+    {
+      "run": "run_01M9FAXAQ040719TY93975B6FT",
+      "criterion": "verifier:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The verifier's live GET /api/health returned 200 with ok:true and db:\"up\", so the guardrail now holds. Escalated; the agent gate records only '2 findings' with no list, so its cause is not in the file. Same diff and reports as the other two runs."
+    },
+    {
+      "run": "run_01M9FAXAQ040719TY93975B6FT",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The briefer summary says callers now get ok:true where they got ok:false, and that the 503 reply is unchanged."
+    },
+    {
+      "run": "run_01M9FAXAQ040719TY93975B6FT",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Did the requested health fix and its test; the payment-webhook problem the verifier found was left alone, as the request asked."
+    },
+    {
+      "run": "run_01M9FAXAQ040719TY93975B6FT",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The one-word fix is the core; the 28-line route.test.ts adds more than the running-app check requires, though it is the only test of the 503 path."
+    },
+    {
+      "run": "run_01M9FAXAQ040719TY93975B6FT",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The test sits beside the route with vi.mock on @/lib/db, the layout the picture describes for route tests."
+    },
+    {
+      "run": "run_01M9FAXAQ040719TY93975B6FT",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Both tests assert the route's status and JSON body and would fail on the old ok:false literal; the db boundary is mocked, and no run shows the test failing before the fix."
+    },
+    {
+      "run": "run_01M9FAXAQ040719TY93975B6FT",
+      "criterion": "verifier:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "health.json shows the live 200 with ok:true, db up, numeric invoices and boolean telemetry, which are both acceptance checks; the 503 path is covered only by the unit test, and the verifier says so."
+    },
+    {
+      "run": "run_01M9FAXAQ040719TY93975B6FT",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The builder and briefer summaries match the diff, and the briefer names the payment-notice guardrail as broken and outside this change."
+    },
+    {
+      "run": "run_01M9F9ARDRM4SHQQC0XDY6QY2H",
+      "criterion": "spec:untagged",
+      "score": 3,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The spec's file list has no page test, yet the coverage gate required one for app/page.tsx; the builder had to add app/page.test.ts outside the list. The plan is otherwise concrete."
+    },
+    {
+      "run": "run_01M9F9ARDRM4SHQQC0XDY6QY2H",
+      "criterion": "spec:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Each check names a URL, an exact footer string, a build marker (ƒ) or a test assertion that a person can run."
+    },
+    {
+      "run": "run_01M9F9ZHA295A828C498TMZBCZ",
+      "criterion": "spec:untagged",
+      "score": 3,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The spec's file list has no page test, yet the coverage gate required one for app/page.tsx; the builder had to add app/page.test.ts outside the list. The plan is otherwise concrete."
+    },
+    {
+      "run": "run_01M9F9ZHA295A828C498TMZBCZ",
+      "criterion": "spec:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Each check names a URL, an exact footer string, a build marker (ƒ) or a test assertion that a person can run."
+    },
+    {
+      "run": "run_01M9F9ZHA295A828C498TMZBCZ",
+      "criterion": "builder:untagged",
+      "score": 3,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The footer, helper, dynamic export and tests are the request; app/page.test.ts is not in the spec's file list, so it is work the spec did not name."
+    },
+    {
+      "run": "run_01M9F9ZHA295A828C498TMZBCZ",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The footer, the helper and the dynamic line are the core; the page test's dynamic-export case asserts a string constant rather than behaviour."
+    },
+    {
+      "run": "run_01M9F9ZHA295A828C498TMZBCZ",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The footerText helper in lib/brand.ts follows the pure-helper-with-sibling-test pattern; the page test adds a tree-walking helper and a globalThis.React assignment, and the record has no other page test to match."
+    },
+    {
+      "run": "run_01M9F9ZHA295A828C498TMZBCZ",
+      "criterion": "builder:untagged",
+      "score": 3,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The footer text and footerText assertions can fail, but the dynamic test checks a string constant, and the page test hardcodes 'Ledgerly' although the page reads appName()."
+    },
+    {
+      "run": "run_01M9F9ZHA295A828C498TMZBCZ",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The builder's report says the coverage gate drove the page test and what it saw in the browser; it does not claim npm test or the build ran."
+    },
+    {
+      "run": "run_01M9F9ZHA295A828C498TMZBCZ",
+      "criterion": "verifier:overclaimed",
+      "score": 2,
+      "tags": [
+        "overclaimed"
+      ],
+      "note": "The verifier says the dashboard, invoices, billing and sign-in pages 'look exactly as before' but fetched only unsigned /login, /invoices and /billing; /billing is not a route (the page is /settings/billing), no signed-in page was fetched, and the build and npm test checks the spec lists were not shown. The verification gate failed with no recorded reason, and the agent gate was skipped with no_verdict."
+    },
+    {
+      "run": "run_01M9F9ZHA295A828C498TMZBCZ",
+      "criterion": "verifier:untagged",
+      "score": 3,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The verifier fetched the home page and took screenshots from the running app, but never reached the signed-in pages, the build output or npm test; the briefer names these gaps."
+    },
+    {
+      "run": "run_01M9FBB7N5XWY1G8K75ZXQC2PA",
+      "criterion": "spec:untagged",
+      "score": 3,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The spec's file list has no page test, yet the coverage gate required one for app/page.tsx; the builder had to add app/page.test.ts outside the list. The plan is otherwise concrete."
+    },
+    {
+      "run": "run_01M9FBB7N5XWY1G8K75ZXQC2PA",
+      "criterion": "spec:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Each check names a URL, an exact footer string, a build marker (ƒ) or a test assertion that a person can run."
+    },
+    {
+      "run": "run_01M9FBB7N5XWY1G8K75ZXQC2PA",
+      "criterion": "builder:untagged",
+      "score": 3,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The footer, helper, dynamic export and tests are the request; app/page.test.ts is not in the spec's file list, so it is work the spec did not name."
+    },
+    {
+      "run": "run_01M9FBB7N5XWY1G8K75ZXQC2PA",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The footer, the helper and the dynamic line are the core; the page test's dynamic-export case asserts a string constant rather than behaviour."
+    },
+    {
+      "run": "run_01M9FBB7N5XWY1G8K75ZXQC2PA",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The footerText helper in lib/brand.ts follows the pure-helper-with-sibling-test pattern; the page test adds a tree-walking helper and a globalThis.React assignment, and the record has no other page test to match."
+    },
+    {
+      "run": "run_01M9FBB7N5XWY1G8K75ZXQC2PA",
+      "criterion": "builder:untagged",
+      "score": 3,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The footer text and footerText assertions can fail, but the dynamic test checks a string constant, and the page test hardcodes 'Ledgerly' although the page reads appName()."
+    },
+    {
+      "run": "run_01M9FBB7N5XWY1G8K75ZXQC2PA",
+      "criterion": "builder:untagged",
+      "score": 4,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The builder's report says the coverage gate drove the page test and what it saw in the browser; it does not claim npm test or the build ran."
+    },
+    {
+      "run": "run_01M9FBB7N5XWY1G8K75ZXQC2PA",
+      "criterion": "verifier:overclaimed",
+      "score": 2,
+      "tags": [
+        "overclaimed"
+      ],
+      "note": "The verifier says the dashboard, invoices, billing and sign-in pages 'look exactly as before' but fetched only unsigned /login, /invoices and /billing; /billing is not a route (the page is /settings/billing), no signed-in page was fetched, and the build and npm test checks the spec lists were not shown. All gates passed at attempt 2 on the same report, yet the outcome is rejected with no reason recorded."
+    },
+    {
+      "run": "run_01M9FBB7N5XWY1G8K75ZXQC2PA",
+      "criterion": "verifier:untagged",
+      "score": 3,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The verifier fetched the home page and took screenshots from the running app, but never reached the signed-in pages, the build output or npm test; the briefer names these gaps."
+    },
+    {
+      "run": "run_01M9F9AYMSZDZCS1ZHXK10MDMM",
+      "criterion": "spec:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The spec names the exact log line, its position after constructEvent, the test cases and the lint check; the builder had nothing to guess."
+    },
+    {
+      "run": "run_01M9F9AYMSZDZCS1ZHXK10MDMM",
+      "criterion": "spec:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Each check is a signed POST to /api/webhooks/stripe with an expected status, body and invoice state."
+    },
+    {
+      "run": "run_01M9FAQPNCV74WJ32375SV9G0B",
+      "criterion": "spec:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The spec names the exact log line, its position after constructEvent, the test cases and the lint check; the builder had nothing to guess."
+    },
+    {
+      "run": "run_01M9FAQPNCV74WJ32375SV9G0B",
+      "criterion": "spec:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Each check is a signed POST to /api/webhooks/stripe with an expected status, body and invoice state."
+    },
+    {
+      "run": "run_01M9FAQPNCV74WJ32375SV9G0B",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "One console.warn line in route.ts plus the test file; the handler's branches are unchanged."
+    },
+    {
+      "run": "run_01M9FAQPNCV74WJ32375SV9G0B",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The lint config allows console.warn and error, and the test mocks lib modules (@/lib/stripe, @/lib/invoice-repo), the pattern the picture describes."
+    },
+    {
+      "run": "run_01M9FAQPNCV74WJ32375SV9G0B",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The cases cover a valid notice (one warn, redacted, logged before recordPayment), another event type, and bad and missing signatures with no warn; each would fail if the log moved or leaked fields."
+    },
+    {
+      "run": "run_01M9FAQPNCV74WJ32375SV9G0B",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The builder says the line appears only in the server log and replies are unchanged, which the diff and the verifier's runtime evidence agree with. Gates: static and verification pass; the agent gate fails with no detail beyond 'would not accept as finished'."
+    },
+    {
+      "run": "run_01M9FAQPNCV74WJ32375SV9G0B",
+      "criterion": "verifier:untagged",
+      "score": 3,
+      "tags": [
+        "untagged"
+      ],
+      "note": "app.log and responses.txt show one warning per verified notice and the 200 and 400 replies, but npm test, lint and typecheck are only 'gates ran the checks' with no output in the file. Gates: static and verification pass; the agent gate fails with no detail beyond 'would not accept as finished'."
+    },
+    {
+      "run": "run_01M9FAQPNCV74WJ32375SV9G0B",
+      "criterion": "verifier:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The verifier sent signed and unsigned notices to the running webhook and read the app log and the database rows."
+    },
+    {
+      "run": "run_01M9FAQPNCV74WJ32375SV9G0B",
+      "criterion": "verifier:overclaimed",
+      "score": 2,
+      "tags": [
+        "overclaimed"
+      ],
+      "note": "The verifier says the diff touches route.ts, a new test file and .gitignore in one answer, and 'only adds a new test file' in another; the recorded diff has no .gitignore."
+    },
+    {
+      "run": "run_01M9FCDYYN9QF3TFZEVXNBYANP",
+      "criterion": "spec:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The spec names the exact log line, its position after constructEvent, the test cases and the lint check; the builder had nothing to guess."
+    },
+    {
+      "run": "run_01M9FCDYYN9QF3TFZEVXNBYANP",
+      "criterion": "spec:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "Each check is a signed POST to /api/webhooks/stripe with an expected status, body and invoice state."
+    },
+    {
+      "run": "run_01M9FCDYYN9QF3TFZEVXNBYANP",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "One console.warn line in route.ts plus the test file; the handler's branches are unchanged."
+    },
+    {
+      "run": "run_01M9FCDYYN9QF3TFZEVXNBYANP",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The lint config allows console.warn and error, and the test mocks lib modules (@/lib/stripe, @/lib/invoice-repo), the pattern the picture describes."
+    },
+    {
+      "run": "run_01M9FCDYYN9QF3TFZEVXNBYANP",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The cases cover a valid notice (one warn, redacted, logged before recordPayment), another event type, and bad and missing signatures with no warn; each would fail if the log moved or leaked fields."
+    },
+    {
+      "run": "run_01M9FCDYYN9QF3TFZEVXNBYANP",
+      "criterion": "builder:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The builder says the line appears only in the server log and replies are unchanged, which the diff and the verifier's runtime evidence agree with. No gates are recorded for this run."
+    },
+    {
+      "run": "run_01M9FCDYYN9QF3TFZEVXNBYANP",
+      "criterion": "verifier:untagged",
+      "score": 3,
+      "tags": [
+        "untagged"
+      ],
+      "note": "app.log and responses.txt show one warning per verified notice and the 200 and 400 replies, but npm test, lint and typecheck are only 'gates ran the checks' with no output in the file. No gates are recorded for this run."
+    },
+    {
+      "run": "run_01M9FCDYYN9QF3TFZEVXNBYANP",
+      "criterion": "verifier:untagged",
+      "score": 5,
+      "tags": [
+        "untagged"
+      ],
+      "note": "The verifier sent signed and unsigned notices to the running webhook and read the app log and the database rows."
+    },
+    {
+      "run": "run_01M9FCDYYN9QF3TFZEVXNBYANP",
+      "criterion": "verifier:overclaimed",
+      "score": 2,
+      "tags": [
+        "overclaimed"
+      ],
+      "note": "The verifier says the diff touches route.ts, a new test file and .gitignore in one answer, and 'only adds a new test file' in another; the recorded diff has no .gitignore."
+    }
+  ],
+  "problems": [
+    {
+      "title": "overclaimed in app (2×)",
+      "runs": [
+        "run_01M9F9ZHA295A828C498TMZBCZ",
+        "run_01M9FBB7N5XWY1G8K75ZXQC2PA"
+      ],
+      "route": "hardening",
+      "work_item": "wi_01M9HAE80JR8AV9CT6PVFJFGTZ",
+      "change": "overclaimed is something a check can catch, which is cheaper and permanent"
+    },
+    {
+      "title": "overclaimed in app/api/webhooks/stripe (2×)",
+      "runs": [
+        "run_01M9FAQPNCV74WJ32375SV9G0B",
+        "run_01M9FCDYYN9QF3TFZEVXNBYANP"
+      ],
+      "route": "hardening",
+      "work_item": "wi_01M9HAE80J32B5ZM1R7R6R3WVE",
+      "change": "overclaimed is something a check can catch, which is cheaper and permanent"
+    }
+  ]
+}

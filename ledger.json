@@ -1,6 +1,6 @@
 {
   "schema": "ledger/1",
-  "updated_at": "2026-12-10T23:44:16.934Z",
+  "updated_at": "2026-12-11T01:10:49.618Z",
   "open": [
     {
       "work_item": "wi_01M9E1X2Z06VVD6TY76M7PHB82",
@@ -57,6 +57,28 @@
       "priority": "normal",
       "created_at": "2026-12-10T01:27:07.440Z",
       "fingerprint": "sha256:e4c797079cde8d6a934de8f06e60bde9358b3a7a796d6bf2d9d3cf77b49d1e94"
+    },
+    {
+      "work_item": "wi_01M9HAE80JR8AV9CT6PVFJFGTZ",
+      "pipeline": "hardening",
+      "status": "queued",
+      "fingerprint": "sha256:b6ab389b211d1bed8f4908519bbf5ce95adbe828561fa5a97f7de69cd5a31dc8",
+      "priority": "normal",
+      "created_at": "2026-12-11T01:10:49.618Z",
+      "fixes": [
+        "overclaimed"
+      ]
+    },
+    {
+      "work_item": "wi_01M9HAE80J32B5ZM1R7R6R3WVE",
+      "pipeline": "hardening",
+      "status": "queued",
+      "fingerprint": "sha256:c7f4ad0177120c9af81ec561b380beb50752c44da94c42c8dda1bc7ce0ed8a7b",
+      "priority": "normal",
+      "created_at": "2026-12-11T01:10:49.618Z",
+      "fixes": [
+        "overclaimed"
+      ]
     }
   ],
   "recent": [

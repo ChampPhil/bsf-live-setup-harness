@@ -1,0 +1,27 @@
+{
+  "schema": "work-item/1",
+  "id": "wi_01M9HAE80JR8AV9CT6PVFJFGTZ",
+  "created_at": "2026-12-11T01:10:49.618Z",
+  "source": {
+    "kind": "review",
+    "ref": null,
+    "actor": "factory",
+    "via": null
+  },
+  "trigger_class": "self",
+  "pipeline": "hardening",
+  "title": "overclaimed in app (2×)",
+  "body": "overclaimed is something a check can catch, which is cheaper and permanent\n\nRuns:\n- run_01M9F9ZHA295A828C498TMZBCZ\n- run_01M9FBB7N5XWY1G8K75ZXQC2PA",
+  "priority": "normal",
+  "fingerprint": "sha256:b6ab389b211d1bed8f4908519bbf5ce95adbe828561fa5a97f7de69cd5a31dc8",
+  "status": "queued",
+  "found_in": [
+    "run_01M9F9ZHA295A828C498TMZBCZ",
+    "run_01M9FBB7N5XWY1G8K75ZXQC2PA"
+  ],
+  "runs": [],
+  "pr": null,
+  "parent": null,
+  "related": [],
+  "spec": null
+}
