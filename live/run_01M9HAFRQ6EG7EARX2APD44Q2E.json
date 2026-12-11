@@ -1,0 +1,21 @@
+{
+  "schema": "live/1",
+  "run": "run_01M9HAFRQ6EG7EARX2APD44Q2E",
+  "work_item": "wi_01M9HAE80J32B5ZM1R7R6R3WVE",
+  "pipeline": "hardening",
+  "step": "hardener",
+  "attempt": 1,
+  "started_at": "2026-12-11T01:11:39.494Z",
+  "actions_run": 48688039628,
+  "phase": {
+    "name": "starting_up",
+    "since": "2026-12-11T01:11:39.494Z"
+  },
+  "phases": [
+    {
+      "name": "starting_up",
+      "at": "2026-12-11T01:11:39.494Z",
+      "ended_at": null
+    }
+  ]
+}
