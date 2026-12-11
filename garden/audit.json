@@ -39,12 +39,11 @@
     "invoice CSV export": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b",
     "Stripe payment webhook": "69731fe72ec7e63ebdfde7019679d6c4ffafe04b"
   },
-  "audited_at": "2026-12-10T22:09:21.817Z",
+  "audited_at": "2026-12-11T23:00:37.642Z",
   "last_run": {
-    "at": "2026-12-10T22:18:39.745Z",
+    "at": "2026-12-11T23:00:37.642Z",
     "found": 0,
     "filed": 0,
-    "waiting": 3,
-    "note": "3 parts of the product could not be fully checked by using the app. They go first next run."
+    "waiting": 0
   }
 }
