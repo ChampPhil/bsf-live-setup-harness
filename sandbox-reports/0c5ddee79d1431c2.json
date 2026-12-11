@@ -1,0 +1,13 @@
+{
+  "role": "verifier",
+  "needs": "A working Stripe test secret key (STRIPE_SECRET_KEY) accepted by Stripe in the running app",
+  "paths": [
+    "lib/stripe.ts",
+    "app/invoices/actions.ts"
+  ],
+  "why": "Pay on a sent invoice calls Stripe and gets Invalid API Key, so the checkout redirect cannot be observed.",
+  "work_item": "wi_01M9KNCJ4ACKS0Y0812HMF3T33",
+  "reported_at": "2026-12-11T23:05:59.246Z",
+  "last_reported_at": "2026-12-11T23:05:59.246Z",
+  "reports": 1
+}
