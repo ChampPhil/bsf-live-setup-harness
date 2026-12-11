@@ -1,0 +1,10 @@
+{
+  "role": "verifier",
+  "needs": "A working Stripe test secret key (STRIPE_SECRET_KEY) for the running app; the app's key is rejected by Stripe",
+  "paths": [],
+  "why": "the nightly audit could not do the check \"invoice-sends-once-and-pays-only-when-sent\": First send made invoice 4 sent with exactly one email_log row; second send and send of paid invoice 2 failed ('not a draft') with no new row; pay on draft 6 and paid 2 failed ('not payable'), no redirect. Pay on sent invoice 3 reached Stripe but got 500 'Invalid API Key provided', so the redirect to checkout could not be seen.",
+  "work_item": "wi_01M9KNCJ4ACKS0Y0812HMF3T33",
+  "reported_at": "2026-12-11T23:08:41.701Z",
+  "last_reported_at": "2026-12-11T23:08:41.701Z",
+  "reports": 1
+}
