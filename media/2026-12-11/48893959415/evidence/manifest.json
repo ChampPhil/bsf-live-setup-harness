@@ -1,0 +1,57 @@
+{
+  "schema": "evidence-manifest/1",
+  "artifacts": [
+    {
+      "id": "list.png",
+      "kind": "screenshot",
+      "file": "list.png",
+      "commit": "",
+      "check": "list shows only own org",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "List shows six Acme invoices, none of Other Co's OTH-9001/9002.",
+      "role": "verifier",
+      "surface": "Invoice list"
+    },
+    {
+      "id": "other-org.png",
+      "kind": "screenshot",
+      "file": "other-org.png",
+      "commit": "",
+      "check": "other org invoice not found",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Other org invoice id 8 shows 404 not found, no numbers or customer.",
+      "role": "verifier",
+      "surface": "Invoice page"
+    },
+    {
+      "id": "sent-4.png",
+      "kind": "screenshot",
+      "file": "sent-4.png",
+      "commit": "",
+      "check": "send once",
+      "observed": "holds",
+      "route": null,
+      "viewport": null,
+      "line": "Invoice 4 now shows sent after first send.",
+      "role": "verifier",
+      "surface": "Invoice page"
+    },
+    {
+      "id": "journey.webm",
+      "kind": "recording",
+      "file": "journey.webm",
+      "commit": "",
+      "check": "journey",
+      "observed": "informational",
+      "route": null,
+      "viewport": null,
+      "line": "Recording of list and other-org page visits.",
+      "role": "verifier",
+      "surface": "Invoice pages"
+    }
+  ]
+}

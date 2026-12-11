@@ -1,0 +1,53 @@
+{
+ "schema": "pr-report/2",
+ "summary": [
+  "Audit: org isolation holds; send-once holds; pay on a sent invoice could not be confirmed because the sandbox's Stripe key is rejected by Stripe."
+ ],
+ "answers": [
+  {
+   "promise": "Guardrail check: Only the signed-in org sees its own invoices. Do: Sign in as a user of one organisation and note an invoice id that belongs to a different organisation.; Open the invoice list and the CSV export.; Open the other organisation's invoice page by its id.; Submit send and pay for the other organisation's invoice id.. Then this must be true: The list and the CSV contain only invoices of the signed-in organisation.; The other organisation's invoice page shows not found, with none of its numbers or customer details.; Send and pay for that invoice fail, and its status and email log are unchanged..",
+   "answer": "holds",
+   "seen": "directly",
+   "evidence": "Created org 'Other Co' with invoices 7 (draft) and 8 (sent). List and CSV showed only Acme invoices. /invoices/7 and /invoices/8 gave 404 with no data. Posting send (ids 7, 8) and pay (id 8) returned 500 'invoice not found'; statuses and email_log unchanged.",
+   "files": [
+    "list.png",
+    "other-org.png"
+   ]
+  },
+  {
+   "promise": "Guardrail check: Sending an invoice works once and only from draft. Do: Open a draft invoice and press Send invoice.; Try to send the same invoice again.; Try to send a paid invoice, and to start payment on a draft and on a paid invoice.. Then this must be true: The first send makes the invoice sent and adds exactly one email log row.; The second send and the send of a paid invoice fail and add no email log row.; Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does..",
+   "answer": "could_not_do",
+   "why": "First send made invoice 4 sent with exactly one email_log row; second send and send of paid invoice 2 failed ('not a draft') with no new row; pay on draft 6 and paid 2 failed ('not payable'), no redirect. Pay on sent invoice 3 reached Stripe but got 500 'Invalid API Key provided', so the redirect to checkout could not be seen.",
+   "missing": "A working Stripe test secret key (STRIPE_SECRET_KEY) for the running app; the app's key is rejected by Stripe"
+  },
+  {
+   "promise": "Everything that tested the code before still tests it: no test was skipped, deleted or switched off to get a green result, and if the way tests run was changed, the new way runs at least everything the old way did",
+   "answer": "holds",
+   "seen": "tests",
+   "evidence": "Nothing is being changed; the diff against main has no code or test changes."
+  }
+ ],
+ "blocks": [
+  {
+   "type": "file",
+   "file": "journey.webm",
+   "caption": "Recording of the signed-in browser journey (list, other-org pages)."
+  },
+  {
+   "type": "file",
+   "file": "list.png",
+   "caption": "PASS: list shows only own org's invoices"
+  },
+  {
+   "type": "file",
+   "file": "other-org.png",
+   "caption": "PASS: other org's invoice shows not found"
+  },
+  {
+   "type": "file",
+   "file": "sent-4.png",
+   "caption": "PASS: draft became sent after first send"
+  }
+ ],
+ "problems": []
+}
