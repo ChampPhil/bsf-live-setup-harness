@@ -14,7 +14,7 @@
   "body": "overclaimed is something a check can catch, which is cheaper and permanent\n\nRuns:\n- run_01M9F9ZHA295A828C498TMZBCZ\n- run_01M9FBB7N5XWY1G8K75ZXQC2PA",
   "priority": "normal",
   "fingerprint": "sha256:b6ab389b211d1bed8f4908519bbf5ce95adbe828561fa5a97f7de69cd5a31dc8",
-  "status": "running",
+  "status": "queued",
   "found_in": [
     "run_01M9F9ZHA295A828C498TMZBCZ",
     "run_01M9FBB7N5XWY1G8K75ZXQC2PA"
@@ -26,5 +26,8 @@
   "parent": null,
   "related": [],
   "spec": null,
-  "last_error": null
+  "last_error": "the hardener agent could not finish: The correction \"overclaimed in app (2×)\" has no content I can turn into a rule.",
+  "requeues": 1,
+  "reverifies": 0,
+  "gate_reruns": 0
 }
