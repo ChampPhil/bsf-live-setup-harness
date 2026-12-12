@@ -6,22 +6,11 @@
     "product_work": 63.5975,
     "gardening": 9.1318,
     "hardening": 13.7244,
-    "review": 3.2832,
+    "review": 3.2956,
     "conflict": 5.2979
   },
-  "inflight": [
-    {
-      "key": "48910739861-1-score",
-      "pipeline": "review",
-      "role": "scorer",
-      "model": "claude-haiku-5-5",
-      "agent_ceiling_usd": 5.24,
-      "detection_ceiling_usd": 0.5,
-      "started_at": "2026-12-12T01:09:37.470Z"
-    }
-  ],
+  "inflight": [],
   "settled": [
-    "47329139212-1-build-host",
     "47329638247-1-spec",
     "47340265540-1-spec",
     "47340262371-1-spec",
@@ -520,9 +509,10 @@
     "48686926551-1-score",
     "48688019457-1-hardener",
     "48688039628-1-hardener",
-    "48893959415-1-runtime-audit-host"
+    "48893959415-1-runtime-audit-host",
+    "48910739861-1-score"
   ],
-  "updated_at": "2026-12-12T01:09:37.470Z",
+  "updated_at": "2026-12-12T01:14:29.465Z",
   "refused": [
     "46239817851-1-writer",
     "46239820059-1-writer",
@@ -537,11 +527,6 @@
   ],
   "recent": [
     {
-      "role": "scorer",
-      "usd": 0.1404,
-      "at": "2026-12-11T01:13:31.495Z"
-    },
-    {
       "role": "hardener",
       "usd": 0.1012,
       "at": "2026-12-11T01:17:10.472Z"
@@ -555,6 +540,11 @@
       "role": "verifier",
       "usd": 0.254,
       "at": "2026-12-11T23:08:22.938Z"
+    },
+    {
+      "role": "scorer",
+      "usd": 0.0124,
+      "at": "2026-12-12T01:14:29.465Z"
     }
   ]
 }
