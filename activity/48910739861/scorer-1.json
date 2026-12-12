@@ -1,0 +1,60 @@
+{
+  "schema": "activity/1",
+  "actions_run": 48910739861,
+  "role": "scorer",
+  "attempt": 1,
+  "work_item": "review",
+  "check_id": 150425749147,
+  "run_url": "https://github.com/ChampPhil/bsf-live-setup-harness/actions/runs/48910739861",
+  "started_at": "2026-12-12T01:09:42.169Z",
+  "ended_at": "2026-12-12T01:12:02.399Z",
+  "finished": "success",
+  "spent_usd": 0.00840856,
+  "lines": [
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "List scoring inputs and read repo prose and picture header",
+      "at": "2026-12-12T01:11:24.530Z"
+    },
+    {
+      "kind": "error",
+      "text": "failed: Exit code 1",
+      "at": "2026-12-12T01:11:24.530Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Read repo prose, scoring input, and picture file",
+      "at": "2026-12-12T01:11:24.530Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Write",
+      "text": "Writing factory: scores.json",
+      "at": "2026-12-12T01:11:45.058Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Show report_incomplete tool usage",
+      "at": "2026-12-12T01:11:45.058Z"
+    },
+    {
+      "kind": "tool",
+      "tool": "Bash",
+      "text": "Report scoring incomplete due to missing evidence",
+      "at": "2026-12-12T01:11:50.065Z"
+    },
+    {
+      "kind": "say",
+      "text": "I wrote `/tmp/gh-aw/agent/bsf/scores.json`, but every criterion is `null`: the two runs carry no evidence to judge.",
+      "at": "2026-12-12T01:11:50.065Z"
+    },
+    {
+      "kind": "done",
+      "text": "Finished",
+      "at": "2026-12-12T01:11:50.065Z"
+    }
+  ]
+}
