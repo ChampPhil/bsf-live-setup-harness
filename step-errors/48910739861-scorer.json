@@ -1,0 +1,6 @@
+{
+  "step": "scorer",
+  "detail": "Scored both hardening runs (run_01M9HAFC5VZS4FMS8ESTHFXJ8J, run_01M9HAFRQ6EG7EARX2APD44Q2E), but every criterion is null. to-score.json has an empty diff, empty reports, empty gates, no spec and a null transcript for each run, so no criterion can be judged from the evidence. Both runs have outcome failed and no failure reason is recorded.",
+  "kind": "incomplete",
+  "at": "2026-12-12T01:12:08.568Z"
+}
