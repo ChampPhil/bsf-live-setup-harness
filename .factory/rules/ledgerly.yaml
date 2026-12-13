@@ -68,3 +68,18 @@ rules:
   good: 'import { createCheckout } from "@/lib/stripe";
 
     '
+- id: ledgerly/no-cross-feature-imports
+  concern: The feature map says features never import each other; tangled features make a change in one
+    break another.
+  tool: eslint
+  config:
+    ledgerly/no-cross-feature-imports: error
+  bad: "// in app/dashboard/page.tsx\nimport { sendInvoice } from \"../invoices/actions\";\n"
+  good: "// in app/dashboard/page.tsx\nimport { listInvoices } from \"@/lib/invoice-repo\";\n"
+- id: ledgerly/no-server-env-in-client
+  concern: A client component that reads a server secret puts it into the page every visitor downloads.
+  tool: eslint
+  config:
+    ledgerly/no-server-env-in-client: error
+  bad: "\"use client\";\nexport function Key() { return <p>{process.env.STRIPE_SECRET_KEY}</p>; }\n"
+  good: "\"use client\";\nexport function Key() { return <p>{process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}</p>; }\n"

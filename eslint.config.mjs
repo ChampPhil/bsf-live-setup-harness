@@ -44,6 +44,18 @@ export default tseslint.config(
     rules: { "ledgerly/only-lib-talks-to-vendors": "error" },
   },
   {
+    // Guardrail: folders under app/ do not import each other; shared code lives in lib/ or components/.
+    files: ["app/**/*.{ts,tsx}"],
+    plugins: { ledgerly },
+    rules: { "ledgerly/no-cross-feature-imports": "error" },
+  },
+  {
+    // Guardrail: 'use client' files read only NEXT_PUBLIC_ environment variables.
+    files: ["app/**/*.tsx", "components/**/*.{ts,tsx}"],
+    plugins: { ledgerly },
+    rules: { "ledgerly/no-server-env-in-client": "error" },
+  },
+  {
     files: ["scripts/**/*.mjs"],
     languageOptions: { globals: { process: "readonly", console: "readonly" } },
   },

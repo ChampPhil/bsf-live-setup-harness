@@ -143,6 +143,66 @@ const onlyLibTalksToVendors = {
   },
 };
 
+const APP_FEATURE = /(?:^|[\\/])app[\\/]([^\\/]+)[\\/]/;
+
+// The folder directly under app/ that an import points into, or null when it points outside app/ or at a file directly in app/.
+function targetFeature(filename, source) {
+  let spec = String(source);
+  if (spec.startsWith("@/")) spec = spec.slice(2);
+  else if (spec.startsWith(".")) {
+    const dir = filename.replace(/\\/g, "/").replace(/\/[^/]*$/, "");
+    const parts = `${dir}/${spec}`.split("/");
+    const out = [];
+    for (const p of parts) {
+      if (p === "..") out.pop();
+      else if (p !== "." && p !== "") out.push(p);
+    }
+    spec = out.join("/");
+  } else return null;
+  const m = /(?:^|\/)app\/([^/]+)\/.+/.exec(spec) ?? /(?:^|\/)app\/([^/]+)$/.exec(spec);
+  return m ? m[1] : null;
+}
+
+const noCrossFeatureImports = {
+  meta: { type: "problem", schema: [], messages: { cross: "A folder under app/ must not import from another folder under app/. Put shared code in lib/ or components/." } },
+  create(context) {
+    // Examples are checked from a temporary file, so a first-line comment "// in app/<feature>/..." stands in for the path.
+    const hint = /^\/\/ in (app\/[^\s]+)/.exec(context.sourceCode.text);
+    const filename = APP_FEATURE.test(context.filename.replace(/\\/g, "/")) || !hint ? context.filename : hint[1];
+    const m = APP_FEATURE.exec(filename.replace(/\\/g, "/"));
+    if (!m) return {};
+    const own = m[1];
+    const check = (node, source) => {
+      const target = targetFeature(filename, source);
+      if (target !== null && target !== own) context.report({ node, messageId: "cross" });
+    };
+    return {
+      ImportDeclaration: (node) => check(node, node.source.value),
+      ExportAllDeclaration: (node) => check(node, node.source.value),
+      ExportNamedDeclaration: (node) => { if (node.source) check(node, node.source.value); },
+      ImportExpression: (node) => { if (node.source.type === "Literal") check(node, node.source.value); },
+    };
+  },
+};
+
+const noServerEnvInClient = {
+  meta: { type: "problem", schema: [], messages: { env: "A 'use client' file may only read environment variables that start with NEXT_PUBLIC_." } },
+  create(context) {
+    const isClient = context.sourceCode.ast.body.some((s) => s.type === "ExpressionStatement" && s.directive === "use client");
+    if (!isClient) return {};
+    return {
+      MemberExpression(node) {
+        const o = node.object;
+        const isEnv = o.type === "MemberExpression" && o.object.type === "Identifier" && o.object.name === "process"
+          && o.property.type === "Identifier" && o.property.name === "env";
+        if (!isEnv) return;
+        const key = node.computed ? (node.property.type === "Literal" ? String(node.property.value) : "") : node.property.name;
+        if (!key.startsWith("NEXT_PUBLIC_")) context.report({ node, messageId: "env" });
+      },
+    };
+  },
+};
+
 export default {
   meta: { name: "ledgerly" },
   rules: {
@@ -150,5 +210,7 @@ export default {
     "session-first": sessionFirst,
     "no-float-money": noFloatMoney,
     "only-lib-talks-to-vendors": onlyLibTalksToVendors,
+    "no-cross-feature-imports": noCrossFeatureImports,
+    "no-server-env-in-client": noServerEnvInClient,
   },
 };

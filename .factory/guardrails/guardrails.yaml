@@ -218,3 +218,80 @@ guardrails:
       - The first send makes the invoice sent and adds exactly one email log row.
       - The second send and the send of a paid invoice fail and add no email log row.
       - Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does.
+  - id: features-do-not-import-each-other
+    kind: static
+    title: Features do not import each other
+    rule: Code in one folder under app/ must not import from another folder under app/. Shared code lives in lib/ or components/.
+    scope:
+      - "app/**/*.{ts,tsx}"
+    why: The feature map says features never import each other; tangled features make a change in one break another.
+    origin: guardrail_finder
+    status: active
+    bad: |
+      // in app/dashboard/page.tsx
+      import { sendInvoice } from "../invoices/actions";
+    good: |
+      // in app/dashboard/page.tsx
+      import { listInvoices } from "@/lib/invoice-repo";
+    tool:
+      id: eslint
+      rule: ledgerly/no-cross-feature-imports
+      config: eslint.config.mjs
+  - id: client-files-read-only-public-env
+    kind: static
+    title: Secrets are never sent to the browser
+    rule: A file marked 'use client' may read only environment variables that start with NEXT_PUBLIC_. The .env files stay out of git (they are listed in .gitignore).
+    scope:
+      - "app/**/*.tsx"
+      - "components/**/*.{ts,tsx}"
+    why: A client component that reads a server secret puts it into the page every visitor downloads.
+    origin: guardrail_finder
+    status: active
+    bad: |
+      "use client";
+      export function Key() { return <p>{process.env.STRIPE_SECRET_KEY}</p>; }
+    good: |
+      "use client";
+      export function Key() { return <p>{process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}</p>; }
+    tool:
+      id: eslint
+      rule: ledgerly/no-server-env-in-client
+      config: eslint.config.mjs
+  - id: applied-migrations-are-frozen
+    kind: static
+    title: Database changes are new numbered files
+    rule: Existing files in db/migrations are never edited or deleted; a change is a new file numbered higher than every existing one.
+    why: Migrations run in order. Editing an applied one makes real databases differ from fresh ones.
+    origin: guardrail_finder
+    status: proposed
+  - id: csv-export-neutralises-formulas
+    kind: runtime
+    title: CSV export cannot run spreadsheet formulas
+    rule: In the invoice CSV export, a customer name starting with =, +, - or @ is written with a leading apostrophe so a spreadsheet shows it as text.
+    scope:
+      - invoice CSV export
+    why: Customer names are typed by users and go straight into the exported file; a spreadsheet could run one as a formula.
+    origin: guardrail_finder
+    status: proposed
+    steps:
+      - Sign in and make a sent invoice whose customer name is =HYPERLINK("http://x","y").
+      - Download the CSV export and read that row.
+    must_be_true:
+      - The customer cell begins with an apostrophe, so it is plain text.
+  - id: sign-in-and-page-protection
+    kind: runtime
+    title: Wrong password or signed-out access is refused
+    rule: Signing in with a wrong password or unknown email fails. The invoice list, invoice page, CSV export and settings send a signed-out visitor to sign-in.
+    scope:
+      - sign-in page
+      - invoice list
+      - dashboard
+    why: Sign-in is the only door to org data and nothing checks the flow end to end.
+    origin: guardrail_finder
+    status: proposed
+    steps:
+      - Submit the sign-in form with a right email and a wrong password, then with an unknown email.
+      - Without signing in, open the dashboard, the invoice list, the invoice CSV export and billing settings.
+    must_be_true:
+      - Both bad sign-ins show an error and no signed-in page.
+      - Each protected page sends the visitor to the sign-in page; the export answers 401.

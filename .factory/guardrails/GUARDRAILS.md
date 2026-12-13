@@ -99,6 +99,44 @@ Keeps the rule:
 import { createCheckout } from "@/lib/stripe";
 ```
 
+### Features do not import each other
+
+Code in one folder under app/ must not import from another folder under app/. Shared code lives in lib/ or components/.
+
+Why: The feature map says features never import each other; tangled features make a change in one break another.
+Where: app/**/*.{ts,tsx}
+
+Breaks the rule:
+```
+// in app/dashboard/page.tsx
+import { sendInvoice } from "../invoices/actions";
+```
+
+Keeps the rule:
+```
+// in app/dashboard/page.tsx
+import { listInvoices } from "@/lib/invoice-repo";
+```
+
+### Secrets are never sent to the browser
+
+A file marked 'use client' may read only environment variables that start with NEXT_PUBLIC_. The .env files stay out of git (they are listed in .gitignore).
+
+Why: A client component that reads a server secret puts it into the page every visitor downloads.
+Where: app/**/*.tsx, components/**/*.{ts,tsx}
+
+Breaks the rule:
+```
+"use client";
+export function Key() { return <p>{process.env.STRIPE_SECRET_KEY}</p>; }
+```
+
+Keeps the rule:
+```
+"use client";
+export function Key() { return <p>{process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}</p>; }
+```
+
 ## Proven by a checker on every change that touches the code it covers
 
 ### An invoice number is never given out twice
@@ -216,3 +254,9 @@ Keeps the rule:
 import { createCheckout } from "@/lib/stripe";
 export default async function Page() { await createCheckout(); return null; }
 ```
+
+## Waiting for a person to accept
+
+- Database changes are new numbered files: Existing files in db/migrations are never edited or deleted; a change is a new file numbered higher than every existing one.
+- CSV export cannot run spreadsheet formulas: In the invoice CSV export, a customer name starting with =, +, - or @ is written with a leading apostrophe so a spreadsheet shows it as text.
+- Wrong password or signed-out access is refused: Signing in with a wrong password or unknown email fails. The invoice list, invoice page, CSV export and settings send a signed-out visitor to sign-in.
