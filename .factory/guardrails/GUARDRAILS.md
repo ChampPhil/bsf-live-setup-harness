@@ -99,6 +99,66 @@ Keeps the rule:
 import { createCheckout } from "@/lib/stripe";
 ```
 
+### Features do not import each other
+
+Code in one folder under app/ must not import from another folder under app/. Shared code lives in lib/ or components/.
+
+Why: The feature map says features never import each other; tangled features make changes risky.
+Where: app/**/*.{ts,tsx}
+
+Breaks the rule:
+```
+import { sendInvoice } from "@/app/invoices/actions";
+```
+
+Keeps the rule:
+```
+import { sendInvoice } from "../actions";
+```
+
+### Secrets are never sent to the browser
+
+A file marked 'use client' may only read environment variables that start with NEXT_PUBLIC_. The .env files stay out of git (.gitignore lists them).
+
+Why: A client component reading a server secret would leak it into the page.
+Where: app/**/*.{ts,tsx}, components/**/*.{ts,tsx}
+
+Breaks the rule:
+```
+"use client";
+const key = process.env.STRIPE_WEBHOOK_SECRET;
+```
+
+Keeps the rule:
+```
+"use client";
+const key = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+```
+
+### Tables with an organisation's data keep an org_id column
+
+In db/migrations, a CREATE TABLE for customers, invoices, payments or email_log must include an org_id column, and no migration may drop one.
+
+Why: Without org_id a table cannot be separated per organisation, and every query on it leaks.
+Where: db/migrations/**/*.sql
+
+Breaks the rule:
+```
+CREATE TABLE invoices (
+  id SERIAL PRIMARY KEY,
+  amount_cents INTEGER NOT NULL
+);
+```
+
+Keeps the rule:
+```
+CREATE TABLE invoices (
+  id SERIAL PRIMARY KEY,
+  org_id INTEGER NOT NULL,
+  amount_cents INTEGER NOT NULL
+);
+```
+
 ## Proven by a checker on every change that touches the code it covers
 
 ### An invoice number is never given out twice
@@ -216,3 +276,8 @@ Keeps the rule:
 import { createCheckout } from "@/lib/stripe";
 export default async function Page() { await createCheckout(); return null; }
 ```
+
+## Waiting for a person to accept
+
+- CSV export cannot run spreadsheet formulas: In the invoice CSV export, a customer name starting with =, +, - or @ is written so a spreadsheet shows it as text.
+- Wrong password or signed-out access is refused: Signing in with a wrong password or an unknown email fails, and the invoice pages, export and settings send a signed-out visitor to sign-in.

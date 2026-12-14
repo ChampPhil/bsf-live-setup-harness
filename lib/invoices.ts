@@ -45,7 +45,9 @@ export function canPay(invoice: Invoice): boolean {
 }
 
 function csvCell(value: string): string {
-  return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+  // A cell starting with = + - @ (or a tab or return) would run as a formula in a spreadsheet; a leading ' makes it text.
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
 /**

@@ -68,3 +68,29 @@ rules:
   good: 'import { createCheckout } from "@/lib/stripe";
 
     '
+- id: ledgerly/no-cross-feature-imports
+  concern: Tangled features make changes risky; shared code lives in lib/ or components/.
+  tool: eslint
+  config:
+    ledgerly/no-cross-feature-imports: error
+  bad: 'import { sendInvoice } from "@/app/invoices/actions";
+
+    '
+  good: 'import { sendInvoice } from "../actions";
+
+    '
+- id: ledgerly/client-env-public-only
+  concern: A client component reading a server secret would leak it into the page.
+  tool: eslint
+  config:
+    ledgerly/client-env-public-only: error
+  bad: '"use client";
+
+    const key = process.env.STRIPE_WEBHOOK_SECRET;
+
+    '
+  good: '"use client";
+
+    const key = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+
+    '

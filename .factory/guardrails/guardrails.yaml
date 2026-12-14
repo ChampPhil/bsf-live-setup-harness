@@ -218,3 +218,96 @@ guardrails:
       - The first send makes the invoice sent and adds exactly one email log row.
       - The second send and the send of a paid invoice fail and add no email log row.
       - Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does.
+  - id: features-do-not-import-each-other
+    kind: static
+    title: Features do not import each other
+    rule: Code in one folder under app/ must not import from another folder under app/. Shared code lives in lib/ or components/.
+    scope:
+      - "app/**/*.{ts,tsx}"
+    why: The feature map says features never import each other; tangled features make changes risky.
+    origin: guardrail_finder
+    status: active
+    bad: |
+      import { sendInvoice } from "@/app/invoices/actions";
+    good: |
+      import { sendInvoice } from "../actions";
+    tool:
+      id: eslint
+      rule: ledgerly/no-cross-feature-imports
+      config: eslint.config.mjs
+  - id: client-files-read-only-public-env
+    kind: static
+    title: Secrets are never sent to the browser
+    rule: A file marked 'use client' may only read environment variables that start with NEXT_PUBLIC_. The .env files stay out of git (.gitignore lists them).
+    scope:
+      - "app/**/*.{ts,tsx}"
+      - "components/**/*.{ts,tsx}"
+    why: A client component reading a server secret would leak it into the page.
+    origin: guardrail_finder
+    status: active
+    bad: |
+      "use client";
+      const key = process.env.STRIPE_WEBHOOK_SECRET;
+    good: |
+      "use client";
+      const key = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+    tool:
+      id: eslint
+      rule: ledgerly/client-env-public-only
+      config: eslint.config.mjs
+  - id: org-tables-keep-org-id
+    kind: static
+    title: Tables with an organisation's data keep an org_id column
+    rule: In db/migrations, a CREATE TABLE for customers, invoices, payments or email_log must include an org_id column, and no migration may drop one.
+    scope:
+      - "db/migrations/**/*.sql"
+    why: Without org_id a table cannot be separated per organisation, and every query on it leaks.
+    origin: guardrail_finder
+    status: active
+    bad: |
+      CREATE TABLE invoices (
+        id SERIAL PRIMARY KEY,
+        amount_cents INTEGER NOT NULL
+      );
+    good: |
+      CREATE TABLE invoices (
+        id SERIAL PRIMARY KEY,
+        org_id INTEGER NOT NULL,
+        amount_cents INTEGER NOT NULL
+      );
+    tool:
+      id: script
+      rule: migration-org-id
+      command: node "${GITHUB_WORKSPACE:-.}/.factory/guardrails/checks/migration-org-id.mjs" {file}
+      ext: .sql
+  - id: csv-export-neutralises-formulas
+    kind: runtime
+    title: CSV export cannot run spreadsheet formulas
+    rule: In the invoice CSV export, a customer name starting with =, +, - or @ is written so a spreadsheet shows it as text.
+    scope:
+      - invoice CSV export
+    why: Customer names are typed by users and go straight into the exported file; opening it in a spreadsheet could run a formula.
+    origin: guardrail_finder
+    status: proposed
+    steps:
+      - Sign in and give a customer the name =HYPERLINK("http://example.test","x"), then do the same with +1, -1 and @SUM(A1).
+      - Download the invoice CSV export and read the customer column.
+    must_be_true:
+      - Each such name appears with a leading apostrophe, so it is text, not a formula.
+  - id: sign-in-refuses-bad-passwords-and-signed-out-visitors
+    kind: runtime
+    title: Wrong password or signed-out access is refused
+    rule: Signing in with a wrong password or an unknown email fails, and the invoice pages, export and settings send a signed-out visitor to sign-in.
+    scope:
+      - sign-in page
+      - invoice list
+      - dashboard
+    why: Sign-in is the only door to org data and nothing checks it end to end.
+    origin: guardrail_finder
+    status: proposed
+    steps:
+      - On the sign-in page, try a known email with a wrong password, then an unknown email.
+      - Signed out, open the dashboard, the invoice list, an invoice page, the CSV export and billing settings.
+    must_be_true:
+      - Both sign-in attempts fail and no session starts.
+      - Each protected page sends the visitor to sign-in, and the export answers 401.

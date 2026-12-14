@@ -53,4 +53,12 @@ describe("invoices", () => {
     expect(lines[3]).toBe('INV-1009,"Globex, Inc.",sent,99.00,usd,2026-12-01');
     expect(csv).not.toContain("INV-1004");
   });
+
+  it("writes customer names that start with a formula character as text", () => {
+    for (const name of ["=HYPERLINK(\"x\")", "+1", "-2", "@SUM(A1)"]) {
+      const csv = toCsv([invoice({ customerName: name })]);
+      const cell = csv.split("\n")[1]?.split(",")[1] ?? "";
+      expect(cell.replace(/^"/, "").startsWith("'")).toBe(true);
+    }
+  });
 });

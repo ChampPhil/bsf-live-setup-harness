@@ -1,4 +1,12 @@
 {
   "schema": "baselines/1",
-  "rules": {}
+  "rules": {
+    "script/migration-org-id": {
+      "count": 1,
+      "recorded_at": "2026-12-14T00:00:00Z",
+      "by_file": {
+        "db/migrations/002_payments.sql": 1
+      }
+    }
+  }
 }

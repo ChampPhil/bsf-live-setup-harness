@@ -143,6 +143,65 @@ const onlyLibTalksToVendors = {
   },
 };
 
+// An app/ folder is a feature; "api" is split one level deeper because each api folder is its own endpoint.
+function featureOf(file) {
+  const m = /(?:^|[\\/])app[\\/](.+)$/.exec(file);
+  if (!m) return null;
+  const parts = m[1].split(/[\\/]/);
+  if (parts.length < 2) return null; // a file straight in app/ belongs to no feature
+  return parts[0] === "api" && parts.length > 2 ? `api/${parts[1]}` : parts[0];
+}
+
+const noCrossFeatureImports = {
+  meta: { type: "problem", schema: [], messages: { cross: "A feature folder under app/ must not import from another one. Shared code lives in lib/ or components/." } },
+  create(context) {
+    const own = featureOf(context.filename);
+    // A file outside app/ (the rule checker's sample files live elsewhere) may not reach into app/ at all.
+    const outside = !/(?:^|[\\/])app[\\/]/.test(context.filename);
+    if (own === null && !outside) return {};
+    function check(node, source) {
+      if (typeof source !== "string") return;
+      let target = null;
+      if (source.startsWith("@/app/")) target = source.slice(2);
+      else if (source.startsWith(".")) {
+        const dir = context.filename.replace(/[\\/][^\\/]*$/, "");
+        const out = [];
+        for (const p of `${dir}/${source}`.split(/[\\/]/)) { if (p === "..") out.pop(); else if (p !== ".") out.push(p); }
+        target = out.join("/");
+      }
+      if (target === null) return;
+      const other = featureOf(target);
+      if (other !== null && (outside || other !== own)) context.report({ node, messageId: "cross" });
+    }
+    return {
+      ImportDeclaration: (node) => check(node, node.source.value),
+      ExportNamedDeclaration: (node) => node.source && check(node, node.source.value),
+      ExportAllDeclaration: (node) => check(node, node.source.value),
+      ImportExpression: (node) => node.source.type === "Literal" && check(node, node.source.value),
+    };
+  },
+};
+
+const clientEnvPublicOnly = {
+  meta: { type: "problem", schema: [], messages: { env: "A 'use client' file may only read NEXT_PUBLIC_ environment variables; anything else would be sent to the browser." } },
+  create(context) {
+    const isClient = context.sourceCode.ast.body.some((s) => s.type === "ExpressionStatement" && s.directive === "use client");
+    if (!isClient) return {};
+    const isProcessEnv = (o) => o.type === "MemberExpression" && o.object.type === "Identifier" && o.object.name === "process"
+      && o.property.type === "Identifier" && o.property.name === "env";
+    return {
+      MemberExpression(node) {
+        if (isProcessEnv(node.object)) {
+          const key = node.computed ? (node.property.type === "Literal" ? String(node.property.value) : "") : node.property.name;
+          if (!key.startsWith("NEXT_PUBLIC_")) context.report({ node, messageId: "env" });
+        } else if (isProcessEnv(node) && node.parent.type !== "MemberExpression") {
+          context.report({ node, messageId: "env" }); // process.env used whole: destructured, spread or passed on
+        }
+      },
+    };
+  },
+};
+
 export default {
   meta: { name: "ledgerly" },
   rules: {
@@ -150,5 +209,7 @@ export default {
     "session-first": sessionFirst,
     "no-float-money": noFloatMoney,
     "only-lib-talks-to-vendors": onlyLibTalksToVendors,
+    "no-cross-feature-imports": noCrossFeatureImports,
+    "client-env-public-only": clientEnvPublicOnly,
   },
 };
