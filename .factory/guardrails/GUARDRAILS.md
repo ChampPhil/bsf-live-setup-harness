@@ -99,6 +99,68 @@ Keeps the rule:
 import { createCheckout } from "@/lib/stripe";
 ```
 
+### Folders under app/ do not import each other
+
+Code in one folder under app/ must not import from another folder under app/. Shared code lives in lib/ or components/.
+
+Why: The feature map says features never import each other; tangled features make a change in one break another.
+Where: app/**/*.{ts,tsx}
+
+Breaks the rule:
+```
+// in app/settings/billing/page.tsx
+import { sendInvoice } from "../../invoices/actions";
+```
+
+Keeps the rule:
+```
+// in app/settings/billing/page.tsx
+import { plainAmount } from "@/lib/money";
+```
+
+### Browser code reads only NEXT_PUBLIC_ environment variables
+
+A file marked 'use client' may only read process.env variables whose names start with NEXT_PUBLIC_. Real .env files stay uncommitted (.gitignore already lists them; settings go in .env.example).
+
+Why: A client component that reads a server secret puts it into the page every visitor receives.
+Where: app/**/*.tsx, components/**/*.{ts,tsx}
+
+Breaks the rule:
+```
+"use client";
+export function Key() { return <span>{process.env.STRIPE_SECRET_KEY}</span>; }
+```
+
+Keeps the rule:
+```
+"use client";
+export function Key() { return <span>{process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}</span>; }
+```
+
+### Database changes are new numbered files that keep org_id
+
+A file in db/migrations is named like 003_add_thing.sql, is never edited once recorded in .factory/guardrails/migrations.lock.json, and every table it creates except orgs has an org_id column. Changes are made by adding a new, higher-numbered file.
+
+Why: Migrations run in order; editing an applied one makes real databases differ from fresh ones, and a table without org_id cannot be separated per organisation.
+Where: db/migrations/*.sql
+
+Breaks the rule:
+```
+CREATE TABLE notes (
+  id SERIAL PRIMARY KEY,
+  body TEXT NOT NULL
+);
+```
+
+Keeps the rule:
+```
+CREATE TABLE notes (
+  id SERIAL PRIMARY KEY,
+  org_id INTEGER NOT NULL REFERENCES orgs(id) ON DELETE CASCADE,
+  body TEXT NOT NULL
+);
+```
+
 ## Proven by a checker on every change that touches the code it covers
 
 ### An invoice number is never given out twice
@@ -216,3 +278,8 @@ Keeps the rule:
 import { createCheckout } from "@/lib/stripe";
 export default async function Page() { await createCheckout(); return null; }
 ```
+
+## Waiting for a person to accept
+
+- The invoice CSV export cannot run spreadsheet formulas: In the invoice CSV export, a customer name starting with =, +, - or @ is written so a spreadsheet shows it as text, not as a formula.
+- A wrong password or signed-out visit is refused: Signing in with a wrong password or an unknown email fails, and the invoice list, invoice pages, export and settings send a signed-out visitor to the sign-in page.

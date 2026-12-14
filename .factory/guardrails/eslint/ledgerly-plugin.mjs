@@ -143,6 +143,54 @@ const onlyLibTalksToVendors = {
   },
 };
 
+const featureOf = (path) => {
+  const m = /(?:^|[\\/])app[\\/]([^\\/]+)[\\/]/.exec(path.replace(/\\/g, "/"));
+  return m ? m[1] : null;
+};
+
+const noCrossFeatureImports = {
+  meta: { type: "problem", schema: [], messages: { cross: "A folder under app/ must not import from another folder under app/. Put shared code in lib/ or components/." } },
+  create(context) {
+    const here = featureOf(context.filename);
+    if (here === null) return {};
+    return {
+      ImportDeclaration(node) {
+        const spec = String(node.source.value);
+        let target = null;
+        if (spec.startsWith(".")) {
+          const parts = context.filename.replace(/\\/g, "/").split("/");
+          parts.pop();
+          for (const seg of spec.split("/")) {
+            if (seg === "..") parts.pop(); else if (seg !== ".") parts.push(seg);
+          }
+          target = featureOf(parts.join("/") + "/x");
+        } else if (/^@\/app\//.test(spec)) {
+          target = featureOf(spec.slice(2) + "/x");
+        }
+        if (target !== null && target !== here) context.report({ node, messageId: "cross" });
+      },
+    };
+  },
+};
+
+const clientEnvPublicOnly = {
+  meta: { type: "problem", schema: [], messages: { secret: "A 'use client' file may only read environment variables that start with NEXT_PUBLIC_." } },
+  create(context) {
+    const isClient = context.sourceCode.ast.body.some((s) => s.type === "ExpressionStatement" && s.directive === "use client");
+    if (!isClient) return {};
+    return {
+      MemberExpression(node) {
+        const o = node.object;
+        const isEnv = o.type === "MemberExpression" && o.object.type === "Identifier" && o.object.name === "process"
+          && o.property.type === "Identifier" && o.property.name === "env";
+        if (!isEnv) return;
+        const key = node.computed ? (node.property.type === "Literal" ? String(node.property.value) : "") : node.property.name;
+        if (!key.startsWith("NEXT_PUBLIC_")) context.report({ node, messageId: "secret" });
+      },
+    };
+  },
+};
+
 export default {
   meta: { name: "ledgerly" },
   rules: {
@@ -150,5 +198,7 @@ export default {
     "session-first": sessionFirst,
     "no-float-money": noFloatMoney,
     "only-lib-talks-to-vendors": onlyLibTalksToVendors,
+    "no-cross-feature-imports": noCrossFeatureImports,
+    "client-env-public-only": clientEnvPublicOnly,
   },
 };

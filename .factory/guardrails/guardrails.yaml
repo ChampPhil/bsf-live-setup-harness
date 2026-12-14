@@ -218,3 +218,103 @@ guardrails:
       - The first send makes the invoice sent and adds exactly one email log row.
       - The second send and the send of a paid invoice fail and add no email log row.
       - Pay on a draft or paid invoice fails and does not redirect to Stripe checkout; pay on a sent invoice does.
+  - id: features-do-not-import-each-other
+    kind: static
+    title: Folders under app/ do not import each other
+    rule: Code in one folder under app/ must not import from another folder under app/. Shared code lives in lib/ or components/.
+    scope:
+      - "app/**/*.{ts,tsx}"
+    why: The feature map says features never import each other; tangled features make a change in one break another.
+    origin: guardrail_finder
+    status: active
+    bad: |
+      // in app/settings/billing/page.tsx
+      import { sendInvoice } from "../../invoices/actions";
+    good: |
+      // in app/settings/billing/page.tsx
+      import { plainAmount } from "@/lib/money";
+    tool:
+      id: eslint
+      rule: ledgerly/no-cross-feature-imports
+      config: eslint.config.mjs
+      command: node "${GITHUB_WORKSPACE:-.}/.factory/guardrails/eslint/run-rule.mjs" no-cross-feature-imports app/settings/billing/page.tsx {file}
+      ext: tsx
+  - id: client-files-read-only-public-env
+    kind: static
+    title: Browser code reads only NEXT_PUBLIC_ environment variables
+    rule: A file marked 'use client' may only read process.env variables whose names start with NEXT_PUBLIC_. Real .env files stay uncommitted (.gitignore already lists them; settings go in .env.example).
+    scope:
+      - "app/**/*.tsx"
+      - "components/**/*.{ts,tsx}"
+    why: A client component that reads a server secret puts it into the page every visitor receives.
+    origin: guardrail_finder
+    status: active
+    bad: |
+      "use client";
+      export function Key() { return <span>{process.env.STRIPE_SECRET_KEY}</span>; }
+    good: |
+      "use client";
+      export function Key() { return <span>{process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}</span>; }
+    tool:
+      id: eslint
+      rule: ledgerly/client-env-public-only
+      config: eslint.config.mjs
+      command: node "${GITHUB_WORKSPACE:-.}/.factory/guardrails/eslint/run-rule.mjs" client-env-public-only components/Example.tsx {file}
+      ext: tsx
+  - id: migrations-are-new-numbered-files
+    kind: static
+    title: Database changes are new numbered files that keep org_id
+    rule: A file in db/migrations is named like 003_add_thing.sql, is never edited once recorded in .factory/guardrails/migrations.lock.json, and every table it creates except orgs has an org_id column. Changes are made by adding a new, higher-numbered file.
+    scope:
+      - "db/migrations/*.sql"
+    why: Migrations run in order; editing an applied one makes real databases differ from fresh ones, and a table without org_id cannot be separated per organisation.
+    origin: guardrail_finder
+    status: active
+    bad: |
+      CREATE TABLE notes (
+        id SERIAL PRIMARY KEY,
+        body TEXT NOT NULL
+      );
+    good: |
+      CREATE TABLE notes (
+        id SERIAL PRIMARY KEY,
+        org_id INTEGER NOT NULL REFERENCES orgs(id) ON DELETE CASCADE,
+        body TEXT NOT NULL
+      );
+    tool:
+      id: script
+      rule: migration
+      command: node "${GITHUB_WORKSPACE:-.}/.factory/guardrails/checks/migration.mjs" {file}
+      ext: sql
+  - id: csv-export-cannot-run-formulas
+    kind: runtime
+    title: The invoice CSV export cannot run spreadsheet formulas
+    rule: In the invoice CSV export, a customer name starting with =, +, - or @ is written so a spreadsheet shows it as text, not as a formula.
+    scope:
+      - invoice CSV export
+    why: Customer names are typed by users and go straight into the exported file; opening it in a spreadsheet could run a formula.
+    origin: guardrail_finder
+    status: proposed
+    steps:
+      - Sign in and give a customer in the signed-in organisation the name =HYPERLINK("http://example.test","x"), with a sent invoice.
+      - Download the CSV from the invoice list.
+    must_be_true:
+      - The customer cell in the file does not begin with =, +, - or @; it begins with an apostrophe.
+      - The other columns and rows are unchanged.
+  - id: wrong-password-and-signed-out-access-refused
+    kind: runtime
+    title: A wrong password or signed-out visit is refused
+    rule: Signing in with a wrong password or an unknown email fails, and the invoice list, invoice pages, export and settings send a signed-out visitor to the sign-in page.
+    scope:
+      - sign-in page
+      - invoice list
+      - dashboard
+    why: Sign-in is the only door to organisation data, and nothing checks the sign-in flow or page protection end to end.
+    origin: guardrail_finder
+    status: proposed
+    steps:
+      - On the sign-in page, submit a real email with a wrong password, then an unknown email.
+      - Signed out, open the invoice list, the dashboard, an invoice page, the export and billing settings.
+    must_be_true:
+      - Both sign-in attempts stay signed out and show an error.
+      - Each protected page sends the visitor to the sign-in page, and the export answers 401, with no invoice data shown.

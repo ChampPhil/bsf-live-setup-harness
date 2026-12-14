@@ -53,4 +53,11 @@ describe("invoices", () => {
     expect(lines[3]).toBe('INV-1009,"Globex, Inc.",sent,99.00,usd,2026-12-01');
     expect(csv).not.toContain("INV-1004");
   });
+
+  it("writes a customer name that starts with = + - or @ as text", () => {
+    for (const name of ["=HYPERLINK(1)", "+1", "-2", "@SUM(A1)"]) {
+      const csv = toCsv([invoice({ customerName: name })]);
+      expect(csv.trim().split("\n")[1]).toContain(`,'${name},`);
+    }
+  });
 });
