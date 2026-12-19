@@ -2,7 +2,7 @@
   "schema": "work-item/2",
   "id": "wi_01MA8B3CTXTZNB7X4588B0DQW8",
   "pipeline": "product_work",
-  "status": "running",
+  "status": "queued",
   "title": "Login heading: Sign in to Ledgerly",
   "chat_id": "chat_mxv2diui_3ac70c",
   "issue": 286,
@@ -15,7 +15,12 @@
   "attempts": 0,
   "spent_usd": 0,
   "blocked_reason": null,
-  "waiting": null,
+  "waiting": "Your app's sandbox didn't start: filling it with starting data failed. The factory is fixing the sandbox now, try 1 of 3.",
   "created_at": "2026-12-19T23:44:54.621Z",
-  "updated_at": "2026-12-19T23:45:29.711Z"
+  "updated_at": "2026-12-19T23:46:53.512Z",
+  "repair": {
+    "state": "fixing",
+    "attempt": 1,
+    "of": 3
+  }
 }
