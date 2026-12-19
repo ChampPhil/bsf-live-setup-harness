@@ -1,5 +1,5 @@
 import tseslint from "typescript-eslint";
-import ledgerly from "./.factory/guardrails/eslint/ledgerly-plugin.mjs";
+import ledgerly from "./eslint/ledgerly-plugin.mjs";
 
 export default tseslint.config(
   { ignores: ["node_modules/**", ".next/**", "coverage/**", "artifacts/**", "next-env.d.ts"] },

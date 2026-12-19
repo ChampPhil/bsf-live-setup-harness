@@ -1,4 +1,4 @@
-// Ledgerly's own ESLint rules. Each one backs a static guardrail in ../guardrails.yaml.
+// Ledgerly's own ESLint rules. Each one backs a rule in AGENTS.md.
 
 const ORG_TABLES = /\b(?:FROM|JOIN|UPDATE|INTO)\s+(?:invoices|customers|payments|email_log)\b/i;
 const VENDOR_IMPORT = /^(?:stripe|resend)(?:\/|$)/;
