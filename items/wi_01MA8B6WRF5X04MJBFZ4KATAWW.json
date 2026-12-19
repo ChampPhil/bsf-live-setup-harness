@@ -2,7 +2,7 @@
   "schema": "work-item/2",
   "id": "wi_01MA8B6WRF5X04MJBFZ4KATAWW",
   "pipeline": "gardening",
-  "status": "queued",
+  "status": "running",
   "title": "Fix the sandbox",
   "issue": null,
   "pr": null,
@@ -15,5 +15,5 @@
   "blocked_reason": null,
   "waiting": null,
   "created_at": "2026-12-19T23:46:49.231Z",
-  "updated_at": "2026-12-19T23:46:49.231Z"
+  "updated_at": "2026-12-19T23:47:34.932Z"
 }
