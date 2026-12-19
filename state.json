@@ -1,7 +1,17 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-19T21:33:28.721Z",
-  "recent_chats": [],
+  "updated_at": "2026-12-19T23:44:29.695Z",
+  "recent_chats": [
+    {
+      "id": "chat_mxv2diui_3ac70c",
+      "title": "Login heading: Sign in to Ledgerly",
+      "issue": null,
+      "updated_at": "2026-12-19T23:44:28.837Z",
+      "spent_usd": 0,
+      "active_work_item": null,
+      "last_preview": "This is the plan from that session. It is approved, so it is going to the factory now."
+    }
+  ],
   "open_items": [],
   "recent_runs": [],
   "merge_queue": [],

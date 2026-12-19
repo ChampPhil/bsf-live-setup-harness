@@ -1,0 +1,32 @@
+{
+  "schema": "chat/1",
+  "id": "chat_mxv2diui_3ac70c",
+  "title": "Login heading: Sign in to Ledgerly",
+  "issue": null,
+  "created_at": "2026-12-19T23:44:28.837Z",
+  "updated_at": "2026-12-19T23:44:28.837Z",
+  "spent_usd": 0,
+  "turns": [
+    {
+      "id": "t_mxv2diuj_5752f9",
+      "role": "user",
+      "actor": "ChampPhil",
+      "at": "2026-12-19T23:44:28.837Z",
+      "text": "I planned this on my computer with my local coding agent."
+    },
+    {
+      "id": "t_mxv2diuj_7fefd9",
+      "role": "assistant",
+      "actor": "local-agent",
+      "at": "2026-12-19T23:44:28.837Z",
+      "text": "This is the plan from that session. It is approved, so it is going to the factory now.",
+      "proposed_spec": {
+        "version": 1,
+        "pipeline": "product_work",
+        "title": "Login heading: Sign in to Ledgerly",
+        "spec_markdown": "Change the heading on the login page from \"Sign in\" to \"Sign in to Ledgerly\".\n\n- File: `app/login/page.tsx`, the `<h1>` only.\n- Leave the submit button text (\"Sign in\" / \"Signing in…\") and every other string alone.\n- This is copy only. No behavior, style, or logic changes.\n\nHow to check it: open `/login` on the running app and confirm the heading reads \"Sign in to Ledgerly\", and that signing in as alice@acme.test still works and lands on the dashboard.",
+        "candidates": 1
+      }
+    }
+  ]
+}
