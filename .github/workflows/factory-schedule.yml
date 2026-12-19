@@ -25,7 +25,7 @@ permissions:
 env:
   # Immutable trust anchor: GitHub prevents the Factory App from modifying
   # .github/workflows/, so only a human can change where upgrades come from.
-  FACTORY_REPOSITORY: ChampPhil/build-software-factory
+  FACTORY_REPOSITORY: ChampPhil/build-my-software-factory
 
 jobs:
   schedule:
