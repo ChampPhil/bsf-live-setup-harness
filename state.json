@@ -1,0 +1,16 @@
+{
+  "schema": "state/1",
+  "updated_at": "2026-12-19T21:33:28.721Z",
+  "recent_chats": [],
+  "open_items": [],
+  "recent_runs": [],
+  "merge_queue": [],
+  "warm_chat": null,
+  "metrics": {
+    "runs_30d": 0,
+    "merged_30d": 0,
+    "merged_without_edits_30d": 0,
+    "total_cost_usd_30d": 0,
+    "avg_duration_sec_30d": 0
+  }
+}
