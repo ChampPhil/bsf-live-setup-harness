@@ -9,7 +9,7 @@
       "name": "db",
       "image": "postgres:16-alpine",
       "port": 5432,
-      "ready": "pg_isready -U ledgerly",
+      "ready": "docker exec $(docker ps -q --filter ancestor=postgres:16-alpine) pg_isready -U ledgerly",
       "env": {
         "POSTGRES_USER": "ledgerly",
         "POSTGRES_PASSWORD": "ledgerly",
