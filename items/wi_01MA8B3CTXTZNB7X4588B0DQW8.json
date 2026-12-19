@@ -2,7 +2,7 @@
   "schema": "work-item/2",
   "id": "wi_01MA8B3CTXTZNB7X4588B0DQW8",
   "pipeline": "product_work",
-  "status": "queued",
+  "status": "escalated",
   "title": "Login heading: Sign in to Ledgerly",
   "chat_id": "chat_mxv2diui_3ac70c",
   "issue": 286,
@@ -14,12 +14,12 @@
   "agreed_at": "2026-12-19T23:44:54.621Z",
   "attempts": 0,
   "spent_usd": 0,
-  "blocked_reason": null,
-  "waiting": "Your app's sandbox didn't start: filling it with starting data failed. The factory is fixing the sandbox now, try 2 of 3.",
+  "blocked_reason": "I fixed the sandbox in PR #287, but GitHub would not let it merge (GitHub request failed: repos/ChampPhil/bsf-live-setup-harness/pulls/287/merge\ngh: At least 1 approving review is required by reviewers with write access. Requir). One thing to do: merge PR #287, then reply here to carry on.",
+  "waiting": null,
   "created_at": "2026-12-19T23:44:54.621Z",
-  "updated_at": "2026-12-19T23:48:45.273Z",
+  "updated_at": "2026-12-19T23:53:38.931Z",
   "repair": {
-    "state": "fixing",
+    "state": "gave_up",
     "attempt": 2,
     "of": 3
   }
