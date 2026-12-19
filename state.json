@@ -1,15 +1,15 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-19T23:53:39.297Z",
+  "updated_at": "2026-12-19T23:53:43.801Z",
   "recent_chats": [
     {
       "id": "chat_mxv2diui_3ac70c",
       "title": "Login heading: Sign in to Ledgerly",
       "issue": 286,
-      "updated_at": "2026-12-19T23:46:59.014Z",
+      "updated_at": "2026-12-19T23:53:43.403Z",
       "spent_usd": 0,
       "active_work_item": "wi_01MA8B3CTXTZNB7X4588B0DQW8",
-      "last_preview": "Your app's sandbox didn't start: filling it with starting data failed. The factory is fixing the sandbox now, try 1 of 3."
+      "last_preview": "I fixed the sandbox in PR #287, but GitHub would not let it merge (GitHub request failed: repos/ChampPhil/bsf-live-setup-harness/pulls/287/m"
     }
   ],
   "open_items": [
