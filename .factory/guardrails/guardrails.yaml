@@ -1,0 +1,187 @@
+schema: guardrails/2
+guardrails:
+  - id: org-scoped-queries
+    kind: static
+    status: active
+    title: Every query on org data names org_id
+    why: A query without org_id can return another organisation's invoices,
+      customers or payments. That is a data leak.
+    paths:
+      - lib/**/*.ts
+      - app/**/*.{ts,tsx}
+    command: node .factory/guardrails/checks/eslint-rule.mjs ledgerly/sql-names-org
+    bad_example: query("SELECT * FROM invoices WHERE id = $1", [id])
+    good_example: query("SELECT * FROM invoices WHERE org_id = $1 AND id = $2", [orgId, id])
+  - id: session-first
+    kind: static
+    status: active
+    title: Server actions and routes check the session first and take the org from it
+    why: A hidden form field can be forged. The org must come from the verified
+      session, never from the request.
+    paths:
+      - app/**/actions.ts
+      - app/**/route.ts
+    command: node .factory/guardrails/checks/eslint-rule.mjs ledgerly/session-first
+    bad_example: const orgId = Number(formData.get("org_id"));
+    good_example: const user = await requireUser(); // then use user.orgId
+  - id: no-float-money
+    kind: static
+    status: active
+    title: Money is integer cents, converted only in lib/money.ts
+    why: Floats drift (0.1 + 0.2). A drifting invoice total is a billing bug.
+    paths:
+      - lib/**/*.ts
+      - app/**/*.{ts,tsx}
+      - components/**/*.tsx
+    command: node .factory/guardrails/checks/eslint-rule.mjs ledgerly/no-float-money
+    bad_example: const total = price * 100; amount.toFixed(2)
+    good_example: plainAmount(amountCents) // from lib/money.ts
+  - id: vendors-only-through-lib
+    kind: static
+    status: active
+    title: Only lib/ talks to Stripe and Resend or reads their secrets
+    why: Pages that call vendors directly skip test-mode checks and scatter secrets.
+      One door keeps them auditable.
+    paths:
+      - app/**/*.{ts,tsx}
+      - components/**/*.{ts,tsx}
+    command: node .factory/guardrails/checks/eslint-rule.mjs
+      ledgerly/only-lib-talks-to-vendors
+    bad_example: import Stripe from "stripe"; // inside app/
+    good_example: import { createCheckout } from "@/lib/stripe";
+  - id: no-any
+    kind: static
+    status: active
+    title: No any; narrow unknown instead
+    why: any turns off the type checker exactly where untrusted data enters.
+    paths:
+      - "**/*.{ts,tsx}"
+    command: node .factory/guardrails/checks/eslint-rule.mjs
+      @typescript-eslint/no-explicit-any lib app components
+    bad_example: "function parse(input: any) {}"
+    good_example: "function parse(input: unknown) { if (typeof input !== 'string')
+      throw new Error('bad'); }"
+  - id: no-lint-suppressions
+    kind: static
+    status: active
+    title: No eslint-disable, @ts-ignore or @ts-expect-error
+    why: A suppression hides a guardrail at the exact place it was needed. Fix the
+      code or add a reviewed exception in eslint.config.mjs.
+    paths:
+      - "**/*.{ts,tsx,mjs}"
+    command: node .factory/guardrails/checks/scan.mjs no-lint-suppressions
+    bad_example: // @ts-ignore
+    good_example: // narrow the type, or list a reviewed exception in eslint.config.mjs
+  - id: sql-parameterised
+    kind: static
+    status: active
+    title: SQL uses $1 placeholders, never string interpolation
+    why: Interpolated values in SQL open the door to injection.
+    paths:
+      - lib/**/*.ts
+      - app/**/*.{ts,tsx}
+    command: node .factory/guardrails/checks/scan.mjs sql-parameterised
+    bad_example: query(`SELECT * FROM invoices WHERE org_id = ${orgId}`)
+    good_example: query("SELECT * FROM invoices WHERE org_id = $1", [orgId])
+  - id: env-example-complete
+    kind: static
+    status: active
+    title: Every setting the code reads is listed in .env.example with a placeholder
+    why: A setting missing from .env.example breaks the next person's setup and the
+      factory's test environment.
+    paths:
+      - "**/*.{ts,tsx,mjs}"
+      - .env.example
+    command: node .factory/guardrails/checks/scan.mjs env-example-complete
+    bad_example: process.env.NEW_SETTING with no line in .env.example
+    good_example: NEW_SETTING=placeholder-value in .env.example
+  - id: no-committed-env
+    kind: static
+    status: active
+    title: No .env file is committed
+    why: A committed .env leaks real keys into history for good.
+    paths:
+      - "**/.env*"
+    command: node .factory/guardrails/checks/scan.mjs no-committed-env
+    bad_example: git add .env
+    good_example: Edit .env.example with placeholders only
+  - id: money-integer-cents
+    kind: formal
+    status: active
+    title: Money formatting and sums are exact for every integer cent amount
+    why: A rounding or padding slip shows customers the wrong total. Property checks
+      cover thousands of amounts, including negatives and boundaries.
+    paths:
+      - lib/money.ts
+    command: npx vitest run .factory/guardrails/formal/money.formal.test.ts
+    seeded_violation_command: node .factory/guardrails/checks/seed-violation.mjs money
+    time_limit_s: 120
+  - id: invoice-lifecycle
+    kind: formal
+    status: active
+    title: Invoice status rules hold for every combination of statuses
+    why: Only drafts can be sent, only sent invoices can be paid, and drafts or
+      voids must never reach a customer export or the amount owed.
+    paths:
+      - lib/invoices.ts
+    command: npx vitest run .factory/guardrails/formal/invoices.formal.test.ts
+    seeded_violation_command: node .factory/guardrails/checks/seed-violation.mjs invoices
+    time_limit_s: 120
+  - id: signed-in-only-export
+    kind: runtime
+    status: active
+    title: The invoice export needs a signed-in user and only shows their own org
+    why: The CSV holds customer names and amounts. An anonymous or cross-org request
+      must never get it.
+    paths:
+      - app/invoices/export/**
+      - lib/invoice-repo.ts
+    check: Against the running app, GET /invoices/export without a session returns
+      401. After signing in as alice@acme.test it returns CSV containing
+      INV-1001 and no draft or void invoice, and no invoice number that belongs
+      to another organisation.
+  - id: payment-webhook-idempotent
+    kind: runtime
+    status: active
+    title: Replaying a Stripe payment event never double-pays or double-records
+    why: Stripe retries webhooks. A second delivery of the same checkout session
+      must not add a second payment or change the invoice again.
+    paths:
+      - app/api/webhooks/stripe/**
+      - lib/invoice-repo.ts
+    check: Deliver a signed checkout-completed event for a sent invoice twice. The
+      database shows exactly one payments row for that session and the invoice
+      status paid. A wrong amount, wrong currency, or unsigned event changes
+      nothing and is rejected.
+  - id: send-invoice-flow
+    kind: runtime
+    status: active
+    title: Sending an invoice moves a draft to sent, records the email, and cannot
+      repeat
+    why: This is the core billing action. It must change state once, leave an audit
+      row in email_log, and refuse non-drafts.
+    paths:
+      - app/invoices/**
+      - lib/invoice-repo.ts
+      - lib/email.ts
+    check: Signed in, send a draft invoice. Its status becomes sent with a sent_at
+      time and one email_log row exists for it with the log transport. Sending
+      it again changes nothing. Another org's draft id is refused.
+  - id: reviewed-org-exceptions
+    kind: prose
+    status: active
+    title: A query that skips org_id needs a written reason and a listed exception
+    why: The two reviewed exceptions (the payment webhook and the health check)
+      exist because no user is signed in. A new one is a data-leak risk and
+      needs a human decision.
+    paths:
+      - lib/**/*.ts
+      - app/**/*.{ts,tsx}
+      - eslint.config.mjs
+    rule: If a change adds a query without org_id, it must add the function to
+      allowFunctions in eslint.config.mjs, carry a comment saying why no org is
+      available, and constrain the query some other safe way (for example, a
+      signed webhook payload). Otherwise it fails.
+    bad_example: Adding a function to allowFunctions with no comment.
+    good_example: "// Reviewed exception: the Stripe webhook has no signed-in user;
+      the invoice id comes from our own checkout."
