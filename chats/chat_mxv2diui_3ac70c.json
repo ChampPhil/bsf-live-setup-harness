@@ -4,7 +4,7 @@
   "title": "Login heading: Sign in to Ledgerly",
   "issue": 286,
   "created_at": "2026-12-19T23:44:28.837Z",
-  "updated_at": "2026-12-19T23:44:54.621Z",
+  "updated_at": "2026-12-19T23:46:59.014Z",
   "spent_usd": 0,
   "turns": [
     {
@@ -35,6 +35,13 @@
       "at": "2026-12-19T23:44:54.621Z",
       "text": "Started **Login heading: Sign in to Ledgerly** on the **product work** pipeline.",
       "launched_work_item": "wi_01MA8B3CTXTZNB7X4588B0DQW8"
+    },
+    {
+      "id": "t_01MA8B76A6NZG7K0PCS7KWA458",
+      "role": "assistant",
+      "actor": "factory-pipeline",
+      "at": "2026-12-19T23:46:59.014Z",
+      "text": "Your app's sandbox didn't start: filling it with starting data failed. The factory is fixing the sandbox now, try 1 of 3."
     }
   ]
 }
