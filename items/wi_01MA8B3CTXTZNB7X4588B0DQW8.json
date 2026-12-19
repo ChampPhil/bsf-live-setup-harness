@@ -17,7 +17,7 @@
   "blocked_reason": null,
   "waiting": "Your app's sandbox didn't start: filling it with starting data failed. The factory is fixing the sandbox now, try 1 of 3.",
   "created_at": "2026-12-19T23:44:54.621Z",
-  "updated_at": "2026-12-19T23:46:53.512Z",
+  "updated_at": "2026-12-19T23:47:43.275Z",
   "repair": {
     "state": "fixing",
     "attempt": 1,
