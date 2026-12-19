@@ -2,8 +2,7 @@
   "schema": "sandbox/2",
   "runs_on": "ubuntu-latest",
   "setup": [
-    "npm ci",
-    "npm run db:reset"
+    "npm ci"
   ],
   "services": [
     {
@@ -44,5 +43,5 @@
   "egress": ["registry.npmjs.org", "github.com", "registry-1.docker.io"],
   "cache_inputs": ["package-lock.json"],
   "caches": ["node_modules"],
-  "seed": "npm run db:seed"
+  "seed": "npm run db:reset"
 }
