@@ -1,4 +1,0 @@
-# >>> software factory: line endings
-.github/workflows/*.lock.yml text eol=lf
-.github/workflows/factory-*.md text eol=lf
-# <<< software factory: line endings
