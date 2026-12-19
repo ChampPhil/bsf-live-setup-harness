@@ -1,6 +1,6 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-19T23:45:01.278Z",
+  "updated_at": "2026-12-19T23:45:31.754Z",
   "recent_chats": [
     {
       "id": "chat_mxv2diui_3ac70c",
@@ -17,12 +17,12 @@
       "schema": "work-item/2",
       "id": "wi_01MA8B3CTXTZNB7X4588B0DQW8",
       "pipeline": "product_work",
-      "status": "queued",
+      "status": "running",
       "title": "Login heading: Sign in to Ledgerly",
       "chat_id": "chat_mxv2diui_3ac70c",
       "issue": 286,
       "pr": null,
-      "branch": null,
+      "branch": "factory/product_work/01ma8b3ctx",
       "spec_markdown": "Change the heading on the login page from \"Sign in\" to \"Sign in to Ledgerly\".\n\n- File: `app/login/page.tsx`, the `<h1>` only.\n- Leave the submit button text (\"Sign in\" / \"Signing in…\") and every other string alone.\n- This is copy only. No behavior, style, or logic changes.\n\nHow to check it: open `/login` on the running app and confirm the heading reads \"Sign in to Ledgerly\", and that signing in as alice@acme.test still works and lands on the dashboard.",
       "spec_version": 1,
       "candidates": 1,
@@ -32,7 +32,7 @@
       "blocked_reason": null,
       "waiting": null,
       "created_at": "2026-12-19T23:44:54.621Z",
-      "updated_at": "2026-12-19T23:44:54.621Z"
+      "updated_at": "2026-12-19T23:45:29.711Z"
     }
   ],
   "recent_runs": [],
