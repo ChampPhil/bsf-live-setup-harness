@@ -2,12 +2,12 @@
   "schema": "work-item/2",
   "id": "wi_01MA8C2DT39739XSW3WFWXBAC4",
   "pipeline": "product_work",
-  "status": "queued",
+  "status": "running",
   "title": "Change the header tagline",
   "chat_id": "chat_mxv2z48j_5f6277",
   "issue": 288,
   "pr": null,
-  "branch": null,
+  "branch": "factory/product_work/01ma8c2dt3",
   "spec_markdown": "In the page header, change the small tagline under the app name to say \"Money, made clear.\" Change only that text.",
   "spec_version": 1,
   "candidates": 1,
@@ -17,5 +17,5 @@
   "blocked_reason": null,
   "waiting": null,
   "created_at": "2026-12-20T00:01:51.427Z",
-  "updated_at": "2026-12-20T00:01:51.427Z"
+  "updated_at": "2026-12-20T00:02:45.151Z"
 }
