@@ -1,0 +1,120 @@
+{
+  "schema": "run/2",
+  "id": "run_01MA9M1G4BX70WSQMRQQERCNYW",
+  "work_item": "wi_01MA9M066MVC2ZV9SHMAVEH8P4",
+  "pipeline": "gardening",
+  "mode": "standard",
+  "pr": 292,
+  "issue": null,
+  "head_sha": "df5326a091cc9f62079cf34c50cad0b54ec95af1",
+  "actions_run_id": 50620296290,
+  "started_at": "2026-12-20T11:40:24.075Z",
+  "ended_at": "2026-12-20T11:50:09.925Z",
+  "duration_sec": 586,
+  "cost_usd": 1.02,
+  "outcome": "passed",
+  "gates": {
+    "static": "pass",
+    "formal": "skip",
+    "prose": "pass",
+    "verifier": "pass"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "builder_report": "I checked the recently changed files (the database scripts, the webhook and health routes, invoice actions, lib/invoice-repo, lib/invoices, lib/money, the dashboard, and the lint config and plugin). I found no dead code: every exported function is used. I did find one guardrail drift. The Stripe webhook route in app/ read STRIPE_WEBHOOK_SECRET itself, which breaks the rule that only lib/ talks to Stripe or reads its secrets. The lint rule missed it because that secret was not on its list. Fix: signature checking now lives in a new verifyWebhookEvent function in lib/stripe.ts, and the route calls it. STRIPE_WEBHOOK_SECRET is now on the lint rule's secret list. I confirmed the stricter rule reports the old code. I also replaced an unchecked `(err as Error)` cast in the health route with a proper instanceof check. I added lib/stripe.test.ts with three tests: a valid signature, a missing signature or secret, and a wrong signature or changed payload. Checks: typecheck, lint, all 29 tests with the database (npm run db:reset && npm test), and bsf check-local (8 static guardrails) all pass. On a fresh build of the app with a test webhook secret: an unsigned event got 400, a wrong signature got 400, and a wrong amount changed nothing. A valid event sent twice gave exactly one payments row (125000 cents) and INV-1001 became paid. An export request with no session got 401. The output is saved in media/webhook-verification.txt. The database was reset afterwards.",
+      "builder_complete": true,
+      "gates": {
+        "static": "pass",
+        "formal": "skip",
+        "prose": "fail",
+        "verifier": "skip"
+      },
+      "verifier_verdict": "skip",
+      "verifier_breakdown": "Guardrail `reviewed-org-exceptions` (A query that skips org_id needs a written reason and a listed exception):\napp/api/health/route.ts: GET runs `SELECT count(*)::text AS invoices FROM invoices` with no org_id filter. The change has no comment saying why no org is available, and eslint.config.mjs is not among the changed files, so GET was not added to allowFunctions. The query also has no other safe constraint.",
+      "steer_notes_delivered": [],
+      "media": [
+        {
+          "name": "webhook-verification.txt",
+          "kind": "text",
+          "path": "runs/run_01MA9M1G4BX70WSQMRQQERCNYW/media/attempt-1-builder-webhook-verification.txt",
+          "role": "builder",
+          "size": 641
+        }
+      ],
+      "trajectories": {
+        "builder": "runs/run_01MA9M1G4BX70WSQMRQQERCNYW/trajectories/builder-attempt-1.jsonl.gz"
+      },
+      "cost_usd": 0.59,
+      "duration_sec": 175
+    },
+    {
+      "attempt": 2,
+      "builder_report": "Fixed the reviewed-org-exceptions finding on the health check. The health route ran an invoice count with no org_id. It got past lint only because eslint.config.mjs allowlisted every function named GET, so any GET route anywhere could have skipped org_id without lint noticing. Changes: (1) The count now lives in one function, countAllInvoices in lib/invoice-repo.ts. Its comment explains why no org is available (the health check is public, with no signed-in user) and why the query is still safe (it takes no input and returns only a single number, no invoice rows). (2) app/api/health/route.ts calls that function instead of running SQL itself. (3) In eslint.config.mjs, allowFunctions now lists recordPayment and countAllInvoices instead of GET, with a comment saying never to allowlist a route method name. Checks: typecheck, lint, npm run db:reset && npm test (29/29 tests, health route tests unchanged and passing), and bsf check-local (8 static guardrails) all pass. A test GET route with an unscoped invoice query, added temporarily, is now reported by ledgerly/sql-names-org (it would have passed before); I removed it afterwards. On a fresh build: /api/health returns 200 {ok:true, db:up, invoices:6}. The export returns 401 signed out and the CSV with INV-1001 signed in as Alice. The dashboard greets Alice Moreno. The attempt-1 webhook change still holds: unsigned and wrongly signed events get 400, and a valid event sent twice leaves exactly one 125000-cent payment with INV-1001 paid. Output is in media/checks.txt and media/running-app.txt. The database was reset afterwards.",
+      "builder_complete": true,
+      "gates": {
+        "static": "pass",
+        "formal": "skip",
+        "prose": "pass",
+        "verifier": "pass"
+      },
+      "verifier_verdict": "pass",
+      "verifier_breakdown": "Typecheck, lint, npm test (27 passed incl. new lib/stripe.test.ts) and bsf check-local (static and formal guardrails) all pass. Built this checkout and ran it on port 3001. Health returns 200 with invoice count 6 (via the new countAllInvoices). Export: 401 unsigned; signed in as Alice, CSV has INV-1001 and only sent/paid org invoices. Webhook: unsigned and bad-signature requests get 400; signed events with wrong amount or wrong currency leave payments unchanged; a signed correct event delivered twice gives exactly one payments row and the invoice becomes paid. Send-invoice code was not touched by the diff. The ESLint exemption now names countAllInvoices instead of the broad GET, which is a tightening.",
+      "steer_notes_delivered": [],
+      "media": [
+        {
+          "name": "checks.txt",
+          "kind": "text",
+          "path": "runs/run_01MA9M1G4BX70WSQMRQQERCNYW/media/attempt-2-builder-checks.txt",
+          "role": "builder",
+          "size": 1220
+        },
+        {
+          "name": "running-app.txt",
+          "kind": "text",
+          "path": "runs/run_01MA9M1G4BX70WSQMRQQERCNYW/media/attempt-2-builder-running-app.txt",
+          "role": "builder",
+          "size": 796
+        },
+        {
+          "name": "db.txt",
+          "kind": "text",
+          "path": "runs/run_01MA9M1G4BX70WSQMRQQERCNYW/media/attempt-2-verifier-db.txt",
+          "role": "verifier",
+          "size": 7
+        },
+        {
+          "name": "export.csv",
+          "kind": "text",
+          "path": "runs/run_01MA9M1G4BX70WSQMRQQERCNYW/media/attempt-2-verifier-export.csv",
+          "role": "verifier",
+          "size": 244
+        },
+        {
+          "name": "static.txt",
+          "kind": "text",
+          "path": "runs/run_01MA9M1G4BX70WSQMRQQERCNYW/media/attempt-2-verifier-static.txt",
+          "role": "verifier",
+          "size": 213
+        },
+        {
+          "name": "tests.txt",
+          "kind": "text",
+          "path": "runs/run_01MA9M1G4BX70WSQMRQQERCNYW/media/attempt-2-verifier-tests.txt",
+          "role": "verifier",
+          "size": 1768
+        }
+      ],
+      "trajectories": {
+        "builder": "runs/run_01MA9M1G4BX70WSQMRQQERCNYW/trajectories/builder-attempt-2.jsonl.gz",
+        "verifier": "runs/run_01MA9M1G4BX70WSQMRQQERCNYW/trajectories/verifier-attempt-2.jsonl.gz"
+      },
+      "cost_usd": 0.44,
+      "duration_sec": 293
+    }
+  ],
+  "sandbox_edits": [],
+  "media_commit_sha": "d1da97f4d02f6a71c9559b1d39612760198453c0",
+  "harness_driver": "claude-code",
+  "billing_mode": "api"
+}

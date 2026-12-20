@@ -1,6 +1,6 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-20T11:40:25.793Z",
+  "updated_at": "2026-12-20T11:50:13.545Z",
   "recent_chats": [
     {
       "id": "chat_mxv3fv4s_3d9004",
@@ -35,20 +35,22 @@
       "schema": "work-item/2",
       "id": "wi_01MA9M066MVC2ZV9SHMAVEH8P4",
       "pipeline": "gardening",
-      "status": "running",
+      "status": "pr_open",
       "title": "Scheduled codebase tidy",
       "issue": null,
-      "pr": null,
+      "pr": 292,
       "branch": "factory/gardening/01ma9m066m",
       "spec_markdown": "Inspect up to 20 recently changed files for dead code or guardrail drift and clean them up safely.",
       "spec_version": 1,
       "agreed_at": "2026-12-20T11:39:41.139Z",
-      "attempts": 0,
-      "spent_usd": 0,
+      "attempts": 2,
+      "spent_usd": 1.02,
       "blocked_reason": null,
       "waiting": null,
       "created_at": "2026-12-20T11:39:41.139Z",
-      "updated_at": "2026-12-20T11:40:24.075Z"
+      "updated_at": "2026-12-20T11:50:09.925Z",
+      "latest_session_run_id": "run_01MA9M1G4BX70WSQMRQQERCNYW",
+      "builder_session_id": "344bd7c0-d962-4bc3-b408-cfbdc2d52950"
     },
     {
       "schema": "work-item/2",
@@ -167,6 +169,26 @@
   ],
   "recent_runs": [
     {
+      "id": "run_01MA9M1G4BX70WSQMRQQERCNYW",
+      "work_item": "wi_01MA9M066MVC2ZV9SHMAVEH8P4",
+      "pipeline": "gardening",
+      "title": "Scheduled codebase tidy",
+      "pr": 292,
+      "outcome": "passed",
+      "cost_usd": 1.02,
+      "duration_sec": 586,
+      "started_at": "2026-12-20T11:40:24.075Z",
+      "ended_at": "2026-12-20T11:50:09.925Z",
+      "gates": {
+        "static": "pass",
+        "formal": "skip",
+        "prose": "pass",
+        "verifier": "pass"
+      },
+      "harness_driver": "claude-code",
+      "billing_mode": "api"
+    },
+    {
       "id": "run_01MA8CVC80EV15ZM7FJ1WH2650",
       "work_item": "wi_01MA8CSZF1P2CY7ZN32QNTAS7M",
       "pipeline": "product_work",
@@ -230,10 +252,10 @@
   "merge_queue": [],
   "warm_chat": null,
   "metrics": {
-    "runs_30d": 3,
-    "merged_30d": 0,
-    "merged_without_edits_30d": 0,
-    "total_cost_usd_30d": 1.33,
-    "avg_duration_sec_30d": 291
+    "runs_30d": 4,
+    "merged_30d": 1,
+    "merged_without_edits_30d": 1,
+    "total_cost_usd_30d": 2.35,
+    "avg_duration_sec_30d": 365
   }
 }
