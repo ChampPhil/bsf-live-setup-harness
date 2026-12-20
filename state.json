@@ -1,7 +1,16 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-20T00:08:01.228Z",
+  "updated_at": "2026-12-20T00:14:18.650Z",
   "recent_chats": [
+    {
+      "id": "chat_mxv3fv4s_3d9004",
+      "title": "Change the header tagline",
+      "issue": null,
+      "updated_at": "2026-12-20T00:14:17.687Z",
+      "spent_usd": 0,
+      "active_work_item": null,
+      "last_preview": "This is the plan from that session. It is approved, so it is going to the factory now."
+    },
     {
       "id": "chat_mxv2z48j_5f6277",
       "title": "Change the header tagline",
