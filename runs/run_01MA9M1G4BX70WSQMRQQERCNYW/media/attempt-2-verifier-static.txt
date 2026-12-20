@@ -1,0 +1,13 @@
+
+> ledgerly@0.4.2 typecheck
+> tsc --noEmit
+
+
+> ledgerly@0.4.2 lint
+> eslint .
+
+PASS  check:typecheck
+PASS  check:lint
+PASS  check:unit and integration tests
+PASS  guardrails:static (9)
+PASS  guardrails:formal (2)

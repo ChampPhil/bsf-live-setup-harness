@@ -1,0 +1,21 @@
+# unsigned
+missing signature -> 400
+# wrong secret
+amount=125000 secret=whsec_wrong -> 400 bad signature
+# wrong amount
+amount=1 secret=whsec_verify_local -> 200 {"received":true}
+  number  | status | payments 
+----------+--------+----------
+ INV-1001 | sent   |        0
+(1 row)
+
+# valid, delivered twice
+amount=125000 secret=whsec_verify_local -> 200 {"received":true}
+amount=125000 secret=whsec_verify_local -> 200 {"received":true}
+  number  | status | stripe_session_id | amount_cents 
+----------+--------+-------------------+--------------
+ INV-1001 | paid   | cs_verify_1       |       125000
+(1 row)
+
+# export
+unsigned export -> 401

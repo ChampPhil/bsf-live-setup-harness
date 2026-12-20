@@ -1,0 +1,27 @@
+> tsc --noEmit
+
+> eslint .
+
+seeded Acme Studio: 3 customers, 6 invoices. Sign in as alice@acme.test / ledgerly-demo-pass
+ ✓ .factory/guardrails/formal/money.formal.test.ts (3 tests) 163ms
+ ✓ lib/invoice-repo.int.test.ts (2 tests) 147ms
+ ✓ lib/password.test.ts (2 tests) 238ms
+ ✓ lib/money.test.ts (3 tests) 30ms
+ ✓ lib/email.test.ts (2 tests) 52ms
+ ✓ .factory/guardrails/formal/invoices.formal.test.ts (3 tests) 90ms
+ ✓ app/invoices/export/route.test.ts (2 tests) 16ms
+ ✓ lib/invoices.test.ts (5 tests) 13ms
+ ✓ lib/stripe.test.ts (3 tests) 13ms
+ ✓ lib/stripe-mode.test.ts (1 test) 5ms
+ ✓ app/api/health/route.test.ts (2 tests) 8ms
+ ✓ lib/telemetry.test.ts (1 test) 4ms
+ Test Files  12 passed (12)
+      Tests  29 passed (29)
+PASS  check:typecheck
+PASS  check:lint
+PASS  check:unit and integration tests
+PASS  guardrails:static (8)
+ok: no violations of ledgerly/sql-names-org
+# probe: an unscoped query in some other GET route must now be reported
+/home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/app/zz-probe/route.ts:3:36 ledgerly/sql-names-org: SQL on org data must filter by org_id (reviewed exceptions are listed in eslint.config.mjs).
+1 violation(s) of ledgerly/sql-names-org
