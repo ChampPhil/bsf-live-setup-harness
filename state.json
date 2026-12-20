@@ -1,6 +1,6 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-20T00:05:43.374Z",
+  "updated_at": "2026-12-20T00:07:52.950Z",
   "recent_chats": [
     {
       "id": "chat_mxv2z48j_5f6277",
@@ -26,7 +26,7 @@
       "schema": "work-item/2",
       "id": "wi_01MA8C2DT39739XSW3WFWXBAC4",
       "pipeline": "product_work",
-      "status": "queued",
+      "status": "escalated",
       "title": "Change the header tagline",
       "chat_id": "chat_mxv2z48j_5f6277",
       "issue": 288,
@@ -38,12 +38,12 @@
       "agreed_at": "2026-12-20T00:01:51.427Z",
       "attempts": 0,
       "spent_usd": 0,
-      "blocked_reason": null,
-      "waiting": "Your app's sandbox didn't start: filling it with starting data failed. The factory is fixing the sandbox now, try 2 of 3.",
+      "blocked_reason": "I fixed the sandbox in PR #289, but GitHub would not let it merge (GitHub request failed: repos/ChampPhil/bsf-live-setup-harness/pulls/289/merge\ngh: Pull Request has merge conflicts (HTTP 405)). One thing to do: merge PR #289, then reply here to carry on.",
+      "waiting": null,
       "created_at": "2026-12-20T00:01:51.427Z",
-      "updated_at": "2026-12-20T00:05:43.130Z",
+      "updated_at": "2026-12-20T00:07:52.730Z",
       "repair": {
-        "state": "fixing",
+        "state": "gave_up",
         "attempt": 2,
         "of": 3
       }
