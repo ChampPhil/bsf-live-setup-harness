@@ -1,0 +1,26 @@
+{
+  "schema": "run/2",
+  "id": "run_01MA8C7G1CHAXEW55RMNGG7G1B",
+  "work_item": "wi_01MA8C67EKTE5PY3BSSDDQ2CEQ",
+  "pipeline": "gardening",
+  "mode": "sandbox-repair",
+  "pr": null,
+  "issue": null,
+  "head_sha": null,
+  "actions_run_id": 50557184502,
+  "started_at": "2026-12-20T00:04:37.548Z",
+  "ended_at": "2026-12-20T00:07:58.689Z",
+  "duration_sec": 201,
+  "cost_usd": 0.36,
+  "outcome": "failed",
+  "gates": {
+    "static": "skip",
+    "formal": "skip",
+    "prose": "skip",
+    "verifier": "skip"
+  },
+  "attempts": [],
+  "sandbox_edits": [],
+  "harness_driver": "claude-code",
+  "billing_mode": "api"
+}
