@@ -2,7 +2,7 @@
 // schema_migrations. `--reset` drops every table first (local and CI only).
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import pg from "pg";
+import { connect } from "./connect.mjs";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -10,8 +10,7 @@ if (!url) {
   process.exit(1);
 }
 
-const client = new pg.Client({ connectionString: url });
-await client.connect();
+const client = await connect(url);
 try {
   if (process.argv.includes("--reset")) {
     await client.query("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");

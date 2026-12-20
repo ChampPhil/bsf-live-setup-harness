@@ -1,7 +1,7 @@
 // Demo data for local development and CI. Idempotent: it clears the demo
 // org and writes it again. The demo login is printed at the end.
 import { randomBytes, scryptSync } from "node:crypto";
-import pg from "pg";
+import { connect } from "./connect.mjs";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -18,8 +18,7 @@ function hashPassword(password) {
   return `scrypt$${salt}$${hash}`;
 }
 
-const client = new pg.Client({ connectionString: url });
-await client.connect();
+const client = await connect(url);
 try {
   await client.query("BEGIN");
   await client.query("DELETE FROM orgs WHERE name = 'Acme Studio'");
