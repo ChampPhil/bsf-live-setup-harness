@@ -84,3 +84,11 @@ export async function findUserByEmail(email: string): Promise<{ id: number; orgI
   const row = rows[0];
   return row === undefined ? null : { id: row.id, orgId: row.org_id, name: row.name, passwordHash: row.password_hash };
 }
+
+/** How many invoices exist across every org, for the public health check. Returns a number only, never a row. */
+export async function countAllInvoices(): Promise<number> {
+  // Reviewed exception to the org_id rule: the health check is public, so there is no signed-in user and no org.
+  // The query is safe without one because it takes no input and returns a single aggregate count, no invoice data.
+  const rows = await query<{ invoices: string }>("SELECT count(*)::text AS invoices FROM invoices");
+  return Number(rows[0]?.invoices ?? 0);
+}

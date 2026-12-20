@@ -16,11 +16,12 @@ export default tseslint.config(
   },
   {
     // Guardrail: every query on org data names the organisation. Reviewed exceptions: recordPayment (the
-    // payment webhook has no signed-in user) and the health check's count.
+    // payment webhook has no signed-in user) and countAllInvoices (the public health check's aggregate count).
+    // List functions by their own name, never a route method like GET, which would exempt every route.
     files: ["lib/**/*.ts", "app/**/*.{ts,tsx}"],
     ignores: ["**/*.test.ts", "**/*.int.test.ts"],
     plugins: { ledgerly },
-    rules: { "ledgerly/sql-names-org": ["error", { allowFunctions: ["recordPayment", "GET"] }] },
+    rules: { "ledgerly/sql-names-org": ["error", { allowFunctions: ["recordPayment", "countAllInvoices"] }] },
   },
   {
     // Guardrail: server actions and routes check the session first. Health, sign-in and the Stripe webhook are public.
