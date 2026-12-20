@@ -4,7 +4,7 @@
   "title": "Change the header tagline",
   "issue": 288,
   "created_at": "2026-12-20T00:01:16.328Z",
-  "updated_at": "2026-12-20T00:01:51.427Z",
+  "updated_at": "2026-12-20T00:04:02.266Z",
   "spent_usd": 0,
   "turns": [
     {
@@ -35,6 +35,13 @@
       "at": "2026-12-20T00:01:51.427Z",
       "text": "Started **Change the header tagline** on the **product work** pipeline.",
       "launched_work_item": "wi_01MA8C2DT39739XSW3WFWXBAC4"
+    },
+    {
+      "id": "t_01MA8C6DJTVXX4KN6BCMG1Z3BK",
+      "role": "assistant",
+      "actor": "factory-pipeline",
+      "at": "2026-12-20T00:04:02.266Z",
+      "text": "Your app's sandbox didn't start: filling it with starting data failed. The factory is fixing the sandbox now, try 1 of 3."
     }
   ]
 }

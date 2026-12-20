@@ -1,15 +1,15 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-20T00:03:59.335Z",
+  "updated_at": "2026-12-20T00:04:02.598Z",
   "recent_chats": [
     {
       "id": "chat_mxv2z48j_5f6277",
       "title": "Change the header tagline",
       "issue": 288,
-      "updated_at": "2026-12-20T00:01:51.427Z",
+      "updated_at": "2026-12-20T00:04:02.266Z",
       "spent_usd": 0,
       "active_work_item": "wi_01MA8C2DT39739XSW3WFWXBAC4",
-      "last_preview": "Started **Change the header tagline** on the **product work** pipeline."
+      "last_preview": "Your app's sandbox didn't start: filling it with starting data failed. The factory is fixing the sandbox now, try 1 of 3."
     },
     {
       "id": "chat_mxv2diui_3ac70c",
