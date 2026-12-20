@@ -1,19 +1,15 @@
 import { recordPayment } from "@/lib/invoice-repo";
-import { stripe } from "@/lib/stripe";
+import { verifyWebhookEvent } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
 
 /** Stripe calls this when a checkout completes. The signature is checked before anything is written. */
 export async function POST(request: Request): Promise<Response> {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
   const signature = request.headers.get("stripe-signature");
-  if (!secret || !signature) return new Response("missing signature", { status: 400 });
-  let event;
-  try {
-    event = stripe().webhooks.constructEvent(await request.text(), signature, secret);
-  } catch {
-    return new Response("bad signature", { status: 400 });
-  }
+  if (signature === null) return new Response("missing signature", { status: 400 });
+  const verified = verifyWebhookEvent(await request.text(), signature);
+  if (!verified.ok) return new Response(verified.reason, { status: 400 });
+  const event = verified.event;
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
     if (session.client_reference_id && session.amount_total !== null) {
