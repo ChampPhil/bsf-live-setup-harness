@@ -1,15 +1,15 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-20T00:07:52.950Z",
+  "updated_at": "2026-12-20T00:07:55.999Z",
   "recent_chats": [
     {
       "id": "chat_mxv2z48j_5f6277",
       "title": "Change the header tagline",
       "issue": 288,
-      "updated_at": "2026-12-20T00:04:02.266Z",
+      "updated_at": "2026-12-20T00:07:55.735Z",
       "spent_usd": 0,
       "active_work_item": "wi_01MA8C2DT39739XSW3WFWXBAC4",
-      "last_preview": "Your app's sandbox didn't start: filling it with starting data failed. The factory is fixing the sandbox now, try 1 of 3."
+      "last_preview": "I fixed the sandbox in PR #289, but GitHub would not let it merge (GitHub request failed: repos/ChampPhil/bsf-live-setup-harness/pulls/289/m"
     },
     {
       "id": "chat_mxv2diui_3ac70c",
