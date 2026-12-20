@@ -12,7 +12,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body style={{ fontFamily: "system-ui, sans-serif", margin: 0, color: "#111" }}>
         <header style={{ display: "flex", gap: 16, alignItems: "center", padding: "12px 24px", borderBottom: "1px solid #ddd" }}>
-          <a href="/" style={{ fontWeight: 700, textDecoration: "none", color: "inherit" }}>{appName()}</a>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <a href="/" style={{ fontWeight: 700, textDecoration: "none", color: "inherit" }}>{appName()}</a>
+            <small style={{ color: "#666" }}>Money, made clear.</small>
+          </div>
           <nav style={{ display: "flex", gap: 12 }}>
             <a href="/dashboard">Dashboard</a>
             <a href="/invoices">Invoices</a>
