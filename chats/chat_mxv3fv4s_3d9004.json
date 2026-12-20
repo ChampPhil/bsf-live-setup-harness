@@ -4,7 +4,7 @@
   "title": "Change the header tagline",
   "issue": 290,
   "created_at": "2026-12-20T00:14:17.687Z",
-  "updated_at": "2026-12-20T00:14:43.169Z",
+  "updated_at": "2026-12-20T00:20:29.126Z",
   "spent_usd": 0,
   "turns": [
     {
@@ -35,6 +35,46 @@
       "at": "2026-12-20T00:14:43.169Z",
       "text": "Started **Change the header tagline** on the **product work** pipeline.",
       "launched_work_item": "wi_01MA8CSZF1P2CY7ZN32QNTAS7M"
+    },
+    {
+      "id": "t_01MA8D4Q6X808DZV9JV1WBV4CQ",
+      "role": "assistant",
+      "actor": "factory-pipeline",
+      "at": "2026-12-20T00:20:29.126Z",
+      "text": "**Change the header tagline** paused and needs your help (PR #291): Owner decision needed: the header has no tagline to change. Reply here once it is ready or tell me how you want to proceed.",
+      "pipeline_result": {
+        "work_item_id": "wi_01MA8CSZF1P2CY7ZN32QNTAS7M",
+        "run_id": "run_01MA8CVC80EV15ZM7FJ1WH2650",
+        "pipeline": "product_work",
+        "title": "Change the header tagline",
+        "outcome": "blocked",
+        "pr": 291,
+        "gates": {
+          "static": "pass",
+          "formal": "skip",
+          "prose": "pass",
+          "verifier": "fail"
+        },
+        "cost_usd": 0.48,
+        "duration_sec": 300,
+        "summary": "Owner decision needed: the header has no tagline to change.",
+        "media": [
+          {
+            "name": "attempt2-diff.patch",
+            "kind": "text",
+            "path": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/media/attempt-3-builder-attempt2-diff.patch",
+            "role": "builder",
+            "size": 982
+          },
+          {
+            "name": "header-before-base-commit.txt",
+            "kind": "text",
+            "path": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/media/attempt-3-builder-header-before-base-commit.txt",
+            "role": "builder",
+            "size": 470
+          }
+        ]
+      }
     }
   ]
 }

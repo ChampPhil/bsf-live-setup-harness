@@ -1,15 +1,15 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-20T00:20:32.161Z",
+  "updated_at": "2026-12-20T00:20:35.406Z",
   "recent_chats": [
     {
       "id": "chat_mxv3fv4s_3d9004",
       "title": "Change the header tagline",
       "issue": 290,
-      "updated_at": "2026-12-20T00:14:43.169Z",
+      "updated_at": "2026-12-20T00:20:29.126Z",
       "spent_usd": 0,
-      "active_work_item": "wi_01MA8CSZF1P2CY7ZN32QNTAS7M",
-      "last_preview": "Started **Change the header tagline** on the **product work** pipeline."
+      "active_work_item": null,
+      "last_preview": "**Change the header tagline** paused and needs your help (PR #291): Owner decision needed: the header has no tagline to change. Reply here o"
     },
     {
       "id": "chat_mxv2z48j_5f6277",
