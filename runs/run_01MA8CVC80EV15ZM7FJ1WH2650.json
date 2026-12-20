@@ -1,0 +1,143 @@
+{
+  "schema": "run/2",
+  "id": "run_01MA8CVC80EV15ZM7FJ1WH2650",
+  "work_item": "wi_01MA8CSZF1P2CY7ZN32QNTAS7M",
+  "pipeline": "product_work",
+  "mode": "standard",
+  "pr": 291,
+  "issue": 290,
+  "head_sha": "ea29005c26d751db9a60fce348d9d7d3c9a60314",
+  "actions_run_id": 50558190235,
+  "started_at": "2026-12-20T00:15:29.024Z",
+  "ended_at": "2026-12-20T00:20:29.126Z",
+  "duration_sec": 300,
+  "cost_usd": 0.48,
+  "outcome": "blocked",
+  "gates": {
+    "static": "pass",
+    "formal": "skip",
+    "prose": "pass",
+    "verifier": "fail"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "builder_report": "No change made. The request was to change the small tagline under the app name in the page header, but the header has no tagline. The header (app/layout.tsx) has only the app name link ('Ledgerly', from lib/brand.ts) and the nav links Dashboard, Invoices and Billing. I checked this in the source and in the running app's HTML (saved as media/current-header.html), and searched the repo for any tagline, slogan or subtitle text: there is none. Adding a new tagline would add a new element and change the header layout, which goes beyond 'change only that text', so I did not guess. Please confirm whether you want a new tagline 'Money, made clear.' added under the app name, or point to the text you meant (for example the site description 'Invoices and payments for small studios' in the page metadata, or the intro line on the home page).",
+      "builder_complete": false,
+      "gates": {
+        "static": "pass",
+        "formal": "pass",
+        "prose": "skip",
+        "verifier": "fail"
+      },
+      "verifier_verdict": "fail",
+      "verifier_breakdown": "The candidate contains no code changes (changed files: none, clean git status). The page header in app/layout.tsx contains only the app name link and nav; there is no tagline element and the text \"Money, made clear.\" appears nowhere in the code. The spec requirement is not met. Fix: add/update the tagline under the app name in app/layout.tsx to read \"Money, made clear.\" and change nothing else.",
+      "steer_notes_delivered": [],
+      "media": [
+        {
+          "name": "proof.txt",
+          "kind": "text",
+          "path": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/media/attempt-1-verifier-proof.txt",
+          "role": "verifier",
+          "size": 73
+        }
+      ],
+      "trajectories": {
+        "builder": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/trajectories/builder-attempt-1.jsonl.gz",
+        "verifier": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/trajectories/verifier-attempt-1.jsonl.gz"
+      },
+      "cost_usd": 0.24,
+      "duration_sec": 62
+    },
+    {
+      "attempt": 2,
+      "builder_report": "The page header had no tagline before, so I added one. In app/layout.tsx the app name link and a new small grey line reading 'Money, made clear.' are now stacked together in the header. Nothing else changed: same app name, same nav links, same header styles. Checks: typecheck and lint pass. db:reset and npm test pass (11 files, 26 tests). The sandbox shell had no DATABASE_URL, so I loaded the values from .env.example for those commands. I also did a production build, started it on port 3001, and fetched '/'. It returned HTTP 200 with 'Money, made clear.' directly under 'Ledgerly' in the header. Saved proof: media/header.png (screenshot), media/header-after.txt (header HTML), media/checks.log, media/build.log.",
+      "builder_complete": true,
+      "gates": {
+        "static": "pass",
+        "formal": "skip",
+        "prose": "pass",
+        "verifier": "fail"
+      },
+      "verifier_verdict": "fail",
+      "verifier_breakdown": "The spec asks to CHANGE the existing small tagline under the app name, changing only that text. But the base commit (HEAD~1) has no tagline anywhere in the header (or in lib/brand.ts, or elsewhere in the repo). The builder invented a new <small> element and wrapped the app-name link in a new flex-column <div>, which alters the header's DOM structure and layout rather than changing text only. The running app does render 'Money, made clear.' under 'Ledgerly' (saved in media/header.html), but this violates 'change only that text'. The spec's premise is false (no tagline exists); the builder should have flagged this rather than adding new markup. Fix: confirm with the owner whether a new tagline should be added, or point to where the existing tagline lives.",
+      "steer_notes_delivered": [],
+      "media": [
+        {
+          "name": "build.log",
+          "kind": "text",
+          "path": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/media/attempt-2-builder-build.log",
+          "role": "builder",
+          "size": 1718
+        },
+        {
+          "name": "checks.log",
+          "kind": "text",
+          "path": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/media/attempt-2-builder-checks.log",
+          "role": "builder",
+          "size": 2009
+        },
+        {
+          "name": "header.png",
+          "kind": "image",
+          "path": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/media/attempt-2-builder-header.png",
+          "role": "builder",
+          "size": 25012
+        },
+        {
+          "name": "server.log",
+          "kind": "text",
+          "path": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/media/attempt-2-builder-server.log",
+          "role": "builder",
+          "size": 143
+        }
+      ],
+      "trajectories": {
+        "builder": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/trajectories/builder-attempt-2.jsonl.gz",
+        "verifier": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/trajectories/verifier-attempt-2.jsonl.gz"
+      },
+      "cost_usd": 0.17,
+      "duration_sec": 104
+    },
+    {
+      "attempt": 3,
+      "builder_report": "Stopped for an owner decision; no new code changes in this attempt. The request says to change the existing small tagline under the app name, changing only that text. The header at the base commit (6336a1a, app/layout.tsx) has no tagline: just the 'Ledgerly' link and the Dashboard/Invoices/Billing nav. Nothing else in the repo holds one either (saved as media/header-before-base-commit.txt). Attempt 1 flagged this and made no change, and its review asked for the tagline to be added. Attempt 2 added it: a new <small>Money, made clear.</small> under the app name, with both wrapped in a flex-column <div>. Checks passed and a screenshot was taken. Attempt 3's review then rejected that because it adds markup and changes the layout. The two reviews contradict each other, and only the owner can settle it. The branch still holds the attempt 2 commit (ea29005; diff in media/attempt2-diff.patch). If the owner wants a new tagline added, that commit is ready as is. If not, it should be reverted, and the owner should say which existing text they meant.",
+      "builder_complete": false,
+      "owner_setup_needed": "Owner decision needed: the header has no tagline to change.",
+      "gates": {
+        "static": "skip",
+        "formal": "skip",
+        "prose": "skip",
+        "verifier": "blocked"
+      },
+      "verifier_verdict": "blocked",
+      "verifier_breakdown": "Owner decision needed: the header has no tagline to change.",
+      "steer_notes_delivered": [],
+      "media": [
+        {
+          "name": "attempt2-diff.patch",
+          "kind": "text",
+          "path": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/media/attempt-3-builder-attempt2-diff.patch",
+          "role": "builder",
+          "size": 982
+        },
+        {
+          "name": "header-before-base-commit.txt",
+          "kind": "text",
+          "path": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/media/attempt-3-builder-header-before-base-commit.txt",
+          "role": "builder",
+          "size": 470
+        }
+      ],
+      "trajectories": {
+        "builder": "runs/run_01MA8CVC80EV15ZM7FJ1WH2650/trajectories/builder-attempt-3.jsonl.gz"
+      },
+      "cost_usd": 0.07,
+      "duration_sec": 20
+    }
+  ],
+  "sandbox_edits": [],
+  "media_commit_sha": "4f50d7531192e7001b2be55be5792bdf66193b24",
+  "harness_driver": "claude-code",
+  "billing_mode": "api"
+}
