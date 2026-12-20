@@ -2,7 +2,7 @@
 
 const ORG_TABLES = /\b(?:FROM|JOIN|UPDATE|INTO)\s+(?:invoices|customers|payments|email_log)\b/i;
 const VENDOR_IMPORT = /^(?:stripe|resend)(?:\/|$)/;
-const VENDOR_ENV = new Set(["STRIPE_SECRET_KEY", "RESEND_API_KEY", "DATABASE_URL"]);
+const VENDOR_ENV = new Set(["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "RESEND_API_KEY", "DATABASE_URL"]);
 const SESSION_CALLS = new Set(["requireUser", "getServerSession"]);
 const ROUTE_METHODS = new Set(["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]);
 

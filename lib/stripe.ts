@@ -34,3 +34,23 @@ export async function createCheckout(invoice: Invoice, baseUrl: string): Promise
   if (!session.url) throw new Error("Stripe returned no checkout URL");
   return session.url;
 }
+
+export type WebhookEventResult =
+  | { ok: true; event: Stripe.Event }
+  | { ok: false; reason: "missing signature" | "bad signature" };
+
+/**
+ * Check a Stripe webhook's signature and parse the event. Nothing in the payload is trusted until this passes.
+ *
+ * payload: the raw request body, exactly as received.
+ * signature: the stripe-signature header, or null when it is absent.
+ */
+export function verifyWebhookEvent(payload: string, signature: string | null): WebhookEventResult {
+  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!secret || !signature) return { ok: false, reason: "missing signature" };
+  try {
+    return { ok: true, event: stripe().webhooks.constructEvent(payload, signature, secret) };
+  } catch {
+    return { ok: false, reason: "bad signature" };
+  }
+}
