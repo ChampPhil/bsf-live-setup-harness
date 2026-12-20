@@ -1,6 +1,6 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-20T00:04:02.598Z",
+  "updated_at": "2026-12-20T00:04:38.367Z",
   "recent_chats": [
     {
       "id": "chat_mxv2z48j_5f6277",
@@ -22,6 +22,25 @@
     }
   ],
   "open_items": [
+    {
+      "schema": "work-item/2",
+      "id": "wi_01MA8C67EKTE5PY3BSSDDQ2CEQ",
+      "pipeline": "gardening",
+      "status": "running",
+      "title": "Fix the sandbox",
+      "issue": null,
+      "pr": null,
+      "branch": null,
+      "spec_markdown": "The sandbox does not start. It stopped while filling the sandbox with starting data.\nFix the recipe in `.factory/sandbox/` so it starts again.\n\n<!-- bsf:sandbox-failure eyJzdGFnZSI6InNlZWQiLCJzdWJqZWN0IjpudWxsLCJkZXRhaWwiOiJDb21tYW5kOiBucG0gcnVuIGRiOnJlc2V0XG5ub2RlOmludGVybmFsL21vZHVsZXMvcnVuX21haW46MTIzXG4gICAgdHJpZ2dlclVuY2F1Z2h0RXhjZXB0aW9uKFxuICAgIF5cblxuRXJyb3I6IHJlYWQgRUNPTk5SRVNFVFxuICAgIGF0IFRDUC5vblN0cmVhbVJlYWQgKG5vZGU6aW50ZXJuYWwvc3RyZWFtX2Jhc2VfY29tbW9uczoyMTY6MjApIHtcbiAgZXJybm86IC0xMDQsXG4gIGNvZGU6ICdFQ09OTlJFU0VUJyxcbiAgc3lzY2FsbDogJ3JlYWQnXG59XG5cbk5vZGUuanMgdjIyLjI0LjAiLCJvcmlnaW5hbCI6eyJpdGVtSWQiOiJ3aV8wMU1BOEMyRFQzOTczOVhTVzNXRldYQkFDNCIsIm1vZGUiOiJzdGFuZGFyZCJ9fQ== -->",
+      "spec_version": 1,
+      "agreed_at": "2026-12-20T00:03:55.987Z",
+      "attempts": 0,
+      "spent_usd": 0,
+      "blocked_reason": null,
+      "waiting": null,
+      "created_at": "2026-12-20T00:03:55.987Z",
+      "updated_at": "2026-12-20T00:04:37.548Z"
+    },
     {
       "schema": "work-item/2",
       "id": "wi_01MA8C2DT39739XSW3WFWXBAC4",
@@ -47,25 +66,6 @@
         "attempt": 1,
         "of": 3
       }
-    },
-    {
-      "schema": "work-item/2",
-      "id": "wi_01MA8C67EKTE5PY3BSSDDQ2CEQ",
-      "pipeline": "gardening",
-      "status": "queued",
-      "title": "Fix the sandbox",
-      "issue": null,
-      "pr": null,
-      "branch": null,
-      "spec_markdown": "The sandbox does not start. It stopped while filling the sandbox with starting data.\nFix the recipe in `.factory/sandbox/` so it starts again.\n\n<!-- bsf:sandbox-failure eyJzdGFnZSI6InNlZWQiLCJzdWJqZWN0IjpudWxsLCJkZXRhaWwiOiJDb21tYW5kOiBucG0gcnVuIGRiOnJlc2V0XG5ub2RlOmludGVybmFsL21vZHVsZXMvcnVuX21haW46MTIzXG4gICAgdHJpZ2dlclVuY2F1Z2h0RXhjZXB0aW9uKFxuICAgIF5cblxuRXJyb3I6IHJlYWQgRUNPTk5SRVNFVFxuICAgIGF0IFRDUC5vblN0cmVhbVJlYWQgKG5vZGU6aW50ZXJuYWwvc3RyZWFtX2Jhc2VfY29tbW9uczoyMTY6MjApIHtcbiAgZXJybm86IC0xMDQsXG4gIGNvZGU6ICdFQ09OTlJFU0VUJyxcbiAgc3lzY2FsbDogJ3JlYWQnXG59XG5cbk5vZGUuanMgdjIyLjI0LjAiLCJvcmlnaW5hbCI6eyJpdGVtSWQiOiJ3aV8wMU1BOEMyRFQzOTczOVhTVzNXRldYQkFDNCIsIm1vZGUiOiJzdGFuZGFyZCJ9fQ== -->",
-      "spec_version": 1,
-      "agreed_at": "2026-12-20T00:03:55.987Z",
-      "attempts": 0,
-      "spent_usd": 0,
-      "blocked_reason": null,
-      "waiting": null,
-      "created_at": "2026-12-20T00:03:55.987Z",
-      "updated_at": "2026-12-20T00:03:55.987Z"
     },
     {
       "schema": "work-item/2",
