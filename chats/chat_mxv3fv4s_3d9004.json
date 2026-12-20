@@ -2,9 +2,9 @@
   "schema": "chat/1",
   "id": "chat_mxv3fv4s_3d9004",
   "title": "Change the header tagline",
-  "issue": null,
+  "issue": 290,
   "created_at": "2026-12-20T00:14:17.687Z",
-  "updated_at": "2026-12-20T00:14:17.687Z",
+  "updated_at": "2026-12-20T00:14:43.169Z",
   "spent_usd": 0,
   "turns": [
     {
@@ -27,6 +27,14 @@
         "spec_markdown": "In the page header, change the small tagline under the app name to say \"Money, made clear.\" Change only that text.",
         "candidates": 1
       }
+    },
+    {
+      "id": "t_01MA8CT5PX3VSHJ5716MENZV01",
+      "role": "assistant",
+      "actor": "chief-of-staff",
+      "at": "2026-12-20T00:14:43.169Z",
+      "text": "Started **Change the header tagline** on the **product work** pipeline.",
+      "launched_work_item": "wi_01MA8CSZF1P2CY7ZN32QNTAS7M"
     }
   ]
 }

@@ -1,15 +1,15 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-20T00:14:44.105Z",
+  "updated_at": "2026-12-20T00:14:49.900Z",
   "recent_chats": [
     {
       "id": "chat_mxv3fv4s_3d9004",
       "title": "Change the header tagline",
-      "issue": null,
-      "updated_at": "2026-12-20T00:14:17.687Z",
+      "issue": 290,
+      "updated_at": "2026-12-20T00:14:43.169Z",
       "spent_usd": 0,
-      "active_work_item": null,
-      "last_preview": "This is the plan from that session. It is approved, so it is going to the factory now."
+      "active_work_item": "wi_01MA8CSZF1P2CY7ZN32QNTAS7M",
+      "last_preview": "Started **Change the header tagline** on the **product work** pipeline."
     },
     {
       "id": "chat_mxv2z48j_5f6277",
