@@ -1,0 +1,8 @@
+        <header style={{ display: "flex", gap: 16, alignItems: "center", padding: "12px 24px", borderBottom: "1px solid #ddd" }}>
+          <a href="/" style={{ fontWeight: 700, textDecoration: "none", color: "inherit" }}>{appName()}</a>
+          <nav style={{ display: "flex", gap: 12 }}>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/invoices">Invoices</a>
+            <a href="/settings/billing">Billing</a>
+          </nav>
+        </header>
