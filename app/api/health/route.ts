@@ -3,11 +3,12 @@ import { telemetryEnabled } from "@/lib/telemetry";
 
 export const dynamic = "force-dynamic";
 
+/** Public liveness check. It only pings the database and never reads org data, so it needs no org_id exception. */
 export async function GET(): Promise<Response> {
   try {
-    const rows = await query<{ invoices: string }>("SELECT count(*)::text AS invoices FROM invoices");
-    return Response.json({ ok: true, db: "up", invoices: Number(rows[0]?.invoices ?? 0), telemetry: telemetryEnabled() });
+    await query("SELECT 1");
+    return Response.json({ ok: true, db: "up", telemetry: telemetryEnabled() });
   } catch (err) {
-    return Response.json({ ok: false, db: "down", error: (err as Error).message }, { status: 503 });
+    return Response.json({ ok: false, db: "down", error: err instanceof Error ? err.message : String(err) }, { status: 503 });
   }
 }
