@@ -12,13 +12,14 @@ beforeEach(() => {
 
 describe("GET /api/health", () => {
   it("says ok when the database answers", async () => {
-    query.mockResolvedValue([{ invoices: "6" }]);
+    query.mockResolvedValue([{ "?column?": 1 }]);
     const res = await GET();
     expect(res.status).toBe(200);
-    const body: { ok: boolean; db: string; invoices: number; telemetry: boolean } = await res.json();
+    const body: { ok: boolean; db: string; invoices?: number; telemetry: boolean } = await res.json();
     expect(body.ok).toBe(true);
     expect(body.db).toBe("up");
-    expect(body.invoices).toBe(6);
+    expect(body.invoices).toBeUndefined();
+    expect(query).toHaveBeenCalledWith("SELECT 1");
     expect(typeof body.telemetry).toBe("boolean");
   });
 
