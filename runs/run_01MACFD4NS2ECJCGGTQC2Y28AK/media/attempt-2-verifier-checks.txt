@@ -1,0 +1,40 @@
+
+> ledgerly@0.4.2 typecheck
+> tsc --noEmit
+
+
+> ledgerly@0.4.2 lint
+> eslint .
+
+
+> ledgerly@0.4.2 db:reset
+> node scripts/migrate.mjs --reset && node scripts/seed.mjs
+
+applied 001_init.sql
+applied 002_payments.sql
+seeded Acme Studio: 3 customers, 6 invoices. Sign in as alice@acme.test / ledgerly-demo-pass
+
+> ledgerly@0.4.2 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90m/tmp/bsf-run-run_01MACFD4NS2ECJCGGTQC2Y28AK/verifier-worktree-2[39m
+
+ [32m✓[39m lib/invoices.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m .factory/guardrails/formal/invoices.formal.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m .factory/guardrails/formal/money.formal.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 203[2mms[22m[39m
+ [32m✓[39m lib/email.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 65[2mms[22m[39m
+ [32m✓[39m app/invoices/export/route.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m lib/invoice-repo.int.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 136[2mms[22m[39m
+ [32m✓[39m lib/stripe.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m app/api/health/route.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m lib/money.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m lib/password.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 220[2mms[22m[39m
+ [32m✓[39m lib/telemetry.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m lib/stripe-mode.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[32m28 passed[39m[22m[90m (28)[39m
+[2m   Start at [22m 14:25:07
+[2m   Duration [22m 2.16s[2m (transform 320ms, setup 0ms, collect 709ms, tests 823ms, environment 6ms, prepare 1.40s)[22m
+

@@ -1,0 +1,6 @@
+
+/home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/app/api/health/route.ts
+  9:17  error  SQL on org data must filter by org_id (reviewed exceptions are listed in eslint.config.mjs)  ledgerly/sql-names-org
+
+✖ 1 problem (1 error, 0 warnings)
+

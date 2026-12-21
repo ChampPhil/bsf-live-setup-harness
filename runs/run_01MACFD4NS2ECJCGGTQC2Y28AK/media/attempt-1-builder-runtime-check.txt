@@ -1,0 +1,28 @@
+## unsigned
+bad signature [400]
+## bad signature
+bad signature [400]
+## wrong amount (signed)
+{"received":true} [200]
+## signed, first delivery
+{"received":true} [200]
+## signed, replay
+{"received":true} [200]
+## DB state (org-scoped)
+  number  | status | stripe_session_id | amount_cents 
+----------+--------+-------------------+--------------
+ INV-1001 | paid   | cs_test_1         |       125000
+(1 row)
+
+## health
+{"ok":true,"db":"up","invoices":6,"telemetry":false} [200]
+## export signed out
+401
+## export signed in
+number,customer,status,amount,currency,due_on
+INV-1003,Initech,sent,99.00,usd,2026-11-20
+INV-1002,Globex Corporation,paid,480.00,usd,2026-11-15
+INV-1001,Northwind Traders,paid,1250.00,usd,2026-12-01
+[200]
+## dashboard
+Welcome back, Alice Moreno

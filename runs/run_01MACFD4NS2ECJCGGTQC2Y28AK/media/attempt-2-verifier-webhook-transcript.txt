@@ -1,0 +1,21 @@
+cs_ok signed 200 {"received":true}
+cs_ok signed 200 {"received":true}
+cs_wrongamt signed 200 {"received":true}
+cs_wrongcur signed 200 {"received":true}
+cs_unsigned unsigned 400 bad signature
+cs_badsig badsig 400 bad signature
+ id | invoice_id | stripe_session_id | amount_cents |            paid_at            | status | org_id 
+----+------------+-------------------+--------------+-------------------------------+--------+--------
+  1 |          1 | cs_ok             |       125000 | 2026-12-21 14:25:47.716047+00 | paid   |      1
+(1 row)
+
+ id | status 
+----+--------
+  1 | paid
+  2 | paid
+  3 | sent
+  4 | draft
+  5 | void
+  6 | sent
+(6 rows)
+

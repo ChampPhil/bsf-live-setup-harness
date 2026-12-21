@@ -1,0 +1,7 @@
+
+/home/runner/work/bsf-live-setup-harness/bsf-live-setup-harness/app/tmpprobe/route.ts
+  5:13  error  Only lib/ may import stripe or resend or read their secrets. Go through lib/                 ledgerly/only-lib-talks-to-vendors
+  6:47  error  SQL on org data must filter by org_id (reviewed exceptions are listed in eslint.config.mjs)  ledgerly/sql-names-org
+
+✖ 2 problems (2 errors, 0 warnings)
+

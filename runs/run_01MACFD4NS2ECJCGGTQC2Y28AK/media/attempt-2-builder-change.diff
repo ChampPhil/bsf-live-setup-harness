@@ -1,0 +1,58 @@
+diff --git a/app/api/health/route.test.ts b/app/api/health/route.test.ts
+index befcf91..9fdd891 100644
+--- a/app/api/health/route.test.ts
++++ b/app/api/health/route.test.ts
+@@ -12,13 +12,14 @@ beforeEach(() => {
+ 
+ describe("GET /api/health", () => {
+   it("says ok when the database answers", async () => {
+-    query.mockResolvedValue([{ invoices: "6" }]);
++    query.mockResolvedValue([{ "?column?": 1 }]);
+     const res = await GET();
+     expect(res.status).toBe(200);
+-    const body: { ok: boolean; db: string; invoices: number; telemetry: boolean } = await res.json();
++    const body: { ok: boolean; db: string; invoices?: number; telemetry: boolean } = await res.json();
+     expect(body.ok).toBe(true);
+     expect(body.db).toBe("up");
+-    expect(body.invoices).toBe(6);
++    expect(body.invoices).toBeUndefined();
++    expect(query).toHaveBeenCalledWith("SELECT 1");
+     expect(typeof body.telemetry).toBe("boolean");
+   });
+ 
+diff --git a/app/api/health/route.ts b/app/api/health/route.ts
+index 9a51b86..c00cb4a 100644
+--- a/app/api/health/route.ts
++++ b/app/api/health/route.ts
+@@ -3,10 +3,11 @@ import { telemetryEnabled } from "@/lib/telemetry";
+ 
+ export const dynamic = "force-dynamic";
+ 
++/** Public liveness check. It only pings the database and never reads org data, so it needs no org_id exception. */
+ export async function GET(): Promise<Response> {
+   try {
+-    const rows = await query<{ invoices: string }>("SELECT count(*)::text AS invoices FROM invoices");
+-    return Response.json({ ok: true, db: "up", invoices: Number(rows[0]?.invoices ?? 0), telemetry: telemetryEnabled() });
++    await query("SELECT 1");
++    return Response.json({ ok: true, db: "up", telemetry: telemetryEnabled() });
+   } catch (err) {
+     return Response.json({ ok: false, db: "down", error: err instanceof Error ? err.message : String(err) }, { status: 503 });
+   }
+diff --git a/eslint.config.mjs b/eslint.config.mjs
+index 3ff8e28..4643568 100644
+--- a/eslint.config.mjs
++++ b/eslint.config.mjs
+@@ -22,13 +22,6 @@ export default tseslint.config(
+     plugins: { ledgerly },
+     rules: { "ledgerly/sql-names-org": ["error", { allowFunctions: ["recordPayment"] }] },
+   },
+-  {
+-    // Reviewed exception: the health check counts invoices across all orgs and has no signed-in user.
+-    // Scoped to this one file so no other GET handler can skip org_id.
+-    files: ["app/api/health/route.ts"],
+-    plugins: { ledgerly },
+-    rules: { "ledgerly/sql-names-org": ["error", { allowFunctions: ["GET"] }] },
+-  },
+   {
+     // Guardrail: server actions and routes check the session first. Health, sign-in and the Stripe webhook are public.
+     files: ["app/**/actions.ts", "app/**/route.ts"],

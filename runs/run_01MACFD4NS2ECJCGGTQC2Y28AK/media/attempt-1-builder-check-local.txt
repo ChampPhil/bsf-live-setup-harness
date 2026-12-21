@@ -1,0 +1,4 @@
+PASS  check:typecheck
+PASS  check:lint
+PASS  check:unit and integration tests
+PASS  guardrails:static (8)
