@@ -14,6 +14,23 @@ export function stripe(): Stripe {
 }
 
 /**
+ * Check a webhook delivery's signature and return the event it carries.
+ * Returns null when the webhook secret or signature is missing, or the signature does not match.
+ *
+ * body: the raw request body, exactly as Stripe sent it.
+ * signature: the stripe-signature header.
+ */
+export function verifyWebhookEvent(body: string, signature: string | null): Stripe.Event | null {
+  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!secret || !signature) return null;
+  try {
+    return stripe().webhooks.constructEvent(body, signature, secret);
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Start a hosted checkout for one invoice and return the URL to send the customer to.
  *
  * invoice: a sent invoice.
