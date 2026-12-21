@@ -1,0 +1,13 @@
+== current tree
+ok: db-scripts-wait-for-db
+== seeded violation: pre-#287 scripts/seed.mjs
+scripts/seed.mjs:4: open the database with connect() from scripts/db-connect.mjs, not pg directly
+scripts/seed.mjs:21: open the database with connect() from scripts/db-connect.mjs, not pg directly
+scripts/seed.mjs:22: open the database with connect() from scripts/db-connect.mjs, not pg directly
+3 violation(s) of db-scripts-wait-for-db
+exit=1
+== check-local
+PASS  check:typecheck
+PASS  check:lint
+PASS  check:unit and integration tests
+PASS  guardrails:static (2)

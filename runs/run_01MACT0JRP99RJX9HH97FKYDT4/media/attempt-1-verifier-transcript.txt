@@ -1,0 +1,1 @@
+scan on clean tree: ok; with scripts/bad.mjs using pg directly: rc=1 violation; sync: no diff
