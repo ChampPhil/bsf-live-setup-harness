@@ -1,0 +1,162 @@
+{
+  "schema": "run/2",
+  "id": "run_01MACFD4NS2ECJCGGTQC2Y28AK",
+  "work_item": "wi_01MACFC12FXB82E0F7Z8Z552SB",
+  "pipeline": "gardening",
+  "mode": "standard",
+  "pr": 294,
+  "issue": null,
+  "head_sha": "7e2560a3d326e7d472c7a9bbee7b8427659ca5ab",
+  "actions_run_id": 50820091726,
+  "started_at": "2026-12-21T14:17:05.977Z",
+  "ended_at": "2026-12-21T14:26:27.363Z",
+  "duration_sec": 561,
+  "cost_usd": 1.12,
+  "outcome": "passed",
+  "gates": {
+    "static": "pass",
+    "formal": "skip",
+    "prose": "pass",
+    "verifier": "pass"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "builder_report": "I looked at the 15 most recently changed product files (scripts, eslint config and plugin, health and webhook routes, invoice actions, invoice repo, money, dashboard) plus the files they use. I found no unused code: every exported function is used. I did find guardrail drift and fixed it in three places.\n\n1) The org_id lint rule exempted every function named GET anywhere in lib/ and app/. That was meant only for the health check's invoice count, but it also covered routes like /invoices/export, so a future GET handler could query without org_id and lint would not catch it. The GET exception now applies only to app/api/health/route.ts. The documented exception list is back to the two reviewed ones (the payment webhook and the health check).\n\n2) The Stripe webhook route in app/ read STRIPE_WEBHOOK_SECRET and checked the signature itself. That breaks the rule 'only lib/ talks to Stripe or reads its secrets', and the lint rule missed it because that secret was not on its list. Signature checking now lives in lib/stripe.ts as a new verifyWebhookEvent function, and the route calls it. I added STRIPE_WEBHOOK_SECRET to the secrets the lint rule watches, and lib/stripe.test.ts covers good, wrong and missing signatures and a missing secret. One small visible change: a request with no signature now gets the body 'bad signature' instead of 'missing signature'. The status is still 400.\n\n3) The health route used `(err as Error).message`. It now checks the error type with `instanceof Error` instead of casting it.\n\nHow I checked: typecheck, lint, db:reset plus all 28 tests, and bsf check-local all pass. I added a throwaway route that queries invoices without org_id and reads STRIPE_WEBHOOK_SECRET; lint now flags both lines, and neither was flagged before. Then I rebuilt and started the app and tested it with requests. A webhook with no signature or a bad signature got 400. A signed event with the wrong amount got 200 and changed nothing. A signed checkout for INV-1001 sent twice left exactly one payments row (cs_test_1, 125000 cents) and the invoice marked paid. Health returned 200. The export returned 401 when signed out; signed in, it returned CSV with INV-1001 and no drafts or voids. The dashboard greets Alice Moreno. Evidence is in media/: runtime-check.txt, lint-probe.txt, check-local.txt and change.diff.\n\nLeft alone on purpose: scripts/seed.mjs has its own copy of hashPassword. That is because it is plain .mjs and cannot import lib/password.ts without a build step. lib/auth.ts has an `as unknown as` cast, but that file was not among the recently changed ones.",
+      "builder_complete": true,
+      "gates": {
+        "static": "pass",
+        "formal": "skip",
+        "prose": "fail",
+        "verifier": "skip"
+      },
+      "verifier_verdict": "skip",
+      "verifier_breakdown": "Guardrail `reviewed-org-exceptions` (A query that skips org_id needs a written reason and a listed exception):\napp/api/health/route.ts: GET runs `SELECT count(*)::text AS invoices FROM invoices` with no org_id. The function is added to allowFunctions in eslint.config.mjs, but the query has no comment at the call site explaining why no org is available. Nothing else constrains the query either. It is a public, unauthenticated endpoint that returns a cross-org invoice count, and it has no signed payload or similar check. The rule requires all three of the listed exception, the comment and a safe constraint.",
+      "steer_notes_delivered": [],
+      "media": [
+        {
+          "name": "change.diff",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-1-builder-change.diff",
+          "role": "builder",
+          "size": 4930
+        },
+        {
+          "name": "check-local.txt",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-1-builder-check-local.txt",
+          "role": "builder",
+          "size": 106
+        },
+        {
+          "name": "lint-probe.txt",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-1-builder-lint-probe.txt",
+          "role": "builder",
+          "size": 401
+        },
+        {
+          "name": "runtime-check.txt",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-1-builder-runtime-check.txt",
+          "role": "builder",
+          "size": 767
+        }
+      ],
+      "trajectories": {
+        "builder": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/trajectories/builder-attempt-1.jsonl.gz"
+      },
+      "cost_usd": 0.75,
+      "duration_sec": 193
+    },
+    {
+      "attempt": 2,
+      "builder_report": "Fixed the reviewed-org-exceptions defect by removing its cause instead of writing up the exception. The health check was counting invoices across every organisation on a public endpoint that needs no sign-in. Nothing used that count: the sandbox readiness check, how-to-verify and the README only look for a 200. So /api/health now checks the database with `SELECT 1`. It returns {ok, db, telemetry} and no longer includes the cross-org invoice count. It no longer touches org data, so it needs no exception. I deleted the health-route allowFunctions: [\"GET\"] block from eslint.config.mjs. recordPayment, the signed Stripe webhook, is now the only reviewed exception. I added a doc comment on GET saying it never reads org data, and the health test now checks that `invoices` is gone and that the query is `SELECT 1`. The attempt 1 changes, already committed (webhook signature checking moved into lib/stripe.ts and STRIPE_WEBHOOK_SECRET added to the vendor-secret lint rule), are unchanged.\n\nHow I checked: typecheck, lint, db:reset plus 28 tests and bsf check-local all pass, including guardrails:static (8). As a probe, I temporarily put `SELECT count(*) FROM invoices` back in the health route, and lint now fails it with ledgerly/sql-names-org; then I restored the file. I rebuilt and restarted the app and tested it with requests. /api/health returns 200 with {\"ok\":true,\"db\":\"up\",\"telemetry\":false} and no invoice count. /invoices/export returns 401 when signed out, and when signed in as alice it returns Acme's CSV with INV-1001 and no drafts or voids. The dashboard greets 'Welcome back, Alice Moreno'. An unsigned webhook gets 400. Evidence is in media/: checks.txt, lint-probe.txt, runtime-check.txt and change.diff.\n\nNote for the owner: .factory/guardrails/GUARDRAILS.md (generated from guardrails.yaml) still says there are two reviewed exceptions, the payment webhook and the health check. Only the webhook is left now. I did not edit the factory's guardrail source, so you may want to update that sentence.",
+      "builder_complete": true,
+      "gates": {
+        "static": "pass",
+        "formal": "skip",
+        "prose": "pass",
+        "verifier": "pass"
+      },
+      "verifier_verdict": "pass",
+      "verifier_breakdown": "Reviewed the diff (health check no longer queries invoices and drops its org_id lint exception; Stripe signature check moved into lib/stripe.ts verifyWebhookEvent; lint plugin now also flags STRIPE_WEBHOOK_SECRET outside lib). typecheck, lint, db:reset and npm test all pass (28 tests). Built the candidate and ran it on port 3100 against the DB. /api/health returns 200 {ok,db:up}. Webhook: a signed checkout.session.completed for invoice 1 delivered twice gave exactly one payments row (cs_ok, 125000) and invoice status paid. A wrong-amount event, a wrong-currency event, an unsigned event and a badly signed event changed nothing; unsigned and badly signed got HTTP 400. Wrong amount/currency got 200 but wrote nothing and left the invoice sent. Transcript in media/webhook-transcript.txt.",
+      "steer_notes_delivered": [],
+      "media": [
+        {
+          "name": "change.diff",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-2-builder-change.diff",
+          "role": "builder",
+          "size": 2703
+        },
+        {
+          "name": "checks.txt",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-2-builder-checks.txt",
+          "role": "builder",
+          "size": 266
+        },
+        {
+          "name": "lint-probe.txt",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-2-builder-lint-probe.txt",
+          "role": "builder",
+          "size": 258
+        },
+        {
+          "name": "runtime-check.txt",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-2-builder-runtime-check.txt",
+          "role": "builder",
+          "size": 431
+        },
+        {
+          "name": "build.txt",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-2-verifier-build.txt",
+          "role": "verifier",
+          "size": 2169
+        },
+        {
+          "name": "checks.txt",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-2-verifier-checks.txt",
+          "role": "verifier",
+          "size": 1998
+        },
+        {
+          "name": "install.txt",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-2-verifier-install.txt",
+          "role": "verifier",
+          "size": 777
+        },
+        {
+          "name": "server.txt",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-2-verifier-server.txt",
+          "role": "verifier",
+          "size": 143
+        },
+        {
+          "name": "webhook-transcript.txt",
+          "kind": "text",
+          "path": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/media/attempt-2-verifier-webhook-transcript.txt",
+          "role": "verifier",
+          "size": 648
+        }
+      ],
+      "trajectories": {
+        "builder": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/trajectories/builder-attempt-2.jsonl.gz",
+        "verifier": "runs/run_01MACFD4NS2ECJCGGTQC2Y28AK/trajectories/verifier-attempt-2.jsonl.gz"
+      },
+      "cost_usd": 0.37,
+      "duration_sec": 244
+    }
+  ],
+  "sandbox_edits": [],
+  "media_commit_sha": "817a852af104f0da0fdd460c9d017588983976a8",
+  "harness_driver": "claude-code",
+  "billing_mode": "api"
+}
