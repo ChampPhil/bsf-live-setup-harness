@@ -105,6 +105,21 @@ guardrails:
     command: node .factory/guardrails/checks/scan.mjs no-committed-env
     bad_example: git add .env
     good_example: Edit .env.example with placeholders only
+  - id: db-scripts-wait-for-db
+    kind: static
+    status: active
+    title: Database scripts connect through scripts/db-connect.mjs
+    why: A fresh Postgres container restarts once during first-time setup, so a
+      script that connects straight away can be refused or reset. That broke the
+      sandbox seed step twice. connect() retries those errors for up to a
+      minute.
+    paths:
+      - scripts/**/*.mjs
+    command: node .factory/guardrails/checks/scan.mjs db-scripts-wait-for-db
+    bad_example: "const client = new pg.Client({ connectionString: url }); await
+      client.connect();"
+    good_example: import { connect } from './db-connect.mjs'; const client = await
+      connect(url);
   - id: money-integer-cents
     kind: formal
     status: active

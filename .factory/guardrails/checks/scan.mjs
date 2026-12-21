@@ -45,6 +45,16 @@ if (check === "no-committed-env") {
       }
     }
   }
+} else if (check === "db-scripts-wait-for-db") {
+  // Only scripts/db-connect.mjs may open a raw pg client; it retries while a
+  // fresh Postgres is still starting. Other scripts must call its connect().
+  for (const f of sources.filter((p) => p.startsWith("scripts/") && p !== "scripts/db-connect.mjs")) {
+    lines(f).forEach((line, i) => {
+      if (/new\s+(pg\.)?(Client|Pool)\s*\(|\.connect\(\s*\)/.test(line) || /from\s+["']pg["']/.test(line)) {
+        fail.push(`${f}:${i + 1}: open the database with connect() from scripts/db-connect.mjs, not pg directly`);
+      }
+    });
+  }
 } else {
   console.error(`unknown check: ${check}`);
   process.exit(2);
