@@ -1,0 +1,64 @@
+{
+  "schema": "run/2",
+  "id": "run_01MACT0JRP99RJX9HH97FKYDT4",
+  "work_item": "wi_01MACSZ6RXEW4MCQSY0M87F177",
+  "pipeline": "hardening",
+  "mode": "standard",
+  "pr": 295,
+  "issue": null,
+  "head_sha": "0a73025af892940154a63769301fc4a6f19168e9",
+  "actions_run_id": 50856890850,
+  "started_at": "2026-12-21T17:22:28.758Z",
+  "ended_at": "2026-12-21T17:26:10.639Z",
+  "duration_sec": 222,
+  "cost_usd": 0.41,
+  "outcome": "passed",
+  "gates": {
+    "static": "pass",
+    "formal": "skip",
+    "prose": "skip",
+    "verifier": "pass"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "builder_report": "I looked at the three recent signals. The two failed 'Fix the sandbox' runs came from the database migrate and seed scripts connecting to Postgres before it was ready. A new Postgres container restarts once during first-time setup, so the connection was refused or reset. PR #287 fixed this with scripts/db-connect.mjs, which retries for up to a minute. The blocked 'Change the header tagline' run only changed app/layout.tsx and ran while the sandbox was broken, so it adds no separate lesson. I turned the sandbox lesson into a new static guardrail, 'db-scripts-wait-for-db', covering scripts/**/*.mjs. Any script other than scripts/db-connect.mjs that imports pg or opens a pg Client or Pool directly fails the check. The check lives in .factory/guardrails/checks/scan.mjs and the rule is in guardrails.yaml. I ran 'bsf guardrails sync' to regenerate GUARDRAILS.md. How I checked it: the new check passes on the current code. It fails with 3 violations on the old seed.mjs from before #287, which is the exact code that broke the sandbox. All 10 static guardrails pass, and 'bsf check-local' passes typecheck, lint and the unit and integration tests. The proof is in media/guardrail-proof.txt. The changes are not committed.",
+      "builder_complete": true,
+      "gates": {
+        "static": "pass",
+        "formal": "skip",
+        "prose": "skip",
+        "verifier": "pass"
+      },
+      "verifier_verdict": "pass",
+      "verifier_breakdown": "Added one static guardrail (db-scripts-wait-for-db) covering scripts/**/*.mjs, matching the sandbox/seed failures. Its scan passes on the current tree (migrate.mjs and seed.mjs use connect() from db-connect.mjs, which retries ECONNRESET/ECONNREFUSED etc.). I added a scratch script that uses pg directly, and the scan failed with exit 1 and a clear message; I removed the script afterwards. `bsf guardrails sync` ran with no diff, so GUARDRAILS.md matches the yaml. I couldn't run check-local fully because node_modules is missing in this checkout (a vitest config import failed). That's an environment problem, not caused by the change. The change touches only guardrail files, so the app was not exercised.",
+      "steer_notes_delivered": [],
+      "media": [
+        {
+          "name": "guardrail-proof.txt",
+          "kind": "text",
+          "path": "runs/run_01MACT0JRP99RJX9HH97FKYDT4/media/attempt-1-builder-guardrail-proof.txt",
+          "role": "builder",
+          "size": 555
+        },
+        {
+          "name": "transcript.txt",
+          "kind": "text",
+          "path": "runs/run_01MACT0JRP99RJX9HH97FKYDT4/media/attempt-1-verifier-transcript.txt",
+          "role": "verifier",
+          "size": 94
+        }
+      ],
+      "trajectories": {
+        "builder": "runs/run_01MACT0JRP99RJX9HH97FKYDT4/trajectories/builder-attempt-1.jsonl.gz",
+        "verifier": "runs/run_01MACT0JRP99RJX9HH97FKYDT4/trajectories/verifier-attempt-1.jsonl.gz"
+      },
+      "cost_usd": 0.41,
+      "duration_sec": 120
+    }
+  ],
+  "sandbox_edits": [],
+  "media_commit_sha": "0e4a1c48a9cf74e94d6861033e33efdc0c4da2de",
+  "harness_driver": "claude-code",
+  "billing_mode": "api"
+}
