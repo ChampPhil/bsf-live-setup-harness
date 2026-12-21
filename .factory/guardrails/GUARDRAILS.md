@@ -50,6 +50,11 @@ Run `./.factory/bin/bsf check-local` before pushing to verify static and formal 
 - **Why:** A committed .env leaks real keys into history for good.
 - **Command:** `node .factory/guardrails/checks/scan.mjs no-committed-env`
 
+### Database scripts connect through scripts/db-connect.mjs (`db-scripts-wait-for-db`)
+- **Paths:** `scripts/**/*.mjs`
+- **Why:** A fresh Postgres container restarts once during first-time setup, so a script that connects straight away can be refused or reset. That broke the sandbox seed step twice. connect() retries those errors for up to a minute.
+- **Command:** `node .factory/guardrails/checks/scan.mjs db-scripts-wait-for-db`
+
 ## Formal Checks (Automated)
 
 ### Money formatting and sums are exact for every integer cent amount (`money-integer-cents`)
