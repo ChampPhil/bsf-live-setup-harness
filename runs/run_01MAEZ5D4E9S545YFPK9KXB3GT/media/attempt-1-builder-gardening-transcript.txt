@@ -1,0 +1,15 @@
+# Gardening sweep transcript
+PASS  check:typecheck
+PASS  check:lint
+PASS  check:unit and integration tests
+SKIP  guardrails:static (no static rules apply to these files)
+ok: no violations of ledgerly/sql-names-org
+ok: no violations of ledgerly/session-first
+ok: no violations of ledgerly/no-float-money
+ok: no violations of ledgerly/only-lib-talks-to-vendors
+ok: no violations of @typescript-eslint/no-explicit-any
+ok: no-lint-suppressions
+ok: sql-parameterised
+ok: env-example-complete
+ok: no-committed-env
+tsc unused-locals: clean

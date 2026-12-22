@@ -1,0 +1,10 @@
+  number  | status | org_id 
+----------+--------+--------
+ INV-1001 | sent   |      1
+ INV-1002 | paid   |      1
+ INV-1003 | sent   |      1
+ INV-1004 | draft  |      1
+ INV-1005 | void   |      1
+ INV-1006 | sent   |      1
+(6 rows)
+
