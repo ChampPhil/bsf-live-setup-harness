@@ -1,6 +1,6 @@
 {
   "schema": "prices/1",
-  "fetched_at": "2026-12-21T18:55:49.511Z",
+  "fetched_at": "2026-12-22T16:44:12.656Z",
   "source": "models.dev",
   "providers": {
     "openai": {
@@ -887,6 +887,18 @@
         "input": 1.4,
         "output": 4.4,
         "cacheRead": 0.14
+      },
+      "claude-opus-5-6@default": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5
+      },
+      "claude-sonnet-5-6@default": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5
       }
     },
     "azure": {
@@ -1530,6 +1542,18 @@
       "muse-wonder-1.0": {
         "input": 4,
         "output": 20
+      },
+      "claude-opus-5-6": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5
+      },
+      "claude-sonnet-5-6": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5
       }
     },
     "openrouter": {
@@ -1566,8 +1590,8 @@
       },
       "~deepseek/deepseek-flash-latest": {
         "input": 0.034,
-        "output": 0.6,
-        "cacheRead": 0.0165
+        "output": 0.46,
+        "cacheRead": 0.009
       },
       "~deepseek/deepseek-flash-latest:tee": {
         "input": 0.55,
@@ -1693,9 +1717,9 @@
         }
       },
       "~z-ai/glm-flash-latest": {
-        "input": 0.042,
-        "output": 0.184,
-        "cacheRead": 0.041
+        "input": 0.11,
+        "output": 0.6,
+        "cacheRead": 0.02
       },
       "~z-ai/glm-flash-latest:tee": {
         "input": 0.08,
@@ -1903,8 +1927,8 @@
         "cacheRead": 0.1
       },
       "cognitivecomputations/dolphin-mistral-24b-venice-edition": {
-        "input": 0.2,
-        "output": 0.9
+        "input": 0.1,
+        "output": 0.45
       },
       "cohere/command-a": {
         "input": 2.5,
@@ -1974,8 +1998,8 @@
         "cacheRead": 0.00686
       },
       "deepseek/deepseek-v4-pro": {
-        "input": 0.83669,
-        "output": 1.544,
+        "input": 0.888188,
+        "output": 1.5082,
         "cacheRead": 0.2
       },
       "deepseek/deepseek-v4-pro-0813": {
@@ -2000,8 +2024,8 @@
       },
       "deepseek/deepseek-v4.1-flash-1214": {
         "input": 0.034,
-        "output": 0.6,
-        "cacheRead": 0.0165
+        "output": 0.46,
+        "cacheRead": 0.009
       },
       "deepseek/deepseek-v4.1-flash-1214:tee": {
         "input": 0.55,
@@ -2193,8 +2217,9 @@
         "cacheRead": 0.04
       },
       "google/gemma-3-4b-it": {
-        "input": 0.05,
-        "output": 0.1
+        "input": 0.04,
+        "output": 0.05,
+        "cacheRead": 0.02
       },
       "google/gemma-4-26b-a4b-it": {
         "input": 0.075,
@@ -3220,9 +3245,9 @@
         "cacheRead": 0.1178
       },
       "qwen/qwen3.6-35b-a3b": {
-        "input": 0.117,
-        "output": 0.878,
-        "cacheRead": 0.105
+        "input": 0.12,
+        "output": 0.9,
+        "cacheRead": 0.108
       },
       "qwen/qwen3.6-flash": {
         "input": 0.1875,
@@ -3664,9 +3689,9 @@
         "cacheRead": 0.0765
       },
       "z-ai/glm-5.3-flash": {
-        "input": 0.042,
-        "output": 0.184,
-        "cacheRead": 0.041
+        "input": 0.11,
+        "output": 0.6,
+        "cacheRead": 0.02
       },
       "z-ai/glm-5.3-flash:tee": {
         "input": 0.08,
@@ -3750,6 +3775,27 @@
         "input": 1.8,
         "output": 5.75,
         "cacheRead": 0.45
+      },
+      "anthropic/claude-opus-5.6": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5
+      },
+      "anthropic/claude-sonnet-5.6": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5
+      },
+      "particle-ai/particle-1:free": {
+        "input": 0,
+        "output": 0
+      },
+      "subquadratic/subq-savant-1.5": {
+        "input": 0.05,
+        "output": 0.25,
+        "cacheRead": 0.005
       }
     },
     "xai": {
@@ -4499,9 +4545,9 @@
         "cacheRead": 0.0375
       },
       "accounts/fireworks/routers/glm-5p3-flash-ultrafast": {
-        "input": 0.15,
-        "output": 0.5,
-        "cacheRead": 0.03
+        "input": 0.375,
+        "output": 1.25,
+        "cacheRead": 0.075
       }
     },
     "cerebras": {
@@ -6018,6 +6064,36 @@
       "zai.glm-5": {
         "input": 1,
         "output": 3.2
+      },
+      "global.anthropic.claude-opus-5-6": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5
+      },
+      "global.anthropic.claude-sonnet-5-6": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5
+      },
+      "in.anthropic.claude-sonnet-5-6": {
+        "input": 2.2,
+        "output": 11,
+        "cacheRead": 0.11,
+        "cacheWrite": 2.75
+      },
+      "us.anthropic.claude-opus-5-6": {
+        "input": 4.4,
+        "output": 22,
+        "cacheRead": 0.22,
+        "cacheWrite": 5.5
+      },
+      "us.anthropic.claude-sonnet-5-6": {
+        "input": 2.2,
+        "output": 11,
+        "cacheRead": 0.11,
+        "cacheWrite": 2.75
       }
     },
     "anthropic": {
@@ -6123,12 +6199,23 @@
         "output": 10,
         "cacheRead": 0.1,
         "cacheWrite": 2.5
+      },
+      "claude-opus-5-6": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5
+      },
+      "claude-sonnet-5-6": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5
       }
     }
   },
   "held": [
     "openrouter/google/gemma-3-27b-it",
-    "openrouter/openai/gpt-oss-120b",
     "openrouter/qwen/qwen3.5-35b-a3b",
     "openrouter/qwen/qwen3.8-27b",
     "openrouter/qwen/qwen4-35b-a3b",
