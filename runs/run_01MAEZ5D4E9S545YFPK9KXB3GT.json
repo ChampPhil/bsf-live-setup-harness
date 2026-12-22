@@ -1,0 +1,78 @@
+{
+  "schema": "run/2",
+  "id": "run_01MAEZ5D4E9S545YFPK9KXB3GT",
+  "work_item": "wi_01MAEZ49Y7SQMZBW0TV8Q1F0XC",
+  "pipeline": "gardening",
+  "mode": "standard",
+  "pr": null,
+  "issue": null,
+  "head_sha": "6336a1ae24ed27819bb1f89426307d55be9ebc40",
+  "actions_run_id": 51069954872,
+  "started_at": "2026-12-22T13:30:58.574Z",
+  "ended_at": "2026-12-22T13:35:37.213Z",
+  "duration_sec": 279,
+  "cost_usd": 0.44,
+  "outcome": "passed",
+  "gates": {
+    "static": "pass",
+    "formal": "pass",
+    "prose": "skip",
+    "verifier": "pass"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "builder_report": "I looked at the 15 product files changed most recently (scripts/db-connect.mjs, migrate.mjs, seed.mjs, the health, Stripe webhook and invoice action routes, lib/invoice-repo.ts, lib/invoices.ts, lib/money.ts, the dashboard page, the ESLint config and plugin, and AGENTS.md), searching for dead code and for code that has drifted from the guardrails. I found nothing that was safe and worth removing, so I changed no code. Every exported function in lib/ is used by the app or by guardrail tests. The only two exports used nowhere else in the app are SentEmail (the return type of sendInvoiceEmail) and hashPassword (tested, and the pair to verifyPassword), and both are meant to stay. The TypeScript compiler, with unused-locals and unused-parameters checks turned on, reports nothing. I ran all 9 static guardrail rules over the whole codebase, not just the changed files: org_id scoping, session-first, no float money, vendors only through lib, no any, no lint suppressions, parameterised SQL, a complete .env.example and no committed .env. All 9 pass. `bsf check-local` passes typecheck, lint and the unit and integration tests. The full output is saved in media/gardening-transcript.txt.",
+      "builder_complete": true,
+      "gates": {
+        "static": "pass",
+        "formal": "pass",
+        "prose": "skip",
+        "verifier": "pass"
+      },
+      "verifier_verdict": "pass",
+      "verifier_breakdown": "The candidate has no changed files (git diff against main is empty), so there is no dead-code cleanup that could have broken anything. I ran typecheck and lint, and both were clean. After db:reset, all 26 tests passed (11 files). I built and started the app. GET /invoices/export without a session returned 401. After signing in as alice@acme.test it returned 200 with CSV containing INV-1001. The CSV had no draft (INV-1004) or void (INV-1005) invoices, and the database holds only org 1's invoices. An unsigned Stripe webhook POST was rejected with 400 'missing signature'. I did not replay a signed webhook or send a draft invoice, because the code is unchanged and the existing tests cover those paths. Proof is in media/.",
+      "steer_notes_delivered": [],
+      "media": [
+        {
+          "name": "gardening-transcript.txt",
+          "kind": "text",
+          "path": "runs/run_01MAEZ5D4E9S545YFPK9KXB3GT/media/attempt-1-builder-gardening-transcript.txt",
+          "role": "builder",
+          "size": 533
+        },
+        {
+          "name": "db.txt",
+          "kind": "text",
+          "path": "runs/run_01MAEZ5D4E9S545YFPK9KXB3GT/media/attempt-1-verifier-db.txt",
+          "role": "verifier",
+          "size": 236
+        },
+        {
+          "name": "export.txt",
+          "kind": "text",
+          "path": "runs/run_01MAEZ5D4E9S545YFPK9KXB3GT/media/attempt-1-verifier-export.txt",
+          "role": "verifier",
+          "size": 292
+        },
+        {
+          "name": "webhook.txt",
+          "kind": "text",
+          "path": "runs/run_01MAEZ5D4E9S545YFPK9KXB3GT/media/attempt-1-verifier-webhook.txt",
+          "role": "verifier",
+          "size": 22
+        }
+      ],
+      "trajectories": {
+        "builder": "runs/run_01MAEZ5D4E9S545YFPK9KXB3GT/trajectories/builder-attempt-1.jsonl.gz",
+        "verifier": "runs/run_01MAEZ5D4E9S545YFPK9KXB3GT/trajectories/verifier-attempt-1.jsonl.gz"
+      },
+      "cost_usd": 0.44,
+      "duration_sec": 192
+    }
+  ],
+  "sandbox_edits": [],
+  "media_commit_sha": "9edd965208e1470999f2680c5f17f4653bbd226e",
+  "harness_driver": "claude-code",
+  "billing_mode": "api"
+}
