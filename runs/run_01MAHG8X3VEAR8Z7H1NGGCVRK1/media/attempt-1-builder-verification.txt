@@ -1,0 +1,18 @@
+== unauth export
+401
+== login
+302
+== session
+{"user":{"id":1,"orgId":1,"name":"Alice Moreno","email":"alice@acme.test"},"expires":"2027-01-22T13:11:11.701Z"}
+== dashboard
+Welcome back, Alice Moreno
+Welcome back, Alice Moreno\"}],[\"$\",\"dl\",null,{\"children\":[[\"$\",\"dt\",null,{\"children\":\"Outstanding\"}],[\"$\",\"dd\",null,{\"data-testid\":\"outstanding\",\"children\":\"$$3,449.00\"}],[\"$\",\"dt\",null,{\"children\":\"Overdue invoices\"}],[\"$\",\"dd\",null,{\"data-testid\":\"overdue\",\"children\":2}],[\"$\",\"dt\",null,{\"children\":\"Drafts\"}],[\"$\",\"dd\",null,{\"children\":1}]]}],[\"$\",\"p\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/invoices\",\"children\":\"See all invoices\"}]}],[\"$\",\"$Lf\",null,{}]]}]\n"])
+== export
+number,customer,status,amount,currency,due_on
+INV-1006,Initech,sent,2100.00,usd,2027-01-05
+INV-1003,Initech,sent,99.00,usd,2026-11-20
+INV-1002,Globex Corporation,paid,480.00,usd,2026-11-15
+INV-1001,Northwind Traders,sent,1250.00,usd,2026-12-01
+HTTP 200
+== health
+{"ok":true,"db":"up","invoices":6,"telemetry":false}
