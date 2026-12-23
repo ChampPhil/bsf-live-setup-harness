@@ -1,0 +1,77 @@
+{
+  "schema": "run/2",
+  "id": "run_01MAHG8X3VEAR8Z7H1NGGCVRK1",
+  "work_item": "wi_01MAHG7MPTD323RETSAJ9FJYHR",
+  "pipeline": "gardening",
+  "mode": "standard",
+  "pr": 296,
+  "issue": null,
+  "head_sha": "f76c1d0308df5e9fe6b6d8ac42b5d9650ab9385e",
+  "actions_run_id": 51339855160,
+  "started_at": "2026-12-23T13:08:27.899Z",
+  "ended_at": "2026-12-23T13:12:13.885Z",
+  "duration_sec": 226,
+  "cost_usd": 0.45,
+  "outcome": "blocked",
+  "gates": {
+    "static": "pass",
+    "formal": "skip",
+    "prose": "fail",
+    "verifier": "skip"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "builder_report": "I reviewed the 20 most recently changed product files (scripts, API routes, server actions, lib/, pages). I ran every static guardrail scan over the whole repo and all passed. I found no unused exports in product code: every exported function in lib/ is used by an app file, except hashPassword in lib/password.ts, which I kept because its test uses it to check verifyPassword. I found two places that broke the AGENTS.md rule to narrow `unknown` instead of casting it, and fixed both: (1) app/api/health/route.ts used `(err as Error).message`. It now uses `err instanceof Error ? err.message : String(err)`. (2) lib/auth.ts used a double cast `(user as unknown as { orgId: number })` in the jwt callback. It now checks `\"orgId\" in user` and that it is a number before copying it to the token. Behaviour does not change. How I checked: typecheck, lint and `npm run db:reset && npm test` (26 tests) pass, and `bsf check-local` passes. Against the running app: /api/health returns 200; /invoices/export returns 401 when signed out; signing in as alice@acme.test gives a session with orgId 1; the dashboard says 'Welcome back, Alice Moreno'; and the export returns CSV with INV-1001 and no drafts or voids. The transcript is saved in media/verification.txt.",
+      "builder_complete": true,
+      "gates": {
+        "static": "pass",
+        "formal": "skip",
+        "prose": "fail",
+        "verifier": "skip"
+      },
+      "verifier_verdict": "skip",
+      "verifier_breakdown": "Guardrail `prose-error` (Prose guardrail check error):\nProse review could not complete: Anthropic Messages API failed with HTTP 400: Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.",
+      "steer_notes_delivered": [],
+      "media": [
+        {
+          "name": "verification.txt",
+          "kind": "text",
+          "path": "runs/run_01MAHG8X3VEAR8Z7H1NGGCVRK1/media/attempt-1-builder-verification.txt",
+          "role": "builder",
+          "size": 1073
+        }
+      ],
+      "trajectories": {
+        "builder": "runs/run_01MAHG8X3VEAR8Z7H1NGGCVRK1/trajectories/builder-attempt-1.jsonl.gz"
+      },
+      "cost_usd": 0.45,
+      "duration_sec": 110
+    },
+    {
+      "attempt": 2,
+      "builder_report": "Credit balance is too low",
+      "builder_complete": false,
+      "owner_setup_needed": "Anthropic API credit balance is too low. Top up billing or switch to a subscription harness with ./.factory/bin/bsf connect.",
+      "gates": {
+        "static": "skip",
+        "formal": "skip",
+        "prose": "skip",
+        "verifier": "blocked"
+      },
+      "verifier_verdict": "blocked",
+      "verifier_breakdown": "Anthropic API credit balance is too low. Top up billing or switch to a subscription harness with ./.factory/bin/bsf connect.",
+      "steer_notes_delivered": [],
+      "media": [],
+      "trajectories": {
+        "builder": "runs/run_01MAHG8X3VEAR8Z7H1NGGCVRK1/trajectories/builder-attempt-2.jsonl.gz"
+      },
+      "cost_usd": 0,
+      "duration_sec": 7
+    }
+  ],
+  "sandbox_edits": [],
+  "media_commit_sha": "355b1722239ad859eda3bba1055825f4756ad4f9",
+  "harness_driver": "claude-code",
+  "billing_mode": "api"
+}
