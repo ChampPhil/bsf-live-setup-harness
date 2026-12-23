@@ -1,0 +1,48 @@
+{
+  "schema": "run/2",
+  "id": "run_01MAHQS13T5NERZ11R0G3477D1",
+  "work_item": "wi_01MAHQR05Q0EV31T3MREPEF5AH",
+  "pipeline": "hardening",
+  "mode": "standard",
+  "pr": null,
+  "issue": null,
+  "head_sha": "6336a1ae24ed27819bb1f89426307d55be9ebc40",
+  "actions_run_id": 51367001205,
+  "started_at": "2026-12-23T15:19:36.314Z",
+  "ended_at": "2026-12-23T15:21:28.540Z",
+  "duration_sec": 112,
+  "cost_usd": 0,
+  "outcome": "failed",
+  "gates": {
+    "static": "skip",
+    "formal": "skip",
+    "prose": "skip",
+    "verifier": "skip"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "builder_report": "Credit balance is too low",
+      "builder_complete": false,
+      "owner_setup_needed": "Anthropic API credit balance is too low. Top up billing or switch to a subscription harness with ./.factory/bin/bsf connect.",
+      "gates": {
+        "static": "skip",
+        "formal": "skip",
+        "prose": "skip",
+        "verifier": "blocked"
+      },
+      "verifier_verdict": "blocked",
+      "verifier_breakdown": "Anthropic API credit balance is too low. Top up billing or switch to a subscription harness with ./.factory/bin/bsf connect.",
+      "steer_notes_delivered": [],
+      "media": [],
+      "trajectories": {
+        "builder": "runs/run_01MAHQS13T5NERZ11R0G3477D1/trajectories/builder-attempt-1.jsonl.gz"
+      },
+      "cost_usd": 0,
+      "duration_sec": 6
+    }
+  ],
+  "sandbox_edits": [],
+  "harness_driver": "claude-code",
+  "billing_mode": "api"
+}
