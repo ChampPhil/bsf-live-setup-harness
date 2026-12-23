@@ -1,6 +1,6 @@
 {
   "schema": "prices/1",
-  "fetched_at": "2026-12-22T16:44:12.656Z",
+  "fetched_at": "2026-12-23T16:37:24.603Z",
   "source": "models.dev",
   "providers": {
     "openai": {
@@ -482,7 +482,7 @@
       },
       "gemini-3.5-flash": {
         "input": 1.5,
-        "output": 9,
+        "output": 7.5,
         "cacheRead": 0.15
       },
       "gemini-3.5-flash-lite": {
@@ -1644,9 +1644,9 @@
         "cacheRead": 0.182
       },
       "~moonshotai/kimi-pro-latest": {
-        "input": 0.2298,
-        "output": 8.991,
-        "cacheRead": 0.17205
+        "input": 0.3,
+        "output": 8,
+        "cacheRead": 0.15
       },
       "~openai/gpt-astra-latest": {
         "input": 8,
@@ -2217,9 +2217,8 @@
         "cacheRead": 0.04
       },
       "google/gemma-3-4b-it": {
-        "input": 0.04,
-        "output": 0.05,
-        "cacheRead": 0.02
+        "input": 0.05,
+        "output": 0.1
       },
       "google/gemma-4-26b-a4b-it": {
         "input": 0.075,
@@ -2361,7 +2360,8 @@
       "meta/muse-ember": {
         "input": 0.1,
         "output": 0.5,
-        "cacheRead": 0.004
+        "cacheRead": 0.004,
+        "cacheWrite": 0.125
       },
       "meta/muse-ember-1.1": {
         "input": 0.07,
@@ -2521,9 +2521,9 @@
         "cacheRead": 0.182
       },
       "moonshotai/kimi-k3.1-pro": {
-        "input": 0.2298,
-        "output": 8.991,
-        "cacheRead": 0.17205
+        "input": 0.3,
+        "output": 8,
+        "cacheRead": 0.15
       },
       "morph/morph-v3-fast": {
         "input": 0.8,
@@ -3164,9 +3164,8 @@
         "cacheRead": 0.07
       },
       "qwen/qwen3-next-80b-a3b-instruct": {
-        "input": 0.1,
-        "output": 1.1,
-        "cacheRead": 0.07
+        "input": 0.09,
+        "output": 1.1
       },
       "qwen/qwen3-vl-235b-a22b-instruct": {
         "input": 0.21,
@@ -6215,10 +6214,12 @@
     }
   },
   "held": [
+    "openrouter/deepseek/deepseek-v4.1-flash-1214",
     "openrouter/google/gemma-3-27b-it",
-    "openrouter/qwen/qwen3.5-35b-a3b",
     "openrouter/qwen/qwen3.8-27b",
     "openrouter/qwen/qwen4-35b-a3b",
-    "openrouter/thinkingmachines/inkling-2-mini"
+    "openrouter/z-ai/glm-5.3-flash",
+    "openrouter/~deepseek/deepseek-flash-latest",
+    "openrouter/~z-ai/glm-flash-latest"
   ]
 }
