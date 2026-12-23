@@ -39,7 +39,8 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.userId = Number(user.id);
-        token.orgId = (user as unknown as { orgId: number }).orgId;
+        // authorize() above returns orgId; next-auth types `user` without it, so narrow rather than cast.
+        if ("orgId" in user && typeof user.orgId === "number") token.orgId = user.orgId;
       }
       return token;
     },
