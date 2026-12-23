@@ -8,6 +8,6 @@ export async function GET(): Promise<Response> {
     const rows = await query<{ invoices: string }>("SELECT count(*)::text AS invoices FROM invoices");
     return Response.json({ ok: true, db: "up", invoices: Number(rows[0]?.invoices ?? 0), telemetry: telemetryEnabled() });
   } catch (err) {
-    return Response.json({ ok: false, db: "down", error: (err as Error).message }, { status: 503 });
+    return Response.json({ ok: false, db: "down", error: err instanceof Error ? err.message : String(err) }, { status: 503 });
   }
 }
