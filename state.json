@@ -1,6 +1,6 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-25T15:19:18.697Z",
+  "updated_at": "2026-12-25T15:20:46.374Z",
   "recent_chats": [
     {
       "id": "chat_mxv3fv4s_3d9004",
@@ -35,7 +35,7 @@
       "schema": "work-item/2",
       "id": "wi_01MAPWGBW1DX0J1RMC33GGWYH0",
       "pipeline": "hardening",
-      "status": "running",
+      "status": "blocked",
       "title": "Scheduled hardening guardrail pass",
       "issue": null,
       "pr": null,
@@ -43,12 +43,14 @@
       "spec_markdown": "Review recurring feedback/failure signals below and turn generalizable lessons into path-glob guardrails in `.factory/guardrails/guardrails.yaml` (run `bsf guardrails sync`).\n\n## Signals\n- Recent blocked run run_01MAPMX42NDYKCCVEJ5AM77NZ6: Scheduled codebase tidy\n- Recent blocked run run_01MAM353QWWP1HPSFWF8SWHFQ8: Scheduled codebase tidy\n- Recent failed run run_01MAHQS13T5NERZ11R0G3477D1: Scheduled hardening guardrail pass",
       "spec_version": 1,
       "agreed_at": "2026-12-25T15:18:25.871Z",
-      "attempts": 0,
+      "attempts": 1,
       "spent_usd": 0,
-      "blocked_reason": null,
+      "blocked_reason": "Anthropic API credit balance is too low. Top up billing or switch to a subscription harness with ./.factory/bin/bsf connect.",
       "waiting": null,
       "created_at": "2026-12-25T15:18:25.871Z",
-      "updated_at": "2026-12-25T15:19:17.100Z"
+      "updated_at": "2026-12-25T15:20:42.305Z",
+      "latest_session_run_id": "run_01MAPWHWBCQCBX5M8RPGJCVXEY",
+      "builder_session_id": "9aae440b-f6d2-4066-ba76-de6e2febc327"
     },
     {
       "schema": "work-item/2",
@@ -333,6 +335,26 @@
   ],
   "recent_runs": [
     {
+      "id": "run_01MAPWHWBCQCBX5M8RPGJCVXEY",
+      "work_item": "wi_01MAPWGBW1DX0J1RMC33GGWYH0",
+      "pipeline": "hardening",
+      "title": "Scheduled hardening guardrail pass",
+      "pr": null,
+      "outcome": "blocked",
+      "cost_usd": 0,
+      "duration_sec": 85,
+      "started_at": "2026-12-25T15:19:17.100Z",
+      "ended_at": "2026-12-25T15:20:42.305Z",
+      "gates": {
+        "static": "skip",
+        "formal": "skip",
+        "prose": "skip",
+        "verifier": "skip"
+      },
+      "harness_driver": "claude-code",
+      "billing_mode": "api"
+    },
+    {
       "id": "run_01MAPMX42NDYKCCVEJ5AM77NZ6",
       "work_item": "wi_01MAPMVW068H0TRM0RSHRSJ06H",
       "pipeline": "gardening",
@@ -556,10 +578,10 @@
   "merge_queue": [],
   "warm_chat": null,
   "metrics": {
-    "runs_30d": 11,
+    "runs_30d": 12,
     "merged_30d": 4,
     "merged_without_edits_30d": 4,
     "total_cost_usd_30d": 4.77,
-    "avg_duration_sec_30d": 276
+    "avg_duration_sec_30d": 261
   }
 }
