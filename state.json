@@ -1,6 +1,6 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-25T13:04:56.061Z",
+  "updated_at": "2026-12-25T13:05:39.024Z",
   "recent_chats": [
     {
       "id": "chat_mxv3fv4s_3d9004",
@@ -35,11 +35,11 @@
       "schema": "work-item/2",
       "id": "wi_01MAPMVW068H0TRM0RSHRSJ06H",
       "pipeline": "gardening",
-      "status": "queued",
+      "status": "running",
       "title": "Scheduled codebase tidy",
       "issue": null,
       "pr": null,
-      "branch": null,
+      "branch": "factory/gardening/01mapmvw06",
       "spec_markdown": "Inspect up to 20 recently changed files for dead code or guardrail drift and clean them up safely.",
       "spec_version": 1,
       "agreed_at": "2026-12-25T13:04:55.813Z",
@@ -48,7 +48,7 @@
       "blocked_reason": null,
       "waiting": null,
       "created_at": "2026-12-25T13:04:55.813Z",
-      "updated_at": "2026-12-25T13:04:55.813Z"
+      "updated_at": "2026-12-25T13:05:36.852Z"
     },
     {
       "schema": "work-item/2",
