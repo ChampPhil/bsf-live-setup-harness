@@ -1,6 +1,6 @@
 {
   "schema": "state/1",
-  "updated_at": "2026-12-25T13:07:20.711Z",
+  "updated_at": "2026-12-25T15:18:27.797Z",
   "recent_chats": [
     {
       "id": "chat_mxv3fv4s_3d9004",
@@ -31,6 +31,25 @@
     }
   ],
   "open_items": [
+    {
+      "schema": "work-item/2",
+      "id": "wi_01MAPWGBW1DX0J1RMC33GGWYH0",
+      "pipeline": "hardening",
+      "status": "queued",
+      "title": "Scheduled hardening guardrail pass",
+      "issue": null,
+      "pr": null,
+      "branch": null,
+      "spec_markdown": "Review recurring feedback/failure signals below and turn generalizable lessons into path-glob guardrails in `.factory/guardrails/guardrails.yaml` (run `bsf guardrails sync`).\n\n## Signals\n- Recent blocked run run_01MAPMX42NDYKCCVEJ5AM77NZ6: Scheduled codebase tidy\n- Recent blocked run run_01MAM353QWWP1HPSFWF8SWHFQ8: Scheduled codebase tidy\n- Recent failed run run_01MAHQS13T5NERZ11R0G3477D1: Scheduled hardening guardrail pass",
+      "spec_version": 1,
+      "agreed_at": "2026-12-25T15:18:25.871Z",
+      "attempts": 0,
+      "spent_usd": 0,
+      "blocked_reason": null,
+      "waiting": null,
+      "created_at": "2026-12-25T15:18:25.871Z",
+      "updated_at": "2026-12-25T15:18:25.871Z"
+    },
     {
       "schema": "work-item/2",
       "id": "wi_01MAPMVW068H0TRM0RSHRSJ06H",
